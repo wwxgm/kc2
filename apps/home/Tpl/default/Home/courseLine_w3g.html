@@ -1,0 +1,148 @@
+<include file="__THEME__/public_header_w3g"/>
+<!--header-->
+<!--container-->
+<style>
+	.list02 li h3{position:relative;} 
+	.list02 li h3 a{display:inline-block;}
+	.list02 li h3 a i{height:22px;width:22px;background-position: -499px -79px;position:static;color: black;font-size: 18px;}
+	.list02 li h3 a:nth-child(1){width: 100px;overflow: hidden;text-overflow: ellipsis;white-space: nowrap;float: right;font-size: 15px;    line-height: 29px;}
+	.list02 li h3 a:nth-child(2){display: block;overflow: hidden;text-overflow: ellipsis;width: 100px;white-space: nowrap;}
+    .list02 li h3 .del{position: absolute;right: 5px;top: 50%;transform: translateY(-50%)}
+	.commentbox .list02{padding:0;}
+</style>
+<div class="content">
+    <div class="header2">
+        <a href="{:U('home/User/index')}" class="icon-back"></a>
+        <div">我的线下课</div>
+    </div>
+    <div class="body">
+        <ul class="classlistnav">
+            <li class="<neq name="_GET['tab']" value='collection'>on</neq>"><a href="{:U('home/Home/courseLine')}">购买的线下课</a></li>
+            <li class="<eq name="_GET['tab']" value='collection'>on</eq>"><a href="{:U('home/Home/courseLine',['tab'=>'collection'])}" >收藏的线下课</a></li>
+        </ul>
+        <div class="commentbox">
+            <ul class="list02">
+                <if condition="$data['data']">
+                    <volist name="data['data']" id="l">
+                        <li>
+                            <a href="{:U('course/LineClass/view',array('id'=>$l['course_id']))}" class="img"><img src="{:getCover($l['cover'] , 580,320)}" class="lazyloading" ></a>
+                            <h3>
+                                <!-- <if condition="$l['mz_price']['price'] eq 0">
+                                    <span style="color: #56b02a;">免费</span> 
+                                    <else/>
+                                    <span class="ctual_price_">¥{$l['mz_price']['price']}</span>
+                                </if> -->
+								<span>{$l['time_limit']}</span>
+                                <a href="{:U('course/LineClass/view',array('id'=>$l['course_id']))}">{:mStr(t($l['course_name']),10)}</a>
+                                <if condition="$is_me">
+                                    <a href="javascript:;" class="del" onclick="delCourse(this,'{$l['coid']}','{$tab}')"><i class="iconfontNEW">&#xe62c;</i></a>
+                                </if>
+                            </h3>
+                        </li>
+                    </volist>
+                    <else/>
+                    <include file="__THEME__/no_data_w3g" />
+                </if>
+            </ul>
+            <if condition="$data['data']">
+                <div class="loadding">
+                    <if condition="$data['nowPage'] eq $data['totalPages']">
+                        <div>再拉也没有了</div><else/>正在加载更多。。
+                    </if>
+                </div>
+                <a class="backtop"></a>
+            </if>
+        </div>
+    </div>
+</div>
+
+<script>
+    $(function () {
+        var p = 1;
+
+        $(window).scroll(function() {
+            var scrollTop = $(this).scrollTop();
+            var scrollHeight = $(document).height();
+            var windowHeight = $(this).height();
+            if (scrollHeight - (scrollTop + windowHeight) < 60 ) {
+                if(!p || p >= parseInt("{$data['totalPages']}")){
+                    $('.loadding').html('<div>再拉也没有了</div>');
+                    return false;
+                }else{
+                    p = p+1;
+                    ajaxBang();
+                }
+            }
+        });
+
+        //请求事件
+        function ajaxBang(){
+            $.ajax({
+                type: "GET",
+                url:"{:U('home/Home/courseLine')}",
+                data:"tab={$tab}&p="+p,
+                dataType:"json",
+                success:function(data){
+                    $(".list02").append(data.data);
+                    if(!p || p >= data.totalPages){
+                        $('.loadding').html('<div>再拉也没有了</div>')
+                        return false;
+                    }else{
+                        p = data.nowPage;//下一页
+                    }
+                }
+            });
+        }
+
+    });
+
+    /**
+     * 删除课程方法
+     * @param id
+     */
+    function delCourse(cate,id,type){
+        var id=id;
+        url="{:U('course/Album/delAlbum')}";
+        if(type=='collection'){
+            var fdata="type=4&rtype=2&id="+id;
+        }else{
+            //删除我购买的线下课
+            var fdata="type=4&rtype=1&id="+id;
+        }
+		ui.confirm('你确定要删除这个课程？', {
+            yes: function () {
+				$.ajax({
+					type: "POST",
+					url:url,
+					data:fdata,
+					dataType:"json",
+					success:function(data){
+						if(data.status==1){
+							$(cate).parent().parent().remove();
+						}
+					}
+				});
+		  }
+        })
+
+    }
+	function delOrder(ids) {
+        var orderby = $('#orderby').val();
+        var type = 4;
+
+        ui.confirm('你确定要删除这个订单？', {
+            yes: function () {
+                $.ajax({
+                    type: "POST",
+                    url: "{:U('home/Home/delOrder')}",
+                    data: "ids=" + ids + "&type=" + type + "&orderby=" + orderby,
+                    dataType: "json",
+                    success: function (data) {
+                        location.reload();
+                    }
+                });
+            }
+        });
+    }
+</script>
+<include file="__THEME__/public_footer_w3g"/>

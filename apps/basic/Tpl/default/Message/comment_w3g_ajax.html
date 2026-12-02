@@ -1,0 +1,23 @@
+<foreach name="data.data" item="l">
+    <div class="comment-item" onclick="window.open('{:U('home/UserShow/index',array('uid'=>$l['uid']))}')">
+        <div class="comment-head">
+            <div class="pic">
+                <img class="lazyload" src="{:getUserFace($l['uid'])}" alt="">
+            </div>
+            <div class="info">
+                <div class="name">{:getUserName($l['uid'])}</div>
+                <div class="time">{$l['ctime']|friendlyDate}</div>
+            </div>
+        </div>
+        <div class="comment-txt">{$l.to_comment}</div>
+        <div class="comment-reply">
+            <div class="pic">
+                <img class="lazyload" src="" alt="">
+            </div>
+            <div class="desc">
+                <div class="name">@{$l.app_name}</div>
+                <div class="txt">{$l.info}</div>
+            </div>
+        </div>
+    </div>
+</foreach>

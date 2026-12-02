@@ -1,0 +1,325 @@
+<include file="__THEME__/public_header_w3g" />
+<script src="__THEMEW3G__/js/flexible.js"></script>
+<link rel="stylesheet" href="__APP__/css/authTeacher_3g.css">
+<div class="bar-nav">
+	<a href="javascript:history.go(-1)" class="bar-btn eduline-v4 v4-iconfont-houtui"></a>
+	<div class="bar-title">讲师认证</div>
+</div>
+<div class="page">
+	<div class="lecturer-cert">
+		<div class="lecturer-item lecturer-item-line-lg">
+			<div class="lecturer-item-title">当前状态</div>
+			<div class="lecturer-item-right">{$status}</div>
+		</div>
+		<php>if(OPEN_SCHOOL){</php>
+		<div class="lecturer-item lecturer-item-arrow lecturer-item-instName">
+			<div class="lecturer-item-title">机构名称</div>
+			<php>if($verifyInfo && !$edit){</php>
+				<div class="lecturer-item-right lecturer-item-black lecturer-item-instTxt">{$verifyInfo['school']}</div>
+			<php>}else{</php>
+				<div class="lecturer-item-right lecturer-item-gray lecturer-item-instTxt">请选择</div>
+			<php>}</php>
+		</div>
+		<php>}</php>
+		<div class="lecturer-item lecturer-item-arrow lecturer-item-class">
+			<div class="lecturer-item-title"><span class="lecturer-item-red">*</span>分类</div>
+			<php>if($verifyInfo && !$edit){</php>
+				<div class="lecturer-item-right lecturer-item-black lecturer-item-classTxt">{$verifyInfo['cate']}</div>
+			<php>}else{</php>
+				<div class="lecturer-item-right lecturer-item-gray lecturer-item-classTxt">请选择</div>
+			<php>}</php>
+		</div>
+		<div class="lecturer-item">
+			<div class="lecturer-item-title"><span class="lecturer-item-red">*</span>姓名</div>
+			<div class="lecturer-item-right">
+				<input type="text" class="lecturer-item-input" placeholder="请输入" value="{$verifyInfo['name']|default=''}"/>
+			</div>
+		</div>
+		<div class="lecturer-item no-border-bottom">
+			<div class="lecturer-item-title"><span class="lecturer-item-red">*</span>认证理由</div>
+			<div class="lecturer-item-column">
+				<textarea class="lecturer-item-textarea" placeholder="请填写认证理由…">{$verifyInfo['reason']|default=''}</textarea>
+			</div>
+		</div>
+		<div class="lecturer-item lecturer-item-arrow">
+			<div class="lecturer-item-title"><span class="lecturer-item-red">*</span>资格认证附件</div>
+			<php>if($verifyInfo && $verifyInfo['verified_status'] == 2){</php>
+				{:W('Upload',array('inputname'=>'attach','attachIds'=>$verifyInfo['attach_id'],'inForm'=>2, 'uploadType'=>'image', 'urlquery'=>'attach_type=feed_image&upload_type=image&thumb=1', 'class'=>'lecturer-item-file'))}
+				<php>if(!$edit){</php>
+					<div class="lecturer-item-right lecturer-item-gray">{$verifyInfo['attach_img']|default=''}</div>
+				<php>}</php>
+				<!-- <div class="lecturer-item-right lecturer-item-gray">上传附件</div> -->
+			<php>}elseif($verifyInfo){</php>
+				<div class="lecturer-item-right lecturer-item-gray">{$verifyInfo['attach_img']|default=''}</div>
+			<php>}else{</php>
+				{:W('Upload',array('inputname'=>'attach','attachIds'=>$verifyInfo['attach_id'],'inForm'=>2, 'uploadType'=>'image', 'urlquery'=>'attach_type=feed_image&upload_type=image&thumb=1', 'class'=>'lecturer-item-file'))}
+				<div class="lecturer-item-right lecturer-item-gray">上传附件</div>
+			<php>}</php>
+		</div>
+        <p>教师认证必须上传教师资格证等其相关证明 </p>
+
+		<php>if($verifyInfo['status'] == 3 || !$verifyInfo || $edit){</php>
+			<div class="lecturer-item no-border-bottom">
+				<label class="lecturer-item-check">
+					<input type="checkbox" checked="checked" />
+					我已阅读并同意<a href="{:U('basic/Single/info',array('id'=>'serivce'))}">《{$site['site_keyword']}服务条款》</a>及<a href="{:U('basic/Single/info',array('id'=>'verify'))}">《{$site['site_keyword']}认证条款》</a>
+				</label>
+			</div>
+			<div class="lecturer-item no-border-bottom">
+				<div class="lecturer-item-btn">提交申请</div>
+			</div>	
+		<php>}</php>
+
+	</div>
+</div>
+<link rel="stylesheet" href="__APP__/js/mobileSelect/css/mobileSelect.css">
+<script src="__APP__/js/mobileSelect/js/mobileSelect.js"></script>
+<script type="text/javascript">
+	$(function() {
+		// 文件操作
+		$(".lecturer-cert .lecturer-item-switch").click(function() {
+			$(this).siblings(".lecturer-item-open").fadeToggle(200);
+		})
+		
+		// 文件附件删除
+		$(".lecturer-cert .lecturer-item-delete").click(function() {
+			//询问框
+			ui.open({
+				content: '您确定要删除吗？',
+				btn: ['确定', '取消'],
+				yes: function(index) {
+					layer.close(index);
+				}
+			});
+		})
+
+		/* 机构及分类 start */
+
+		// 递归替换key
+		const arrChange  = arr => arr.map(item => {
+			const res 	  = {};
+			for (let key in item) {
+				let _key  = key === 'title' ? 'value' : (key === 'child' ? 'childs' : key);
+				res[_key] = Array.isArray(item[key]) ? arrChange(item[key]) : item[key];
+			}
+			return res;
+		});
+		var OPEN_SCHOOL  = <?php echo OPEN_SCHOOL;?>;
+		if (OPEN_SCHOOL){
+			// 机构
+			var school 		 = <?php echo json_encode($school);?>;	// 机构列表
+			var default_sid  = "{$default_sid}";	// 默认机构
+			school = arrChange(school);
+			// 机构名称
+			var schoolname = new MobileSelect({
+				trigger: '.lecturer-cert .lecturer-item-instName',
+				wheels: [{
+					data: school
+				}],
+				triggerDisplayData: false,
+				transitionEnd: function() {
+					var value = "不选择则为平台讲师";
+					$('.lecturer-cert .lecturer-item-instTxt').html(value).addClass("lecturer-item-gray").removeClass(
+						"lecturer-item-black");
+				},
+				callback: function(indexArr, data) {
+					// console.log(data);
+					for (var i = 0; i < data.length; i++) {
+						if (data[i].id != 0) {
+							$('.lecturer-cert .lecturer-item-instTxt').html(data[i].value).removeClass("lecturer-item-gray").addClass(
+								"lecturer-item-black");
+							$("input[name='school_id']").remove();
+							$(".lecturer-item-instName").append("<input type='hidden' name='school_id' value='"+data[i].id+"' />");
+						}
+					}
+				}
+			});
+		}
+		// 分类
+		var teacher_cate = <?php echo json_encode($teacher_cate);?>;
+		teacher_cate 	 = arrChange(teacher_cate);
+		var arrGet 		 = function(item, mhm_id, default_sid){
+			var res = [];
+			for (var i=0;i<item.length;i++) {
+				// console.log(item[i].mhm_id);
+				if ( item[i].mhm_id == mhm_id || (item[i].mhm_id == 0 && mhm_id == default_sid) ){
+					// console.log(item[i].mhm_id);
+					res.push(item[i]);
+				}
+			}
+			return res;
+		};
+
+		if (OPEN_SCHOOL){
+			// 方法一
+			$(".mobileSelect:first .ensure").on('click',function(){
+				$('.lecturer-item-classTxt').html('请选择').removeClass("lecturer-item-black").addClass("lecturer-item-gray");
+				let mhm_id 	 = $("input[name='school_id']").val();
+				let new_cate = arrGet(teacher_cate, mhm_id, default_sid);
+
+				if(mhm_id && new_cate.length){
+					if($(".mobileSelect").length == 2){
+						$(".mobileSelect:last-child").remove();
+					}
+					var teacherSelect = new MobileSelect({
+						trigger: '.lecturer-cert .lecturer-item-class',
+						wheels: [{
+							data: new_cate
+						}],
+						triggerDisplayData: false,
+						transitionEnd: function() {
+							var value = "请选择";
+							$('.lecturer-item-classTxt').html(value).addClass("lecturer-item-gray").removeClass("lecturer-item-black");
+						},
+						callback: function(indexArr, data) {
+							let ids = '';
+							for (var i = 0; i < data.length; i++) {
+								if (data[i].id != 0) {
+									ids += data[i].id + ',';
+									$('.lecturer-item-classTxt').html(data[i].value).removeClass("lecturer-item-gray").addClass(
+										"lecturer-item-black");
+								}
+							}
+							$(".lecturer-item-class input[type='hidden']").remove();
+							$(".lecturer-item-class").append("<input type='hidden' name='teacher_cate' value='"+ids+"' />");
+						}
+					});
+				}	
+			});
+		}else{
+			var teacherSelect = new MobileSelect({
+				trigger: '.lecturer-cert .lecturer-item-class',
+				wheels: [{
+					data: teacher_cate
+				}],
+				triggerDisplayData: false,
+				transitionEnd: function() {
+					var value = "请选择";
+					$('.lecturer-item-classTxt').html(value).addClass("lecturer-item-gray").removeClass("lecturer-item-black");
+				},
+				callback: function(indexArr, data) {
+					let ids = '';
+					for (var i = 0; i < data.length; i++) {
+						if (data[i].id != 0) {
+							ids += data[i].id + ',';
+							$('.lecturer-item-classTxt').html(data[i].value).removeClass("lecturer-item-gray").addClass(
+								"lecturer-item-black");
+						}
+					}
+					$(".lecturer-item-class input[type='hidden']").remove();
+					$(".lecturer-item-class").append("<input type='hidden' name='teacher_cate' value='"+ids+"' />");
+				}
+			});
+		}
+		// 方法二
+		/*var teacherSelect = new MobileSelect({
+			trigger: '.lecturer-cert .lecturer-item-class',
+			wheels: [{
+				data: teacher_cate
+			}],
+			triggerDisplayData: false,
+			transitionEnd: function() {
+				var value = "请选择";
+				$('.lecturer-item-classTxt').html(value).addClass("lecturer-item-gray").removeClass("lecturer-item-black");
+			},
+			callback: function(indexArr, data) {
+				let ids = '';
+				for (var i = 0; i < data.length; i++) {
+					if (data[i].id != 0) {
+						ids += data[i].id + ',';
+						$('.lecturer-item-classTxt').html(data[i].value).removeClass("lecturer-item-gray").addClass(
+							"lecturer-item-black");
+					}
+				}
+				$(".lecturer-item-class input[type='hidden']").remove();
+				$(".lecturer-item-class").append("<input type='hidden' name='teacher_cate' value='"+ids+"' />");
+			}
+		});
+
+		if (OPEN_SCHOOL){
+			$(".mobileSelect:first .ensure").on('click',function(){
+				$('.lecturer-item-classTxt').html('请选择').removeClass("lecturer-item-black").addClass("lecturer-item-gray");
+				let mhm_id 	 = $("input[name='school_id']").val();
+				var new_cate = arrGet(teacher_cate, mhm_id, default_sid);
+				teacherSelect.updateWheels(new_cate);
+				console.log(teacherSelect)
+			});
+		}*/
+		
+		/* 机构及分类 end */
+
+		// 提交
+		$(".lecturer-cert .lecturer-item-btn").click(function() {
+			var sid  		= OPEN_SCHOOL ? $("input[name='school_id']").val() : 0;
+			var cate 		= $("input[name='teacher_cate']").val();
+			var name 		= $('.lecturer-cert .lecturer-item-input').val();
+			var reason 		= $('.lecturer-cert .lecturer-item-textarea').val();
+			var attach_ids 	= $("input[name='attach_ids']").val();
+			var checkbox 	= $(".lecturer-cert .lecturer-item-check input").is(':checked');
+
+			if ( OPEN_SCHOOL && !sid) {
+				ui.error('请选择机构');
+				return false;
+			}
+			if (!cate) {
+				ui.error('请选择讲师分类');
+				return false;
+			}
+			if (!name) {
+				ui.error('请输入真实姓名');
+				return false;
+			}
+			if (!reason) {
+				ui.error('请输入认证理由');
+				return false;
+			}
+			if (!attach_ids) {
+				ui.error('请上传资格认证附件');
+				return false;
+			}
+			if (!checkbox) {
+				ui.error('必须同意《Eduline服务条款》');
+				return false;
+			}
+
+			$.ajax({
+				type 	: 'POST',
+				url 	: "{:U('basic/Account/doAuthenticate')}",
+				data 	: {school:sid, cate:cate, realname:name, reason:reason, attach_ids:attach_ids},
+				dataType: 'json',
+				success : function(res){
+					console.log(res);
+					if(res.status == "1"){
+						ui.success("申请成功，请等待审核！",{
+							end:function(){
+								location.reload();
+							}
+						});
+					}else{
+						ui.error("申请失败，请重新申请！");
+						return false;
+					}
+				}
+			});
+		});
+
+		var delverify = function(){
+	        ui.confirm('确定要注销认证吗？', {
+	            yes: function () {
+	                $.post(U('basic/Account/delverify'),{},function(txt){
+	                    if(txt == 1){
+	                        ui.success('注销成功',{
+	                        	end:function(){
+									location.reload();
+								}
+	                        });
+	                    }else{
+	                        ui.error('注销失败');
+	                    }
+	                });
+	            }
+	        });
+	    };
+	})
+</script>
+<include file="__THEME__/public_footer_w3g" />

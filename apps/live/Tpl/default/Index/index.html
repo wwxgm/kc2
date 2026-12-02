@@ -1,0 +1,271 @@
+<include file="__THEME__/public_header"/>
+
+<!--content start-->
+<div class="fullSlide">
+    <div class="bd">
+        <ul>
+            <volist name="ad_list" id="vo">
+                <li style="background:url({:getAttachUrlByAttachId($vo['banner'])}) #194982 center 0 no-repeat;">
+                    <a target="_blank" href="{$vo.bannerurl}"></a>
+                </li>
+            </volist>
+        </ul>
+    </div>
+    <div class="hd">
+        <ul></ul>
+    </div>
+    <php>if($liveData){</php>
+    <div class="livetoplist">
+        <div class="title">
+            <ul class="timelist" style="width: 370px;">
+                <li class="on" style="float: left;" class="first width3" data-idx="0" data-click="today"><a
+                        href="javascript:;" onclick="today(this)"> 今天 </a></li>
+                <li style="float: left;" class="width3 active" data-idx="1" data-click="tomorrow"><a href="javascript:;"
+                                                                                                     onclick="tomorrow(this)">
+                    明天 </a></li>
+                <li style="float: left;" class="last width3" data-idx="2" data-click="day-affter-tomorrow"><a
+                        href="javascript:;" onclick="dayafttomorrow(this)"> 后天</a></li>
+            </ul>
+        </div>
+
+
+        <div class="line"></div>
+        <div id="today">
+            <ul>
+                <volist name="liveData" id="vo">
+                    <php> if($vo['id']) {</php>
+                    <li>
+                        <a href="{:U('live/Index/view',array('id'=>$vo['live_id']))}">
+                            <div class="info">
+                                <div class="fl">{$vo['begin']}-{$vo['end']}</div>
+                                <div class="fr">{$vo['status']}</div>
+                            </div>
+                            <div class="name">{$vo['subject']}</div>
+                            <i class="icon-live"></i>
+                        </a>
+                    </li>
+                    <php> }</php>
+                </volist>
+            </ul>
+        </div>
+
+
+        <div id="tomorrow">
+            <ul>
+                <volist name="toliveData" id="vo">
+                    <php> if($vo['id']) {</php>
+                    <li>
+                        <a href="{:U('live/Index/view',array('id'=>$vo['live_id']))}">
+                            <div class="info">
+                                <div class="fl">{$vo['begin']}-{$vo['end']}</div>
+                            </div>
+                            <div class="name">{$vo['subject']}</div>
+                            <i class="icon-live"></i>
+                        </a>
+                    </li>
+                    <php> }</php>
+                </volist>
+            </ul>
+        </div>
+
+
+        <div id="dayafttomorrow">
+            <ul>
+                <volist name="aftertoliveData" id="vo">
+                    <php> if($vo['id']) {</php>
+                    <li>
+                        <a href="{:U('live/Index/view',array('id'=>$vo['live_id']))}">
+                            <div class="info">
+                                <div class="fl">{$vo['begin']}-{$vo['end']}</div>
+                            </div>
+                            <div class="name">{$vo['subject']}</div>
+                            <i class="icon-live"></i>
+                        </a>
+                    </li>
+                    <php> }</php>
+                </volist>
+            </ul>
+
+
+        </div>
+
+    </div>
+    <php>}</php>
+</div>
+
+<div class="itembox pt40">
+    <div class="wrap">
+        <div class="itemtit"><h2 class="indextit03"><em></em>精彩直播</h2></div>
+        <div class="itemcon">
+            <div class="multipleColumn">
+                <div class="hd">
+                    <a class="prev"><i class="icon-p"></i></a>
+                    <a class="next"><i class="icon-n"></i></a>
+                </div>
+                <div class="bd">
+                    <div class="picList" style="width:1220px;">
+                        <volist name="perfect" id="pft" offset="0" length="48">
+                            <li style="overflow:hidden;display:block;float: left;list-style: none;margin: 0 20px 20px 0;width: 279px;border: solid 1px #e4e4e4;">
+                                <div class="pic">
+                                    <a href="{:U('live/Index/view',array('id'=>$pft['id']))}">
+                                        <img src="{:getCover($pft['cover'],283,151)}" alt="{$pft['video_title']}"></a>
+                                    <div class="txt" style="position: absolute;right: 0;bottom: 0;left: 0;height: 22px;line-height: 22px;">
+                                        <if condition="($key eq 1) or ($key eq 7) or ($key eq 9) or ($key eq 12) or ($key eq 13) or ($key eq 16)">
+                                            <div class="fl orange class">{$pft['video_str_tag']}</div>
+                                            <span>{$pft['video_section_end_num']}/{$pft['video_section_num']}</span>
+                                            <else/>
+                                            <div class="fl green class">{$pft['video_section_ing']}</div>
+                                            <span>共{$pft['video_section_num']}课时</span>
+                                        </if>
+                                    </div>
+                                </div>
+                                <h3 style="overflow: hidden;padding: 10px 10px;text-overflow: ellipsis;white-space: nowrap;font-size: 14px;line-height: 20px;"><a href="{:U('live/Index/view',array('id'=>$pft['id']))}">{$pft['video_title']}</a>
+                                </h3>
+                                <div class="info" style="overflow: hidden;padding: 0 10px 10px;font-size: 14px;line-height: 20px;">
+                                    <div class="fr" style="color: #999;font-size: 12px;"><i class="icon-num"></i>{$pft['view_nums']}人在围观</div>
+                                    <if condition="$pft['mz_price']['price'] eq 0 ">
+                                        <div class="price" style="color: #56b02a">免费</div>
+                                        <else/>
+                                        <div class="price">¥{$pft['mz_price']['price']}</div>
+                                    </if>
+                                </div>
+                            </li>
+                        </volist>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </div>
+</div>
+
+<volist name="cateData" id="cates">
+    <if condition="$cates['live_cate_data']">
+        <div class="itembox pt40">
+            <div class="wrap">
+                <div class="itemtit"><a class="fr"
+                                        href="{:U('course/Video/index',array('cateId'=>$cates['zy_currency_category_id'],'vtype' =>'2'))}">更多</a>
+                    <h2 class="indextit03"><em></em>{$cates['title']}</h2></div>
+                <div class="itemcon">
+                    <ul class="livepagelist">
+                        <volist name="cates.live_cate_data" id="cate">
+                            <li>
+                                <a href="{:U('live/Index/view',array('id'=>$cate['id']))}"><img
+                                        src="{:getCover($cate['cover'],600,300)}" alt=""></a>
+                                <div class="live_top">
+                                    <h3>{$cate['video_title']|mStr=13}</h3>
+                                    <p>{$cate['mhm_name']}
+                                        <span>|</span>{$cate['video_str_tag']}
+                                    </p>
+                                    <a class="more" href="{:U('live/Index/view',array('id'=>$cate['id']))}">查看详情</a>
+                                </div>
+                                <div class="bot">
+                                    <p>{:mStr($cate['video_binfo'],80)}</p>
+                                    <div class="info">
+                                        <div class="score">
+                                            <if condition="$cate.video_score  GT 0 "><i class="icon-star"></i>
+                                                <else/>
+                                                <i class="icon-star_no"></i></if>
+                                            <if condition="$cate.video_score  GT 20 "><i class="icon-star"></i>
+                                                <else/>
+                                                <i class="icon-star_no"></i></if>
+                                            <if condition="$cate.video_score  GT 40 "><i class="icon-star"></i>
+                                                <else/>
+                                                <i class="icon-star_no"></i></if>
+                                            <if condition="$cate.video_score  GT 60 "><i class="icon-star"></i>
+                                                <else/>
+                                                <i class="icon-star_no"></i></if>
+                                            <if condition="$cate.video_score  GT 80 "><i class="icon-star"></i>
+                                                <else/>
+                                                <i class="icon-star_no"></i></if>
+                                        </div>
+                                        <div class="fl">({$cate['reviewCount']}人)<span>|</span>购买人数：{$cate['video_order_count']}
+                                        </div>
+                                        <div class="fx fr"><a href="http://www.jiathis.com/share"
+                                                              class="jiathis jiathis_txt" target="_blank"><i
+                                                class="icon-02"></i>分享</a></div>
+                                        <script type="text/javascript" src="http://v3.jiathis.com/code_mini/jia.js"
+                                                charset="utf-8"></script>
+                                        <php>if($cate['is_Collection']){</php>
+                                        <div class="sc fr"><a class="had" href="javascript:;"
+                                                              onClick="collectVideo(this,{$cate['id']},0)"><i
+                                                class="icon-01"></i>已收藏</a></div>
+                                        <php>}else{</php>
+                                        <div class="sc fr"><a href="javascript:;"
+                                                              onClick="collectVideo(this,{$cate['id']},1)"><i
+                                                class="icon-01"></i>收藏</a></div>
+                                        <php>}</php>
+                                    </div>
+                                </div>
+                            </li>
+                        </volist>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </if>
+</volist>
+
+<script type="text/javascript">
+
+
+    //收藏课程
+    function collectVideo(cate, vid, type) {
+        if (UID == '0') {
+            reg_login();
+            return;
+        }
+        type = type
+        $.ajax({
+            type: 'POST',
+            url: "{:U('classroom/Public/collect')}",
+            data: {type: type, sctype: 2, source_id: vid},
+            dataType: "json",
+            cache: false,
+            success: function (data) {
+                if (data.status == '0') {
+                    ui.error(data.info);
+                } else {
+                    ui.success(data.info);
+                    $(cate).removeClass().addClass("had");
+                    setTimeout('window.location.reload()', 500);
+                }
+            },
+        });
+    }
+
+
+    function today(cate) {
+
+        $(".title ul li a").parent().removeClass("on");
+        $(cate).parent().addClass("on");
+        $('#today').css("display", "block");
+        $('#tomorrow').css("display", "none");
+        $('#dayafttomorrow').css("display", "none");
+    }
+
+
+    function tomorrow(cate) {
+        $(".title ul li a").parent().removeClass("on");
+        $(cate).parent().addClass("on");
+
+        $('#today').css("display", "none");
+        $('#tomorrow').css("display", "block");
+        $('#dayafttomorrow').css("display", "none");
+    }
+
+
+    function dayafttomorrow(cate) {
+
+        $(".title ul li a").parent().removeClass("on");
+        $(cate).parent().addClass("on");
+        $('#today').css("display", "none");
+        $('#tomorrow').css("display", "none");
+        $('#dayafttomorrow').css("display", "block");
+    }
+
+
+</script>
+
+
+<include file="__THEME__/public_footer"/>

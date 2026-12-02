@@ -1,0 +1,162 @@
+
+    <div class="topbox teacherbg" style="<php>if($data['background']){</php>background:url({$data.background})<php>}else{</php>background:url(__THEME__/images/banner1.jpg)<php>}</php> center center no-repeat;background-size: cover;">
+        <div class="g-bg04">
+            <div class="wrap">
+                <div class="teacher-profile">
+                    <div class="info">
+                        <div class="portrait"><img src="{:getAttachUrlByAttachId($data['head_id'])}" alt="{$data.name}"></div>
+                        <div class="data">
+                            <div class="title-box">
+                                <h1 class="name"><a href="javascript:;">{:t($data['name'])}</a></h1>
+                                <!-- <php>if($data['teacher_title_cover']){</php><img src="{$data.teacher_title_cover}" alt="{$data.teacher_title_category}" width="19px" height="19px"><php>}</php>
+                                <span class="visit-count">（{$data.views}人看过）</span> -->
+                            </div>
+                            <div class="summary-box">
+                                <div class="voice1" style="margin-right:0px;">
+                                </div>
+                                <span class="slogon">{:mStr(t($data['info']),95)}</span>
+                            </div>
+                            <!-- <div class="address"><i class="icon-address"></i>{$location}</div> -->
+                            <div class="btn-box">
+                                <a  onclick="ui.sendmessage({$data.uid}, 0)"   href="javascript:void(0)" event-node="postMsg" class="btn zx">咨询老师</a>
+                                <php>if($mid!=$_GET['uid']){</php>
+
+                                    <php>if($isfollow){</php>
+                                        <a class="btn gzl ck-attentio" href="javascript:;"  onclick="offyou(this,{$data.uid},{$data.id},'off')">  已关注</a>
+                                    <php>}else{</php>
+                                        <a class="btn gzl ck-attentio" href="javascript:;" onclick="followyou(this,{$data.uid},{$data.id})" > +关注</a>
+                                    <php>}</php>
+
+                                <php>}</php>
+                                <!--<a class="btn gzl ck-attentio" href="javascript:;">打赏</a>-->
+                            </div>
+                        </div>
+                        <div class="anther zhuang-left">
+                            <ul class="action">
+                                <div class="fr zhuang-left" style="position: relative;" >
+                                <li class="favor"><a  href="javascript:;" ><i class="icon-01"></i>
+                                </a>分享</li>
+                                    <include file="__THEME__/bd_share" />
+                                </div>
+                                <li class="look-embod">
+                                <i class="icon-02"></i>手机浏览
+                                    <div class="qrcode-wrap" style="height: 116px;">
+                                        <span></span>
+                                        <div id="qrcode" class="fxp" style="height: 100px;">
+                                            {:qrcode_img(U('classroom/Teacher/view',array('id'=>$data['id'])),['margin'=>0]);}
+                                        </div>
+                                        <p style="text-align: center;">用手机扫码看</p>
+                                    </div>
+                                </li>
+                            </ul>
+                        </div>
+
+                        <script type="text/javascript" src="http://v3.jiathis.com/code_mini/jia.js" charset="utf-8"></script>
+                        </div>
+                    </div>
+                </div>
+        </div>
+    </div>
+
+    <div class="gr-main-infos">
+        <div class="wraps" style="width:1200px;margin:0 auto;">
+            <ul class="nav-box" id="view_main_nav">
+                <li <eq name="ACTION_NAME" value="about">class="active"</eq>><a href="{:U('classroom/Teacher/about',array('id'=>$data['id']))}">个人简介</a></li>
+                <li <php>if($type == 'course' && $action){</php> class="active" <php>}</php> >
+                    <a href="{:U('classroom/Teacher/course',array('type'=>'course','id'=>$data['id']))}">点播课程</a>
+                </li>
+                <li <php>if($type == 'live' && $action){</php> class="active" <php>}</php> >
+                    <a href="{:U('classroom/Teacher/course',array('type'=>'live','id'=>$data['id']))}">直播课程</a>
+                </li>
+                <li <php>if($type == 'classes' && $action){</php> class="active" <php>}</php> >
+                    <a href="{:U('classroom/Teacher/course',array('type'=>'classes','id'=>$data['id']))}">班级课程</a>
+                </li>
+                <li <php>if($type == 'under_course' && $action){</php> class="active" <php>}</php> >
+                    <a href="{:U('classroom/Teacher/course',array('type'=>'under_course','id'=>$data['id']))}">线下课程</a>
+                </li>
+                <li <eq name="ACTION_NAME" value="review">class="active"</eq>><a href="{:U('classroom/Teacher/review',array('id'=>$data['id']))}">评价</a></li>
+                <li <eq name="ACTION_NAME" value="follow">class="active"</eq>><a href="{:U('classroom/Teacher/follow',array('id'=>$data['id']))}">关注/粉丝</a></li>
+            </ul>
+        </div>
+    </div>
+
+<script type="text/javascript">
+    window.onload=function(){
+        var view_main_nav = document.getElementById('view_main_nav');
+
+        window.onscroll = function(){
+            var scrollTop = document.documentElement.scrollTop || document.body.scrollTop;
+
+            if(scrollTop <= 596){
+                $('#view_main_nav').removeAttr("style");
+            }else if(scrollTop > view_main_nav.offsetTop && scrollTop <= 596){
+                $('#view_main_nav').removeAttr("style");
+            }else if(scrollTop > view_main_nav.offsetTop){
+                $('#view_main_nav').attr("style","position: fixed;top: -61px;z-index: 9;background: #fff;height:43px");
+            }else{
+                $('#view_main_nav').removeAttr("style");
+            }
+        }
+    };
+
+    //关注讲师
+    function followyou(cate,uid,id,type){
+        if(MID=='0'){
+            reg_login();
+            return;
+        }
+        $.ajax({
+            type: "POST",
+            url:"{:U('classroom/Public/followyou')}",
+            data:"fid="+uid+"&tid="+id+"&type="+type,
+            dataType:"json",
+            success:function(data){
+                if(data.status=='0'){
+                    ui.error(data.info)
+                    return false;
+                }else{
+                    window.location.href = window.location.href;
+                }
+            }
+        });
+    }
+
+    //关注讲师
+    function offyou(cate,uid,id,type){
+        if(MID=='0'){
+            reg_login();
+            return;
+        }
+        $.ajax({
+            type: "POST",
+            url:"{:U('classroom/Public/followyou')}",
+            data:"fid="+uid+"&tid="+id+"&type="+type,
+            dataType:"json",
+            success:function(data){
+                if(data.status=='0'){
+                    ui.error(data.info)
+                    return false;
+                }else{
+                    window.location.href = window.location.href;
+                }
+
+            }
+        });
+    }
+
+</script>
+
+
+<style>
+    /*二维码*/
+    .qrcode-wrap div#qrcode img{width: 100px;height: 100px;}
+
+    ._share_my_firends{position:absolute;top:6px;right:44px;bottom:3px;left:0;display:none;margin-top:20px;width:168px;height:62px}
+    ._share_all_channel{margin-top:13px;margin-top:10px;width:155px;border-radius:4px;background-color:#fff;box-shadow:0 2px 8px rgba(83,87,88,.2)}
+    .side-ills-fell{position:absolute;top:9px;left:11px;width:0!important;height:0!important;border-right:6px solid transparent;border-bottom:5px solid #FFF;border-left:6px solid transparent}
+    body{display:inline-block;background:#f0f0f2}
+    .content{background-color:transparent}
+    .adjust{margin-top:30px}
+    .teacher-profile .anther:hover ._share_my_firends,.teacher-profile .anther:hover .qrcode-wrap{display:none}
+    .classlist{padding:0 20px}
+</style>

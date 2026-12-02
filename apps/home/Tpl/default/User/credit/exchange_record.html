@@ -1,0 +1,81 @@
+<include file="__THEME__/public_header" />
+<link rel="stylesheet" href="__APP__/css/right.css">
+<style type="text/css">
+    .center_left{border-radius: 4px;overflow:hidden;float: left;}
+    .center_right{float: right;}
+    .center_right_tit div .on{color:#00BED4;}
+    .user-con-title a{width:auto;float: left;}
+</style>
+<!--centerbox end-->
+<div class="content cbg" >
+    <div class="wrap">
+        <include file="../../User/public/_left" />
+
+        <div class="center_right">
+            <div class="center_right_tit">
+                <div class="user-con-title">
+                    <include file="_tab" />
+                </div>
+            </div>
+
+            <div class="center_right_con">
+            	<ul class="user-wenda" style="padding: 0 20px 30px 20px;">
+                    <if condition="$goods_order_data['data']">
+                        <volist name="goods_order_data['data']" id="vo">
+                            <li  class="li">
+                                <div class="discusslist">
+                                    <div class="detailmeg">
+                                        <div class="mynote"><a target="_blank" class="otherHead" ><img width="40" height="40" src="{:getCover($vo['goods_info']['cover_id'],40,40)}"></a>
+                                            <em>商品名称:</em> <a href="{:U('mall/Goods/view',array('id'=>$vo['goods_info']['goods_id']))}" target="_blank">{$vo.goods_info.title}</a>&nbsp;&nbsp;
+                                            <em>所用积分:</em><a>{$vo.price}积分</a>&nbsp;&nbsp;
+                                            <em>兑换数量:</em><a>{$vo.count}</a>&nbsp;&nbsp;
+                                            <em>运费:</em><a>{$vo.fare}积分</a>&nbsp;&nbsp;
+                                        </div>
+                                        <div class="fbtime">
+                                            <em>收货人:</em><a>{$vo.address_info.name}</a>
+                                            <em>联系方式:</em><a>{$vo.address_info.phone}</a>
+                                            <em>收货地址:</em><a>{$vo.address_info.location}&nbsp;&nbsp;{$vo.address_info.address}</a>
+                                            兑换时间：
+                                            <span>{$vo.ctime|date="Y/m/d H:i",###}</span>
+                                            <div class="Operation-wd">
+                                                <a href="javascript:;" onclick="delGoodsOrder({$vo['goods_order_id']})" ><i></i><span>删除</span></a>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </li>
+                        </volist>
+                        <if condition="$goods_order_data['totalPages'] gt 1">
+                            <div class="page">
+                                <div class="pagebox">
+                                    {$goods_order_data.html}
+                                </div>
+                            </div>
+                        </if>
+                    </if>
+                </ul>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script type="text/javascript">
+    //删除兑换记录
+    function delGoodsOrder(id){
+        var id=id;
+        ui.confirm('确定要删除该商品兑换记录吗？', {
+            yes: function () {
+                $.post("{:U('home/User/delGoodsOrder')}", {id:id}, function(res){
+                    if(res==200){
+                        ui.success('删除成功');
+                        location.reload();
+                    }else{
+                        ui.error('删除失败请重试!');
+                        return false;
+                    }
+                });
+            }
+        });
+    }
+</script>
+<include file="__THEME__/public_footer" />

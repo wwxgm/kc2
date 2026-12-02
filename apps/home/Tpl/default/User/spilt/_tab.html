@@ -1,0 +1,8 @@
+<if condition="$is_pc">
+    <a {$tab==0 ?' class="on"':''} href="{:U('home/User/spilt')}">我的收入</a>
+    <a {$tab==1 ?' class="on"':''} href="{:U('home/User/spilt', array('tab'=>1))}">收入流水</a>
+    <a {$tab==3 ?' class="on"':''} href="{:U('home/User/spilt', array('tab'=>3))}">提现记录</a>
+    <else/>
+    <li {$tab==1 ?' class="on"':''}> <a href="{:U('home/User/spilt', array('tab'=>1))}">收入流水</a></li>
+    <li {$tab==3 ?' class="on"':''}> <a href="{:U('home/User/spilt', array('tab'=>3))}">提现记录</a></li>
+</if>

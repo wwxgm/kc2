@@ -1,0 +1,211 @@
+
+    <!--footer start-->
+    <!-- <div class="footer">
+        <b>{$site['site_footer']}</b>
+    </div> -->
+    <nav class="nav_list">
+        <ul>
+            <li>
+                <a href="/">
+                <i class="icon icon-shouye"></i>
+                <p>首页</p>
+                </a>
+            </li>
+            <li>
+                <if condition="IS_CHILDS_HOST"><a href="{:U('school/School/course',array('id'=>$mhm_id))}"><else/><a href="{:U('course/Video/index')}"></if>
+                <i class="icon icon-shu"></i>
+                <p>课程</p>
+                </a>
+            </li>
+            <li>
+                <a href="{:U('classroom/Index/find')}">
+                <i class="icon icon-faxian"></i>
+                <p>发现</p>
+                </a>
+            </li>
+            <li>
+                <if condition="$_SESSION['mid']">
+                    <a href="{:U('home/User/index')}">
+                        <else/>
+                    <a href="{:U('basic/Passport/login')}">
+                </if>
+                <i class="icon icon-wode"></i>
+                <p>我的</p>
+                </a>
+            </li>
+        </ul>
+    </nav>
+    <!--footer end-->
+    <eq name='site.site_online_count' value='1'>
+        <script src="{:SITE_URL}/online_check.php?uid={$mid}&uname={$user.uname}&mod={:MODULE_NAME}&app={:APP_NAME}&act={:ACTION_NAME}&action=trace"></script>
+    </eq>
+    <if condition="$thirdServiceType == 1 and $thirdServiceUrl">
+        <script>
+            touchService('__THEMEW3G__/images/1.png',"{:U('classroom/Teacher/consultation')}",'0','30%')// 使用方法touchService(图标地址，链接地址，right值，bottom值)
+            function touchService(src,herf,Right,Bottom){
+                function defaultEvent(e) {
+                    e.preventDefault();
+                }
+
+                var right = Right ? Right: '100px';
+                var bottom = Bottom ? Bottom: '100px';
+                $("body").append('<div id="chatBtn" class="chatBtn" style="z-index: 9999;right: '+right+';bottom: '+bottom+';touch-action: none; transition: all 0s linear; position: fixed;background-color: rgb(0, 204, 205); border-radius: 55px;width: 25px; height: 25px; padding: 15px;"><img width="25px" height="25px" src="'+src+'" style="width: 25px; height: 25px;"><span></span><span id="qimo_badge"></span></div>')
+                var block = document.getElementById("chatBtn");
+                var oW, oH;
+                var openURL=herf;
+                var clickORmove = 0;
+                var moveShijian = false;
+                block.addEventListener("touchstart", function (e) {
+                    clickORmove =new Date().getTime();
+                    moveShijian = true
+                    e.preventDefault();
+                    var touches = e.touches[0];
+                    oW = touches.clientX - block.offsetLeft;
+                    oH = touches.clientY - block.offsetTop;
+                    //阻止页面的滑动默认事件
+                    document.addEventListener("touchmove", defaultEvent, false);
+                }, false)
+                block.addEventListener("touchmove", function (e) {
+                    if(new Date().getTime()-clickORmove> 100){
+                        moveShijian = false
+                    }else{
+                        moveShijian = true
+                    }
+                    // clearTimeout(openURL)
+                    var touches = e.touches[0];
+                    var oLeft = touches.clientX - oW;
+                    var oTop = touches.clientY - oH;
+                    if (oLeft < 0) {
+                        oLeft = 0;
+                    } else if (oLeft > document.documentElement.clientWidth - block.offsetWidth) {
+                        oLeft = (document.documentElement.clientWidth - block.offsetWidth);
+                    }
+                    if(oTop<0){
+                        oTop = 0;
+                    } else if(oTop > document.documentElement.clientHeight - block.offsetHeight){
+                        oTop = (document.documentElement.clientHeight - block.offsetHeight)
+                    }
+                    block.style.left = oLeft + "px";
+                    block.style.top = oTop + "px";
+                    block.style.right="auto"
+                    block.style.bottom="auto"
+
+                    localStorage.setItem("oLeft",oLeft + "px")
+                    localStorage.setItem("oTop",oTop + "px")
+                }, false);
+                block.addEventListener("touchend", function () {
+                    if(moveShijian){
+                       if(openURL!=""&&openURL!=undefined){
+                        window.open(openURL);
+                       }
+                    }
+                    document.removeEventListener("touchmove", defaultEvent, false);
+                }, false);
+            }
+        </script>
+    <elseif condition="$thirdServiceUrl" />
+        <!-- <a href="{$thirdServiceUrl}" class="third_service_url"><img src="{$thirdServiceImg}" class="third_service_img"></a>
+        <style type="text/css">
+            .third_service_url{ 
+                position: fixed; right: 10%; 
+                bottom: 10%; box-shadow: rgba(15, 66, 76, 0.25) 0px 0px 14px 0px;
+                width: 50px; height: 50px;
+                border-radius: 50%;
+                background-color: rgb(231, 83, 73);
+            }
+            .third_service_img{ width: 0.75rem; float: left; left: 14%; top: 14%;}
+        </style> -->
+        {$thirdServiceJS}
+        <input type="hidden" name="third_service_url" value="{$thirdServiceUrl}">
+        <style type="text/css">
+            .overbody, [data-7m="overbody"]{
+                position: static !important;
+            }
+            body #chatBtn{
+                touch-action: none;
+                transition: all 0s linear
+            }
+        </style>
+        <!-- 七陌客服系统 -->
+        <script type="text/javascript">
+            window.onload = function(){
+                var int = setInterval(function(){
+                    var bottom = parseInt( $("#chatBtn").css('bottom') );
+                    var _left =localStorage.getItem("oLeft")
+                    var  _top=localStorage.getItem("oTop")
+                    if(_top!=""&&_left!=""&&_top!=null&&_left!=null){
+                        $("#chatBtn").css("left",_left)
+                        $("#chatBtn").css("top",_top)
+                    }else if( bottom < 60 ){
+                        $("#chatBtn").css('bottom', '60px');                
+                        if( parseInt( $("#chatBtn").css('bottom') )==60){
+                            clearInterval(int);
+                        }
+                    }
+                    clearInterval(int);
+                }, 300);
+                var url = $("input[name='third_service_url']").val();
+                var block = document.getElementById("chatBtn");
+                var oW, oH;
+                var openURL;
+                var clickORmove = 0;
+                var moveShijian = false;
+                // 绑定touchstart事件
+                block.addEventListener("touchstart", function (e) {
+                    clickORmove =new Date().getTime();
+                    moveShijian = true
+                    // openURL = setTimeout(function(){
+                    //     window.open(url);
+                    // },500)
+                    e.preventDefault();
+                    var touches = e.touches[0];
+                    oW = touches.clientX - block.offsetLeft;
+                    oH = touches.clientY - block.offsetTop;
+                    //阻止页面的滑动默认事件
+                    document.addEventListener("touchmove", defaultEvent, false);
+                }, false)
+
+                block.addEventListener("touchmove", function (e) {
+                    if(new Date().getTime()-clickORmove> 100){
+                        moveShijian = false
+                    }else{
+                        moveShijian = true
+                    }
+                    // clearTimeout(openURL)
+                    var touches = e.touches[0];
+                    var oLeft = touches.clientX - oW;
+                    var oTop = touches.clientY - oH;
+                    if (oLeft < 0) {
+                        oLeft = 0;
+                    } else if (oLeft > document.documentElement.clientWidth - block.offsetWidth) {
+                        oLeft = (document.documentElement.clientWidth - block.offsetWidth);
+                    }
+                    if(oTop<0){
+                        oTop = 0;
+                    } else if(oTop > document.documentElement.clientHeight - block.offsetHeight){
+                        oTop = (document.documentElement.clientHeight - block.offsetHeight)
+                    }
+                    block.style.left = oLeft + "px";
+                    block.style.top = oTop + "px";
+
+                    localStorage.setItem("oLeft",oLeft + "px")
+                    localStorage.setItem("oTop",oTop + "px")
+                }, false);
+
+                block.addEventListener("touchend", function () {
+                    if(moveShijian){
+                        window.open(url);
+                    }
+                    document.removeEventListener("touchmove", defaultEvent, false);
+                }, false);
+
+                function defaultEvent(e) {
+                    e.preventDefault();
+                }
+            }
+        </script>
+    </if>
+    <script src="__THEMEW3G__/js/script.js"></script>
+    {$site.site_analytics_code|base64_decode}
+</body>
+</html>

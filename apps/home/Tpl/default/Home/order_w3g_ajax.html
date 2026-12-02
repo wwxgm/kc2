@@ -1,0 +1,100 @@
+<if condition="$data['data']">
+    <volist name="data.data" id="l">
+        <li>
+            <div class="top">
+                <span>
+                    <switch name="l.pay_status">
+                        <case value="2">已取消</case>
+                        <case value="3">已支付</case>
+                        <case value="5">已退款</case>
+                        <default/>未支付
+                    </switch>
+                </span>
+                <a .chref="javascript:;">{$l.ctime|date="Y-m-d",###}</a>
+            </div>
+            <div class="mid">
+                <div>
+                    <div>
+                    <php>if($ordertype == 'course') { </php>
+                        <a href="{:U('course/Video/view',array('id'=>$l['video_id']))}">
+                    <php> } else if($ordertype == 'live'){</php>
+                        <a href="{:U('live/index/view',array('id'=>$l['live_id']))}">
+                    <php> } else if($ordertype == 'teacher'){</php>
+                        <a href="{:U('course/LineClass/view',array('id'=>$l['video_id']))}">
+                    <php> } else if($ordertype == 'album'){</php>
+                        <a href="{:U('course/LineClass/view',array('id'=>$l['video_id']))}">
+                    <php> } else if($ordertype == 'classes'){</php>
+                        <a href="{:U('course/Classes/view',array('id'=>$l['classes_id']))}">
+                    <php> } else if($ordertype == 'exams'){</php>
+                        <a href="javascript:;">
+                    <php>}</php>
+
+                        <php>if($ordertype != 'exams') { </php>
+                        <img src="{:getCover($l['cover'],580,320)}" style="max-width:151px" alt="{:mStr($l['video_name'],12)}" />
+                        <php>} </php>
+                        <p class="text1">
+                            <if condition="$l['video_name']">
+                                <a>{$l.video_name|mStr=8}</a>
+                            </if>
+                            <if condition="$l['course_hour_title']">
+                                <a>课时：{$l.course_hour_title|mStr=5}</a>
+                            </if>
+                            <span>¥{$l.price}</span>
+                        </p>
+                        <p class="text2">有效期：<php>if($l['time_limit']){echo date('y-m-d',$l['time_limit']);}else{echo '永久';}</php></p>
+                        </a>
+                        <if condition="$check_type">
+                            <if condition="$l['pay_status'] eq 1">
+                                <form <if condition="$ordertype eq 'exams'">action="{:U('exams/Index/pay',['vst'=>$l['order']])}"<else/>action="{:U('course/PayVideo/index',['vst'=>$l['order']])}" </if> method="POST" class="pay_form">
+                                    <a href="javascript:;" class="but" id="charge_video" data-id="{$l.coupon_id}">继续支付</a>
+
+                                    <input type="hidden" value="{$l.course_id}" name="vid" />
+                                    <input type="hidden" value="{$check_type}" name="check_type" />
+                                    <input type="hidden" value="ConPay" name="type" />
+                                    <input type="hidden" id="money" value="{$l['price']}" name="money" />
+
+                                    <a href="javascript:;" id ="{$l.id}" class="but" onclick ="delCancel(this.id)">取消订单</a>
+                                    <!--<a href="javascropt:;">评价课程</a>-->
+                                </form>
+                            </if>
+
+                            <if condition="$l['pay_status'] eq 2">
+                                <form <if condition="$ordertype eq 'exams'">action="{:U('exams/Index/pay',['vst'=>$l['order']])}"<else/>action="{:U('course/PayVideo/index',['vst'=>$l['pay_url']])}" </if> method="POST" class="pay_form">
+                                    <a href="javascript:;" class="but del" id ="{$l.id}" onclick ="delOrder(this.id)">删除订单</a>
+
+                                    <input type="hidden" value="{$l.course_id}" name="vid" />
+                                    <input type="hidden" value="{$check_type}" name="check_type" />
+                                    <input type="hidden" id="money" value="{$l['price']}" name="money" />
+
+                                    <a href="javascript:;" class="but" id="charge_video2">重新购买</a>
+                                </form>
+                            </if>
+
+                            <if condition="$l['pay_status'] eq 3">
+                                <if condition="$l['price'] gt 0 AND $refund_switch eq 1 AND $l['refund_ptime_over'] eq 0">
+                                    <a href="javascript:;" class="but" id ="{$l.id}" onclick ="applyForRefund(this.id)">申请退款</a>
+                                </if>
+                                <a href="javascript:;" class="but del"  id ="{$l.id}" onclick ="delOrder(this.id)">删除订单</a>
+                            </if>
+                            <if condition="$l['pay_status'] eq 4">
+                                <a href="javascript:;">退款审核中。。</a>
+                                <a href="javascript:;" class="but" id ="{$l.id}" onclick ="withdraw(this.id)">取消申请</a>
+                            </if>
+                            <if condition="$l['pay_status'] eq 5">
+                                <a href="javascript:;" class="but del" id ="{$l.id}" onclick ="delOrder(this.id)">删除订单</a>
+                                <a href="javascript:;" id ="{$l.id}" style="color: green;">退款成功</a>
+                            </if>
+                            <if condition="$l['pay_status'] eq 6">
+                                <a href="javascript:;" id ="{$l.id}" onclick = checkResigInfo(this.id,"{$check_type}")>查看驳回原因</a>
+                                <if condition="$refund_switch eq 1">
+                                    <a href="javascript:;" id ="{$l.id}" onclick ="applyForRefund(this.id)">重新申请退款</a>
+                                </if>
+                            </if>
+                        </if>
+                    </div>
+                </div>
+                </a>
+            </div>
+        </li>
+    </volist>
+</if>

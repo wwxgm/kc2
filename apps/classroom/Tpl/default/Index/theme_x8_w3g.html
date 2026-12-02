@@ -1,0 +1,662 @@
+<include file="__THEME__/public_header_w3g" />
+<link rel="stylesheet" href="__APP__/css/index_x8_3g.css">
+<link rel="stylesheet" href="__APP__/css/base_3g.css">
+<link rel="stylesheet" href="__THEMEW3G__/css/idnger_swiper.css">
+<script src="__THEME__/js/jquery.SuperSlide.2.1.1.js" charset="utf-8"></script>
+<script src="__THEMEW3G__/js/idenger_swiper.js" charset="utf-8"></script>
+<style>
+    .bd .conWrap .read_yanjing {background-image: url('__APP__/images/yanjing.png');width: 16px;height: 16px;}
+    .conWrap .con {display: none}
+    #express li{text-overflow: ellipsis;}
+</style>
+<div class="min-height-wrap">
+    <!--banner start-->
+    <div class="device">
+        <div class="swiper-container">
+            <div class="swiper-wrapper">
+                <volist name="ad_list" id="adlt">
+                    <div class="swiper-slide">
+                        <a href="{$adlt['bannerurl']}" title="{$adlt['banner_title']}">
+                            <img src="{:getCover($adlt['banner'],720,300)}" alt="{$adlt['banner_title']}">
+                        </a>
+                    </div>
+                </volist>
+            </div>
+        </div>
+        <div class="pagination"></div>
+    </div>
+</div>
+<div class="content">
+    <!--今日头条-->
+    <div class="headlines">
+        <div class="headlines-logo">今日<img src="__APP__/images/headlines-logo.png" alt=""></div>
+        <div class="headlines-roll">
+            <ul id="express">
+                <volist name="headlines" id="vv">
+                    <if condition="mb_strlen($vv['title']) gt 16">
+                        <li>{$vv.title|mb_substr=0,16,'utf8'}...</li>
+                    <else />
+                        <li>{$vv.title}</li>
+                    </if>
+                </volist>
+            </ul>
+        </div>
+    </div>
+    <!--end-->
+    <!--part1 首页轮播下广告位-->
+    <volist name="config_index.item" id="item_name">
+        <eq name="item_name" value="ad_palce">
+            <!--<div class="ind_part1">
+                &lt;!&ndash;m_feature&ndash;&gt;
+                <div class="m_feature_box">
+                    <div class="swiper-container m_feature" style="height: 186px">
+                        <div class="swiper-wrapper">
+                            <volist name="banner_sub" id="adlt" key='k'>
+                                <div class="swiper-slide" style="width: 100%">
+                                    <div class="item">
+                                        <a href="{$adlt['bannerurl']}" title="{$adlt['banner_title']}">
+                                            <img src="{$adlt.banner|getAttachUrlByAttachId}" />
+                                        </a>
+                                    </div>
+                                </div>
+                            </volist>
+                        </div>
+                    </div>
+                    <div class="pagination"></div>
+                </div>
+                &lt;!&ndash;end&ndash;&gt;
+            </div>-->
+            <!--今日头条下广告-->
+            <div class="activity">
+                <volist name="ad_img" id="ad">
+                    <img src="{:getCover($ad['banner'],749,230)}"alt="">
+                </volist>
+            </div>
+
+            <!-- 精选专题 -->
+            <div class="ind_selected">
+                <div class="m_pub_tit clearfix">
+                    <h5 class="tit fl">精选专题</h5>
+                </div>
+                <div class="ind_selected_box">
+                    <div class="swiper-container">
+                        <div class="swiper-wrapper">
+                            <volist name="banner_sub" id="adlt" key='k'>
+                                <!--<div class="swiper-slide" style="width: 100%">
+                                    <div class="item">
+                                        <a href="{$adlt['bannerurl']}" title="{$adlt['banner_title']}">
+                                            <img src="{$adlt.banner|getAttachUrlByAttachId}" />
+                                        </a>
+                                    </div>
+                                </div>-->
+                                <div class="swiper-slide">
+                                    <a href="{$adlt['bannerurl']}" title="{$adlt['banner_title']}">
+                                        <img src="{$adlt.banner|getAttachUrlByAttachId}" />
+                                    </a>
+                                </div>
+                            </volist>
+                            <!--<div class="swiper-slide">
+                                <a href="" title="">
+                                    <img src="https://t.v4.51eduline.com/data/upload/2019/0815/09/5d54b1156a84a.jpg" />
+                                </a>
+                            </div>
+                            <div class="swiper-slide">
+                                <a href="" title="">
+                                    <img src="https://t.v4.51eduline.com/data/upload/2019/0815/09/5d54b1156a84a.jpg" />
+                                </a>
+                            </div>
+                            <div class="swiper-slide">
+                                <a href="" title="">
+                                    <img src="https://t.v4.51eduline.com/data/upload/2019/0815/09/5d54b1156a84a.jpg" />
+                                </a>
+                            </div>-->
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </eq>
+
+        <eq name="item_name" value="brand_school">
+            <!--end-->
+            <!--part2-->
+            <div class="ind_part2 gray_bg">
+                <div class="m_pub_tit clearfix">
+                    <h5 class="tit fl">品牌学校</h5>
+                    <a href="{:U('school/Index/index')}" class="more fr">更多</a>
+                </div>
+                <div class="school_box">
+                    <div class="school_list clearfix">
+                        <volist name='school_w3g' id='vo' offset="0" length="8">
+                            <div class="item fl">
+                                <!--<div class="item_img">
+                                    <a href="{$vo.bannerurl}" target="{$vo.bannerurl}" title="{$vo.banner_title}">
+                                        <img src="{$vo.banner|getAttachUrlByAttachId}" />
+                                    </a>
+                                </div>
+                                <h5 class="sch_name">
+                                    <a href="{$vo.bannerurl}" target="{$vo.bannerurl}" rel="nofollow"
+                                        class="ellipsis">{$vo.banner_title}</a>
+                                </h5>-->
+                                <div class="item_img">
+                                    <a href="{$vo.domain}" title="{$vo.title}">
+                                        <img src="{$vo.cover|getAttachUrlByAttachId}" />
+                                    </a>
+                                </div>
+                                <h5 class="sch_name">
+                                    <a href="{$vo.domain}" rel="nofollow" class="ellipsis">{$vo.title}</a>
+                                </h5>
+                            </div>
+                        </volist>
+                    </div>
+                </div>
+            </div>
+            <!--end-->
+            <!--part3-->
+        </eq>
+
+        <eq name="item_name" value="famous_course">
+            <!--part1 名师课堂-->
+            <div class="ind_part3">
+                <div class="m_pub_tit clearfix">
+                    <h5 class="tit fl">推荐老师</h5>
+                    <a href="{:U('classroom/Teacher/index')}" class="more fr">更多</a>
+                </div>
+                <!--m_teacher-->
+                <div class="m_teacher_box">
+                    <div class="swiper-container m_teacher" style="height: 162px;">
+                        <div class="swiper-wrapper">
+                            <volist name='teacher' id='vv' offset="0" length='4'>
+                                <div class="swiper-slide" style="padding: 0 5px;">
+                                    <a href="{:U('classroom/Teacher/view',array('id'=>$vv['id']))}" class="a_teacher">
+                                        <div class="tea_img">
+                                            <img src="{$vv.head_id|getAttachUrlByAttachId}" />
+                                        </div>
+                                        <h5 class="name">{:t($vv['name'])}</h5>
+                                        <p class="desc ">{$vv.info}</p>
+                                        <!--<p class="desc ellipsis">带你求访语文之道</p>-->
+                                    </a>
+                                </div>
+                            </volist>
+                        </div>
+                        <!--<div class="pagination"></div>-->
+                    </div>
+                </div>
+                <!--end-->
+            </div>
+            <!--end-->
+        </eq>
+
+        <eq name="item_name" value="course_recommend">
+            <!--part4-->
+            <div class="ind_part4 gray_bg">
+                <div class="m_pub_tit clearfix">
+                    <h5 class="tit fl">课程推荐</h5>
+                    <a href="{:U('course/Video/index',array('best'=>1))}" class="more fr">更多</a>
+                </div>
+                <div class="course_box">
+                    <div class="course_list clearfix">
+                        <volist name="course_w3g" id="vo" offset="0" length='8' key='k'>
+                            <div class="course_item fl">
+                                <div class="course_img">
+                                    <a href="{$vo['view_url']}">
+                                        <img class="lazyload" data-original="{$vo.cover|getAttachUrlByAttachId}" alt="{$vo.video_title|msubstr=0,12,'utf-8',true}" />
+                                    </a>
+                                </div>
+                                <div class="course_text">
+                                    <h5 class="course_name">
+                                        <a href="{$vo['view_url']}" class="ellipsis">{$vo.video_title|msubstr=0,12,'utf-8',true}</a>
+                                    </h5>
+                                    <div class="course_mes clearfix">
+                                        <div class="text fl">
+                                            <span class="time">{$vo.keshi}课时</span>
+                                            <span class="num"><php>if($marketConf['order_switch'] == 1) {</php>{$vo['video_order_count_mark']}<php>}else{</php>{$vo['video_order_count']}<php>}</php>人已报名</span>
+                                        </div>
+                                        <div class="price fr">
+                                            <if condition="$vo['dis_price']['price'] eq 0"><i style="color: #56b02a;font-size: 1rem">免费</i><else/><i>¥</i>{$vo['dis_price']['price']}</if>
+                                            <!--<i>￥</i>{$vo.raw_t_price|intval}-->
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </volist>
+                    </div>
+                </div>
+                <!--<div class="turning course_change" data-page="{$course_w3g['nowPage']}" data-type="1">换一批</div>-->
+                <div class="turning course_change" data-page="1" data-type="1">换一批</div>
+                <input type="hidden" id="course_totle_page" value="{$course_page}">
+
+            </div>
+        <!--end-->
+        </eq>
+
+<eq name="item_name" value="living_course">
+    <!--part5-->
+    <div class="ind_part5">
+        <div class="m_pub_tit clearfix">
+            <h5 class="tit fl">直播课程</h5>
+            <a href="{:U('course/Video/index', array('vtype'=>2))}" class="more fr">更多</a>
+        </div>
+
+        <div class="livingCourse-box">
+            <volist name="bestLive_w3g" id="vo" offset="0" length="8">
+                <div class="livingCourse-list">
+                    <a class="livingCourse-pic" href="{:U('live/Index/view',array('id'=>$vo['id']))}" target="_blank">
+                        <img class="lazyload" data-original="{$vo.cover|getAttachUrlByAttachId}"
+                            alt="{$vo.video_title|msubstr=0,12,'utf-8',true}" />
+                        <span>直播课</span>
+                    </a>
+                    <div class="livingCourse-info">
+                        <a href="{:U('live/Index/view',array('id'=>$vo['id']))}"
+                            class="livingCourse-name ellipsis">{$vo.video_title|msubstr=0,12,'utf-8',true}</a>
+                        <div class="livingCourse-desc">
+                            <span class="subject chinese">{$vo.live_cate_title}</span>
+                            <!--<span class="time">明天20:00直播</span>-->
+                        </div>
+                        <div class="livingCourse-miss">
+                            <!--<span class="price">￥{$vo.raw_t_price|intval}</span>-->
+                            <if condition="$vo['dis_price']['price'] eq 0">
+                                <span style="color: #56b02a;font-size: 1rem">免费</span>
+                            <else/>
+                                <span class="price">¥{$vo['dis_price']['price']}</span>
+                            </if>
+                            <span class="num"><php>if($marketConf['order_switch'] == 1) {</php>{$vo['video_order_count_mark']}<php>}else{</php>{$vo['video_order_count']}<php>}</php>人已报名</span>
+                        </div>
+                    </div>
+                </div>
+            </volist>
+        </div>
+
+        <!--<div class="turning course_change" data-page="{$bestLive['nowPage']}" data-type="2">换一批</div>-->
+        <div class="turning course_change" data-page="1" data-type="2">换一批</div>
+        <input type="hidden" id="live_totle_page" value="{$live_page}">
+
+        <!-- <div class="course_box">
+            <div class="course_list clearfix">
+                <volist name="bestLive" id="vo">
+                    <div class="course_item">
+                        <div class="course_img">
+                            <a href="{:U('live/Index/view',array('id'=>$vo['id']))}" target="_blank">
+                                <img class="lazyload" data-original="{$vo.cover|getAttachUrlByAttachId}"
+                                    alt="{$vo.video_title|msubstr=0,12,'utf-8',true}" />
+                            </a>
+                        </div>
+                        <div class="course_text">
+                            <h5 class="course_name">
+                                <a href="{:U('live/Index/view',array('id'=>$vo['id']))}"
+                                    class="ellipsis">{$vo.video_title|msubstr=0,12,'utf-8',true}</a>
+                            </h5>
+                            <div class="course_mes clearfix">
+                                <div class="text fl">
+                                    <span class="time">{$vo.keshi}课时</span>
+                                    <span class="num">10000+人已报名</span>
+                                </div>
+                                <div class="price fr">
+                                    <i>￥</i>{$vo.raw_t_price|intval}
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </volist>
+            </div>
+        </div> -->
+
+    </div>
+    <!--end-->
+</eq>
+
+<eq name="item_name" value="underLine_course">
+    <!--part6-->
+    <div class="ind_part6">
+        <div class="m_pub_tit clearfix">
+            <h5 class="tit fl">线下课</h5>
+            <a href="{:U('course/LineClass/index')}" class="more fr">更多</a>
+        </div>
+        <!--m_unline-->
+        <div class="m_unline">
+            <div class="m_unline_list">
+                <volist name='underList' id='vo'>
+                    <div class="unline_course">
+                        <h5 class="name ellipsis">
+                            <span class="sign">{$vo.teacher_category.title}文</span>
+                            {$vo.course_name}</h5>
+                        <span class="date"><i
+                                class="eduline-v4 v4-iconfont-shijian"></i>{:date('n月j日',$vo['listingtime'])}-{:date('n月j日',$vo['uctime'])}
+                            共<php>if($marketConf['order_switch'] == 1) {</php>{$vo['course_order_count_mark']}<php>}else{</php>{$vo['course_order_count']}<php>}</php>人参与
+                        </span>
+                        <div class="mes clearfix">
+                            <div class="fl">
+                                <img class="mes-img lazyload" data-original="{$vo.head_id|getAttachUrlByAttachId}" alt="">
+                                <p class="area ellipsis">{$vo.address}</p>
+                            </div>
+                            <div class="fr">
+
+                                <if condition = "$vo['is_charge'] eq 1">
+                                    <span class="price" style="color: #56b02a;">免费</span>
+                                <else />
+                                    <span class="price">￥{$vo.course_price}</span>
+                                </if>
+                                <?php
+						            if($vo['type']==1){
+							            echo '<a href="/lineclass/'.$vo['course_id'].'.html" target="_blank" class="a_btn" title="'.$vo['course_name'].'">立即报名</a>';
+                                    }
+                                    else if($vo['type']==0){
+                                        echo '<a class="a_btn">未开始</a>';
+                                    }
+
+                                    ?>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="unline-line"></div>
+                </volist>
+            </div>
+        </div>
+
+    </div>
+    <!--end-->
+</eq>
+
+<eq name="item_name" value="news_trend">
+    <!--part7-->
+    <div class="ind_part7">
+        <!-- <div class="m_pub_tit clearfix">
+            <h5 class="tit fl">资讯动态</h5>
+            <a href="{:U('news/Topic/index')}" class="more fr">更多</a>
+        </div> -->
+        <div class="ind_part_tit">
+            <i class="ind_part_tit_left"></i><span>资讯动态</span><i class="ind_part_tit_right"></i>
+        </div>
+        <!--m_news-->
+        <div class="m_news">
+            <div class="tabNews">
+                <div class="hd">
+                    <ul class="clearfix">
+                        <volist name="topic_w3g" id='newcat' offset="0" length="3">
+                            <li>
+                                <a class="tab_new" data="{$newcat.zy_topic_category_id}">{$newcat.title}</a>
+                            </li>
+                        </volist>
+                    </ul>
+                </div>
+                <div class="bd">
+                    <div class="conWrap">
+                        <volist name="topic_w3g" id="nc" key="kk">
+                            <if condition="$kk eq 1">
+                                <div class="con">
+                                    <div class="m_news_list">
+                                        <volist name="nc.list" id="cate1">
+                                            <div class="m_news_item clearfix">
+                                                <div class="m_news_text fl">
+                                                    <h5 class="name">
+                                                        <a class="ellips_line2"
+                                                            href="{:U('news/Topic/view',array('id'=>$cate1['id']))}">{$cate1.title}</a>
+                                                    </h5>
+                                                    <span class="date">{:date('Y-m-d',$cate1['dateline'])}</span><span
+                                                        class="read">
+                                                        <i class="read_yanjing"></i>{$cate1.readcount}</span>
+                                                </div>
+                                                <div class="m_news_img fr">
+                                                    <a href="{:U('news/Topic/view',array('id'=>$cate1['id']))}"
+                                                        class="news_img">
+                                                        <img src="{$cate1.image|getAttachUrlByAttachId}"
+                                                            alt="{$cate1.title}" />
+                                                    </a>
+                                                </div>
+                                            </div>
+                                        </volist>
+                                    </div>
+                                </div>
+                            </if>
+                            <if condition="$kk eq 2">
+                                <div class="con">
+                                    <div class="m_news_list">
+                                        <volist name="nc.list" id="cate2">
+                                            <div class="m_news_item clearfix">
+                                                <div class="m_news_text fl">
+                                                    <h5 class="name">
+                                                        <a class="ellips_line2"
+                                                            href="{:U('news/Topic/view',array('id'=>$cate2['id']))}">{$cate2.title}</a>
+                                                    </h5>
+                                                    <span class="date">{:date('Y-m-d',$cate2['dateline'])}</span><span
+                                                        class="read">
+                                                        <i class="read_yanjing"></i>{$cate2.readcount}</span>
+                                                </div>
+                                                <div class="m_news_img fr">
+                                                    <a href="{:U('news/Topic/view',array('id'=>$cate2['id']))}"
+                                                        class="news_img">
+                                                        <img src="{$cate2.image|getAttachUrlByAttachId}"
+                                                            alt="{$cate2.title}" />
+                                                    </a>
+                                                </div>
+                                            </div>
+                                        </volist>
+                                    </div>
+                                </div>
+                            </if>
+                            <if condition="$kk eq 3">
+                                <div class="con">
+                                    <div class="m_news_list">
+                                        <volist name="nc.list" id="cate3">
+                                            <div class="m_news_item clearfix">
+                                                <div class="m_news_text fl">
+                                                    <h5 class="name">
+                                                        <a class="ellips_line2"
+                                                            href="{:U('news/Topic/view',array('id'=>$cate3['id']))}">{$cate3.title}</a>
+                                                    </h5>
+                                                    <span class="date">{:date('Y-m-d',$cate3['dateline'])}</span><span
+                                                        class="read">
+                                                        <i class="read_yanjing"></i>{$cate3.readcount}</span>
+                                                </div>
+                                                <div class="m_news_img fr">
+                                                    <a href="{:U('news/Topic/view',array('id'=>$cate3['id']))}"
+                                                        class="news_img">
+                                                        <img src="{$cate3.image|getAttachUrlByAttachId}"
+                                                            alt="{$cate3.title}" />
+                                                    </a>
+                                                </div>
+                                            </div>
+                                        </volist>
+                                    </div>
+                                </div>
+                            </if>
+                        </volist>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <!--end-->
+    </div>
+    <!--end-->
+</eq>
+</volist>
+</div>
+<include file="__THEME__/public_footer_w3g" />
+<script type="text/javascript">
+    $(document).ready(function () {
+        $(".nav_list ul li:eq(0)").addClass("on");
+    });
+    //首页轮播
+    $(function () {
+        //banner
+        var mySwiper = new Swiper('.swiper-container', {
+            pagination: '.pagination',
+            loop: true,
+            grabCursor: true,
+            paginationClickable: false,
+            autoplayDisableOnInteraction: false,
+            autoplay: 4000,
+        });
+    })
+    //首页下广告轮播m_feature
+    var swiper2 = new Swiper('.m_feature', {
+        pagination: '.pagination',
+        paginationClickable: '.swiper-pagination',
+        nextButton: '.swiper-button-next',
+        prevButton: '.swiper-button-prev',
+        spaceBetween: 0,
+        autoplay: 3500,
+        loop: false,
+    });
+    //名师课堂轮播
+    //m_teacher
+    var swiper3 = new Swiper('.m_teacher', {
+        pagination: '.pagination',
+        paginationClickable: '.swiper-pagination',
+        nextButton: '.swiper-button-next',
+        prevButton: '.swiper-button-prev',
+        spaceBetween: 15,
+        autoplay: 3500,
+        loop: false,
+        slidesPerView: 'auto',
+    });
+    var swiper4 = new Swiper('.m_teacher1', {
+        slidesPerView: 5,
+        spaceBetween: 30,
+        autoplay: 3000,
+        breakpoints: {
+            1024: {
+                slidesPerView: 4,
+                spaceBetween: 25,
+            },
+            991: {
+                slidesPerView: 3,
+                spaceBetween: 30,
+            },
+            768: {
+                slidesPerView: 3,
+                spaceBetween: 20,
+            },
+            640: {
+                slidesPerView: 2,
+                spaceBetween: 25,
+            },
+            540: {
+                slidesPerView: 2,
+                spaceBetween: 15,
+            }
+        }
+    });
+    var swiper5 = new Swiper('.ind_selected .swiper-container', {
+        loop: true,
+        slidesPerView: 'auto',
+        spaceBetween: 10,
+    });
+    jQuery(".tabNews").slide({
+        mainCell: ".conWrap",
+        trigger: "click",
+        pnLoop: false
+    });
+
+    $(function () {
+        //获得当前<ul>
+        var $uList = $(".headlines-roll ul");
+        var timer = null;
+        //触摸清空定时器
+        $uList.hover(function () {
+            clearInterval(timer);
+        }, function () { //离开启动定时器
+            timer = setInterval(function () {
+                scrollList($uList);
+            }, 3000);
+        }).trigger("mouseleave"); //自动触发触摸事件
+        //滚动动画
+        function scrollList(obj) {
+            //获得当前<li>的高度
+            var scrollHeight = $(".headlines-roll ul li:first").height();
+            //滚动出一个<li>的高度
+            $uList.stop().animate({
+                marginTop: -scrollHeight
+            }, 600, function () {
+                //动画结束后，将当前<ul>marginTop置为初始值0状态，再将第一个<li>拼接到末尾。
+                $uList.css({
+                    marginTop: 0
+                }).find("li:first").appendTo($uList);
+            });
+        }
+    });
+</script>
+<script>
+    //推荐课程--点击换一批
+    var page = 1;
+    var start = 1;
+    $('.course_change').click(function(){
+        var type = $(this).attr('data-type'); //1点播推荐课程  2直播推荐课程
+        if(type == 1){
+            var totalPage = parseInt($("#course_totle_page").val());//总页数
+        }else{
+            var totalPage = parseInt($("#live_totle_page").val());//页数
+        }
+        page += 1 ;
+        //console.log(page)
+        if(page > totalPage){
+            page = 1;
+        }
+        $.post("{:U('classroom/Index/courseChange')}",{page:page, type:type},function(res){
+            var obj = JSON.parse(res);
+            if (!obj.code) {
+                var data = obj.data;
+                var txt1 = '';
+                var txt2 = '';
+                //console.log(data.length)
+                for (var i = 0; i < data.length; i++) {
+                    if(type == 1) {
+                        txt1 += '<div class="course_item fl">' +
+                                '<div class="course_img">' +
+                                '<a href="' + data[i].url + '" target="_blank">' +
+                                '<img class="lazyload" src="' + data[i].attach_cover + '" data-original="' + data[i].attach_cover + '" alt="' + data[i].video_title + '" />' +
+                                '</a>' +
+                                '</div>' +
+                                '<div class="course_text">' +
+                                '<h5 class="course_name">' +
+                                '<a href="' + data[i].url + '" target="_blank" class="ellipsis">' + data[i].video_title + '</a>' +
+                                '</h5>' +
+                                '<div class="course_mes clearfix">' +
+                                '<div class="text fl">' +
+                                '<span class="time">' + data[i].keshi + '课时</span>' +
+                                '<span class="num">' + data[i].video_order_study + '人已报名</span>' +
+                                '</div>';
+                        if (parseInt(data[i].dis_price.price) == 0) {
+                            txt1 += '<div class="price fr"><i style="color: #56b02a;font-size: 1rem">免费</i></div>';
+                        } else {
+                            txt1 += '<div class="price fr"><i>￥</i>' + data[i].dis_price.sell_price + '</div>';
+
+                        }
+                        txt1 += '</div>' +
+                                '</div>' +
+                                '</div>';
+                    }else{
+                        txt2 += '<div class="livingCourse-list">' +
+                                '<a class="livingCourse-pic" href="' + data[i].url + '" target="_blank">' +
+                                '<img class="lazyload" src="' + data[i].attach_cover + '" data-original="' + data[i].attach_cover + '"alt="' + data[i].video_title + '" />' +
+                                '<span>直播课</span>' +
+                                '</a>' +
+                                '<div class="livingCourse-info">' +
+                                '<a href="' + data[i].url + '" class="livingCourse-name ellipsis">' + data[i].video_title + '</a>' +
+                                '<div class="livingCourse-desc">' +
+                                '<span class="subject chinese">' + data[i].live_cate_title + '</span>' +
+                                '</div>' +
+                                '<div class="livingCourse-miss">';
+                        if (parseInt(data[i].dis_price.price) == 0) {
+                            txt2 += '<span style="color: #56b02a;font-size: 1rem">免费</span>';
+                        } else {
+                            //txt += '<span class="price fr">￥' + data[i].raw_t_price + '</span>';
+                            txt2 += '<div class="price fr"><i>￥</i>' + data[i].dis_price.sell_price + '</div>';
+                        }
+                        txt2 +='<span class="num">' + data[i].video_order_study + '人已报名</span>' +
+                                '</div>' +
+                                '</div>' +
+                                '</div>';
+                    }
+                }
+                if(type == 1){
+                    $('.course_list').html(txt1);
+                }else{
+                    $('.livingCourse-box').html(txt2);
+                }
+            }else{
+                $("#course_totle_page").val(start);//没有数据返回，
+                $("#live_totle_page").val(start);
+            }
+        })
+    })
+</script>

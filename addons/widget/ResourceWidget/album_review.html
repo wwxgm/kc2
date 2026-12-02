@@ -1,0 +1,464 @@
+<div class="indo-mess"></div>
+<style media="screen">
+.course-comment .details{padding:0 20px;}
+.course-comment .item{position:relative;margin-top:14px;border-bottom:1px solid #e6e6e6;}
+.course-comment .item dl{float:left;margin-right:18px;text-align:center;}
+.star{color:#888;}
+.star small{font-size:36px;color:#ff9000;margin-right: 10px;}
+.big .star{margin:0 20px;color:#666768;font-size:16px;}
+.star span{display:inline-block;margin:-10px 2px 0;width:16px;height:16px;background-position:-107px -218px;vertical-align:middle;}
+.star span.no{background-position:-127px -218px;}
+.big .star span{margin:-2px 2px 0;width:25px;height:23px;background-position:-13px -214px;}
+.big .star span.no{background-position:-63px -214px;}
+.big{overflow:hidden;margin:20px 0 0; font-size:14px;/* border-bottom: 1px solid #eee; */}
+.big div{float:left;}
+.livemain{float:left;width:880px;}
+.liveside{float:right;width:280px;}
+.livemain-hd{height:60px;background-color:#fff;line-height:60px;}
+.livemain-hd ul{overflow: hidden;margin:0 15px;border-bottom: 1px solid #edf2f2;}
+.livemain-hd li{float:left;width:100px;height:56px;text-align:center;font-size:18px;margin-right: 60px;}
+.livemain-hd li a{display:block;color:#666;}
+.livemain-hd li:hover{border-bottom: 2px solid #00BED4;}
+.livemain-hd li.on{border-bottom: 2px solid #00BED4;}
+.livemain-hd li a:hover,.livemain-hd li.on a{color:#00BED4;}
+.livemain_item{padding:30px 20px 20px 20px;background-color:#fff;-webkit-box-shadow:0 1px 1px #d5d5d5;-moz-box-shadow:0 1px 1px #d5d5d5;box-shadow:0 1px 1px #d5d5d5;}
+.livemain_item .title{margin-bottom:20px;color:#333;text-align:center;font-size:20px;line-height:24px;}
+.livemain_item .title a{font-size: 12px}
+.icon-yazan{float:none!important;}
+.back a.edit {margin-right: 60px;font-size: 15px;line-height: 50px;}
+.back .icon-note{margin-right: 3px;width: 29px;height: 22px;background-position: -108px -513px;}
+.back .icon-pl{width: 29px;height: 22px;background-position: -61px -514px;margin-left: 10px;}
+.back .icon-zan{width: 29px;height: 22px;background-position: -11px -514px;margin-left: 10px;}
+.classmain_con{margin-top: 20px;}
+.teacher-dp{overflow:hidden;padding-left:50px;min-height:85px;font-size:14px;line-height:24px;margin-bottom: 20px;}
+.teacher-dp dt{position:absolute;overflow:hidden;margin-left:-48px;width:75px;}
+.teacher-dp .pic{overflow:hidden;width:40px;height:40px;border-radius:50%;}
+.teacher-dp .name a{color:#333;line-height: 14px;}
+.teacher-dp dd{padding-bottom:20px;}
+.teacher-dp dd .tit{overflow:hidden;margin: 2px 0 8px;line-height: 14px;}
+.teacher-dp dd .tit .name{float: left;margin-right: 10px;}
+.teacher-dp dd .star{float:left;margin:2px 20px 0 0;}
+.teacher-dp dd .txt{color:#656565;}
+.teacher-dp dd .replymegfooter{width: 96%;margin-top: 8px;}
+.wenda-listcon {margin: 0 0 20px;overflow: hidden; width:100%;border-bottom: solid 1px #ebebeb;}
+.wenda-time,.keyword-list{float:left;color: #888}
+.qa-comment-addon-r { float: right; }
+.qa-total-reply {  margin-right: 10px;  cursor: pointer;}
+.qa-total-reply {  margin-right: 10px;  cursor: pointer;}
+.video-review .clearfix{;padding: 10px 0 0 0; height:auto;position: relative;}
+.qa-total-reply .icon-pinglun3{color: #666;margin-right: 4px;font-size: 14px;}
+.qa-total-reply .icon-dianzan2{color: #666;margin-right: 4px;font-size: 14px;margin-left: 10px;}
+.classmain_con .txt{padding: 0 109px 0 0;position: relative; overflow: hidden;}
+.classmain_con .txt i{position: absolute;
+    top: 0;
+    display: none;
+    right: 31px;
+}
+.classmain_con .txt i:hover{
+    cursor: pointer;
+}
+</style>
+<!-- 点评开始 -->
+<div class="title back">
+
+    <if condition="$switch">
+        <a type="review" href="javascript:;" ></a></div>
+        <else/>
+        <a type="review" href="javascript:;" class="fr edit"><i class="icon-note"></i>写点评</a></div>
+    </if>
+
+<div  class="video-review back">
+    <!--点评 默认隐藏-->
+    <div id="review-comments" style="display:none" class="clearfix">
+        <div class="qa-ci-wrap">
+            <form id="review_form" onsubmit="return false;">
+                <div class="reply-star clearfix">
+                    <label class="form-label  fl f3" for="score">评分：</label>
+                    <ul id="star_ul" class="star_ul fl">
+                        <li class="grade-back-default"></li>
+                        <li class="grade-back-default"></li>
+                        <li class="grade-back-default"></li>
+                        <li class="grade-back-default"></li>
+                        <li class="grade-back-default"></li>
+                    </ul>
+                    <span class="color_hui" id="how-score"></span>
+                    <p class="fl font12 f9">&nbsp;（请根据课程质量打分）</p>
+                </div>
+                <input type="hidden" name="score"  id="course_score"/>
+                <textarea id="review_con" class="qa-ci-iarea js-reply-ipt-default" placeholder="点评内容可以是你对该课程质量和难度的感受、学习建议等。"></textarea>
+                <div class="qa-reply-footright fr"> <span class="qa-tips"></span>
+                    <if condition="$switch eq 0">
+                    <button type="review" class="btn-mc-light js-ipt-cancel">取消</button>
+                    <button onclick="doDianpin()" class="btn-mc btn-mini btn-mc-green">确认</button>
+                    </if>
+                </div>
+            </form>
+        </div>
+    </div>
+    <!--点评循环-->
+</div>
+
+<script type="text/javascript">
+    var review_kztype = '{$kztype}';//数据分类 1:课程;2:套餐3;线下课;
+    var review_kzid   = '{$kzid}';//课程或者套餐ID
+    var review_type   = '{$type}';//分类类型 1:提问,2:点评,3:笔记
+    var review_page   = 0;       //当前分页
+    var review_uid    = '{$mid}';
+    var review_limit  = 10;
+    var id = '{$mid}';
+    var type = '课程';
+    startype = '{$startype}';
+
+    //点赞
+    function zan(){
+        var zan_this = $(this);
+        var kzid = $(this).attr('kzid');
+        $.post("{:U('classroom/Public/doreviewvote')}",{kztype:5,kzid:kzid,type:0},function(data){
+            if(data.status==0){
+                ui.error(data.info);
+            }else {
+                success(data.info, {
+                    time: 2000,
+                });
+            }
+            $(zan_this).addClass('zan');
+            $(zan_this).removeClass('qa-icon');
+        },'json');
+    };
+    //取消点赞
+    function quxiao(){
+        var zan_this = $(this);
+        var kzid = $(this).attr('kzid');
+        $.post("{:U('classroom/Public/doreviewvote')}",{kztype:5,kzid:kzid,type:1},function(data){
+            if(data.status==0){
+                ui.error(data.info);
+                return false;
+            }else {
+                ui.success(data.info);
+            }
+            $(zan_this).addClass('qa-icon');
+            $(zan_this).removeClass('zan');
+        });
+    };
+    $(function(){
+        getReview(review_page);
+        //星星评分
+        score('star_ul');
+
+        //分页操作
+        $('.video-review').on('click','.reviewPage a',function(){
+            var p = $(this).attr('p');
+            if(typeof(p) == 'undefined') return false;
+            getReview(p);
+            return false;
+        });
+    });
+
+    //写点评
+    function doDianpin(){
+
+        if(review_uid <=0){
+            reg_login();
+            return false;
+        }
+        var score = $('#course_score').val();
+
+        if(score == 0){
+            if(review_kztype == 1){
+                type = '课程';
+            }else if(review_kztype == 2){
+                type = '套餐';
+            }else if(review_kztype == 3){
+                type = '线下课';
+            }else if(review_kztype == 6){
+                type = '班级课';
+            }
+            ui.error('请给'+type+'打分!');
+            return false;
+        }
+        var content = $('#review_con').val();
+        content = content.replace(/&nbsp;/ig, "");
+        content = content.replace(/[ ]/g,"");//去除空格
+        content = content.replace(/<[^>].*?>/g,"");//去html标签
+        if(content == ""){
+            ui.error('请输入评价内容!');
+            return false;
+        }
+        for(var i=0; i<arr.length; i++)
+        {
+            if(content.indexOf(arr[i])>-1)
+            {
+                ui.error('评价内容不得包含敏感词!');
+                return false;
+            }
+        }
+        ajaxPinjia(score,content);
+        setTimeout( inewxn(),300)
+    }
+    //提交点评
+    function ajaxPinjia(score,content){
+
+        $.ajax({
+            type: "POST",
+            url:U('classroom/Review/add'),
+            data: "score="+score+'&content='+content+'&id='+review_kzid+'&kztype='+review_kztype,
+            async:false,
+            dataType:"JSON",
+            success: function(data){
+                if(data.status == 1){
+                    //$('#course_score').val('0');
+                    $('#review_form')[0].reset();
+                    $('#review-comments').hide();
+                    $("#dpmsg").remove();
+                    getReview(1);
+                }else{
+                    ui.error(data.info);
+                }
+            },
+            error:function(xhr){
+                ui.error(xhr.info);
+            }
+        });
+
+    }
+    $(".classmain_con").on("click",".txt i",function () {
+        if($(this).html()=="展开"){
+            $(this).parent().css("height","auto");
+            $(this).html("收起")
+
+        }else{
+            $(this).parent().css("height","24px");
+            $(this).html("展开")
+        }
+    });
+    //获取点评
+    function getReview(page){
+        var url = "{:U('widget/Resource/getList')}";
+        var html = '';
+        var html_list = '';
+        $.post(url,{limit:review_limit,kztype:review_kztype,kzid:review_kzid,type:review_type,p:page,startype:startype},function(data){
+            if(data.data==""){
+                if($('#dpmsg').text() == "暂时没有点评，快来坐沙发！"){
+                }
+                else {
+                    html += '<span id="dpmsg">暂时没有点评，快来坐沙发！</span>';
+                }
+            }else{
+                $('#dpmsg').hide();
+                $.ajax({
+                    type: "POST",
+                    url:"{:U('live/Index/reviewNum')}",
+                    data:"review_kzid="+review_kzid,
+                    dataType:"json",
+                    success:function(html){
+                        //$('.course-tab-nav').html(html);
+                    }
+                });
+                html_list += '<div class="big">';
+                html_list += '<div>综合评分</div>';
+                html_list += ' <div>（'+data.count+'人）</div>';
+                html_list += '</div>';
+                html_list += ' <div class="star"><small>'+data.total_star+'.0</small><span class="'+(data.total_star>=1?'':'no')+'"></span><span class="'+(data.total_star>=2?'':'no')+'"></span><span class="'+(data.total_star>=3?'':'no')+'"></span><span class="'+(data.total_star>=4?'':'no')+'"></span><span class="'+(data.total_star>=5?'':'no')+'"></span></div>';
+
+                $.each(data.data,function(i,k){
+                    html += '<div class="review_con wenda-listcon clearfix">';
+                    html += '  <div class="classmain_con">';
+
+                    html += '<dl class="teacher-dp">';
+                    html += ' <dt>';
+                    html += ' <div class="pic"><a href="'+k.user_src+'"><img src="'+k.userface+'" class="lazyloading"></a></div>';
+                    html += ' </dt>';
+                    html += '<dd>';
+                    html += '<div class="tit"><div class="name"><a href="'+k.user_src+'">'+k.username+'</a></div><div class="star"><span class="'+(k.star>=1?'':'no')+'"></span><span class="'+(k.star>=2?'':'no')+'"></span><span class="'+(k.star>=3?'':'no')+'"></span><span class="'+(k.star>=4?'':'no')+'"></span><span class="'+(k.star>=5?'':'no')+'"></span></div><!--专业水平：5分授课技巧：5分教学态度：5分--></div>';
+                    html += '<div class="txt">'+k.review_description+'<i>展开</i></div>';
+                    html += '<div class="replymegfooter">';
+
+                    html += '<div class="replymegfooter">';
+                    html += '<div class="wenda-time"> '+k.strtime+'<em></em> </div>';
+
+                    html += '<div class="qa-comment-addon-r fr">';
+                    html += '<span class="qa-total-reply">';
+                    "<if condition='$switch eq 0'>"
+                    html += '<span show_id="'+k.id+'" type="review" class="js-qa-tr-num review"><i class="icon-pl"></i><span class="com_num">'+k.review_comment_count;
+                    "</if>"
+                    html += '<span cancel_id="'+k.id+'" type="review" class="qa-tr-up "><b><i></i></b></span>';
+                    html += '</span>';
+                    html += '</span>';
+
+                    html += '<span  class="js-qa-comment-support qa-comment-support  js-qacom-supported-user">'
+                    html += '<span t_id="'+k.id+'" type="review" class="js-qa-comment-support qa-comment-support  js-qacom-supported-user tongwenreview"><i class="icon icon-zan"></i><span><span class="t_num">'+k.yong+'</span></span>';
+                    html += '</div></div>';
+                    html += ' </dd>';
+                    html += '</dl>';
+                    html += '</div>';
+                    html += '</div>';
+                    //回复部分
+                    html +='<div id="review_'+k.id+'" style=" display:none" class="qa-replies width-wd">';
+                    html +='<div class="qa-reply-c"></div>';
+                    html +='<div  class=" qa-reply-ibox clearfix">';
+                    html +='<div class="qa-reply-iwrap">';
+                    html +='<div class="qa-reply-iarea">';
+                    html +='<input type="hidden" class="reply_uid" value="0"/>';
+                    html +='<textarea name="review_comment" id="reviewf_'+k.id+'" rid="'+k.id+'" class="js-reply-ipt-default" placeholder="写下你的评论..."></textarea>';
+                    html +='</div>';
+                    html +='<div class="qa-reply-footright fr"> <span class="qa-tips"></span>';
+                    html +='<button class="btn-mc-light js-ipt-cancel note_cancel">取消</button>';
+                    html +='<button sub_id="'+k.id+'" type="review" uid="review" class="btn-mc btn-mini btn-mc-green  js-ipt-submit note_sub">提交</button>';
+                    html +='</div>';
+                    html +='</div>';
+                    html +='</div>';
+                    html +='</div>'; //内容结束
+                }); //each
+            }
+
+            //分页  if(data.totalPages > 1)
+            if(data.totalPages > 1) html += '<div class="reviewPage sabrosus">'+data.html+'</div>';
+            if($('.video-review .review_con').size() <=0){
+                //综合评分
+                $(".indo-mess").append(html_list);
+                //点评内容
+                $('.video-review').append(html);
+            }else{
+                $(".video-review").children().not('#review-comments').remove();
+                $('.video-review').append(html);
+                $(".indo-mess").html('');
+                $(".indo-mess").append(html_list);
+				$('#review-comments').hide();				
+            }
+        },'json'); //post
+    }
+
+    //星星评分
+    function score(id)
+    {
+        var oStarUl=document.getElementById(id);
+        var aLi=oStarUl.children;
+        for(var i=0; i<aLi.length; i++)
+        {
+            //aLi[i].style.backgroundPosition=i%2?'-12px 0':'0 0';
+            aLi[i].index=i;
+            //鼠标移入
+            aLi[i].onmouseover=function ()
+            {
+                for (var i=0; i<aLi.length; i++)
+                {
+                    aLi[i].className="grade-back-default";
+                }
+
+                for (var i=0; i<this.index+1; i++)
+                {
+                    aLi[i].className="grade-back-set";
+                }
+            };
+            aLi[i].onclick=function ()
+            {
+                $("#course_score").val(this.index+1);
+                $('#how-score').text('评分:'+(this.index+1)+'分');
+            };
+        }
+    }
+
+    $('.video-review').on('click','.tongwenreview',function(){
+        var t_id = $(this).attr('t_id');
+        var t_type = $(this).attr('type');
+        var _this = $(this);
+        eval('var tw_type='+t_type+'_type');//分类类型 1:提问,2:点评,3:笔记
+        $.post("{:U('classroom/Index/tongwen')}",{rid:t_id,type:tw_type},function(data){
+            if(data.status == 1){
+                var num = parseInt(_this.find('.t_num').text())+1;
+                _this.find('.t_num').text(num);
+            }else{
+                ui.error(data.info);
+            }
+        },'json');
+    });
+
+    $(document).ready(function(){
+
+        //显示/隐藏点评输入框
+        $('.title a,.js-ipt-cancel').on('click',function(){
+            if(UID<=0){
+                reg_login();
+                return false;
+            }
+            var types = $(this).attr('type');
+            $('#'+types+'-comments').toggle();
+        });
+        // 取消
+        $(".btn-mc-light").click(function(){
+
+        });
+
+        //提交评论
+        $('button.js-ipt-submit').live('click',function(){
+            if(MID<=0){
+                "<if condition='$is_wap'>"
+                reg_login();
+                "<else/>"
+                ui.confirm('请先登录', {
+                    yes: function () {
+                        window.location.href = "{:U('basic/Passport/login')}";
+                    }
+                });
+                "</if>"
+                return false;
+            }
+            var sub_id = $(this).attr('sub_id');
+            var stype = $(this).attr('type');
+            var sub_this = $(this);
+            if(stype=="submit"){
+                stype = $(this).attr('uid');
+            }
+            eval('var type='+stype+'_type');  //分类类型 1:提问,2:点评,3:笔记
+
+            var content = $("#"+stype+'f_'+sub_id).val();
+            //@用户id
+            var reply_uid = parseInt($("#"+stype+'f_'+sub_id).siblings('.reply_uid').val());
+            var checktxt = $("#"+stype+'f_'+sub_id).siblings('.reply_uid').attr('checktxt');
+            content=content.replace(/&nbsp;/ig, "");
+            content = content.replace(/[ ]/g,"");//去除空格
+            content = content.replace(/<[^>].*?>/g,"");//去html标签
+            //@用户验证
+            if(reply_uid != 0){
+                content = content.replace(/^回复@[^:：\s]*[:：\s]*/, '');
+            }
+            if(content == ""){
+                ui.error('请输入评论!');
+                return false;
+            }
+            for(var i=0; i<arr.length; i++)
+            {
+                if(content.indexOf(arr[i])>-1)
+                {
+                    ui.error('评论不得包含敏感词!');
+                    return false;
+                }
+            }
+            $.post("{:U('classroom/Index/dowrite')}",{rid:sub_id,content:content,type:type,rep_uid:reply_uid},function(txt){
+                if(txt.status == 1){
+                    var  html = '';
+                    html += '<div class="qa-reply-item">';
+                    html += '<a class="qa-reply-item-author" href="'+txt.data.user_src+'" title="'+txt.data.username+'"><img width="40" height="40" src="'+txt.data.userface+'"></a>';
+                    html += '<div class="qa-reply-item-inner">';
+                    html += '<p class="username"> <a href="'+txt.data.user_src+'" class="qa-reply-nick">'+txt.data.username+'</a> : </p>';
+                    html += '<p class="q-reply-item-c">'+txt.data.description+' </p>';
+                    html += '<div class="qa-reply-item-foot clearfix"> <span class="reply-item-index r">#</span> <span>'+txt.data.strtime+'</span> <span class="qa-reply-item-reply js-reply-item-reply qst_reply" reply_uid="'+txt.data.uid+'" type="'+stype+'" reply_id="'+txt.data.parent_id+'"><i class="qa-icon"></i>回复</span> </div>';
+                    html += '</div>';
+                    html += '</div>';
+                    if($("#"+stype+'_'+sub_id+' .qa-reply-c .qa-reply-item').size() <= 0){
+                        $("#"+stype+'_'+sub_id+' .qa-reply-c').append(html);
+                    }else{
+                        $("#"+stype+'_'+sub_id+' .qa-reply-c .qa-reply-item').first().before(html);
+                    }
+                    //评论条数+1
+                    var com_num = parseInt($("#"+stype+'_'+sub_id).prev().find('span.com_num').text())+1;
+                    $("#"+stype+'_'+sub_id).prev().find('span.com_num').text(com_num);
+                    $("#"+stype+'f_'+sub_id).val('');
+                }else{
+                    notes(txt.info,'xq_transparent');
+                }
+            },'json');
+        });
+    });
+</script>
+<!-- 点评结束 -->

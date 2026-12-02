@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="zh-cn">
+    <head>
+        <title><neq name='_title' value=''>{$_title} - {$site.site_name}<else />{$site.site_name} - {$site.site_slogan}</neq></title>
+        <meta charset="utf-8">
+        <meta content="<neq name= '_keywords' value=''>{$_keywords}<else />{$site.site_header_keywords}</neq>" name="keywords">
+        <meta content="<neq name= '_description' value=''>{$_description}<else />{$site.site_header_description}</neq>" name="description">
+        <meta name="viewport" charset="UTF-8" content="user-scalable=no">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <meta property="qc:admins" content="1403267155765154541656375" />
+        <meta property="wb:webmaster" content="fdcd9430a88b1552" />
+        <meta http-equiv="X-UA-Compatible" content="IE=edge">
+        <meta http-equiv="Access-Control-Allow-Origin" content="*">
+        <meta name="viewport" content="target-densitydpi=device-dpi, width=device-width, initial-scale=1, user-scalable=no, minimum-scale=1.0, maximum-scale=1.0">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+        <meta name="x5-fullscreen" content="true">
+        <meta name="full-screen" content="yes">
+        <link href="__THEME__/image/favicon.ico?v={$site.sys_version}" type="image/x-icon" rel="shortcut icon">
+        <!-- 引入 Bootstrap -->
+        <link rel="stylesheet" type="text/css" href="__THEME__/icon/iconfont.css">
+        <link rel="stylesheet" type="text/css" href="__APP__/css/search_3g.css">
+		<style>
+			@font-face {font-family: 'iconfontNEW';src: url('__THEME__/icon/iconfontNEW.woff?v={$site.sys_version}');}
+			.iconfontNEW{font-family:"iconfontNEW";}
+		</style>
+          <style media="screen">
+
+          </style>
+        <script src="__THEMEW3G__/js/jquery-1.8.3.min.js"></script>
+        <script src="__THEMEW3G__/js/search_media.js"></script>
+        <script>
+            $(function(){
+                $('#btn_search_site').click(function(){
+                    var search_cate = $('#search_cate').val();
+                    var search_combo_input = $('#search_combo_input').val();
+                    if(search_combo_input != ''){
+                        if(search_cate == 'course'){
+                            window.open("{:U('course/Video/index')}"+"?search="+search_combo_input);
+                        }else if(search_cate == 'school'){
+                            window.open("{:U('school/Index/index')}"+"?search="+search_combo_input);
+                        }else if(search_cate == 'teacher'){
+                            window.open("{:U('classroom/Teacher/index')}"+"?search="+search_combo_input);
+                        }else if(search_cate == 'exams'){
+                            window.open("{:U('exams/Index/paper')}"+"&search="+search_combo_input);
+                        }else if(search_cate == 'goods'){
+                            window.open("{:U('mall/Goods/index')}"+"?search="+search_combo_input);
+                        }else if(search_cate == 'wenda'){
+                            window.open("{:U('wenda/Index/index')}"+"?search="+search_combo_input);
+                        }else if(search_cate == 'news'){
+                            window.open("{:U('news/Topic/index')}"+"?search="+search_combo_input);
+                        }else if(search_cate=="question"){
+                            	window.open("q.html?search="+search_combo_input);
+                            }
+                    }
+                });
+                $(document).keydown(function(event){
+                    var search_cate = $('#search_cate').val();
+                    var search_combo_input = $('#search_combo_input').val();
+                    if(search_combo_input != '') {
+                        if (event.keyCode == 13) {
+                            if(search_cate == 'course'){
+                                window.open("{:U('course/Video/index')}"+"?search="+search_combo_input);
+                            }else if(search_cate == 'school'){
+                                window.open("{:U('school/Index/index')}"+"?search="+search_combo_input);
+                            }else if(search_cate == 'teacher'){
+                                window.open("{:U('classroom/Teacher/index')}"+"?search="+search_combo_input);
+                            }else if(search_cate == 'exams'){
+                                window.open("{:U('exams/Index/paper')}"+"&search="+search_combo_input);
+                            }else if(search_cate == 'goods'){
+                                window.open("{:U('mall/Goods/index')}"+"?search="+search_combo_input);
+                            }else if(search_cate == 'wenda'){
+                                window.open("{:U('wenda/Index/index')}"+"?search="+search_combo_input);
+                            }else if(search_cate == 'news'){
+                                window.open("{:U('news/Topic/index')}"+"?search="+search_combo_input);
+                            }else if(search_cate=="question"){
+                            	window.open("q.html?search="+search_combo_input);
+                            }
+                        }
+                    }
+                });
+            });
+            $(function(){
+              $(".aingstoit p").click(function(){
+                if ($(".aingstoit span").css("display")=="none") {
+                  $(".aingstoit span").show();
+                } else {
+                  $(".aingstoit span").hide();
+                }
+
+              })
+            })
+        </script>
+    </head>
+    <body>
+        <div class="search-bodyer">
+            <!-- 搜索 -->
+            <div class="goods-eac-box">
+                <div class="eac-per-ens">
+                    <div class="aingstoit">
+                        <input value="course" id="search_cate" type="hidden" disabled />
+                        <p><php>
+                                switch ($searchConf['search'][0]) {
+                                    case 'school':
+                                        echo '机构';
+                                        break;
+                                    case 'teacher':
+                                        echo '讲师';
+                                    case 'question':
+                                        echo '试题';
+                                        break;
+                                        break;
+                                    case 'exams':
+                                        echo '考试';
+                                        break;
+                                    case 'goods':
+                                        echo '商品';
+                                        break;
+                                    case 'wenda':
+                                        echo '问答';
+                                        break;
+                                    case 'news':
+                                        echo '资讯';
+                                        break;
+                                    default:
+                                        echo '课程';
+                                }
+                            </php></p><i class="icon icon-xia"></i>
+                        <span>
+                            <php>if( in_array('course' , $searchConf['search']) ) {</php>
+                                <a href="javascript:void(0)" attr="course">课程</a>
+                            <php>}</php>
+							<php>if( in_array('question' , $searchConf['search']) ) {</php>
+	                            <a href="javascript:void(0)" attr="question">试题</a>
+	                        <php>}</php>
+                            <php>if(!IS_CHILDS_HOST && in_array('school' , $searchConf['search']) ) {</php>
+                                <eq name="Think.OPEN_SCHOOL" value="1"><a href="javascript:void(0)" attr="school">机构</a></eq>
+                            <php>}</php>
+
+                            <php>if( in_array('teacher' , $searchConf['search']) ) {</php>
+                                <a href="javascript:void(0)" attr="teacher">讲师</a>
+                            <php>}</php>
+
+                            <php>if( in_array('exams' , $searchConf['search']) ) {</php>
+                                <a href="javascript:void(0)" attr="exams">考试</a>
+                            <php>}</php>
+
+                            <php>if( in_array('goods' , $searchConf['search']) ) {</php>
+                                <a href="javascript:void(0)" attr="goods">商品</a>
+                            <php>}</php>
+
+                            <php>if( in_array('wenda' , $searchConf['search']) ) {</php>
+                                <a href="javascript:void(0)" attr="wenda">问答</a>
+                            <php>}</php>
+
+                            <php>if( in_array('news' , $searchConf['search']) ) {</php>
+                                <a href="javascript:void(0)" attr="news">资讯</a>
+                            <php>}</php>
+                        </span>
+                    </div>
+                    <input autofocus="autofocus" placeholder="搜索您感兴趣的内容"  oninput="shap()" id="search_combo_input" >
+                    <i class="icon icon-quxiao" ></i>
+					<button id="btn_search_site" class="iconfontNEW">&#xe60e;</button>
+                </div>
+            </div>
+
+            <!-- 热门搜索 -->
+            <div class="headlines">
+                <h5>大家都在搜</h5>
+                <ul id="video_list">
+                    <volist name="video" id="vo">
+                        <li><a <eq name="vo.type" value="1">href="{:U('course/Video/view',array('id'=>$vo['id']))}"<else/>href="{:U('live/Index/view',array('id'=>$vo['id']))}"</eq>>{$vo.video_title|mStr=10}</a></li>
+                    </volist>
+                </ul>
+            </div>
+        </div>
+    </body>
+</html>

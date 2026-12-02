@@ -1,0 +1,170 @@
+<include file="__THEME__/public_header_w3g"/>
+<script type="text/javascript" src="__THEME__/js/module.js"></script>
+<script type="text/javascript" src="__THEME__/js/core.js"></script>
+<style media="screen">
+    .content-card{width:100%;}
+    .content-card tr.first {height: 40px;line-height:40px;background-color: #fff;}
+    .content-card th {font-size: 14px;text-align: center;font-weight: normal;}
+    .exam-record-content {height: 30px;}
+    .exam-record-content td {font-size: 14px;color: #333;width: 195px;height: 30px;text-align: center;line-height: 30px;}
+    .fqalistnav li{width: 50%;}
+    #postbut{padding: 2px 4px;background: #00BED4;color: #fff;margin-right: 10px;border-radius: 4px;}
+    .content tr>td{background: #fff;padding: 10px;}
+    .content textarea{border: 1px solid #dcdcdc; margin: 10px 0;}
+    .content .g-text{display: block;text-align: left;}
+    .content .face{float: left;font-size: 12px;color: #888;}
+    .page .pagebox a{display:inline-block}
+    .page .pagebox{text-align:center}
+    .page .pagebox .current{color:#00BED4}
+</style>
+
+<div class="content-card">
+    <div class="herd_tab" id="tab">
+        <ul class="fqalistnav">
+            <li class="on"><a href="JavaScript:;" class="reback">推荐会员</a></li>
+            <li><a href="JavaScript:;" >群发消息</a></li>
+        </ul>
+    </div>
+    <if condition="$member['data']">
+        <div class="content" style="display: block;">
+            <table cellspacing="0" border="1">
+                <tbody>
+                <tr class="first">
+                    <td></td>
+                    <td>会员昵称</td>
+                    <td>注册时间</td>
+                    <td>推荐层级</td>
+                    <td>附带收入</td>
+                    <td>推荐人数</td>
+                </tr>
+                </tbody>
+                <tbody class="memberChange">
+                <volist name="member['data']" id='m'>
+                    <tr>
+                        <td></td>
+                        <td><a href="javascript:;" <if condition="$upuname">class="reback"<else/>class="show"</if> data="{$m['new_uid']}">{$m['uname']}</a></td>
+                        <td> <php> echo date('Y-m-d',$m['ctime'])</php> </td>
+                        <td><if condition="$upuname">二级<else/>一级</if></td>
+                        <td>{$m['num']}元</td>
+                        <td>{$m['memberCount']}</td>
+                    </tr>
+                </volist>
+                </tbody>
+            </table>
+            <div class="page">
+                <div class="pagebox">
+                    {$member.html}
+                </div>
+            </div>
+        </div>
+        <div class="content" style="display: none;">
+            <if condition="$member['data'] neq ''" >
+                <div>
+                    <table >
+                        <tbody>
+                        <input type="hidden" rel="uids" id="search_uids" name="search_uid" value="{$mid}">
+                        <tr>
+                            <td>
+                                <span class="g-text">内容：</span>
+                                <textarea id="message_content" onblur="this.className='s-textarea'" onfocus="this.className='sx-textarea'" class="sx-textarea" style="width: 100%;height: 60px;"></textarea>
+                                <div>
+                                    <!--<a class="biaoqing position-rt fl" href="javascript:;" event-node="message_insert_face" id="message_insert_face">-->
+                                        <!--<i class="face"></i>表情</a>-->
+                                    <a onclick="doSendMessage();" id="postbut" href="javascript:;" style="float: right"><span>发送</span></a>
+                                </div>
+                            </td>
+                        </tr>
+                        </tbody>
+                    </table>
+                </div>
+            <else/>
+                <div style="text-align: center;margin-bottom: 10%">无下线，暂不可群发消息</div>
+            </if>
+        </div>
+    <else/>
+        <div class="no-data">
+			<img src='__THEME__/images/no-data.png'/>
+		</div>
+    </if>
+
+</div>
+<script>
+    //查看下一级成员
+    $(document).on('click', ".show", function(){
+        var url = "{:U('home/User/member')}"
+        $(this).each(function(index,e){
+            var member = $(this).attr("data");
+            window.location.href = url + "&m=" + member;
+        });
+    });
+    //返回上一级
+    $(document).on('click','.reback',function(){
+        window.location.href = "{:U('home/User/member')}";
+    });
+
+    $('#tab ul li').click(function () {
+        var index = $(this).index();
+        $(this).addClass('on');
+        $(this).siblings('li').removeClass('on');
+        $('.content-card .content').eq(index).show();
+        $('.content-card .content').eq(index).siblings('.content-card .content').hide();
+    });
+
+    /**
+     * 群发消息操作
+     * @return void
+     */
+    function doSendMessage() {
+
+        var message_to = $('#search_uids').val();
+        var message_title = $('#message_title').val();
+        var message_content = $('#message_content').val();
+        if (message_title == "") {
+            ui.error("标题不可为空");
+
+            //butstate('open');
+            return false;
+        }
+        if (message_content == "") {
+            ui.error("内容不可为空");
+
+            return false;
+        }
+        var attach_ids = $.trim($('#attach_ids').val());
+        // 发送按钮状态
+        butstate('close');
+        // 发送私信链接
+        $.post("{:U('home/User/doPost')}", {
+            to: message_to,
+            content: message_content,
+            attach_ids: ''
+        }, function (res) {
+            if (res.status == 1) {
+                ui.success("发送成功");
+                location.reload();
+                ui.box.close();
+            } else {
+                ui.error(res.data);
+                butstate('open');
+            }
+        }, 'json');
+    };
+    /**
+     * 按钮状态
+     * @param string type 状态类型，2种
+     * @return void
+     */
+    var butstate = function (type) {
+        if (type == 'open') {
+            $('#postbut').removeAttr('disabled');
+            $('#postbut').val("发送");
+        }
+        if (type == 'close') {
+            $('#postbut').attr('disabled', 'true');
+            $('#postbut').val('Loading......');
+        }
+    };
+
+</script>
+<include file="__THEME__/public_footer_w3g"/>
+

@@ -1,0 +1,24 @@
+<volist name="list.data" id="vo" key="k">
+	<li>
+		
+		<div class="title"><span style="color:#00BED4">题目：</span>{$vo.content}</div>
+		<php>if($vo['answer_options']){</php><div class="option">
+			<volist name="vo.answer_options" id="ivo" key="ik">
+				<p style="text-indent:20px">
+					{$key}：{$ivo}
+				</p><br>
+			</volist>
+		</div><php>}</php>
+		
+		<php>if($vo['answer_true_option']){</php><div>
+			<span style="color:#00BED4">正确答案：</span><volist name="vo.answer_true_option" id="ivo" key="ik">
+				<p style="display:inline-block;margin-left:10px">
+					{$ivo}
+				</p>
+			</volist>
+		</div><php>}</php>
+		
+		<div class="analyze"><span style="color:#f60">试题解析：</span>{$vo.analyze}</div>
+		
+	</li>
+</volist>

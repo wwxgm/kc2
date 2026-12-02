@@ -1,0 +1,75 @@
+<include file="__THEME__/public_header_w3g"/>
+<link rel="stylesheet" type="text/css" href="__APP__/css/exam_2.0.css">
+<link rel="stylesheet" href="__THEMEW3G__/css/idnger_swiper.css">
+<script src="__THEME__/js/jquery.SuperSlide.2.1.1.js" charset="utf-8"></script>
+<script src="__THEMEW3G__/js/idenger_swiper.js" charset="utf-8"></script>
+<div class="min-height-wrap">
+
+	<div class="device">
+            <div class="swiper-container">
+                <div class="swiper-wrapper">
+					<if condition="$ad_list">
+						<volist name="ad_list" id="adlt">
+							<div class="swiper-slide">
+								<a href="{$adlt['bannerurl']}" title="{$adlt['banner_title']}">
+									<img src="{:getCover($adlt['banner'],720,300)}" alt="{$adlt['banner_title']}" />
+								</a>
+							</div>
+						</volist>
+					<else/>
+						<div class="swiper-slide">
+							<a href="{$adlt['bannerurl']}" title="{$adlt['banner_title']}">
+								<img class="ex_banner" src="__APP__/images/ex_banner.png" alt="">
+							</a>
+						</div>
+					</if>
+                </div>
+            </div>
+            <div class="pagination"></div>
+     </div>
+    <!--Regular list-->
+    <div class="mw-inner-box">
+        <ul class="mw-custom-module">
+            <volist name="module" id="vo">
+                <!--<li>
+                    <a href="{:U('exams/Index/paper',['c'=>0,'module_id'=>$vo['exams_module_id']])}">
+                        <h3>
+                            {$vo.title}
+                            &lt;!&ndash; <p>{$vo.description}</p> &ndash;&gt;
+                        </h3>
+                        &lt;!&ndash; <em><img src="{:getImageUrlByAttachId($vo['icon'])}"></em> &ndash;&gt;
+                    </a>
+                </li>-->
+                <li>
+                    <dl>
+                        <dt  class="iconfontNEW backColor"> &#xe62a;</dt>
+                        <dt> {$vo.title}</dt>
+                        <a href="{:U('exams/Index/paper',['c'=>0,'module_id'=>$vo['exams_module_id']])}">{$vo.btn_text|default='开始练习'}</a>
+                    </dl>
+                </li>
+            </volist>
+        </ul>
+    </div>
+</div>
+<include file="__THEME__/public_footer_w3g"/>
+<script src="__APP__/js/public_header_footer_media.js"></script>
+<script>
+	//banner
+    var mySwiper = new Swiper('.swiper-container',{
+        pagination: '.pagination',
+        loop:true,
+        grabCursor: true,
+        paginationClickable: false,
+        autoplayDisableOnInteraction:false,
+        autoplay :4000,
+    });
+    var backColor=["#FCDC4D","#41A4FF","#F54359","#0ECCCA"];
+    var u=0;
+    for (var i=0;i<$(".backColor").length;i++){
+        $($(".backColor")[i]).css("backgroundColor",backColor[u]);
+        u++;
+        if (u==4){
+            u=0
+        }
+    }
+</script>

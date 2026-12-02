@@ -1,0 +1,367 @@
+<include file="__THEME__/_header_w3g" />
+
+<script>
+    var CLICK_VERIFY="{:U('basic/Passport/clickVerify')}";
+    var CLICK_UNAME="{:U('basic/Passport/clickUname')}";
+    var CLICK_PHONE="{:U('basic/Passport/clickPhone')}";
+    var CLICK_PHONEVER="{:U('basic/Passport/clickPhoneVer')}";
+    var SETUSERFACE="{:U('basic/Passport/setUserFace')}";
+    var GET_PHONEVERIFY="{:U('basic/Passport/getVerify')}";
+    //异步注册地址
+    var REG_ADDRESS="{:U('basic/Passport/ajaxReg')}";
+
+</script>
+  <style>
+    #emailReg .item input{float:none;}
+    .login-bd input::-webkit-input-placeholder { /* WebKit, Blink, Edge */
+	color:#B7B7B7;
+	font-weight:400;
+    }
+    .login-bd input:-moz-placeholder { /* Mozilla Firefox 4 to 18 */
+    color:#B7B7B7;
+	font-weight:400;
+    }
+    .login-bd input::-moz-placeholder { /* Mozilla Firefox 19+ */
+    color:#B7B7B7;
+	font-weight:400;
+    }
+    .login-bd input:-ms-input-placeholder { /* Internet Explorer 10-11 */
+    color:#B7B7B7;
+	font-weight:400;
+    }
+    .login-bd .item input{float:none;width:100%;}
+  </style>
+  <div class="loginbox" >
+        <a class="icon-colse" href="/"></a>
+        <if condition="$site.logo_head_h5 neq ''"><img src="{$site.logo_head_h5}">
+        <else /><img src="{$site.logo_head_w3g|default=$site['logo_head']}" class="login-logo"></if>
+        <div class="login-hd">
+        	<li><a href="{:U('basic/Passport/login')}">登录</a></li>
+            <li>|</li>
+            <li class="on"><a href="javascript:;">注册</a></li>
+        </div>
+        
+		<if condition="$register_type eq 'all'">
+			<p><a href="javascript:;" onclick="phoneReg(this)">手机注册</a>&nbsp;或者&nbsp;<a href="javascript:;" onclick="emailReg(this)">邮箱注册</a></p>
+		</if>
+        <input type="hidden" id="this_mhm_id" value ="{$this_mhm_id}" />
+        <input type="hidden" id="invite_code" value="{$_GET['invite_code']}">
+
+      <if condition="($register_type eq 'phone') or ($register_type eq 'all')">
+            <div class="login-bd" id="phoneReg" <if condition="($register_type eq 'phone') or ($register_type eq 'all')">style="display: block;"<else/>style="display: none;"</if> >
+                <div class="item">
+
+                    <input type="text" id="prphone" placeholder="请输入手机号">
+                </div>
+                <div class="item">
+                    <input type="text" id="prverify" placeholder="请输入验证码">
+                    <a class="yzm width80" href="javascript:;" onclick="getPhoneVerify()">获取验证码</a>
+                    <span class="width97"  style="display:none;" ><a id="dtime" style="display: inline-block"></a>秒后可重新发送</span>
+                </div>
+                <div class="item">
+                    <input type="text" id="uname" maxlength="10" placeholder="请输入用户昵称">
+                </div>
+                <div class="item">
+                    <input type="password" id="prpassword" placeholder="请输入密码">
+                </div>
+                <div class="item">
+                    <input type="password" id="prpassword2" placeholder="确认密码">
+                </div>
+                <!--
+                <p><input type="checkbox"><span>我已阅读并同意</span><a target="_blank" href="{:U('basic/Single/info',array('id'=>'reg'))}">《{$site['site_keyword']}服务协议》</a></p>
+                -->
+                <a class="login_btn" href="javascript:;" onclick="phoneNext()">完成</a>
+                <p>点击注册即代表您同意<a target="_blank" href="{:U('basic/Single/info',array('id'=>'reg'))}">《{$site['site_keyword']}服务协议》</a></p>
+
+            </div>
+        </if>
+
+        <if condition="($register_type eq 'email') or ($register_type eq 'all')">
+            <div class="login-bd" id="emailReg"  <if condition="($register_type eq 'email') and ($register_type neq 'all')">style="display: block;"<else/>style="display: none;"</if>>
+                <div class="item">
+                    <input type="text" id="erusername" placeholder="请输入邮箱">
+                </div>
+                <div class="item">
+                    <input type="text" id="eruname" maxlength="10" placeholder="请输入用户昵称">
+                </div>
+                <div class="item">
+                    <input type="password" id="erpasswrod" placeholder="请输入密码">
+                </div>
+                <div class="item">
+                    <input type="password" id="erpasswrod2" placeholder="确认密码">
+                </div>
+                <div class="item">
+                    <input type="text" id="erverify" placeholder="请输入右侧验证码">
+                    <span id="verifyimg_loading">验证码加载中...</span>
+                    <img class="yzm-3g resetcode" src="/" title="点击刷新" id="verifyimg" style="display: none;">
+                </div>
+                <a class="login_btn" href="javascript:;" onclick="onemaliNext()">完成</a>
+                <p>点击注册即代表您同意<a target="_blank" href="{:U('basic/Single/info',array('id'=>'reg'))}">《{$site['site_keyword']}服务协议》</a></p>
+            </div>
+        </if>
+  </div>
+    
+
+<script>
+    $(function(){
+        $('.loginbox').height($('.loginbox')[0].clientHeight);
+        $("#preloader").hide();
+        var codeSrc = "{:captcha_src('register',['imageW'=>128,'imageH'=>28])}&!"+Math.random();
+        
+        $(".resetcode").attr('src',codeSrc).load(function(){
+            $("#verifyimg_loading").remove();
+            $(this).show();
+        });
+
+        /** 刷新验证码 */
+        $('.resetcode').click(function(){
+            $(".resetcode").attr('src',function(){
+                var index = this.src.indexOf('&!');
+                if(index !== -1){
+                    return this.src.substr(0,index)+'&!'+Math.random();
+                }
+                return this.src+'&!'+Math.random();
+            });
+        });
+
+        // 每60s 刷新一次验证码
+        setInterval(function(){
+            $(".resetcode").click();
+        },120*1000);
+    });
+    //手机注册
+    function phoneReg(cate){
+        $(cate).addClass("f3");
+        $(cate).prev().removeClass();
+        $("#phoneReg").css("display","block");
+        $("#emailReg").css("display","none");
+    }
+    //邮箱注册
+    function emailReg(cate){
+        $(cate).addClass("f3");
+        $(cate).prev().removeClass();
+        $("#emailReg").css("display","block");
+        $("#phoneReg").css("display","none");
+    }
+    /**
+     * 发送手机验证码
+     */
+    function getPhoneVerify(){
+        user=$.trim($("#prphone").val());//获取用户手机号
+        var phoneVerify=function(){
+            //获取手机验证码
+            $.ajax({
+                type: "POST",
+                url:GET_PHONEVERIFY,
+                data:"phone="+user,
+                dataType:"json",
+                success:function(data){
+                    if(data.status=='0'){
+                        ui.error(data.info);
+                        return;
+                    }else{
+                        ui.success(data.info);
+                        $('.width80').css("display","none");
+                        $('.width97').removeAttr("style");
+                        timerc = 60;
+                        dtime();
+                        return;
+                    }
+                }
+            });
+        }
+        //检查手机号格式
+        if(!user.match( PHONE_MATCH )){
+            ui.error('请填写正确的手机号');
+            return;
+        }else{
+            //验证此手机是否已被注册
+            $.ajax({
+                type: "POST",
+                url:CLICK_PHONE,
+                data:"phone="+user,
+                dataType:"text",
+                success:function(data){
+                    if(data==0){
+                        ui.error('此手机已被注册，请更换');
+                        return;
+                    }else{
+                        phoneVerify();
+                    }
+
+                }
+            });
+        }
+    }
+    var timerc;
+    function dtime(){
+        if(timerc > 1){
+            timerc=timerc-1;
+            $("#dtime").text(timerc);
+            setTimeout("dtime()", 1000); //设置1000毫秒以后执行一次本函数
+        }else{
+            $('.width97').css("display","none");
+            $('.width80').removeAttr("style");
+        }
+    }
+
+
+    //邮箱注册下一部
+function onemaliNext(){
+    user       = $.trim($("#erusername").val());//获取用户邮箱地址
+    verify     = $.trim($("#erverify").val());//获取验证码
+    uname      = $.trim($("#eruname").val());//获取用户昵称
+    password  = $.trim($("#erpasswrod").val());//获取密码
+    password2 = $.trim($("#erpasswrod2").val());//获取密码
+    mhm_id    = $.trim($("#this_mhm_id").val());//机构
+    invite_code = $.trim($("#invite_code").val());//邀请码
+
+    //检查信息是否为空
+    if(user == ""){
+        ui.error('请输入邮箱');
+        return;
+    }
+    if(uname == ""){
+        ui.error('请输入昵称');
+        return;
+    }
+    if(password == ""){
+        ui.error('请输入密码');
+        return;
+    }
+    if(password2 == ""){
+        ui.error('请再次输入密码');
+        return;
+    }
+    if(verify == ""){
+        ui.error('请输入验证码');
+        return;
+    }
+
+    //验证邮箱
+    if(!user.match(/^\w+((-\w+)|(\.\w+))*\@[A-Za-z0-9]+((\.|-)[A-Za-z0-9]+)*\.[A-Za-z0-9]+$/)){
+        ui.error('邮箱格式错误');
+        return;
+    }
+    
+    //验证昵称
+    if( uname.length > 10){
+        ui.error('昵称长度不能大于10位');
+        return;
+    }
+
+    //检查密码
+    if( password.length<6 || password.length>20 ){
+         ui.error('密码长度为6-20位');
+         return;
+    }
+    if( password != password2 ){
+        ui.error('两次输入密码不一致');
+        return;
+    }
+
+    //检查验证码
+    if( verify.length != 4){
+        ui.error('验证码长度不正确');
+         return;
+    }
+
+    $.ajax({
+        async:false,
+        type: "POST",
+        url:REG_ADDRESS,
+        data:"email="+user+"&uname="+uname+"&password="+password+"&type=1&verify="+verify+"&mhm_id="+mhm_id+"&invite_code="+invite_code,
+        dataType:"json",
+        success:function(data){
+            if( data.status == '0'){
+                ui.error(data.info);
+                return;
+            }else{
+                ui.success("注册成功");
+                location = data.data;
+            }
+        }
+    });
+}
+
+
+//手机注册下一部
+function phoneNext(){
+    user      = $.trim($("#prphone").val());//获取用户邮箱地址
+    verify    = $.trim($("#prverify").val());//获取验证码
+    uname     = $.trim($("#uname").val());//获取用户昵称
+    password  = $.trim($("#prpassword").val());//获取密码
+    password2 = $.trim($("#prpassword2").val());//获取密码
+    mhm_id    = $.trim($("#this_mhm_id").val());//机构
+    invite_code = $.trim($("#invite_code").val());//邀请码
+
+    //检查信息是否为空
+    if(user == ""){
+        ui.error('请输入手机号');
+        return;
+    }
+    if(verify == ""){
+        ui.error('请输入验证码');
+        return;
+    }
+    if(uname == ""){
+        ui.error('请输入昵称');
+        return;
+    }
+    if(password == ""){
+        ui.error('请输入密码');
+        return;
+    }
+    if(password2 == ""){
+        ui.error('请再次输入密码');
+        return;
+    }
+    
+
+    //检查手机号格式
+    if(!user.match( PHONE_MATCH )){
+        ui.error('请填写正确的手机号');
+         return;
+    }
+
+    //检查验证码
+    if( verify.length !=6 ){
+        ui.error('手机验证码长度不正确');
+        return;
+    }
+
+    //验证昵称
+    if( uname.length > 10){
+        ui.error('昵称长度不能大于10位');
+        return;
+    }
+
+    //检查密码
+    if( password.length<6 || password.length>20 ){
+         ui.error('密码长度为6-20位');
+         return;
+    }
+    if( password != password2 ){
+        ui.error('两次输入密码不一致');
+        return;
+    }
+
+
+    $.ajax({
+        async:false,
+        type: "POST",
+        url:REG_ADDRESS,
+        data:"phone="+user+"&uname="+uname+"&password="+password+"&type=2&verify="+verify+"&mhm_id="+mhm_id+"&invite_code="+invite_code,
+        dataType:"json",
+        success:function(data){
+            if( data.status == '0'){
+                ui.error(data.info);
+                return;
+            }else{
+                ui.success("注册成功");
+                location = data.data;
+            }
+        }
+    });
+}
+</script>

@@ -1,0 +1,109 @@
+<link rel="stylesheet" type="text/css" href="__APP__/css/popup.css">
+
+<div style="margin: 0 20px 20px">
+    <form>
+        <if condition="$question['type_info']['question_type_key'] eq 'radio' OR $question['type_info']['question_type_key'] eq 'judge'">
+            <li class="test-paper" id="ex24" data-question-num="24">
+                <h5>{$question['exams_question_type_title']}</h5>
+                <p>{$question['content']}</p>
+                <ul class="answer">
+                    <volist name="question['answer_options']" id="answer">
+                        <li><b>{$key}、</b>{$answer}</li>
+                    </volist>
+                </ul>
+                <div class="choice">
+                    <ul>
+                        <php>
+                            if($tempData){
+                            $content = isset($tempData['content'][$question['exams_question_id']]) ? $tempData['content'][$question['exams_question_id']] : [];
+                            }else{
+                            $content = [];
+                            }
+                        </php>
+                        <volist name="question['answer_options']" id="answer">
+                            <li><label><input class="anserItem" type="radio" <php>if(in_array($key,$content)){</php>checked="checked"<php>}</php> name="user_answer[{$question.exams_question_id}]" value="{$key}">{$key}</label></li>
+                        </volist>
+                    </ul>
+
+                    <!--<div class="collection">-->
+                        <!--<span class="look"><small>查看解析</small><i class="icon iconlook"></i></span>-->
+                    <!--</div>-->
+                </div>
+                <div class="lu-ms-tim">
+                </div>
+                <div class="fz"></div>
+            </li>
+            <elseif condition="$question['type_info']['question_type_key'] eq 'multiselect'"/>
+            <li class="test-paper" id="ex14" data-question-num="14">
+                <h5>{$question['exams_question_type_title']}</h5>
+                <p>{$question['content']}</p>
+                <ul class="answer">
+                    <volist name="question.answer_options" id="answer">
+                        <li><b>{$key}、</b>{$answer}</li>
+                    </volist>
+                </ul>
+                <div class="choice">
+                    <ul>
+                        <php>
+                            if($tempData){
+                            $content = isset($tempData['content'][$question['exams_question_id']]) ? $tempData['content'][$question['exams_question_id']] : [];
+                            }else{
+                            $content = [];
+                            }
+                        </php>
+                        <volist name="question.answer_options" id="answer">
+                            <li><label><input class="anserItem" type="checkbox" <php>if(in_array($key,$content)){</php>checked="checked"<php>}</php> name="user_answer[{$question.exams_question_id}][]" value="{$key}">{$key}</label></li>
+                        </volist>
+                    </ul>
+
+                    <!--<div class="collection">-->
+                        <!--<span class="look"><small>查看解析</small><i class="icon iconlook"></i></span>-->
+                    <!--</div>-->
+                </div>
+                <div class="lu-ms-tim">
+                </div>
+                <div class="fz"></div>
+            </li>
+        </if>
+        <input type="hidden" name="exams_question_id" value="{$question['exams_question_id']}"/>
+        <input type="hidden" name="course_hour_id" value="{$_GET['course_hour_id']}"/>
+    </form>
+
+    <div style="text-align: center">
+        <a type="button" class="query_btn_a" onclick="isQuestion()" href="javascript:;">确定</a>
+    </div>
+</div>
+
+<if condition="$is_cc neq 1">
+<script>
+    function isQuestion() {
+        $.post("{:U('course/Video/isQuestion')}", $('form').serialize(), function(data) {
+            if(data.status == 1) {
+                ui.success(data.info);
+                setTimeout(function (args) {
+                    ui.box.close();
+                    learn_recordTime = popup_time;
+                    loadPlay();
+                    // setTimeout(function(){
+                    //     isplay = true;
+                    // },10000)
+                },2000);
+                return false;
+            } else {
+                //<div class="lu-ms-tim"><em>正确答案<strong><volist name="question.answer_true_option" id="answer_true">{$answer_true}</volist></strong></em></div>
+                $('.test-paper .fz').html('<b>解析：</b>{$question["analyze"]}').show(100);
+                // $('.lu-ms-tim,.test-paper .fz').show(100);
+                ui.error(data.info);
+                $('.query_btn_a').removeAttr('onclick').html('换一题').attr('onclick','query()');
+                return false;
+            }
+        }, 'json');
+    }
+    function query() {
+        ui.box.close();
+        setTimeout(function(){
+            ui.box.load("{:U('course/Video/popupProblem',array('course_hour_id'=>$_GET["course_hour_id"],'exams_nct'=>9))}", "请继续回答以下试题",'',{},'GET',{shadeClose: false,closeBtn:0});
+        },1000);
+    }
+</script>
+</if>

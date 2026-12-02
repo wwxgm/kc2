@@ -1,0 +1,14 @@
+<if condition="$data['data']">
+    <volist name="data['data']" id="l">
+        <li>
+            <a href="{:U('course/LineClass/view',array('id'=>$l['course_id']))}" class="img"><img src="{:getCover($l['cover'] , 580,320)}" class="lazyloading" ></a>
+            <h3>
+				<span>{$l['time_limit']}</span>
+                <a href="{:U('course/LineClass/view',array('id'=>$l['course_id']))}">{:mStr(t($l['course_name']),10)}</a>
+                <if condition="$is_me">
+                    <a href="javascript:;" class="del" onclick="delCourse(this,'{$l['coid']}','{$tab}')"><i class="iconfontNEW">&#xe62c;</i></a>
+                </if>
+            </h3>
+        </li>
+    </volist>
+</if>

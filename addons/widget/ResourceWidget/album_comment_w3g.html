@@ -1,0 +1,287 @@
+<style>
+
+    .class_detalis_block>.comment{
+        width: 100%;
+        height: 70px;
+        text-align: center;
+        line-height: 70px;
+        border:1px solid rgba(220,220,220,1);
+        border-top: 0;
+        outline: none;
+        color: #C0BEBE;
+    }
+    .comment .comment{
+        float: none;
+    }
+    #text_com{
+        width: 97%;
+        border: 1px solid #eeeeee;
+        padding: 1%;
+        min-height: 70px;
+    }
+    #album-comments{
+        display:none;
+        padding: 10px 0 0 0;
+        height:auto;
+        position: relative;
+        overflow: hidden;
+    }
+    .qa-reply-footright button{
+        padding: 2px 5px;
+        -webkit-border-radius: 3px;
+        -moz-border-radius: 3px;
+        border-radius: 3px;
+        color: white;
+        margin-top: 10px;
+    }
+    .qa-reply-footright .btn-mc-light{
+        background-color: #AAAAAA;
+    }
+    .qa-reply-footright .btn-mc-green{
+        background-color: #00BED4;
+    }
+    .children button{
+        width: auto;
+        height: auto;
+        padding: 3px 5px;
+        font-size: 12px;
+        background-color: #00BED4;
+        border-color: #00BED4;
+    }
+    .children .item.btn a{
+        color: #999;
+    }
+    .children li{
+        padding: 0;
+    }
+    
+</style>
+
+
+
+
+
+<if condition="$switch eq 0">
+    <div class="title back comment" style="display: block"><a href="javascript:;" class="fr comment">写下你的点评 <i class="iconfontNEW">&#xe6c8;</i></a></div>
+    <!--提问-->
+    <div class="video-wdcon margin-bt back">
+        <!--我的提问 默认隐藏-->
+        <div id="album-comments" class="clearfix">
+            <div class="qa-ci-wrap">
+                <input class="fid_com" type="hidden" name="fid" value="{$fid}">
+                <input class="to_comment_id_com" type="hidden" name="to_comment_id" value="0">
+                <textarea id="text_com" placeholder="可以评论你想要表达的想法..." class="qa-ci-iarea js-reply-ipt-default" name="content"></textarea>
+                <div class="qa-reply-footright fr"> <span class="qa-tips"></span>
+                    <button class="btn-mc-light js-ipt-cancel">取消</button>
+                    <button class="btn-mc btn-mini btn-mc-green" onClick="doComment(this,'com');">确定</button>
+                </div>
+            </div>
+        </div>
+    </div>
+</if>
+<ul class="comment_list"></ul>
+
+<script type="text/javascript">
+    var ispage = '{$ispage}';  //是否分页
+    var uid = '{$mid}';
+    var fid = '{$fid}';
+    var limit = 10;             // 查询条数
+    var page = 0;              //页数
+    var isBuy = "{$is_buy}";
+    $(function(){
+        getComment(page);
+        //分页操作
+        $('.Page a').live('click',function(){
+            var p = $(this).attr('p');
+            if(typeof(p) == 'undefined'){
+                return false;
+            }
+            getComment(p);
+            return false;
+        });
+
+        $('div.comment a.comment').live('click',function(){
+            $('div#album-comments').show();
+            $(this).parent().hide()
+
+        });
+        $('div.qa-reply-footright button.js-ipt-cancel').live('click',function(){
+            $('div#album-comments').hide();
+            // $('div.comment a.comment').show();
+            // console.log($('div.comment a.comment'))
+            $('.title').show()
+        });
+        $('a.showComment').live('click',function(){
+            $(this).removeClass('showComment').addClass('hideComment');
+            $(this).parent('div.info').siblings('ul.children').show();
+        });
+        $('a.hideComment').live('click',function(){
+            $(this).removeClass('hideComment').addClass('showComment');
+            $(this).parent('div.info').siblings('ul.children').hide();
+        });
+
+        /*点赞*/
+        $('a.js-zan').live('click',function(){
+            if(uid <=0){
+                ui.confirm('请先登录', {
+                    yes: function () {
+                        var mhm_id='{$this_mhm_id}';
+                        if(mhm_id){
+                            window.location.href  = "{:U('basic/Passport/login')}"+'?'+'this_mhm_id'+'='+mhm_id;
+                        }else{
+                            window.location.href = "{:U('basic/Passport/login')}";
+                        }
+                    }
+                });
+                return false;
+            }
+            var id = $(this).attr('data-id');
+            var doType = $(this).attr('data-type');
+            var _this = $(this);
+            var zan_num = _this.find('.zan-num').html();
+
+            $.post("{:U('classroom/Public/doreviewvote')}",{kztype:1,type:doType,kzid:id},function(rtn){
+                if(rtn.status == 1){
+
+                    if(doType == 1){
+                        _this.attr('data-type',0);
+                        _this.find('.zan-num').html(Number(zan_num)-1);
+                        _this.attr('title','点赞');
+                    }else{
+                        _this.attr('data-type',1);
+                        _this.find('.zan-num').html(Number(zan_num)+1);
+                        _this.attr('title','取消点赞');
+                    }
+                    ui.success(rtn.info);
+                    return false;
+                }else{
+                    ui.error(rtn.info);
+                    return false;
+                }
+            },'json');
+        });
+    });
+
+    function comment(obj,pid,comment_to_uid){
+        if(uid <=0){
+            ui.confirm('请先登录', {
+                yes: function () {
+                    var mhm_id='{$this_mhm_id}';
+                    if(mhm_id){
+                        window.location.href  = "{:U('basic/Passport/login')}"+'?'+'this_mhm_id'+'='+mhm_id;
+                    }else{
+                        window.location.href = "{:U('basic/Passport/login')}";
+                    }
+                }
+            });
+            return false;
+        }
+        var cmtext = $(obj).attr('data-con')+'：';
+        $("#text_"+pid).val(cmtext);
+        $('.fid_'+pid).val(comment_to_uid);
+        $("#text_"+pid).focus();
+    }
+
+
+    function doComment(obj,id){
+        if(uid <=0){
+            ui.confirm('请先登录', {
+                yes: function () {
+                    var mhm_id='{$this_mhm_id}';
+                    if(mhm_id){
+                        window.location.href  = "{:U('basic/Passport/login')}"+'?'+'this_mhm_id'+'='+mhm_id;
+                    }else{
+                        window.location.href = "{:U('basic/Passport/login')}";
+                    }
+                }
+            });
+            return false;
+        }
+        if(isBuy == 0){
+            ui.error('未购买课程，无法评论!');
+            return false;
+        }
+        var to_uid = $('.fid_'+id).val();
+        var app_uid = fid;
+        var app_table = 'album';
+        var to_comment_id = $('.to_comment_id_'+id).val();
+        var content = $('#text_'+id).val();
+        content = content.replace(/&nbsp;/ig, "");
+        content = content.replace(/[ ]/g,"");//去除空格
+        content = content.replace(/<[^>].*?>/g,"");//去html标签
+        if(content == ""){
+            ui.error('请输入详细评论描述!');
+            return false;
+        }
+        for(var i=0; i<arr.length; i++) {
+            if(content.indexOf(arr[i])>-1) {
+                ui.error('详细评论描述不得包含敏感词!');
+                return false;
+            }
+        }
+        ajaxComment(content,to_uid,app_uid,app_table,to_comment_id);
+    }
+
+    //提交评论
+    function ajaxComment(content,to_uid,app_uid,app_table,to_comment_id){
+        $.ajax({
+            type: "POST",
+            url:U('course/Album/addComment'),
+            data: 'content='+content+'&to_uid='+to_uid+'&app_id='+app_id+'&app_uid='+app_uid+'&app_table='+app_table+'&to_comment_id='+to_comment_id,
+            async:false,
+            dataType:"JSON",
+            success: function(xMLHttpRequest, textStatus, errorThrown){
+                //xMLHttpRequest = eval("("+xMLHttpRequest+")");
+                if(xMLHttpRequest.status == 1){
+                    if($(".comment_list li").size() > 0){
+                        $(".comment_list li").remove();
+                    }
+                    ui.success('评论成功！', {
+                        end: function() {
+                            $('div#album-comments #text_com').val('');
+                            $('.title').show()
+                            $('div#album-comments').hide();
+                            getComment(page);//重新加载
+                        }
+                    });
+                    return false;
+                }else{
+                    ui.error(xMLHttpRequest.info);
+                    return false;
+                }
+            },
+            error:function(xhr, ajaxOptions, thrownError){
+                ui.error(xhr.info);
+                return false;
+            }
+        });
+
+    }
+    //获取评论
+    function getComment(page){
+        var url = "{:U('widget/Resource/ajaxComment')}";
+        var html = '';
+        var app_table = 'album';
+        var app_id = "{$kzid}";
+
+        $.post(url,{app_table:app_table,app_id:app_id,type:4,fid:fid,p:page},function(data){
+            if(data.data==""){
+                html+='<span id="questionullms">暂时没有提问，快来坐沙发！</span>';
+            }else{
+                html = data.data;
+            }
+
+            //分页
+            if(data.totalPages > 1) html += '<div class="qstPage sabrosus">'+data.html+'</div>';
+            if($(".video-wdcon .con").size()<= 0 ){
+                $(".comment_list").html(html);
+            }else{
+                //提交评论之后删除除了表单外的其他元素
+                $(".video-wdcon").children().not("#qst-comments").remove();
+                $(".comment_list").html(html);
+                $("#qst-comments").hide();
+            }
+        },'json'); //post
+    }
+
+</script>

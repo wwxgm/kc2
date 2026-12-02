@@ -1,0 +1,21 @@
+{
+    "name": "eduline/el3-plus",
+    "description": "eduline-plus",
+    "require": {
+        "overtrue/wechat": "~3.1",
+        "qiniu/php-sdk": "^7.2",
+        "phpoffice/phpspreadsheet": "^1.1",
+        "aliyuncs/oss-sdk-php": "^2.3",
+        "phpoffice/phpword": "^0.16.0",
+        "baidubce/bce-sdk-php": "0.8.22",
+        "nelexa/zip": "^3.1",
+        "obs/esdk-obs-php": "^3.1",
+        "alibabacloud/client": "^1.5"
+    },
+    "repositories": {
+        "packagist": {
+            "type": "composer",
+            "url": "https://php.cnpkg.org"
+        }
+    }
+}

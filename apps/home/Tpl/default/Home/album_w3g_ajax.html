@@ -1,0 +1,19 @@
+<if condition="$album_data['data']">
+    <foreach name="album_data['data']" item="l">
+        <div class="classh5_box">
+            <a href="{:U('course/Album/view',array('id'=>$l['id']))}"> <img src="{:getCover($l['cover'] , 266,138)}" alt="套餐图片"></a>
+            <p class="classh5_box_p"><span><a href="{:U('course/Album/view',array('id'=>$l['id']))}">{$l.album_title}</a></span>
+                <if condition="$l['mz_price']['price'] eq 0">
+                    <span>免费</span>
+                    <else/>
+                    <span>¥{$l['mz_price']['price']}</span>
+                </if>
+            </p>
+            <div>
+                <p class="iconfontNEW"><span><php>if($marketConf['order_switch'] == 1) {</php>{$l['view_nums_mark']}<php>}else{</php>{$l['view_nums']}<php>}</php>人浏览</span></p>
+                <p class="iconfontNEW"><span ><php>if($marketConf['order_switch'] == 1) {</php>{$l['order_count_mark']}<php>}else{</php>{$l['order_count']}<php>}</php>人在学</span></p>
+                <p class="iconfontNEW"><a class="iconfontNEW" onclick="delAlbum(this,'{$l.cid}','col')" href="javascript:;">&#xe690;</a></p>
+            </div>
+        </div>
+    </foreach>
+</if>

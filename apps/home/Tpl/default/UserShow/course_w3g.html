@@ -1,0 +1,116 @@
+<include file="__THEME__/public_header_w3g"/>
+<!--header-->
+<!--container-->
+<div class="content">
+    <div class="header2">
+        <a href="{:U('home/UserShow/index',['uid'=>$_GET['uid']])}" class="icon-back"></a>
+        <div>Ta的点播</div>
+    </div>
+    <div class="body">
+        <div class="commentbox">
+            <ul class="list02">
+                <if condition="$course_data['data']">
+                    <volist name="course_data['data']" id="l">
+                        <li>
+                            <a href="{:U('course/Video/view',array('id'=>$l['id']))}" class="img"><img src="{:getCover($l['cover'] , 580,320)}" class="lazyloading" ></a>
+                            <h3>
+                                <if condition="$l['mz_price']['price'] eq 0">
+                                    <span style="color: #56b02a;">免费</span>
+                                    <else/>
+                                    <span class="ctual_price_">¥{$l['mz_price']['price']}</span>
+                                </if>
+                                <a href="{:U('course/Video/view',array('id'=>$l['id']))}">{:mStr(t($l['video_title']),10)}</a>
+                            </h3>
+                            <!--
+                            <if condition="$is_me">
+                                <div class="act">
+                                    <div class="sc fr"><a href="javascript:;" onclick="delCourse(this,{$l.oid})">删除</a></div>
+                                </div>
+                            </if>
+                            -->
+                        </li>
+                    </volist>
+                <else/>
+                    <include file="__THEME__/no_data_w3g" />
+                </if>
+            </ul>
+            <if condition="$course_data['data']">
+                <div class="loadding">
+                    <if condition="$course_data['nowPage'] eq $course_data['totalPages']">
+                        <div>再拉也没有了</div><else/>正在加载更多。。
+                    </if>
+                </div>
+                <a class="backtop"></a>
+            </if>
+        </div>
+    </div>
+</div>
+
+<script>
+
+    $(function () {
+        var p = 1;
+
+        $(window).scroll(function() {
+            var scrollTop = $(this).scrollTop();
+            var scrollHeight = $(document).height();
+            var windowHeight = $(this).height();
+            if (scrollTop + windowHeight == scrollHeight) {
+                if(!p || p >= parseInt("{$course_data['totalPages']}")){
+                    $('.loadding').html('<div>再拉也没有了</div>');
+                    return false;
+                }else{
+                    p = p+1;
+                    ajaxBang();
+                }
+            }
+        });
+
+        //请求事件
+        function ajaxBang(){
+            $.ajax({
+                type: "GET",
+                url:"{:U('home/UserShow/course',array('uid'=>$_GET['uid']))}",
+                data:"p="+p,
+                dataType:"json",
+                success:function(data){
+                    $(".list02").append(data.data);
+                    if(!p || p >= data.totalPages){
+                        $('.loadding').html('<div>再拉也没有了</div>')
+                        return false;
+                    }else{
+                        p = data.nowPage;//下一页
+                    }
+                }
+            });
+        }
+
+    });
+
+    /**
+     * 删除课程方法
+     * @param id
+     */
+    function delCourse(cate,id){
+        var id=id;
+        url="{:U('course/Album/delAlbum')}";
+
+        fdata="type=1&rtype=1&id="+id;
+
+        $.ajax({
+            type: "POST",
+            url:url,
+            data:fdata,
+            dataType:"json",
+            success:function(data){
+                if(data.status==1){
+                    $(cate).parent().parent().remove();
+                }
+            }
+        });
+
+    }
+
+
+</script>
+<include file="__THEME__/public_footer_w3g"/>

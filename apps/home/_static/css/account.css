@@ -1,0 +1,18 @@
+@charset "utf-8";
+/***************************/
+.content{background: #f0f0f2;}
+.center_right{float:left;width:870px;background-color:#fff;border-radius: 4px;padding-bottom: 20px;}
+.center_right_tit{height:50px;line-height: 50px;background-color:#fff;border-bottom:1px solid #e7e6e5;}
+.center_right_tit li{float:left;}
+.center_right_tit li a{display:block;padding:0 25px;font-size:16px;}
+.center_right_tit div a{display:block;padding:0 25px;height:54px;font-size:16px;line-height:54px;color:#333;}
+.center_right_tit li.on a{border-color:#00BED4;background-color:#fff;color:#00BED4;}
+.center_right .center_right_tit .query{display: inline-block;width: 98px;height: 32px;border-radius: 32px;border: 1px solid #dcdcdc;line-height: 32px;text-align: center;margin-top: 8px;padding: 0px;margin-right: 20px;float: right;}
+.center_right_tit .query:hover{border-color:#00BED4;}
+.center_right_tit .query:hover a{border-color:#00BED4;background-color:#fff;color:#00BED4;border-radius: 38px;}
+.center_right .center_right_tit .query a{padding: 0;display: inline-block;width: 100%;}
+.center_left{float:left;overflow:hidden;border-radius:4px}
+.center_right{float:right}
+.center_right_tit div .on{color:#00BED4}
+.user-con-title a{float:left;width:auto}
+form{display:inline-block;margin-top:20px}

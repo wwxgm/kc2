@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html>
+<head>
+	<title>操作完成</title>
+	<meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
+	<meta name="format-detection" content="telephone=no" />
+	<meta name="viewport" content="user-scalable=no, initial-scale=1.0, maximum-scale=1.0 minimal-ui"/>
+	<meta name="apple-mobile-web-app-capable" content="yes"/>
+	<meta name="apple-mobile-web-app-status-bar-style" content="black">
+	<style type="text/css">
+	body {background-color:#F0EFF5;}
+	.success_img {text-align:center;margin-top:142px;}
+	.success_img img {width:108px;}
+	.success_content {text-align:center;}
+	.success_content p.content_title {font-size:22px;}
+	.success_content p.contnet_desc {font-size:14px;color:#B0AFB4;}
+	.close_btn {display:block;width:98%;background-color:#03BF00;color:#C5F3C7;padding:12px 0;text-align:center;margin:0 auto;border-radius:8px;font-size:16px;}
+	</style>
+</head>
+<body>
+<div>
+	<div class="success_img"><img src="__APP__/images/success.png"></div>
+	<div class="success_content">
+		<p class="content_title">操作完成</p>
+		<p class="contnet_desc">申请已提交,请等待审核</p>
+	</div>
+	<div class="btns">
+		<span class="close_btn" id="close_btn">返回</span>
+	</div>
+</div>
+</body>
+</html>
+<script type="text/javascript">
+document.getElementById('close_btn').addEventListener('click',function(){
+	window.location.href = '{:U("home/User/spilt")}';
+});
+</script>

@@ -1,0 +1,19 @@
+<!DOCTYPE html>
+<html>
+    <head>
+        <meta charset="utf-8">
+        <title></title>
+    </head>
+     <link rel="stylesheet" type="text/css" href="__THEME__/css/public.css">
+     <style media="screen">
+         body{width: 100%;height: 100%;background: #fff;position: fixed;left: 0;top: 0;overflow: hidden;}
+         .stop_access_box{position: absolute;left: 0;top: 0;bottom: 0;right: 0;margin: auto;height: 390px;width: 665px;}
+         .stop_access_box p{font-size: 30px;color: #666;text-align: center;margin-top: 40px;}
+     </style>
+    <body>
+        <div class="stop_access_box">
+            <img src="__THEME__/images/pic_error.png" alt="">
+            <p>{$message|default='页面飞走了~'}</p>
+        </div>
+    </body>
+</html>

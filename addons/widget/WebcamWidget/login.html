@@ -1,0 +1,110 @@
+<style type="text/css">
+.valida{margin-left:auto;margin-right:auto;margin-top:50px}
+.valida .states{display:-ms-flexbox;display:flex;-ms-flex-pack:justify;justify-content:space-between}
+.valida .states .states-item{padding:0 15px;width: 84px;}
+.valida .states .states-item .play{width:35px;height:35px;margin:0 auto;color:#fff;font-size:18px;line-height:35px;text-align:center;background-image:url('data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAADgAAAA4CAYAAACohjseAAADL0lEQVRoQ93bPWgUQRQH8P+721OSQhBEopWNYiUoUWKye/EgRUDEKo1a+VEI2gRLFTEQRLAURA0IARuxUwQtTjJ7emBhLC21SCSIgp3sMk82ZkPkvmZ3397Oec01M2/+v5vbu53HHSHnR7PZ3B8EwSkiOszMIwBCACtE9C4Igpe1Wu1bnhEor+JLS0uHSqXSPDOf7LJGAOAJEd1yXXcljyy5AH3fv8jM9wFsMwnNzN+JaMbzvLcm45OMEQf6vn+bmW8kCbExNtrNs57nPUsxt+MUUaBSag7A9QwBo+vzjCRSDCiAi18XUaQIUBAnjswMzAEniswEzBEnhkwN7ANOBJkK2EdcZmRiYAG4TMhEwAJxqZHGQAtwqZBGQItwiZE9gRbiEiG7Ai3GGSM7AgcAZ4RsCxwgXE9kC3AAcV2R/wAzHFYzHAFFp7YctTaBG22GR6LLFVPsd6lUqk1MTLyPll8HRg0iIvpg2kMpJneiVVcrlcrBsbGxX+tA3/df9Oh+Japuw2AimnNd9yYppQ4A+GxDKOEMP8Mw3B0BZwHcEy5uS7ka+b6/yMznbEkkmYOIZqMdfANgSrKwRbXuRsBXAKYtCiUWhYjmqdFoLGitz4tVtagQM1+NrsELzPzYolxiUbTWR6her484jvMVQEWssgWFiOiL67r71r/olVIPAVyyIJdYBGa+XK1WH8R3Mnu11p+IaJfYCsUWWh4aGjo2OjoabN5sK6VOAHj9H7xV1wAc9Twvuuz+3mzHD6XUDICnAJxiNyD16j/K5fLU+Pj4x7hCuwPvoCJbcC07OMA72RbXEbjxyTooO9kR1xU4IMiuuJ5Ay5E9cUZAS5FGOGOgZUhjXCKgJchEuMTAgpGJcamABSFT4VID+4xMjcsE7BMyEy4zMGdkZpwIMCekCE4MKIwUw4kChZCiOHHgFuQigO3x8cvwea1cLk9vPawazus6rOevLNIs0mg0jmutnwPYYzh/GcDpuM1gOMdoWC7AaOVms7kjDMNrzHwFwM52aaLWntb6zvDw8ELUIDJKnHBQbsA4R71edxzHceO/FRBRqLVeZebG5OTkZu8kYW7j4X8AP6SNmMv9EoQAAAAASUVORK5CYII=');background-repeat:no-repeat;background-size:100% 100%}
+.valida .states .states-item .txt{margin-top:5px;color:#c3c3c3;font-size:14px;text-align:center}
+.valida .states .states-item.active .play{background-image:url('data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAADgAAAA4CAYAAACohjseAAADRUlEQVRoQ9XaP2gTcRQH8O+7pLngIIhFqpODSrWJUEFBcGihQ0HEqYs6+QcRmyLFUUUsFBEEm7RQ1IJQcBE3RdDFRR1E2tJaEFzaoZVSKrh4l7S/J4kmVNokv7t7l/slS4a833vfz91B8vsRQsivw+POwbiLM2xRJ5jaCGqdQUsg9VFZydfz1+lHmBEorOapR+5RWDwM4HT1GVRg8LME2XenMrQURpZQgB0j+csENQZCQic0M6+SFe+by7S816n3UiMO7Mi594j5tpcQ/2oLRHR+NmO/8LG26hJRYDrrDjH4lu+AjHWy6JwkUgwYGFe+KsJIEaAYLgRkYKA4ThgZCBgaThDpGxg6TgjpC9gwnADSM7DhuIBIT8DIcAGQ2sDIcT6RWkBjcD6QdYHG4TwiawKNxXlAVgUaj9NEbgtsGpwGcguw6XB1kP8BA2xWfW8BRRdus9WqAEvHDKSeiA6MpplLluqe7d/xqTi+BCwdEBF/1j1DiSa3p6nLDuz27wP06y8w67yqffrlqbkRxUw09DVj36H2UedQXOGbEalEQ9DP1rXEHkqPOINMeCja25RmxN2UyrmTYL5gSibJHETWIKWy+XeA6pFsbEovInpA6azzhoFeU0LJ5uBhSmXdCYAvyjY2o5sCMpTK/b4EpqdmRJJNoWAdoyNj3GZt5BcBbpFtH3m3hbmB5P7SF31H1nlMwJXII0kGIFybyyTHS8DOHO/LK2eGiFolZ0TWizFtJ+0TX65SofJjO5UrdIE33gJo9kd1RSn7+PwNWqz82C5f6XTO7WPFz0GIR3b1gwxmXotRrGdmIDFVbrN1w9usyG1wW+5g097JKriqwOIHTfO41sDVBDYFsg6uLtBopAZOC2gkUhOnDTQK6QHnCWgE0iPOMzBSpA+cL2AkSJ8438CGIgPgAgEbggyICwwMFSmAEwGGghTCiQFFkYI4UaAIUhgnDqwgmScB2OXtl+b7SgxW7+bNqua6mmV1/2XhZ0h6tHCS1cZLAHu11jOmFdtny8cMWms0i0IBFmcfyPJOm/I3idEP8K4qeRZAuG8n7IniAZFmZk9loQHLKbrucnx1t3OKEOsEuI1ZrSvQMmB9mN90duIptYfiP34EBr6hhqU6AAAAAElFTkSuQmCC')}
+.valida .states .states-item.active .txt{color:#2c92f8}
+.valida .states .states-line{margin-top:17px;width:445px;height:2px;background:#dadada}
+.valida .confirm{margin-top:50px;text-align:center}
+.valida .confirm .faqs{font-size:1pc;color:#a2a2a2}
+.valida .confirm .line{margin:4px auto 0;width:526px;height:2px;background:#b9b9b9}
+.valida .confirm .guild{margin-top:20px;font-size:22px;color:#666}
+.valida .confirm .tips{margin-top:5px;font-size:14px;color:#a2a2a2}
+.valida .confirm .blue{color:#2c92f8}
+.valida .confirm .pic{margin:30px auto 0;width:280px;height:280px;position:relative}
+.valida .confirm .pic img{width:280px;height:280px}
+.valida .confirm .transition{position:absolute;left:0;top:0;bottom:0;right:0;background:rgba(0,0,0,.7)}
+.valida .confirm .transition p{text-align:center;color:#fff;font-size:14px;position:absolute;left:50%;top:50%;transform:translate(-50%,calc(-50% + 16px))}
+.valida .confirm .pic .loading{width:32px;height:32px;position:absolute;left:50%;top:50%;transform:translate(-50%,calc(-50% - 16px))}
+.valida .confirm .pic .loading::before{content:"";width:32px;height:32px;background-image:url(data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAACAAAAAgCAYAAABzenr0AAAC1klEQVRYR8WX4VHjMBCFv3UDcBUcVABUcKKCgw6wc/+BCiAVEP6TBCo4qOBEB6GCo4TQQHSzshxsR7aIbxg0k8mMLa+edt/uvhX+Y5mZe8Th7EhOh5qRoR/qd2bmnP7bQgbb6f3QTN0Z8JOM3OaybIPtA2Du3AkZv1lxan/JY9dF+wGoixUAPNhCFExjdQEwc7eL4y+g/7kdyf0wAHO3FwyBcGxzsXVDnQBmbgKc43ixIznsC3MydmbqrhGugFdbyH4KgEmAboNJA1B3rlggfMcxtiO5rozEPGBmTr30A3iyhZykSL4GEEizYwt52Ij13Bkcf4AlwpHN5dVnwdQtfBYEN5tqn+ONjMNqX8NrSmzHsiLmO4CQUuBvexmJd0nICBfWHlHjwrztKQ+2BHcDeE5Uqdv0gHCPsOMNOh7JPBB/22BEb+Vv3bXM3DX2eE6suEEow6HecZxteCAcoGmjMT5fHyBc21zGqVjG3tcIXL52jMmY1GtKlISByZq7SiZNwW+xQpTwRMUb3faMcBbjRH8h0ritOLQj0bzeepmpuyBj0eZT3VAyDbc+dcsPvh6Ab6llvY+thS3kaMtLNban7Evvhg/U8hS4lP2vD0HqBp/9Pp2GcGBzuR0CZHAahkI01xIeCtGGFkgBarRlsIhXVeuyXn3f8IBXMiuuEC5C6XwDJvUWnDq4/j5SiidkjKOlOLRjvfVuMPKkQAY0I1OvfMETWkmrVF+yIu9ux44XMn9wU35VyqhH43kRq+0Ybm0hpRfD8u14xQThQB91tePdmIDsklntuaC1T4XLRuv2IGOCpC+2tWLybAspidkxF5hKkIK1hRynOJMsRGuZpZaE/QYnIoNJIPKrFzaOy1QnTQNQ3adxawnSLg/45+9cUA2poDeGmmgatt21NlSKzL22od7J6F0dR4eajwFIjFe9AMr54F5/gyejFIE+fThNAmjNBan9sff/AFftoIiome89AAAAAElFTkSuQmCC);background-size:100% 100%;position:absolute;left:0;top:0;animation:rotating 2s linear infinite}
+@keyframes rotating{0%{transform:rotate(0)}
+to{transform:rotate(1turn)}
+}
+
+</style>
+<div class="valida">
+	<div class="states">
+		<div class="states-item active">
+			<div class="play">1</div>
+			<div class="txt">人脸采集</div>
+		</div>
+		<div class="states-line"></div>
+		<div class="states-item">
+			<div class="play">2</div>
+			<div class="txt">检测人脸</div>
+		</div>
+		<div class="states-line"></div>
+		<div class="states-item">
+			<div class="play">3</div>
+			<div class="txt">登陆成功</div>
+		</div>
+	</div>
+	
+	<div class="confirm">
+		<div class="faqs">使用<span class="blue">人脸识别登陆</span>，需完成以下操作</div>
+		<div class="line"></div>
+		<div class="guild">请用<span class="blue">手机浏览器/微信/QQ等工具</span>扫描二维码，拍照并上传</div>
+		<div class="tips">该二维码为一次性使用，请勿保存。若手机端关闭了页面，请重新生成二维码</div>
+		<div class="pic">
+			{:qrcode_img(U('basic/Passport/faceUpload',['upload_key'=>$upload_key]),['margin'=>0])}
+			<div class="transition" style="display: none;">
+				<i class="loading"></i>
+				<p>人脸识别中</p>
+			</div>
+		</div>
+	</div>
+</div>
+<script type="text/javascript">
+// 开始验证是否已经上传了图片
+var limit = 0;
+// 每隔5s一次,一分钟12次
+var timer = setInterval(function() {
+    $.ajax({
+        url: U('widget/Webcam/getUploadFaceStatus'),
+        type: 'GET',
+        data: {
+            upload_key: '{$upload_key}'
+        },
+        success: function(res) {
+            if (res.status == 1) {
+                clearInterval(timer);
+                $(".transition").show();
+                $(".states-item").removeClass('active').eq(1).addClass('active');
+                // 请求人脸绑定
+                $.post(U('widget/Webcam/login'), {
+                    attach_id: res.data.attach_id,
+                    upload_key: '{$upload_key}'
+                }, function(response) {
+                    if (response.status == 1) {
+                        ui.success(response.data.info, {
+                            end: function() {
+                                if(typeof(response.data.jumpurl) != 'undefined'){
+                                	window.location.href = response.data.jumpurl;
+                                }else{
+                                	window.location.href = window.location.href;
+                                }
+                            }
+                        });
+                    } else {
+                        ui.error(response.message,{
+                            end:function(){
+                                window.location.href = window.location.href;
+                            }
+                        });
+                    }
+                })
+            } else {
+                limit += 1;
+                // 3分钟没有上传,则失效
+                if (limit >= 36) {
+                    ui.error('二维码已过期,请刷新页面重新生成');
+                    $(".transition").html('<p>二维码已过期，请刷新</p>').show();
+                    clearInterval(timer);
+                }
+            }
+        }
+    });
+}, 5000);
+</script>

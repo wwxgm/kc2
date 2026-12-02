@@ -1,0 +1,51 @@
+<include file="__THEME__/public_header" />
+<link rel="stylesheet" href="__APP__/css/usershow.css">
+<include file="public/_top" />
+<!--main-->
+<!--畅销榜单-->
+<div class="worap position-rt">
+
+    <div class="left-all-content-per fl user-pbottom">
+        <div class="center_right_tit">
+            <div class="user-con-title">
+                <h5>笔记</h5>
+            </div>
+        </div>
+        <!--问答内容-->
+        <ul class="user-wenda">
+            <!--提问循环-->
+            <php>if(!empty($data['data'])){</php>
+            <foreach name="data.data" item="li">
+                <li class="li" <php>if($key == 0){</php> <php>}</php> >
+                    <div class="discusslist"> <a  title="{:getUserName($li['uid'])}" class="otherHead" href="#"><img width="40" height="40" src="{:getUserFace($li['uid'],'m')}"></a>
+                        <div class="detailmeg">
+                            <div class="mynote"><a title="{:getUserName($li['uid'])}" href="#">{:getUserName($li['uid'])}</a> <em> 笔记</em></div>
+                            <php>if($li['type']==1){</php>
+                            <p class="mynote"><a target="_blank" href="{:U('course/Video/view',array('id'=>$li['oid']))}">{:mStr(t($li['note_description']),50)}</a> </p>
+                            <php>}elseif($li['type'] == 6){</php>
+                            <p class="mynote"><a target="_blank" href="{:U('course/Classes/view',array('id'=>$li['oid']))}">{:mStr(t($li['note_description']),50)}</a> </p>
+                            <php>}else{</php>
+                            <p class="mynote"><a target="_blank" href="{:U('course/Album/view',array('id'=>$li['oid']))}">{:mStr(t($li['note_description']),50)}</a> </p>
+                            <php>}</php>
+                            <div class="fbtime fl"><span class="fl">时间：{:getDateDiffer($li['ctime'])}</span>
+                                <!--问答评论可见项--><span class="qa-comment-support fr"><i class="icon icon-dianzan2"></i><span>{$li.note_help_count}</span></span>
+                                <span class="qa-total-reply fr"><i class="icon icon-pinglun3"></i><span><a target="_blank" href="javascript:;">{$li.note_comment_count}</a></span></span>
+                            </div>
+                        </div>
+                    </div>
+                </li>
+            </foreach>
+            <php>}else{</php>
+            <include file="__THEME__/no_data" />
+            <php>}</php>
+        </ul>
+        <div class="page">
+            <div class="pagebox">
+                {$data['html']}
+            </div>
+        </div>
+    </div>
+    <include file="public/_right" />
+</div>
+<!--footer-->
+<include file="__THEME__/public_footer" />

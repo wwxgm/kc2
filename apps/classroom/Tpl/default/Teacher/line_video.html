@@ -1,0 +1,44 @@
+<!--header-->
+<include file="__THEME__/public_header" />
+<link rel="stylesheet" href="__APP__/css/teacher_view.css">
+<!--header end-->
+<style media="screen">
+
+</style>
+
+<!--top-->
+<include file="./top" />
+<!--top end-->
+<div class="main">
+	<php>if($list['data']){</php>
+	    <div class="screen-outer course-all-tab">
+	    	<volist name='list.data' id="l">
+			<dl>
+			    <dd>
+			        <a href="{:U('course/LineClass/view',array('id'=>$l['course_id']))}">
+			            <img src="{:getCover($l['cover'],330,200)}" style="max-height: 200px;" data-bd-imgshare-binded="1">
+			        </a>
+			    </dd>
+			    <dd>
+			        <h5><a href="{:U('course/LineClass/view',array('id'=>$l['course_id']))}">{:mStr(t($l['course_name']),20)}</a></h5>
+			        <b><if condition="$l['price']  eq 0 OR $l['is_charge'] eq 1"><span style = "color : #56b02a;"> 免费</span><else/><span>￥ {$l['price']}</span></if></b>
+			        <small>开课时间：{:date('Y-m-d',$l['listingtime'])}～{:date('Y-m-d',$l['uctime'])}</small>
+			    </dd>
+			    <dd class="las-uvlo">
+			        <a href="javascript:ui.sendmessage({$teacher_uid}, 0)">在线咨询</a>
+			        <a href="{:U('course/LineClass/view',array('id'=>$l['course_id']))}">查看详情</a>
+			    </dd>
+			</dl>
+			</volist>
+			<div class="page">
+				<div class="pagebox">{$list.html}</div>
+			</div>
+		</div>
+	<php>}else{</php>
+        <div class="no-data">
+            <img src="__THEME__/images/no-data.png" alt="">
+        </div>
+	<php>}</php>
+</div>
+<!--footer-->
+<include file="__THEME__/public_footer" />

@@ -1,0 +1,148 @@
+<include file="__THEME__/public_header" />
+<link rel="stylesheet" href="__APP__/css/index_list.css">
+<style>
+    .search-ul li a.screen{line-height: 37px}
+</style>
+<div class="content">
+    <div class="wrap">
+        <div class="class_left">
+            <php>if(!$ranking_list){</php>
+            <div class="search-box">
+                <dl class="card-body">
+                    <dd class="clearfix">
+                        <ul class="select-list" >
+                            <li class="<eq name='cateId' value=''>selected</eq>"><a href="{:U('mall/Goods/index')}"  id="cate0">全部</a></li>
+                            <volist name="good_category" id="vo">
+                                <li class="<eq name='vo.goods_category_id' value='$cateId'>selected</eq>">
+                                    <a href="javascript:;" class="screen" data-type="cateId" data-value="{$vo.goods_category_id}" >{$vo['title']}</a>
+                                </li>
+                            </volist>
+                        </ul>
+
+                        <div class="subs" <php>if(!$category_two){</php>style="display: none"<php>}</php>>
+                            <ul class="sub-course">
+                                <li class="<eq name='cate_id' value=''>selected</eq>">
+                                    <a href='javascript:;'class="screen" data-type="cateId" data-value="{$cateId}">不限</a>
+                                </li>
+                                <volist name="category_two" id="vo">
+                                    <li class="<eq name='vo.goods_category_id' value='$cate_id'>selected</eq>">
+                                        <a href="javascript:;"  class="screen" data-type="cateId" data-value="{$cateId}%2C{$vo.goods_category_id}" >{$vo['title']}</a>
+                                    </li>
+                                </volist>
+                            </ul>
+                            <div class="subs" <php>if(!$category_three){</php>style="display: none"<php>}</php>>
+                                <ul class="sub-course">
+                                <li class="<eq name='cate_ids' value=''>selected</eq>">
+                                    <a href='javascript:;' class="screen" data-type="cateId" data-value="{$cateId}%2C{$cate_id}">不限</a>
+                                </li>
+                                <volist name="category_three" id="vo">
+                                    <li class="<eq name='vo.goods_category_id' value='$cate_ids'>selected</eq>">
+                                        <a href="javascript:;"  class="screen" data-type="cateId" data-value="{$cateId}%2C{$cate_id}%2C{$vo.goods_category_id}" >{$vo['title']}</a>
+                                    </li>
+                                </volist>
+                            </ul>
+                            </div>
+                        </div>
+                    </dd>
+                </dl>
+            </div>
+            <php>}</php>
+
+            <div class="content-card">
+                <php>if(!$ranking_list){</php>
+                <dl class="card-body">
+                    <dt>
+                    <div class="nav-item <eq name='sort_type' value=''>active</eq>">
+                        <a href="javascript:;" class="screen" data-type="sort_type" data-value="">综合排序</a>
+                    </div>
+                    <div class="nav-item <eq name='sort_type' value='1'>active</eq>">
+                        <a href="javascript:;" class="screen" data-type="sort_type" data-value="1">精选</a>
+                    </div>
+                    <div class="nav-item <eq name='sort_type' value='hot'>active</eq>">
+                        <a href="javascript:;" class="screen" data-type="sort_type" data-value="new">最新</a>
+                    </div>
+                    <div class="nav-item <php>if($sort_type == 'price_up' || $sort_type == 'price_down'){</php>active<php>}</php>">
+                        <a href="javascript:;" class="screen" data-type="sort_type" data-value="<eq name="sort_type" value="price_up">price_down<else/>price_up</eq>">价格</a>
+                    </div>
+                </dl>
+                <php>}</php>
+                <div class="card-main">
+                    <php>if(!$ranking_list){</php>
+                    <php>if($listData){</php>
+                    <ul class="productlist">
+                        <volist name="listData" id="vo">
+                            <li>
+                                <a href="{:U('mall/Goods/view',array('id'=>$vo['goods_id']))}"><img class="lazyload" data-original="{:getCover($vo['cover_ids'],190,190)}" src="__THEME__/images/loading_image.png" alt="{$vo.title}" /></a>
+                                <h3><a href="{:U('mall/Goods/view',array('id'=>$vo['goods_id']))}">{$vo.title}</a></h3>
+                                <p>{$vo.info|mStr=13}</p>
+                                <!-- <div class="jfen"><span class="num">{$vo.price}</span>积分&nbsp;&nbsp;&nbsp;&nbsp;运费<span class="num">{$vo.fare}</span>积分</div> -->
+                                <div class="jfen"><if condition="in_array('credpay',$payConfig['pay'])"><span class="num">{$vo.price}</span><span>积分</span> <else/><span class="num">￥{$vo['price']/$sple_score}</span></if></div>
+                                <div class="places"><span>{$vo.stock}</span>库存</div>
+                            </li>
+                        </volist>
+                    </ul>
+                    <php>}else{</php>
+                    <include file="__THEME__/no_data" />
+                    <php>}</php>
+                    <php>}else{</php>
+                    <ul class="productlist">
+                        <volist name="ranking_list" id="vo">
+                            <li>
+                                <a href="{:U('mall/Goods/view',array('id'=>$vo['goods_id']))}"><img class="lazyload" data-original="{:getCover($vo['cover_ids'],190,190)}" src="__THEME__/images/loading_image.png" alt="{$vo.title}" /></a>
+                                <h3><a href="{:U('mall/Goods/view',array('id'=>$vo['goods_id']))}">{$vo.title}</a></h3>
+                                <p>{$vo.info|mStr=15}</p>
+                                <div class="jfen"><span class="num">{$vo.price}</span><span>积分</span> &nbsp;&nbsp;&nbsp;&nbsp;运费<span class="num">{$vo.fare}</span><span>积分</span> </div>
+                                <div class="places">剩余<span>{$vo.stock}</span>名额</div>
+                            </li>
+                        </volist>
+                    </ul>
+                    <php>}</php>
+                    <php>if($data['totalPages'] > 1){</php>
+                    <div class="page">
+                        <div class="pagebox">
+                            {$data.html}
+                        </div>
+                    </div>
+                    <php>}</php>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+<script>
+    $(function(){
+        $(".pagebox a").click(function(e){
+            e = e || window.event;
+            if(e.preventDefault) {
+                e.preventDefault();
+                e.stopPropagation();
+            }else{
+                e.returnValue = false;
+                e.cancelBubble = true;
+            }
+            var type = 'p',
+                    value = $(this).attr('p'),
+                    replace = {p:value},
+                    baseUrl = "{:U('mall/Goods/index')}";
+            window.location.href = getRequestUrl(type,value,baseUrl,replace);
+        });
+        //同步请求
+        $(".screen").click(function(){
+            var _this = this;
+            var totalPages = "{$data.totalPages}";
+            var type = $(_this).data("type"),
+                    value = $(_this).data("value"),
+                    baseUrl = "{:U('mall/Goods/index')}",
+                    replace = {p:1};
+            if(type == 'p'){
+                value = $("input[name='pageNum']").val();
+                if(parseInt(value) > parseInt(totalPages)){
+                    value = totalPages;
+                }
+                replace = {p:value};
+            }
+            window.location.href = getRequestUrl(type,value,baseUrl,replace);
+        });
+    });
+</script>
+<include file="__THEME__/public_footer" />

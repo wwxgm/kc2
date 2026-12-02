@@ -1,0 +1,202 @@
+<include file="__THEME__/admin_header" />
+
+<div id="container" class="so_main">
+    <php>if(!empty($pageTab)):</php>
+    <div class="tit_tab">
+        <ul>
+            <php> !$_REQUEST['tabHash'] && $_REQUEST['tabHash'] =  $pageTab[0]['tabHash'];</php>
+            <volist name='pageTab' id='t'>
+                <li><a href="{$t.url}&tabHash={$t.tabHash}" <php> if($t['tabHash'] == $_REQUEST['tabHash']){ echo 'class="on"';}</php>>{$t.title}</a></li>
+            </volist>
+        </ul>
+    </div>
+    <php>endif;</php>
+
+    <form method="POST" action="" id="detail_form" name="detail_form" >
+        <input type="hidden" name="systemdata_list" value="OnlineCard_Admin" class="s-txt">
+        <input type="hidden" name="systemdata_key" value="addCoupon" class="s-txt">
+        <input type="hidden" name="pageTitle" value="{$pageTitle}" class="s-txt">
+        <input type="hidden" name="id" value="{$id}" />
+        <div class="form2">
+            <php>if(OPEN_SCHOOL && !is_school($mid)){</php>
+            <dl class="lineD" >
+            <dt><font color="red"> * </font>机构：</dt>
+            <dd>
+                <select id="form_school" name="school">
+                    <foreach name="school" item="school" key="k">
+                        <option value="{$k}" <eq name="coupon.sid" value="$k">selected="selected"</eq>>{$school}</option>
+                    </foreach>
+                </select>
+                <input type="hidden" name="mhm_id" value="{$coupon.sid|default=$mhm_id}" />
+            </dd>
+            </dl>
+            <php>}</php>
+
+            <dl class="lineD">
+                <dt><font color="red"> * </font>课程类型：</dt>
+                <dd>
+                    <if condition="$coupon['video_type']">
+                        <label><input type="radio" name="video_type" value="1" node-type="点播" <eq name="coupon.video_type" value="1">checked="checked"</eq>>点播</label>
+                        <label><input type="radio" name="video_type" value="2" node-type="直播" <eq name="coupon.video_type" value="2">checked="checked"</eq>>直播</label>
+                        <label><input type="radio" name="video_type" value="3" node-type="套餐" <eq name="coupon.video_type" value="3">checked="checked"</eq>>套餐</label>
+                        <label><input type="radio" name="video_type" value="6" node-type="班级" <eq name="coupon.video_type" value="6">checked="checked"</eq>>班级</label>
+                    <else/>
+                        <label><input type="radio" name="video_type" value="1" node-type="点播" checked="checked">点播</label>
+                        <label><input type="radio" name="video_type" value="2" node-type="直播" >直播</label>
+                        <label><input type="radio" name="video_type" value="3" node-type="套餐" >套餐</label>
+                        <label><input type="radio" name="video_type" value="6" node-type="班级" >班级</label>
+                    </if>
+                </dd>
+            </dl>
+
+            <dl class="lineD videoInfo" >
+                <dt><font color="red"> * </font><sapn>点播</sapn>：</dt>
+                <dd>{:W('SearchVideo', array('ids'=>$coupon['video_id'], 'type'=>$coupon['video_type'], 'name'=>'video_id', 'max'=>1))}</dd>
+            </dl>
+
+            <dl class="lineD">
+                <dt><font color="red"> * </font>有效期（天）：</dt>
+                <dd>
+                    <input name="exp_date" id="form_exp_date" type="text" value="{$coupon.exp_date}"  class="s-txt" style='width:200px'>
+                </dd>
+            </dl>
+
+            <dl class="lineD">
+                <dt><font color="red"> * </font>领取截止时间：</dt>
+                <dd>
+                    <input name="end_time" type="text" class="text" id="form_end_time" value='{$coupon.end_time}' onfocus="core.rcalendar(this,'full');" readonly="readonly" style="width:200px;" class="s-txt"/>
+                </dd>
+            </dl>
+
+
+            <dl class="lineD">
+                <dt><font color="red"> * </font>领取总人数：</dt>
+                <dd>
+                    <input name="count" id="form_count" type="text" value="{$coupon.count|default=1}"  class="s-txt" style='width:200px'>
+                </dd>
+            </dl>
+
+            <div class="page_btm">
+                <input type="button" class="btn_b" value="保存" onclick="saveCoupon();" id="form_submit">
+            </div>
+        </div>
+
+    </form>
+</div>
+<script type="text/javascript">
+    $(function(){
+
+        $(":radio[name='coupon_type']").click(function(){
+            var v = $(this).val();
+            if(v == 2) {
+                $('.coupon_type1').css('display','none');
+                $('.coupon_type2').css('display','block');
+            } else {
+                $('.coupon_type2').css('display','none');
+                $('.coupon_type1').css('display','block');
+            }
+        });
+        // 切换机构设置相关信息
+        $('#form_school').change(function() {
+            var id = $(this).val();
+            $("input[name='mhm_id']").val(id);
+            // 清除已选中课程或套餐
+            $(".video-list .ico-close").click();
+            // 渲染插件
+            $.ajax({
+                type:'POST',
+                url:"{:U('classroom/AdminOnlineCard/addCourseWidget')}",
+                data:{mhm_id:id},
+                dataType:'json',
+                success:function(data){
+                }
+            });
+        });
+        // 切换类型设置相关信息
+        $(":radio[name='video_type']").click(function() {
+            var text = $(this).parent().text();
+            $(".videoInfo dt sapn").text(text);
+            // 清除已选中课程或套餐
+            $(".video-list .ico-close").click();
+        });
+    });
+
+    function saveCoupon(){
+        var id = $("input[name='id']").val();
+        
+        var video_type  = $(":radio[name='video_type'][checked]").val();
+        var video_id    = $("input[name='video_id']").val();
+        var exp_date    = $("#form_exp_date").val();
+        var end_time    = $("#form_end_time").val();
+        var count       = $("#form_count").val();
+        var mhm_id      = 0;
+        var text        = $(".videoInfo dt").children('span').text();
+        '<php>if(OPEN_SCHOOL && !is_school($mid)){</php>'
+        var mhm_id = $("input[name='mhm_id']").val();
+        if(!mhm_id){
+            mhm_id = $("#form_school option:first").val();
+        }
+        if(!mhm_id){
+            ui.error("请选择机构");
+            return false;
+        }
+        '<php>}</php>'
+        if(!video_type){
+            ui.error("请选择课程类型!");
+            return false;
+        }
+        if(!video_id){
+            ui.error("请选择"+text+"!");
+            return false;
+        }
+        if(!exp_date){
+            ui.error("请输入有效期!");
+            return false;
+        }
+        if(exp_date <= 0){
+            ui.error("有效期必须大于0!");
+            return false;
+        }
+        if(!end_time){
+            ui.error("请输入终止时间!");
+            return false;
+        }
+        if(count <= 0){
+            ui.error("兑换次数不能为空!");
+            return false;
+        }
+        //var reg = new RegExp("[0-9]+$");
+        var reg = /^[0-9]+$/;
+        if(reg.test(count) == 0){
+            ui.error("兑换次数必须为正整数!");
+            return false;
+        }
+
+        $.ajax({
+            type:'POST',
+            url:"{:U('classroom/AdminOnlineCard/doAddCourse')}",
+            data:{id:id,mhm_id:mhm_id,video_type:video_type,video_id:video_id,exp_date:exp_date,end_time:end_time,count:count},
+            dataType:'json',
+            success:function(msg){
+                if(msg.status == 1){
+                    ui.success(msg.info);
+                    setTimeout(function(){
+                        location.href = U('classroom/AdminOnlineCard/course')+'&tabHash=course';
+                    },'1500');
+                }else{
+                    ui.error(msg.info);
+                    return false;
+                }
+            }
+        });
+    }
+
+    function clearNoNum(obj){
+        obj.value = obj.value.replace(/[^\d.]/g,""); //清除"数字"和"."以外的字符
+        obj.value = obj.value.replace(/^\./g,""); //验证第一个字符是数字而不是
+        obj.value = obj.value.replace(/\.{2,}/g,"."); //只保留第一个. 清除多余的
+        obj.value = obj.value.replace(".","$#$").replace(/\./g,"").replace("$#$",".");
+        obj.value = obj.value.replace(/^(\-)*(\d+)\.(\d\d).*$/,'$1$2.$3'); //只能输入两个小数
+    }
+</script>
+<include file="__THEME__/admin_footer" />

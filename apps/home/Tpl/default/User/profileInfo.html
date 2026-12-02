@@ -1,0 +1,220 @@
+
+<include file="__THEME__/public_header" />
+<link rel="stylesheet" href="__APP__/css/setinfo.css">
+<!---选择地址弹出框-->
+<style>
+    .center_right_tit div .on{color:#00BED4}
+    .center_right_con .other{display: none;}
+    .user-con-title a{float:left;width:auto}
+    .center_left{float:left;overflow:hidden;border-radius:4px}
+    .center_right{float:right}
+</style>
+<div class="content">
+    <div class="wrap">
+        <include file="../User/public/_left_setting" />
+        <div class="center_right">
+            <div class="center_right_tit">
+                <div class="user-con-title">
+                    <a class="on" href="{:U('home/User/profileInfo')}" >档案设置</a>
+                </div>
+            </div>
+
+            <!--基本资料-->
+            <div class="center_right_con Manage_all" id="basic_sets" style="display:block">
+                <form class="infobox" method="POST" action="{:U('home/User/profileInfo')}">
+                    <input name="id" type="hidden"  value="{$info['id']}">
+                    <dl>
+                        <dt><span>*</span>类型</dt>
+                        <dd>
+                            <label><input type="radio" name="type" value="1" <if condition="($info.type eq 1) OR ($info.type eq 0) "> checked </if> >特种作业人员</label>
+                            <label><input type="radio" name="type" value="2" <if condition="$info.type eq 2" > checked </if> >其他作业人员</label>
+                        </dd>
+                    </dl>
+
+                    <dl>
+                        <dt><span>*</span>姓名：</dt>
+                        <dd>
+                            <input name="name" class="inp01" type="text"  value="{$info['name']}">
+                        </dd>
+                    </dl>
+
+                    <dl>
+                        <dt><span>*</span>性别：</dt>
+                        <dd>
+                            <label><input type="radio" name="sex" value="1" <if condition="($info.sex eq 1) OR ($info.sex eq 0) "> checked </if> >男</label>
+                            <label><input type="radio" name="sex" value="2" <if condition="$info.sex eq 2"> checked </if> >女</label>
+                        </dd>
+                    </dl>
+
+                    <dl>
+                        <dt><span>*</span>民族：</dt>
+                        <dd>
+                            <input name="nation" class="inp01" type="text" value="{$info['nation']}">
+                        </dd>
+                    </dl>
+
+                    <dl>
+                        <dt><span>*</span>文化程度：</dt>
+                        <dd>
+                            <input name="edu_level" class="inp01" type="text" value="{$info['edu_level']}">
+                        </dd>
+                    </dl>
+
+                    <dl>
+                        <dt><span>*</span>生日：</dt>
+                        <dd>
+                            <input name="birthday" type="text"  id ="birthday" class="inp01" value="<php>if($info.birthday){</php>{:date("Y-m-d H:i:s", $info['birthday'])}<php>}</php>" onfocus="core.rcalendar(this,'full');" readonly="readonly">
+                        </dd>
+                    </dl>
+
+                    <dl>
+                        <dt><span>*</span>培训形式：</dt>
+                        <dd>
+                            <label><input type="radio" name="px_way" value="1" <if condition="($info.px_way eq 1) OR ($info.px_way eq 0) "> checked </if> >新训</label>
+                            <label><input type="radio" name="px_way" value="2" <if condition="$info.px_way eq 2 "> checked </if> >复训</label>
+                            <label><input type="radio" name="px_way" value="3" <if condition="$info.px_way eq 3 "> checked </if> >复训换证</label>
+                        </dd>
+                    </dl>
+
+                    <dl>
+                        <dt><span>*</span>住址：</dt>
+                        <dd>
+                            <input name="address" class="inp01" type="text" value="{$info['address']}">
+                        </dd>
+                    </dl>
+
+                    <dl id="image_head_img">
+                        <dt><span>*</span>头像：</dt>
+                        <dd>
+                            {:W('Upload',array('callback'=>'callback','uploadType'=>'image','limit'=>1,'inputname'=>'head_img','urlquery'=>'input_id=head_img','attachIds'=>$info['head_img']))}建议尺寸：100px*100px
+                        </dd>
+                    </dl>
+
+                    <dl>
+                        <dt><span>*</span>工作单位：</dt>
+                        <dd>
+                            <input name="company" class="inp01" type="text" value="{$info['company']}">
+                        </dd>
+                    </dl>
+
+                    <dl>
+                        <dt><span>*</span>联系电话：</dt>
+                        <dd>
+                            <input name="phone" class="inp01" type="text" value="{$info['phone']}">
+                        </dd>
+                    </dl>
+
+                    <!--其他从业人员-->
+                    <div class="other">
+                        <dl>
+                            <dt><span>*</span>工作岗位：</dt>
+                            <dd>
+                                <input name="job" class="inp01" type="text" value="{$info['job']}">
+                            </dd>
+                        </dl>
+
+                        <dl>
+                            <dt><span>*</span>身份证号码：</dt>
+                            <dd>
+                                <input name="id_no" class="inp01" type="text" value="{$info['id_no']}">
+                            </dd>
+                        </dl>
+                    </div>
+
+                    <!--特种从业人员-->
+                    <div class="tezhong">
+                        <dl>
+                            <dt><span>*</span>作业类别：</dt>
+                            <dd>
+                                <input name="zy_class" class="inp01" type="text" value="{$info['zy_class']}">
+                            </dd>
+                        </dl>
+
+                        <dl>
+                            <dt><span>*</span>准操项目：</dt>
+                            <dd>
+                                <input name="item" class="inp01" type="text" value="{$info['item']}">
+                            </dd>
+                        </dl>
+                    </div>
+
+                    <!--特种从业人员-->
+                    <div class="tezhong">
+                        <dl>
+                            <dt>其他复印件：</dt>
+                            <dd>
+                                {:W('Upload',array('uploadType'=>'file','limit'=>10,'inputname'=>'attach','attachIds'=>$info['attach']))}可上传身份证、学历证明等相关复印件
+                            </dd>
+                        </dl>
+
+                        
+                        <dl>
+                            <dt><span>*</span>健康证明：</dt>
+                            <dd>
+                                {:W('Upload',array('uploadType'=>'file','limit'=>1,'inputname'=>'prove','attachIds'=>$info['prove']))}
+                                <a href="/addons/excel/个人身体健康承诺书.docx">点击下载模板</a>
+                            </dd>
+                        </dl>
+                    </div>
+
+                    <dl>
+                        <dt>工作简历：</dt>
+                        <dd>
+                            <textarea class="tex01 textlength"   maxlength="1000" name="resume" placeholder="主要填写从事本工种年限和从业经历" >{$info.resume}</textarea>
+                        </dd>
+                    </dl>
+
+                    <dl>
+                        <dt>培训情况：</dt>
+                        <dd>
+                            <textarea class="tex01 textlength"   maxlength="1000" name="training" placeholder="历次接受安全培训。考核的情况">{$info.training}</textarea>
+                        </dd>
+                    </dl>
+
+                    <!--其他从业人员-->
+                    <div class="other">
+                        <dl>
+                            <dt>违规违章记录：</dt>
+                            <dd>
+                                <textarea class="tex01 textlength"   maxlength="1000" name="record" placeholder="安全生产违规违章行为记录，及被追究责任，受到处分、处理的情况">{$info.record}</textarea>
+                            </dd>
+                        </dl>
+                    </div>
+
+                    <dl>
+                        <dd><input  class="btn" type="submit"  style="float: left;" value="保存"></dd>
+                    </dl>
+                </form>
+            </div>
+
+        </div>
+    </div>
+</div>
+
+
+<include file="__THEME__/public_footer" />
+<script>
+    $(function(){
+        $('input[name="type"]').click(function(){
+            var _this = this;
+            if( $(_this).val() == 1){
+                $('.tezhong').show();
+                $('.other').hide();
+            }
+
+            if( $(_this).val() == 2){
+                $('.other').show();
+                $('.tezhong').hide();
+            }
+        });
+    });
+    function callback(data){
+        $("#"+data.input_id+"_cover").remove();
+        $("#image_"+data.input_id).append(
+          '<div id='+data.input_id+'_cover>'
+          +'<img style="max-width:100px;padding:2px; border:1px solid #ccc" src='+UPLOAD_URL+'/'+data.src+' />'
+          +'</div>'
+        ).find('input:file').val('');
+        $("#"+data.input_id+"_ids").val(data.attach_id);
+    }
+</script>

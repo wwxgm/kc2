@@ -1,0 +1,322 @@
+<style type="text/css">
+.tit_tab{border-bottom: none;}
+.tit_tab li a.on{border-bottom:none;color: #FFF;display: inline-block;background: #3b5999;}
+.tit_tab li a{padding: 0px 10px;}
+.lineD{
+    float: left;
+    border: none;
+    /*margin-left: -72px;*/
+}
+/*.from2{*/
+/*    display: block;*/
+/*}*/
+    .tit_tab .day{
+        border-radius: 7px;border: 1px solid #7A5AE8;outline:none;
+    }
+    .teacherselect{
+
+    }
+</style>
+<!--课程销售数量-->
+<div class="form2" id='search_form' style="display: block;margin-top: 10px">
+<form name="statis" method="POST" action="{:U('admin/Home/courseSales')}">
+    <div class="form2" id='search_form' style="display: block;margin-top: 10px">
+        <form name="statis" method="POST" action="{:U('admin/Home/courseSales')}">
+            <div class="form2">
+                <php>if(OPEN_SCHOOL && !is_school($mid)) {</php>
+                    <dl class="lineD" id="dl_mhm_id">
+                        <dt style="text-align: left;width: 80px">机构选择 : </dt>
+                        <dd style="margin-left: 75px">
+                            <select name="mhm_id" size="1" class='s-select'style="border-radius: 7px;border: 1px solid #7A5AE8;outline:none;">
+                                <option value="0">全部</option>
+                                <volist name="school" id="s">
+                                    <option value="{$key}" <if condition="$config['mhm_id'] eq $key"> selected </if> >{$s}</option>
+                                </volist>
+                            </select>
+                        </dd>
+                    </dl>
+                    <dl class="lineD" id="dl_teacher_id" style="">
+                        <dt class="teacherselect" style="text-align: left;width: 28px;margin-left: 30px">讲师 : </dt>
+                        <dd style="margin-left: 66px">
+                            <span>请先选择机构</span>
+                            <select name="teacher_id" class='s-select' style="display: none;border-radius: 7px;border: 1px solid #7A5AE8;outline:none;">
+                            </select>
+                        </dd>
+                    </dl>
+                <php>}elseif(!$is_agent){</php>
+                    <dl class="lineD" id="dl_teacher_id" style="width: 333px;margin-left: 60px">
+                        <dt style="width: 25px">讲师 : </dt>
+                        <dd style="margin-left: 100px">
+                            <select name="teacher_id" size="1" class='s-select' style="margin-left: -40px;border-radius: 7px;border: 1px solid #7A5AE8;outline:none;">
+                                <option value="0">全部</option>
+                                <volist name="teachers" id="t">
+                                    <option value="{$t.id}">{$t.name}</option>
+                                </volist>
+                            </select>
+                        </dd>
+                    </dl>
+                <php>}</php>
+                <dl class="lineD" id="dl_phone" style="margin-left: 18px">
+                    <dt style="width: 80px">快速选择时间 : </dt>
+                    <dd>
+                        <div class="tit_tab" style="margin-top: 1px;margin-left: -86px">
+                            <select name="quick_time" class="day">
+                                <volist name="button" id="btn">
+                                    <option value="{$key|urlencode}">{$btn}</option>
+                                </volist>
+                            </select>
+                        </div>
+                    </dd>
+                </dl>
+                <dl>
+                    <dt style="width: 80px;margin-left: 14px">选择时间段 : </dt>
+                    <dd>
+                        <input type="text" style="width:120px;height:12px;line-height:12px;border-radius: 7px;border: 1px solid #7A5AE8;outline:none;margin-left: -72px" readonly="readonly" onfocus="core.rcalendar(this,'full');" value="{$_GET.start_ctime}" id="start_ctime" class="s-txt" name="start_ctime">
+                        -
+                        <input type="text" style="width:120px;height:12px;line-height:12px;border-radius: 7px;border: 1px solid #7A5AE8;outline:none;" readonly="readonly" onfocus="core.rcalendar(this,'full');" value="{$_GET.end_ctime}" id="end_ctime" class="s-txt" name="end_ctime">
+                        <!--        <p>选择时间段后,以此时间为筛选时间</p>-->
+                    </dd>
+                </dl>
+                <div class="page_btm" style="float: left;margin-top: -48px;margin-left: 392px;border: none" >
+                    <input type="submit" class="btn_b" value="开始统计" id='form_submit' style="height: 30px;background: #7A5AE8;"/>
+                </div>
+            </div>
+        </form>
+    </div>
+</form>
+</div>
+<!--<div class="Toolbar_inbox">-->
+<!--	<a onclick="admin.fold('search_form')" class="btn_a"><span>统计过滤</span></a>-->
+<!--</div>-->
+<!-- START LIST -->
+<!-- 总量统计 -->
+<div class="calculate">
+    <div class="calculate-left">总量统计</div>
+    <div class="calculate-list">
+        <volist name="total" id="vo">
+        <neq name="vo.title" value="">
+        <div class="calculate-multi">
+            <span class="mu-name">{$vo.title}:</span>
+            <span class="mu-price">{$vo.count}个</span>
+        </div>
+        <else />
+        <div class="calculate-radio">{$vo.count}个</div>
+        </neq>
+        </volist>
+    </div>
+</div>
+<div id="{$name}_chart" style="width: {$width};height:{$height};">
+</div>
+<if condition="$config['show'] eq 1">
+    <div style="width: 100%;"><h2 style="width: 60px; margin: 20px auto;">详情表</h2></div>
+    <div>
+        <!-- <if condition="$data.totalPages gt 300">
+            第<input type="text" name="stratPage" style="width:20px;">页 
+            - <input type="text" name="endPage"   style="width:20px;">页
+        </if> -->
+        <a href="javascript:;" -title="300页以内" id="export">导出详情</a>
+    </div>
+    <div class="list" id='list'>
+        <table width="100%" border="0" cellspacing="0" cellpadding="0">
+            <tr>
+                <th>日期</th>
+                <th>点播销量</th>
+                <th>直播销量</th>
+                <th>套餐销量</th>
+                <if condition="!$is_agent"><th>班级销量</th></if>
+                <if condition="!$is_agent"><th>线下课销量</th></if>
+            </tr>
+            <volist name="data" id='vo'>
+                <tr>
+                    <td>{$key}</td>
+                    <td <if condition="$vo.course neq 0"> style="color:green;font-weight:900;" <else/> style="color:red;" </if> >{$vo.course}</td>
+                    <td <if condition="$vo.live neq 0"> style="color:green;font-weight:900;" <else/> style="color:red;" </if> >{$vo.live}</td>
+                    <td <if condition="$vo.album neq 0"> style="color:green;font-weight:900;" <else/> style="color:red;" </if> >{$vo.album}</td>
+                    <if condition="!$is_agent"><td <if condition="$vo.classes neq 0"> style="color:green;font-weight:900;" <else/> style="color:red;" </if> >{$vo.classes}</td></if>
+                    <if condition="!$is_agent"><td <if condition="$vo.lineClass neq 0"> style="color:green;font-weight:900;" <else/> style="color:red;" </if> >{$vo.lineClass}</td></if>
+                </tr>
+            </volist>
+        </table>
+        <!-- <div class="page"><div class="pagebox">{$data.html}</div></div> -->
+    </div>
+    <!-- <style type="text/css">
+        .page { margin-bottom: 20px; }
+    </style> -->
+</if>
+<script  type="text/javascript" src="__THEME__/js/echarts/echarts.min.js"></script>
+<script type="text/javascript">
+$(function(){
+    // 查询讲师
+    $("select[name='mhm_id']").change(function(){
+        // 获取当前选择的机构
+        var mhm_id = $(this).val();
+        if(mhm_id == '0'){
+            $("select[name='teacher_id']").html('').hide();
+            $("select[name='teacher_id']").prev('span').show();
+            return false;
+        }
+        $.get('{:U("classroom/Teacher/getSelectTeacherOptions")}',{mhm_id:mhm_id},function(res){
+            var res = getResponseData(res);
+            var item = '<option value="0">全部</option>';
+            $.each(res.data,function(i,v){
+                item += '<option value="'+v.id+'">'+v.name+'</option>';
+            });
+
+            $("select[name='teacher_id']").html(item).show();
+            $("select[name='teacher_id']").prev('span').hide();
+        });
+    });
+    var time = '{:date("Y-m-d")}';
+    // 折线
+    var {$name}Echarts = echarts.init(document.getElementById('{$name}_chart'));
+    Echarts = echarts.init(document.getElementById('{$name}_chart'));
+    var school_title = '{$title}';
+    // 指定图表的配置项和数据
+    var option = {
+        title: {
+            text: school_title+' - 课程销量统计'
+        },
+        legend: {
+            data: {$is_agent} ? ['点播课程', '直播课程', '套餐课程']:['点播课程', '直播课程', '套餐课程', '班级课程','线下课程']
+        },
+        xAxis: {
+            type: 'category',
+            boundaryGap: false,
+            data: JSON.parse('{:json_encode($xAxis)}')
+        },
+        yAxis: {
+            type: 'value',
+            minInterval: 1,
+            axisLabel: {
+                formatter: '{value}个'
+            }
+        },
+        series: [
+            {
+                type: 'line',
+                markPoint: {
+                    symbolSize: 40,
+                    data: [{
+                        type: 'max',
+                        name: '最高销量'
+                    }, {
+                        type: 'min',
+                        name: '最低销量'
+                    }]
+                },
+                smooth: true,
+                name: '点播课程',
+                stack: '点播课程',
+                data: JSON.parse('{:json_encode($yAxis["course"])}'),
+            },
+            {
+                type: 'line',
+                markPoint: {
+                    symbolSize: 40,
+                    data: [{
+                        type: 'max',
+                        name: '最高销量'
+                    }, {
+                        type: 'min',
+                        name: '最低销量'
+                    }]
+                },
+                smooth: true,
+                name: '直播课程',
+                stack: '直播课程',
+                data: JSON.parse('{:json_encode($yAxis["live"])}'),
+            },
+            {
+                type: 'line',
+                markPoint: {
+                    symbolSize: 40,
+                    data: [{
+                        type: 'max',
+                        name: '最高销量'
+                    }, {
+                        type: 'min',
+                        name: '最低销量'
+                    }]
+                },
+                smooth: true,
+                name: '套餐课程',
+                stack: '套餐课程',
+                data: JSON.parse('{:json_encode($yAxis["album"])}'),
+            }, 
+            {
+                type: 'line',
+                markPoint: {
+                    symbolSize: 40,
+                    data: [{
+                        type: 'max',
+                        name: '最高销量'
+                    }, {
+                        type: 'min',
+                        name: '最低销量'
+                    }]
+                },
+                smooth: true,
+                name: '班级课程',
+                stack: '班级课程',
+                data: JSON.parse('{:json_encode($yAxis["classes"])}'),
+            }, 
+            {
+                type: 'line',
+                markPoint: {
+                    symbolSize: 40,
+                    data: [{
+                        type: 'max',
+                        name: '最高销量'
+                    }, {
+                        type: 'min',
+                        name: '最低销量'
+                    }]
+                },
+                smooth: true,
+                name: '线下课程',
+                stack: '线下课程',
+                data: JSON.parse('{:json_encode($yAxis["lineClass"])}'),
+            }
+        ],
+        tooltip: {
+            trigger: 'axis',
+            axisPointer: {
+                type: 'line', //shadow
+                lineStyle: {
+                    width: 2,
+                    type: 'dashed',
+                    color: '#66D7FF'
+                }
+            }
+        },
+        toolbox: {
+            feature: {
+                // dataZoom:{show:true},
+                mark: {
+                    show: true
+                },
+                magicType: {
+                    type: ['line', 'bar']
+                },
+                restore: {},
+                saveAsImage: {
+                    name: time + '课程销量统计'
+                },
+            }
+        },
+        grid: {
+            show: true,
+            containLabel: false
+        },
+        color:['#5458c9','#1d96e8',  '#d4237a','#2aa515', '#e0620d','#11c0b6',  '#594d9c', '#f4ba2a']
+    };
+    // 使用刚指定的配置项和数据显示图表。
+    {$name}Echarts.setOption(option);
+
+    //数据导出
+    $("#export").on('click', function(){
+        window.location.href = "{:U('admin/Home/export', array('tpl'=>'course'))}";
+    });
+
+});
+</script>

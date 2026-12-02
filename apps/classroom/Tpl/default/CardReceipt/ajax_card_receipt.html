@@ -1,0 +1,131 @@
+<volist name="card_list.data" id="clt" >
+	<if condition="$card_type eq 1">
+
+		<li <if condition="$clt['is_receive']">style="background-size:100% 160px;-webkit-background-size:100% 160px;-moz-background-size:100% 160px;-o-background-size:100% 160px;-ms-background-size:100% 160px;"</if>>
+		<div class="divBox">
+			<img src="__APP__/images/bg_coupon.png" alt="" />
+
+			<if condition="$clt['is_use']">
+				<p class="Use">已使用</p>
+			<else/>
+				<if condition="$clt['is_receive']">
+					<p class="Use">已领取</p>
+				<else/>
+					<p class="Use" ><a class="btn_use" data-coupon-code="{$clt['coupon_id']}">立即领取</a></p>
+				</if>
+			</if>
+
+			<p class="divBoxTltle"><span>￥</span><span class="num">{$clt['price']}</span><span>优惠券</span></p>
+			<p class="divBoxDay">满<span>{$clt['maxprice']}</span>元可用 <span>{$clt['exp_date']}</span>天内有效</p>
+			<p class="divBoxlimit">仅限<span>{$clt['school_title']}</span>机构内的课程使用</P>
+			<p class="divBoxBot">{$clt['ctime']} - {$clt['end_time']}</p>
+		</div>
+		</li>
+
+	<elseif condition="$card_type eq 2"/>
+
+		<li <if condition="$clt['is_receive']">style="background-size:100% 160px;-webkit-background-size:100% 160px;-moz-background-size:100% 160px;-o-background-size:100% 160px;-ms-background-size:100% 160px;"</if>>
+
+		<div class="divBox">
+			<img src="__APP__/images/bg_coupon.png" alt="" />
+
+			<if condition="$clt['is_use']">
+				<p class="Use">已使用</p>
+			<else/>
+				<if condition="$clt['is_receive']">
+					<p class="Use">已领取</p>
+				<else/>
+					<p class="Use"><a class="btn_use" data-coupon-code="{$clt['coupon_id']}">立即领取</a></p>
+				</if>
+			</if>
+
+			<p class="divBoxTltle"><span class="num">{$clt['discount']}<span>折</span></span></span><span class="coupon">打折券</span></p>
+			<p class="divBoxDay"><span>{$clt['exp_date']}</span>天内有效</p>
+			<if condition="OPNE_SCHOOL">
+				<p class="divBoxlimit">限<span>{$clt['school_title']}</span>机构内所有课程可用</P>
+			</if>
+			<p class="divBoxBot">{$clt['ctime']} - {$clt['end_time']}</p>
+		</div>
+
+		</li>
+
+	<elseif condition="$card_type eq 3"/>
+
+		<li <if condition="$clt['is_receive']">style="background-size:100% 160px;-webkit-background-size:100% 160px;-moz-background-size:100% 160px;-o-background-size:100% 160px;-ms-background-size:100% 160px;"</if>>
+
+		<div class="divBox">
+			<img src="__APP__/images/bg_coupon.png" alt="" />
+
+			<if condition="$clt['is_use']">
+				<p class="Use">已使用</p>
+			<else/>
+				<if condition="$clt['is_receive']">
+					<p class="Use">已领取</p>
+				<else/>
+					<p class="Use"><a class="btn_use" data-coupon-code="{$clt['coupon_id']}">立即领取</a></p>
+				</if>
+			</if>
+
+			<p class="divBoxTltle"><span class="num">{$clt['vip_date']}</span><span class="fracture">天</span><span class="coupon">会员券</span></p>
+			<p class="divBoxDay">{$clt['vip_grade_list']['title']} <span>{$clt['exp_date']}</span>天内有效</p>
+			<p class="divBoxBot">{$clt['ctime']} - {$clt['end_time']}</p>
+		</div>
+		</li>
+
+	<elseif condition="$card_type eq 4"/>
+
+		<li <if condition="$clt['is_receive']">style="background-size:100% 160px;-webkit-background-size:100% 160px;-moz-background-size:100% 160px;-o-background-size:100% 160px;-ms-background-size:100% 160px;"</if>>
+		<div class="divBox">
+			<img src="__APP__/images/bg_coupon.png" alt="" />
+
+			<if condition="$clt['is_use']">
+				<p class="Use">已使用</p>
+			<else/>
+				<if condition="$clt['is_receive']">
+					<p class="Use">已领取</p>
+				<else/>
+					<p class="Use"><a class="btn_use" data-coupon-code="{$clt['coupon_id']}">立即领取</a></p>
+				</if>
+			</if>
+			<p class="divBoxTltle"><span>￥</span><span class="num">{$clt['recharge_price']}</span><span>余额券</span></p>
+			<p class="yueyouxiao"><span>{$clt['exp_date']}</span>天内有效</p>
+
+			<p class="divBoxBot">{$clt['ctime']} - {$clt['end_time']}</p>
+		</div>
+		</li>
+
+	<elseif condition="$card_type eq 5"/>
+
+		<li <if condition="$clt['is_receive']">style="background-size:100% 160px;-webkit-background-size:100% 160px;-moz-background-size:100% 160px;-o-background-size:100% 160px;-ms-background-size:100% 160px;"</if>>
+
+		<div class="divBox">
+			<img src="__APP__/images/bg_coupon.png" alt="" />
+			<if condition="$clt['is_use']">
+				<p class="Use">已使用</p>
+			<else/>
+				<if condition="$clt['is_receive']">
+					<p class="Use">已领取</p>
+				<else/>
+					<p class="Use"><a class="btn_use" data-coupon-code="{$clt['coupon_id']}">立即领取</a></p>
+				</if>
+			</if>
+
+			<p class="kecheng">
+				<span class="num">{$clt['video_title']}</span>
+				<span class="coupon">课程券</span>
+			</p>
+			<p class="divBoxDay">
+				仅限指定
+				<span>
+				<if condition="$clt.video_type eq 1">课程
+				<elseif condition="$clt.video_type eq 2"/>直播
+				<elseif condition="$clt.video_type eq 3"/>套餐
+				<elseif condition="$clt.video_type eq 6"/>班级
+				</if>
+				</span>使用</p>
+			<p class="divBoxBot">{$clt['ctime']} - {$clt['end_time']}</p>
+		</div>
+
+		</li>
+	</if>
+</volist>

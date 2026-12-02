@@ -1,0 +1,30 @@
+.bumt{}
+.creat_card{}
+.back_card{width: 89%;border-radius: 10px;background: #fafafa;border: 1px solid #dcdcdc;text-align: center;margin: 5% auto 0 auto;}
+.back_card .creat_card{font-size: 16px;color: #333;display: block;}
+.back_card .icon-jia{font-size: 20px;color: #dcdcdc;background: transparent;font-size: 46px;display: block;padding: 5% 0;}
+.box_block{width:100%;position:relative;z-index:2;height:auto;overflow:hidden}
+.box_block ul{width: 89.2%;height: auto;overflow: hidden;margin: 0 auto;}
+.box_block{width: 100%}
+.back_list{width: 99%;border-radius: 10px;background: #fafafa;border: 1px solid #dcdcdc;float: left;margin-top: 3%;}
+.back_list .back_name{margin: 10px 0px 16px 0px;font-size: 14px;color: #333;margin-left: 20px;font-weight: bold;}
+.back_list .back_people{margin: 16px 0 16px 0;font-size: 16px;color: #333;margin-left: 20px;}
+.back_list .back_num{margin-left: 20px;font-size: 16px;color: #333;}
+.back_list .del_band{border-top: 1px dashed #dcdcdc;text-align: right;height: 30px;line-height: 30px;}
+.back_list .del_band a{color: #888;font-size: 12px;margin-right: 10px;}
+hr{height:10px;background-color:rgba(240,240,242,1);}
+.user-Release dl dd,.user-Release dl dt{float:left;position:relative;font-size:16px;font-family:PingFang-SC-Regular;color:rgba(77,77,77,1)}
+.user-Release dl dt:nth-child(2){float:right}
+.user-Release dl{overflow:hidden;padding:3% 5%;border-bottom:1px solid rgba(166,166,166,.3)}
+.user-Release dl dd input{background-color:#fff;border:none;padding-left:5%}
+.user-Release dl textarea{resize:none;clear:both;width:100%;min-height:60px}
+.body{padding-bottom:50px}
+#bz{width:100%;background-color:rgba(0,0,0,.5);position:fixed;top:0;left:0;height:500px;z-index:5}
+#bz div{width:80%;background-color:#fff;height:300px;-webkit-border-radius:5px;-moz-border-radius:5px;border-radius:5px;position:absolute;top:50%;left:50%;-webkit-transform:translate(-50%,-50%);-moz-transform:translate(-50%,-50%);-ms-transform:translate(-50%,-50%);-o-transform:translate(-50%,-50%);transform:translate(-50%,-50%)}
+.floatright{float:right;margin-top:10px;font-size:16px}
+#position{padding:5px 3px}
+.infobox .gender-box dt span{width:auto;color:#656565;font-size:13px;float:right}
+.infobox .gender-box dt span:nth-child(1){float:left}
+form dl{position:relative}
+form dl .inputcheckbox{appearance:none;-moz-appearance:none;-webkit-appearance:none;-ms-appearance:none;position:absolute;height:100%;top:0;right:0;background-color:rgba(0,0,0,0);border-color:transparent;width:70%;color:rgba(77,77,77,1);outline-color:transparent}
+form dl .inputcheckbox option{color:#0B0B0B}

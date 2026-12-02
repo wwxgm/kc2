@@ -1,0 +1,231 @@
+<include file="__THEME__/public_header" />
+<link rel="stylesheet" type="text/css" href="__APP__/css/box.css">
+<link rel="stylesheet" type="text/css" href="__APP__/css/style_new.css">
+<style type="text/css">
+    .center_left{border-radius:4px;overflow:hidden;float:left}
+    .center_right{float:right}
+    .center_right_tit div .on{color:#00BED4}
+    .user-con-title a{width:auto;float:left}
+    .center_right_con{padding:0 10px;text-align:left}
+    .center_right_tit{border:none}
+    .center_right_tit h5:hover{cursor:pointer}
+    .center_right .center_right_tit .user-con-title .uson{color:#00BED4}
+    .adrtable{ margin-bottom: 0px; }
+</style>
+
+<div class="content cbg">
+    <div class="wrap">
+    <!--左-->
+        <include file="../User/public/_left" />
+        <div class="center_right">
+            <div class="center_right_tit">
+                <div class="user-con-title">
+                    <a href="{:U('home/User/member')}" ><h5 class="uson">推荐会员</h5></a>
+                    <if condition="$invite_url">
+                        <h5>我的推荐码</h5>
+                    </if>
+                    <if condition="$member['count']" >
+                        <if condition="$no neq 1" ><a id="sendmessage" href="javascript:;">群发消息</a></if>
+                    </if>
+                </div>
+            </div>
+
+            <div class="center_right_con">
+                <table class="adrtable" width="100%" border="0">
+                    <colgroup width="20%;"></colgroup>
+                    <colgroup width="20%;"></colgroup>
+                    <colgroup width="20%;"></colgroup>
+                    <colgroup width="20%;"></colgroup>
+                    <colgroup width="20%;"></colgroup>
+                    <thead>
+                    <tr>
+                        <td>会员昵称</td>
+                        <td>注册时间</td>
+                        <td>推荐级别</td>
+                        <td>推荐收入</td>
+                        <td>推荐人数</td>
+                    </tr>
+                    </thead>
+                    <tbody>
+                    </tbody>
+                </table>
+                <div>
+                    <if condition="$member['data'] eq ''" > <div class="no-data">暂无推荐成员。。</div></if>
+                    <table class="adrtable" width="100%" border="0">
+                        <colgroup width="20%;"></colgroup>
+                        <colgroup width="20%;"></colgroup>
+                        <colgroup width="20%;"></colgroup>
+                        <colgroup width="20%;"></colgroup>
+                        <colgroup width="20%;"></colgroup>
+                        <colgroup width="20%;"></colgroup>
+
+                        <tbody class="memberChange">
+                            <volist name="member['data']" id='m'>
+                                <tr>
+                                    <td><a href="javascript:;" <if condition="$upuname"> title="已经是最下级" <else/> title="查看下一级" class="show" </if>data="{$m['new_uid']}">{$m['uname']}</a></td>
+                                    <td> <php> echo date('Y-m-d',$m['ctime'])</php> </td>
+                                    <td><if condition="$upuname">二级<else/>一级</if></td>
+                                    <td>{$m['num']}元</td>
+                                    <td>{$m['memberCount']}</td>
+                                </tr>
+                            </volist>
+                        </tbody>
+                    </table>
+                    <div class="page">
+                        <div class="pagebox">
+                            {$member.html}
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="center_right_con" id="code" style="display: none;">
+                <img src="{:qrcode_src($invite_url)}"  height="200"/>
+                <p style="text-align: center;">{$invite_url}</p>
+            </div>
+
+
+        <div class="wrap-layer ui-draggable" id="tsbox" style="left: 0px; top: 0;right: 0;bottom: 0;width: 521px;height: 225px;margin: auto;display: none;"> <div class="content-layer"> <div class="hd">发私信<a class="ico-close" href="#"></a></div><div class="layer-content" id="layer-content">
+        <style type="text/css">
+            .table-pop td {
+                line-height: 28px;
+                padding: 0 0 10px;
+                vertical-align: top;
+                width: 51px;
+            }
+
+            .acts {
+                width: 410px;
+                float: left;
+            }
+            .font12 {width: 52px !important;    display: table;}
+            .face {background:url(__THEME__/image/user-sx.png) no-repeat 0 0 !important;}
+        </style>
+        <div class="pop-message sxfixed-info" id="post_message" style="*width:470px">
+            <table class="pop table-pop">
+                <tbody>
+                <input type="hidden" rel="uids" id="search_uids" name="search_uid" value="{$mid}">
+                <tr>
+                    <td class="textR font12">内容：</td>
+                    <td>
+                        <textarea id="message_content" onblur="this.className='s-textarea'" onfocus="this.className='sx-textarea'" class="sx-textarea" style="width: 400px;height: 60px;"></textarea>
+                        <div class="acts" style="height: 30px;">
+                            <a class="biaoqing position-rt fl" href="javascript:;" event-node="message_insert_face">
+                                <i class="face"></i>表情</a>
+                            <a class="btn-green-small fr btn_b" onclick="doSendMessage();" id="postbut" href="javascript:;" style="float: right"><span>发送</span></a>
+                        </div>
+                    </td>
+                </tr>
+                </tbody>
+            </table>
+        </div>
+
+
+        </div>     			  </div></div>
+        <div class="boxy-modal-blackout" style="height: 100%; width: 100%; z-index: 991; opacity: 0.5;display: none;"><iframe style="width: 0;opacity: 0;"></iframe></div>
+    </div>
+</div>
+</div>
+<script>
+    //加载表情
+    M.addEventFns({
+        message_insert_face: {
+            click: function () {
+                var target = $('#message_content')[0];
+                var parentDiv = $('#message_face_div')[0];
+                core.plugInit('face', this, $('#message_content'), parentDiv);
+            }
+        }
+    });
+    //群发消息
+    $(function(){
+        $("#sendmessage").click(function(){
+            $(".wrap-layer").show();
+            $(".boxy-modal-blackout").show();
+        });
+        $(".ico-close").click(function(){
+            $(".wrap-layer").hide();
+            $(".boxy-modal-blackout").hide();
+        });
+
+    });
+
+    //切换
+    $('.center_right .center_right_tit .user-con-title h5').click(function () {
+		$(".center_right .center_right_tit .user-con-title h5").attr("class","")
+		$(this).attr("class","uson")
+        index = $(this).index();
+        $('.center_right .center_right_con').eq(index).show().siblings('.center_right .center_right_con').hide();
+    });
+
+    /**
+     * 按钮状态
+     * @param string type 状态类型，2种
+     * @return void
+     */
+    var butstate = function (type) {
+        if (type == 'open') {
+            $('#postbut').removeAttr('disabled');
+            $('#postbut').val("发送");
+        }
+        if (type == 'close') {
+            $('#postbut').attr('disabled', 'true');
+            $('#postbut').val('Loading......');
+        }
+    };
+    /**
+     * 群发消息操作
+     * @return void
+     */
+    function doSendMessage() {
+
+        var message_to = $('#search_uids').val();
+        var message_title = $('#message_title').val();
+        var message_content = $('#message_content').val();
+        if (message_title == "") {
+            ui.error("标题不可为空");
+
+            //butstate('open');
+            return false;
+        }
+        if (message_content == "") {
+            ui.error("内容不可为空");
+
+            return false;
+        }
+        var attach_ids = $.trim($('#attach_ids').val());
+        // 发送按钮状态
+        butstate('close');
+        // 发送私信链接
+        $.post("{:U('home/User/doPost')}", {
+            to: message_to,
+            content: message_content,
+            attach_ids: ''
+        }, function (res) {
+            if (res.status == 1) {
+                ui.box.close();
+                ui.success("发送成功");
+                setTimeout(location.reload(),2000);
+            } else {
+                ui.error(res.data);
+                butstate('open');
+            }
+        }, 'json');
+    };
+
+//查看下一级成员
+    $(document).on('click',".show",function(){
+        var url = "{:U('home/User/member')}";
+        $(this).each(function(index,e){
+            var member = $(this).attr("data");
+            window.location.href = url + "&m=" + member;
+        });
+    });
+//返回上一级
+    $(document).on('click','.reback',function(){
+        window.location.href = "{:U('home/User/member')}";
+    });
+
+</script>
+<!--footer-->
+<include file="__THEME__/public_footer" />

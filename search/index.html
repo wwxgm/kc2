@@ -1,0 +1,269 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+<meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
+<title>高级搜索 - Powered by EmpireCMS</title>
+<link href="https://www.kehaiyang.com/skin/default/css/style.css" rel="stylesheet" type="text/css" />
+<script type="text/javascript" src="https://www.kehaiyang.com/skin/default/js/tabs.js"></script>
+<script src="https://www.kehaiyang.com/e/data/images/setday.js"></script>
+</head>
+<body class="listpage">
+<!-- 页头 -->
+<table width="100%" border="0" cellspacing="0" cellpadding="0" class="top">
+<tr>
+<td><table width="100%" border="0" cellspacing="0" cellpadding="0">
+<tr>
+<td width="63%">
+<!-- 登录 -->
+<script>
+document.write('<script src="https://www.kehaiyang.com/e/member/login/loginjs.php?t='+Math.random()+'"><'+'/script>');
+</script>
+</td>
+<td align="right">
+<a onclick="window.external.addFavorite(location.href,document.title)" href="#ecms">加入收藏</a> | <a onclick="this.style.behavior='url(#default#homepage)';this.setHomePage('https://www.kehaiyang.com/')" href="#ecms">设为首页</a> | <a href="https://www.kehaiyang.com/e/member/cp/">会员中心</a> | <a href="https://www.kehaiyang.com/e/DoInfo/">我要投稿</a> | <a href="https://www.kehaiyang.com/e/web/?type=rss2" target="_blank">RSS<img src="https://www.kehaiyang.com/skin/default/images/rss.gif" border="0" hspace="2" /></a>
+</td>
+</tr>
+</table></td>
+</tr>
+</table>
+<table width="100%" border="0" cellpadding="0" cellspacing="10">
+<tr valign="middle">
+<td width="240" align="center"><a href="https://www.kehaiyang.com/"><img src="https://www.kehaiyang.com/skin/default/images/logo.gif" width="200" height="65" border="0" /></a></td>
+<td align="center"><a href="http://www.phome.net/OpenSource/" target="_blank"><img src="https://www.kehaiyang.com/skin/default/images/opensource.gif" width="100%" height="70" border="0" /></a></td>
+</tr>
+</table>
+<!-- 导航tab选项卡 -->
+<table width="920" border="0" align="center" cellpadding="0" cellspacing="0" class="nav">
+  <tr> 
+    <td class="nav_global"><ul>
+        <li class="curr" id="tabnav_btn_0" onmouseover="tabit(this)"><a href="https://www.kehaiyang.com/">首页</a></li>
+        <li id="tabnav_btn_1" onmouseover="tabit(this)"><a href="https://www.kehaiyang.com/news/">新闻中心</a></li>
+        <li id="tabnav_btn_2" onmouseover="tabit(this)"><a href="https://www.kehaiyang.com/download/">下载中心</a></li>
+        <li id="tabnav_btn_3" onmouseover="tabit(this)"><a href="https://www.kehaiyang.com/movie/">影视频道</a></li>
+        <li id="tabnav_btn_4" onmouseover="tabit(this)"><a href="https://www.kehaiyang.com/shop/">网上商城</a></li>
+        <li id="tabnav_btn_5" onmouseover="tabit(this)"><a href="https://www.kehaiyang.com/flash/">FLASH频道</a></li>
+        <li id="tabnav_btn_6" onmouseover="tabit(this)"><a href="https://www.kehaiyang.com/photo/">图片频道</a></li>
+        <li id="tabnav_btn_7" onmouseover="tabit(this)"><a href="https://www.kehaiyang.com/article/">文章中心</a></li>
+        <li id="tabnav_btn_8" onmouseover="tabit(this)"><a href="https://www.kehaiyang.com/info/">分类信息</a></li>
+      </ul></td>
+  </tr>
+</table>
+<table width="100%" border="0" cellspacing="10" cellpadding="0">
+	<tr valign="top">
+		<td class="list_content"><table width="100%" border="0" cellspacing="0" cellpadding="0" class="position">
+				<tr>
+					<td>现在的位置：<a href='https://www.kehaiyang.com/'>首页</a>&nbsp;>&nbsp;<a href='../search/'>高级搜索</a>&nbsp;></td>
+				</tr>
+			</table>
+			<table width="100%" border="0" cellspacing="0" cellpadding="0" class="box">
+				<tr>
+					<td><table width="100%" border="0" cellpadding="0" cellspacing="0">
+						<tr>
+							<td><form action='https://www.kehaiyang.com/e/search/index.php' method="post" name="search_news" id="search_news">
+									<table width="100%" border="0" cellspacing="0" cellpadding="0">
+										<tr>
+											<td width="54%"><table width="100%" border="0" cellpadding="6" cellspacing="0">
+													<tr>
+														<td bgcolor="#F4F4F4"><strong>搜索范围</strong></td>
+													</tr>
+											</table></td>
+											<td width="46%"><table width="100%" border="0" cellpadding="6" cellspacing="0">
+													<tr>
+														<td bgcolor="#F4F4F4"><strong>搜索栏目</strong></td>
+													</tr>
+											</table></td>
+										</tr>
+										<tr>
+											<td valign="top"><table width="100%" border="0" cellpadding="6" cellspacing="0">
+													<tr>
+														<td><input type="radio" name="show" value="title" checked="checked" />
+															标题
+															<input type="radio" name="show" value="smalltext" />
+															简介
+															<input type="radio" name="show" value="newstext" />
+															内容
+															<input type="radio" name="show" value="writer" />
+															作者
+															<input name="show" type="radio" value="title,smalltext,newstext,writer" />
+															不限</td>
+													</tr>
+												</table>
+													<br />
+													<table width="100%" border="0" cellpadding="6" cellspacing="0">
+														<tr bgcolor="#F4F4F4">
+															<td><strong>时间限制</strong><font color="#666666">(0000-00-00为不限制)</font></td>
+														</tr>
+														<tr>
+															<td height="30" valign="top">从
+																<input name="starttime" type="text" value="0000-00-00" size="12" onclick="setday(this)" />
+																到
+																<input name="endtime" type="text" value="0000-00-00" size="12" onclick="setday(this)" />
+																之间的数据</td>
+														</tr>
+														<tr>
+															<td bgcolor="#F4F4F4"><strong>价格限制</strong><font color="#666666">(商城模型中有效,0为不限制)</font></td>
+														</tr>
+														<tr>
+															<td>从
+																<input name="startprice" type="text" id="startprice" value="0" size="6" />
+																到
+																<input name="endprice" type="text" id="endprice" value="0" size="6" />
+																元之间</td>
+														</tr>
+												</table></td>
+											<td valign="top"><table width="100%" border="0" cellspacing="6" cellpadding="0">
+													<tr>
+														<td><select name="classid" size="8" id="select2" style="width: 100%;height:112px">
+																<option value="0" selected="selected">所有栏目</option>
+															<option value='1' style='background:#99C4E3'>|-安全生产管理培训新闻</option><option value='2' style='background:#99C4E3'>|-安全管理培训技巧</option><option value='4'>|-首页资讯</option>
+          
+														</select></td>
+													</tr>
+												</table>
+													<table width="100%" border="0" cellpadding="6" cellspacing="0">
+														<tr>
+															<td bgcolor="#F4F4F4"><strong>结果显示</strong></td>
+														</tr>
+														<tr>
+															<td height="30"><select name="orderby" id="select4">
+																	<option value="">按发布日期</option>
+																	<option value="id">信息ID</option>
+																	<option value="plnum">评论数</option>
+																	<option value="onclick">人气</option>
+																	<option value="totaldown">下载数</option>
+																</select>
+																	<select name="myorder" id="select5">
+																		<option value="0">倒序排列</option>
+																		<option value="1">顺序排列</option>
+																	</select>
+															</td>
+														</tr>
+												</table></td>
+										</tr>
+									</table>
+								<table width="100%" border="0" cellpadding="4" cellspacing="0">
+										<tr>
+											<td>关键字：
+												<input name="keyboard" type="text" id="keyboard2" size="60" />
+													<input type="submit" name="Submit22" value="搜索" />
+											</td>
+										</tr>
+									</table>
+							</form></td>
+						</tr>
+					</table></td>
+				</tr>
+			</table></td>
+	</tr>
+</table>
+<!--footer start-->
+<div class="post-service yensen">
+        <div class="other-service">
+        <div class="service-class" style='width:160px; '>
+                <a target="_blank"  href="https://www.kehaiyang.com/my/index.html"
+                         ><span>用户中心</span></a>
+                <a target="_blank"  href="https://www.kehaiyang.com/register.html"
+                         >注册用户</a><a target="_blank"  href="https://www.kehaiyang.com/card_receipt/coupon.html"
+                         >领券中心</a>            </div><div class="service-class" style='width:160px; '>
+                <a target="_blank"  href="https://www.kehaiyang.com/course.html"
+                         ><span>培训课程</span></a>
+                <a target="_blank"  href="https://www.kehaiyang.com/course.html"
+                         >录播课程</a><a target="_blank"  href="https://www.kehaiyang.com/course.html?vtype=6"
+                         >班级课程</a><a target="_blank"  href="https://www.kehaiyang.com/lineclass.html"
+                         >线下课程</a>            </div><div class="service-class" style='width:160px; '>
+                <a target="_blank"  href="javascript:;"
+                         ><span>关于我们</span></a>
+                <a target="_blank"  href="https://www.kehaiyang.com/teacher.html"
+                         >讲师库</a>            </div>        <div class="tel-box">
+            <div class="week">关注官方微信</div>
+            <div class="tel-icon">
+                <img src="https://www.kehaiyang.com/data/upload/2019/1219/19/5dfb6316f3887_120_120_120_120.jpg">
+            </div>
+        </div>
+    </div>
+        <div class="copyright-box">
+        Copyright © 2009-2019 贵州中智管理咨询有限公司 All Rights Reserved | 黔ICP备17004416号-4<img src="https://www.kehaiyang.com/beian.png">贵公网安备 52011502001016号
+    </div>
+</div>
+<!--footer end-->
+
+<div class="sidernav">
+    <ul>
+                <!--<li>-->
+        <!--<a href="javascript:;">-->
+        <!--<i class="icon-02"></i>-->
+        <!--</a>-->
+        <!--<div class="xiala">-->
+        <!--<img src="https://www.kehaiyang.com/addons/theme/stv1/_static/images/loading_image.png" alt="">-->
+        <!--<p>扫描下载APP</p>-->
+        <!--</div>-->
+        <!--</li>-->
+
+        <li>
+            <a target="_blank" href="https://wpa.qq.com/msgrd?v=3&uin=56107523&site=https://www.kehaiyang.com&menu=yes"> <i class="icon-03"></i>
+            </a>
+            <div class="qq_and_phone_info_div">
+                <div class="siderbox">
+                    <dl>
+                        <dt class="qq_info_dt">
+                            <a target="_blank" href="https://wpa.qq.com/msgrd?v=3&uin=56107523&site=https://www.kehaiyang.com&menu=yes">
+                                <span class="icon-qq"></span>QQ在线咨询</a>
+                        </dt>
+                    </dl>
+                    <dl>
+                        <dt><span class="icon-ph"></span>咨询热线：</dt>
+                        <dd style="color:#188eee;">4001-606-707</dd>
+                        <dd style="color:#25c151;">18096066173</dd>
+                    </dl>
+                </div>
+            </div>
+        </li>
+
+        <li>
+            <a href="javascript:;">
+                <i class="icon-05"></i>
+            </a>
+            <div class="xiala">
+                <img src="https://www.kehaiyang.com/data/upload/2019/1220/13/5dfc615465f23_120_120_120_120.gif" alt="">
+                <p>扫一扫关注官方<span style="color: #FB7D30">微博</span></p>
+            </div>
+        </li>
+
+        <li>
+            <a href="javascript:;">
+                <i class="icon-06"></i>
+            </a>
+            <div class="xiala">
+                <img src="https://www.kehaiyang.com/data/upload/2019/1219/19/5dfb6316f3887_120_120_120_120.jpg" alt="">
+                <p>扫一扫关注官方<span style="color: #8BDA64">微信</span></p>
+            </div>
+        </li>
+            
+        <li class="backtop"><a href="javascript:;"><i class="icon-07"></i></a></li>
+    </ul>
+</div>
+<script src="https://www.kehaiyang.com/online_check.php?uid=0&uname=&mod=Video&app=course&act=view&action=trace"></script><script type="text/javascript">var cnzz_protocol = (("https:" == document.location.protocol) ? "https://" : "http://");document.write(unescape("%3Cspan id='cnzz_stat_icon_70600'%3E%3C/span%3E%3Cscript src='" + cnzz_protocol + "s95.cnzz.com/stat.php%3Fid%3D70600%26show%3Dpic' type='text/javascript'%3E%3C/script%3E"));</script>
+<script type="text/javascript" src="https://www.kehaiyang.com/addons/theme/stv1/_static/js/lazyload/jquery.lazyload.min.js"></script>
+<script type="text/javascript">
+    $(function () {
+        // 初始化
+        var default_video_cover = "https://www.kehaiyang.com/addons/theme/stv1/_static/images/loading_image.png";
+        $("img.lazyload").lazyload({
+            effect: "fadeIn",
+            placeholder: default_video_cover
+        });
+    });
+</script>
+
+    <!-- <button onclick="qimoChatClick();">在线咨询</button> -->
+    <script>
+var _hmt = _hmt || [];
+(function() {
+  var hm = document.createElement("script");
+  hm.src = "https://hm.baidu.com/hm.js?2134fc04f2a59dac43114eec97e3a6cc";
+  var s = document.getElementsByTagName("script")[0]; 
+  s.parentNode.insertBefore(hm, s);
+})();
+</script>
+</body>
+</html>

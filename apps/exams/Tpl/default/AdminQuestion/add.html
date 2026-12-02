@@ -1,0 +1,271 @@
+<include file="__THEME__/admin_header" />
+<style type="text/css">
+    .add_options{margin:20px 0;background-color:#ABCE3F}
+    .add_options:hover{background-color:#97C215}
+</style>
+<div id="container" class="so_main">
+
+    <php>if(!empty($pageTab)):</php>
+
+    <div class="tit_tab">
+        <ul>
+            <php> !$_REQUEST['tabHash'] && $_REQUEST['tabHash'] =  $pageTab[0]['tabHash'];</php>
+            <volist name='pageTab' id='t'>
+                <li><a href="{$t.url}&tabHash={$t.tabHash}" <php> if($t['tabHash'] == $_REQUEST['tabHash']){ echo 'class="on"';}</php>>{$t.title}</a></li>
+            </volist>
+        </ul>
+    </div>
+    <php>endif;</php>
+
+    <form method="POST" action="{:U('exams/AdminQuestion/add', array('exams_module_type'=>$_GET['exams_module_type']))}" id="detail_form" name="detail_form">
+        <div class="form2">
+
+            <dl class="lineD">
+                <dt><font color="red"> * </font>类型：</dt>
+                <dd>
+                    <select name="exams_question_type">
+                        <option value="0">请选择</option>
+                        <volist name="exams_question_type" id="vo">
+                            <option value="{$vo.question_type_key}|{$vo.exams_question_type_id}">{$vo.question_type_title}</option>
+                        </volist>
+                    </select>
+                </dd>
+            </dl>
+
+            <dl class="lineD" id="select_exams_subject">
+                <dt><font color="red"> * </font>分类：</dt>
+                <dd>
+                    {:W('CategoryLevel',array('table'=>'exams_subject','id'=>'exams_subject_id'))}
+                </dd>
+            </dl>
+            <dl class="lineD">
+                <dt><font color="red"> * </font>考点：</dt>
+                <dd id="select_point">
+                    请选择
+                </dd>
+            </dl>
+            <dl class="lineD">
+                <dt><font color="red"> * </font>版块：</dt>
+                <dd>
+                    <if condition="$_GET['exams_module_type'] eq 'problemQuestionBank'">
+                        视频弹题
+                    <elseif condition="$_GET['exams_module_type'] eq 'courseExamination'"/>
+                        课时考试
+                    <else/>
+                        <select name="exams_module_id">
+                            <volist name="exams_module" id="vo">
+                                <option value="{$vo.exams_module_id}">{$vo.title}</option>
+                            </volist>
+                        </select>
+                    </if>
+                </dd>
+            </dl>
+            <dl class="lineD">
+                <dt><font color="red"> * </font>难度：</dt>
+                <dd>
+                    <select name="exams_level">
+                        <volist name="exams_difficult" id="vo">
+                            <option value="{$vo.id}">{$vo.title}</option>
+                        </volist>
+                    </select>
+                </dd>
+            </dl>
+            <dl class="lineD">
+                <dt><font color="red"> * </font>内容：</dt>
+                <dd>
+                    {:W('Editor',array('width'=>'99%','height'=>'200','contentName'=>'content','value'=>'','type'=>'more','maximumWords'=>'0'))}
+                </dd>
+            </dl>
+            <dl class="lineD dl_answer_options" style="display: none;">
+                <dt><font color="red"> * </font>选项内容：</dt>
+                <dd id="showAnswerOption">
+                </dd>
+            </dl>
+
+            <dl class="lineD dl_analyze">
+                <dt>解析：</dt>
+                <dd>
+                    {:W('Editor',array('width'=>'99%','height'=>'200','contentName'=>'analyze','type'=>'more','maximumWords'=>'0'))}
+                </dd>
+            </dl>
+
+
+            <div class="page_btm">
+                <input type="submit" class="btn_b" value="保存" id="form_submit">
+            </div>
+        </div>
+    </form>
+</div>
+<script type="text/javascript">
+    $(function(){
+        // 监听选择专业
+        $("select[id='exams_subject']").live('change',function(){
+            var subject_id = $(this).val();
+            if(subject_id == 0){
+                 ui.error("请选择分类");
+                 $("#select_point").html("请选择分类");
+                return false;
+            }
+            // 加载考点
+            $.get('{:U("exams/AdminPoint/loadPonit")}',{subject_id:subject_id},function(res){
+                if(typeof(res) != 'object'){
+                    try{
+                        var res = JSON.parse(res);
+                    }catch(e){
+                        ui.error("获取考点错误");
+                        return false;
+                    }
+                }
+
+                if(res.status == 1){
+                    var html = '<select name="exams_point_id">';
+                    $.each(res.data,function(i,v){
+                        html += '<option value="'+v.exams_point_id+'">'+v.title+'</option>';
+                    })
+                    html += '</select>';
+                    $("#select_point").html(html);
+                }else{
+                    //ui.error(res.message);
+                    $("#select_point").html(res.message);
+                    return false;
+                }
+
+            });
+        });
+        // 监听切换试题类型
+        $("select[name='exams_question_type']").change(function(){
+            var exams_question_type = $(this).val();
+            $.get('{:U("exams/AdminQuestion/getAnswerTpl")}',{question_type_key:exams_question_type,totalCount:0,limit:2},function(res){
+                if(typeof(res) != 'object'){
+                    try{
+                        var res = JSON.parse(res);
+                    }catch(e){
+                        ui.error("请选择类型");
+                        return false;
+                    }
+                }
+                if(res.status == 1){
+                    $("#showAnswerOption").html(res.html);
+                    if(res.html == ""){
+                        $(".dl_answer_options").hide();
+                    }else{
+                        $(".dl_answer_options").show();
+                    }
+                }
+            });
+        });
+
+        // 添加选项
+        $(".add_options").live("click",function(){
+            var _this = $(this);
+            if(_this.attr('disable') == true){
+                return false;
+            }
+            _this.attr('disable',true);
+            var exams_question_type = $("select[name='exams_question_type']").val();
+
+            $.get('{:U("exams/AdminQuestion/getAnswerTpl")}',{question_type_key:exams_question_type,totalCount:$("#showAnswerOption").children(".option_item").length,limit:1},function(res){
+                if(typeof(res) != 'object'){
+                    try{
+                        var res = JSON.parse(res);
+                    }catch(e){
+                        ui.error("添加选项出错,请重新尝试");
+                        return false;
+                    }
+                }
+                if(res.status == 1){
+                    $("#showAnswerOption").append(res.html);
+                    _this.parent().remove();
+                }else{
+                    ui.error(res.message);
+                    return false;
+                }
+            });
+        });
+        
+        var opt_i = { 'A':0, 'B':1, 'C':2, 'D':3, 'E':4, 'F':5, 'G':6, 'H':7 };
+        var word  = [ 'A', 'B', 'C', 'D', 'E', 'F', 'G', 'H' ];
+        // 删除选项
+        $(".del_option").live("click",function(){
+            var _this   = $(this);
+            var opt     = _this.attr('data');
+            var index   = opt_i[opt];
+            $(".option_item").each(function(i,e){
+                // 移除当前项
+                if ( i == index ) {
+                    e.remove();
+                    var te = $("textarea[name='answer_options_" + word[i] + "']");
+                    te.remove();
+                } else if ( i > index ){
+                    // 修改之后的选项的名称
+                    var curr = $("#opt_item_" + word[i]);
+                    var p    = curr.children('p');
+                    p.children('input').val( word[i-1] );
+                    p.children('span').html( word[i-1] );
+                    p.children('i').attr( 'id', 'del_option_' + word[i-1]).attr('data', word[i-1] );
+                    curr.children('div').attr( 'id', 'answer_options_' + word[i-1] );
+                    curr.attr( "id", "opt_item_" + word[i-1] );
+                    // 修改textarea的name及id，以便后台获取值
+                    $("textarea[name='answer_options_" + word[i]+ "']").attr('name', 'answer_options_' + word[i-1] ).attr('id', 'ueditor_textarea_answer_options_' + word[i-1] );
+                }
+            });
+        });
+        // 提交验证
+        $("#form_submit").click(function(){
+
+            var ques_type = $("select[name='exams_question_type']").val();
+            if( '0' == ques_type ){
+                ui.error("请选择试题类型");
+                return false;
+            }
+
+            var cont = $("[name='content']").val();
+            if( '' == cont || typeof(cont) == "undefined" ){
+                ui.error("请输入试题内容");
+                return false;
+            }
+
+            var true_answer_option  = false;
+            var true_answer         = false;
+            var answer_index        = { 0:'A', 1:'B', 2:'C', 3:'D', 4:'E', 5:'F', 6:'G', 7:'H' };
+            // 单选题
+            $("input[name^='answer_true_option']").each(function(index){
+                if($(this).attr('checked')){
+                    true_answer_option  = true;
+                    var key             = "answer_options_"+answer_index[index];
+                    var this_val        = $("[name="+key+"]").val();
+                    if( this_val ){
+                        true_answer     = true;
+                    }else{
+                        true_answer     = false;
+                        return false;
+                    }
+                }
+            });
+            // 多选题
+            $("input[name^='answer_true_option[]']").each(function(index){
+                if($(this).attr('checked')){
+                    true_answer_option  = true;
+                    var key             = "answer_options_"+answer_index[index];
+                    var this_val        = $("[name="+key+"]").val();
+                    if( this_val ){
+                        true_answer     = true;
+                    }else{
+                        true_answer     = false;
+                        return false;
+                    }
+                }
+            });
+
+            if( (ques_type.indexOf('completion') == -1 && ques_type.indexOf('essays') == -1) && !true_answer_option ){
+                ui.error("请选择正确答案");
+                return false;
+            }
+            if( (ques_type.indexOf('completion') == -1 && ques_type.indexOf('essays') == -1) && !true_answer ){
+                ui.error("请输入正确答案内容");
+                return false;
+            }
+        });
+    });
+</script>
+<include file="__THEME__/admin_footer" />

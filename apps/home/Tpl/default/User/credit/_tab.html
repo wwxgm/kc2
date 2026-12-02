@@ -1,0 +1,11 @@
+<if condition="$is_pc">
+    <a class="<?php if(!isset($_GET['tab'])) echo 'on'; ?>" href="{:U('home/User/credit')}">积分余额</a>
+    <a class="<?php if($_GET['tab']==6) echo 'on'; ?>" href="{:U('home/User/credit', array('tab'=>6))}">积分流水</a>
+    <a class="<?php if($_GET['tab']==7) echo 'on'; ?>" href="{:U('home/User/credit', array('tab'=>7))}">兑换记录</a>
+    <!--<a {$tab==5 ?' class="on"':''} href="{:U('home/User/credit', array('tab'=>5))}">积分充值记录</a>-->
+    <!--<a {$tab==2 ?' class="on"':''} href="{:U('home/User/credit', array('tab'=>2))}">积分支付记录</a>-->
+<else/>
+    <li {$tab==0 ?' class="on"':''}> <a  href="{:U('home/User/credit')}">积分余额</a></li>
+    <li {$tab==6 ?' class="on"':''}> <a  href="{:U('home/User/credit', array('tab'=>6))}">积分流水</a></li>
+    <li {$tab==7 ?' class="on"':''}> <a  href="{:U('home/User/credit', array('tab'=>7))}">积分流水</a></li>
+</if>

@@ -1,0 +1,12 @@
+
+<input type="hidden" id="current" name='city_ids' value='{$city_ids}'/>
+<a href="javascript:selectArea()">【切换城市】</a>
+
+<script>
+
+function selectArea(){
+    var typevalue = $("#current").val();
+    ui.box.load(U('widget/Area/area')+'&selected='+typevalue+'&tpl=loadCity','选择地区');
+}
+
+</script>

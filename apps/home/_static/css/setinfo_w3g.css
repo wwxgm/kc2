@@ -1,0 +1,51 @@
+/* 账号管理 */
+.account-ment .account-item {
+    display: -webkit-box;
+    display: -webkit-flex;
+    display: flex;
+    -webkit-box-align: center;
+    -webkit-align-items: center;
+    align-items: center;
+    height: 1.4rem;
+    padding: 0 .4rem;
+    position: relative;
+}
+
+.account-ment .account-item::after {
+    position: absolute;
+    width: 100%;
+    height: 0;
+    content: ' ';
+    pointer-events: none;
+    left: 0;
+    bottom: 0;
+    border-bottom: .0533333rem solid #F2F2F2;
+    -webkit-transform: scaleY(0.5);
+    transform: scaleY(0.5);
+}
+
+.account-ment .account-item .pic {
+    width: .75rem;
+    height: 0;
+    padding-top: .75rem;
+    position: relative;
+}
+
+.account-ment .account-item .pic img {
+    position: absolute;
+    left: 50%;
+    top: 50%;
+    transform: translate(-50%, -50%);
+}
+
+.account-ment .account-item .name {
+    flex-grow: 1;
+    margin-left: .4rem;
+    color: rgba(51, 51, 51, 1);
+    font-size: .373333rem;
+}
+
+.account-ment .account-item .more {
+    color: rgba(136, 136, 136, 1);
+    font-size: .4rem;
+}

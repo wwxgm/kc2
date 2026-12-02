@@ -1,0 +1,85 @@
+<include file="__THEME__/public_header" />
+<!--header end-->
+<link rel="stylesheet" href="__APP__/css/videoCoupon.css">
+<!--centerbox end-->
+<div class="content cbg" >
+	<div class="wrap">
+    	<include file="../User/public/_left" />
+        <div class="center_right">
+        	<div class="center_right_tit">
+            	<ul>
+                    <li><a href="{:U('home/User/videoCoupon')}">优惠券</a></li>
+                    <li><a href="{:U('home/User/discount')}">打折卡</a></li>
+                    <li><a href="{:U('home/User/vipCard')}">会员卡</a></li>
+                    <li class="on"><a href="{:U('home/User/rechargeCard')}">充值卡</a></li>
+                    <li><a href="{:U('home/User/courseCard')}">课程卡</a></li>
+                </ul>
+            </div>
+            <div class="center_right_con">
+            	<div class="tr_btn sort-select">
+                	<!--<a id="showBox">全部<i class="icon-sj"></i></a>-->
+                    <ul class="hideBox">
+                        <li data-value="0" onclick ="order(this,'0')" class="active">全部({$count.all})<i class="icon-sj"></i></li>
+                        <li data-value="1" onclick ="order(this,'1')">可用({$count.use})<i class="icon-sj"></i></li>
+                        <li data-value="2" onclick ="order(this,'2')">已用({$count.used})<i class="icon-sj"></i></li>
+                        <li data-value="3" onclick ="order(this,'3')">过期({$count.past})<i class="icon-sj"></i></li>
+                    </ul>
+                </div>
+            	<ul class="couponlist green">
+                    <if condition="$data">
+                        <volist name="data" id="vo">
+                            <li <switch name="vo.status"><case value= "1|2" >class="used"</case><case value= "-1" >class="over"</case><default /></switch>>
+                                <div class="quan">
+                                    <if condition="($vo['is_out_time']) or ($vo['status']  neq 0)">
+                                        <i class="icon-date"></i>
+                                    </if>
+                                    <div class="prcie"><span>¥</span>{$vo.recharge_price}</div>
+                                    <p>充值卡<br>有效期&nbsp;:&nbsp;{$vo.stime} - {$vo.etime}</p>
+                                </div>
+                                <div class="txt">
+                                    <div class="item">卡券编号&nbsp;:&nbsp;{$vo.code}</div>
+                                    <!--<div class="item">发卡单位&nbsp;:&nbsp;{:msubstr(t($vo['school_title']),0,9,'utf-8',true)}</div>-->
+                                    <php>if($vo['status'] == 0){</php>
+                                      <a href="{:U('home/User/exchangeCard',array('id'=>$vo['coupon_id']))}">立即使用</a>
+                                    <php>}</php>
+                                </div>
+                            </li>
+                        </volist>
+                        <else/>
+                            <include file="__THEME__/no_data" />
+                    </if>
+                </ul>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script type="text/javascript">
+
+    //筛选
+    function order(cate,orderby){
+        $(cate).addClass('active').siblings().removeClass('active');
+        var type = 4;
+        $.ajax({
+            type: "POST",
+            url:"{:U('home/User/choiceCard')}",
+            data:{type:type,orderby:orderby},
+            dataType:"json",
+            success:function(data){
+                try{
+                    var data = JSON.param(data);
+                }catch(e){}
+                appendHtml(data);
+            }
+        });
+    }
+    //追加html
+    function appendHtml(data){
+        $(".couponlist").html("");
+        if(data.data!=""){
+            $(".couponlist").append(data.data);
+        }
+        return true;
+    }
+</script>
+<include file="__THEME__/public_footer" />

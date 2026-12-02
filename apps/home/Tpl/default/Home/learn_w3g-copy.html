@@ -1,0 +1,252 @@
+<include file="__THEME__/public_header_w3g"/>
+<link rel="stylesheet" href="__APP__/css/learn_w3g.css">
+    <div id="timeobx">
+        <div class="timeobxcont">
+            <div class="trueAndfalse">
+                <span onclick="confirm(1)">取消</span>
+                 <span onclick="confirm(2)">确认</span>
+            </div>
+            <input name="yaer" value="" type="text">
+            <input name="month" value="" type="text">
+            <input name="day" value="" type="text">
+            <div class="yearmonday">
+                <div>
+                    <div>
+                        <p class="boxyaer"></p>
+                    </div>
+                    <div>
+                        <p class="boxmonth"></p>
+                    </div>
+                    <div>
+                        <p class="boxday"></p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="work_content">
+        <div class="header">
+            <img src="__APP__/images/learn_w3g.png" alt="">
+        </div>
+        <div class="section">
+            <div class="elesent">
+                <div>学习记录</div>
+                <div onclick="timeclick()">选择日期<span class="iconfontNEW">&#xe64a; </span></div>
+
+            </div>
+
+            <!-- <if condition="$learn_data['data']">
+                <volist name="learn_data['data']" id="lnd" key="k">
+                    <div class="work_item_cont">
+                        <p>{$lnd['month_day_ctime']}</p>
+                        <div class="work_item_item">
+                            <a class="work_imgages" href=""><img src="{:getCover($lnd['video_cover'],266,138);}" alt=""></a>
+                            <div class="work_items">
+                                <p><a href="{:U('course/Video/view',array('id'=>$lnd['vid']))}" target="_blank">{$lnd.video_title}</a></p>
+                                <p>学习章节：{$lnd.video_chapter_title} >> {$lnd.video_section_title}</p>
+                                <p>已观看： {$lnd.time}</p>
+                                <a class="iconfontNEW work_item_del" onclick="delLearn({$lnd['id']})" href="javascript:;">&#xe62c;</a>
+                            </div>
+                            <a class="iconfontNEW work_item_next" href="{:U('course/Video/watch',array('id'=>$lnd['vid'],'s_id'=>$lnd['sid'],'cont'=>1))}" target="_blank">继续学习</a>
+                        </div>
+                    </div>
+                </volist>
+                <else/>
+                <include file="__THEME__/no_data_w3g" />
+            </if> -->
+
+            <if condition="$learn_data['data']">
+                <div class="workLearning">
+                    <div class="workLearning-top">三天内</div>
+                    <volist name="learn_data['data']" id="lnd" key="k">
+                        <div class="workLearning-item">
+                            <a href="{:U('course/Video/view',array('id'=>$lnd['vid']))}" class="workLearning-pic">
+                                <img src="{:getCover($lnd['video_cover'],266,138);}" alt="">
+                            </a>
+                            <div class="workLearning-mide">
+                                <a href="{:U('course/Video/view',array('id'=>$lnd['vid']))}" class="workLearning-name" target="_blank">{$lnd.video_title}</a>
+                                <div class="workLearning-info">
+                                    <a href="">{$lnd.video_chapter_title}</a>
+                                    <a href="">{$lnd.video_section_title}</a>
+                                </div>
+                                <div class="workLearning-time"><i class="eduline-v4 v4-iconfont-shijian"></i> 学习至{$lnd.time}</div>
+                                <a class="iconfontNEW workLearning-del" onclick="delLearn({$lnd['id']})" href="javascript:;">&#xe62c;</a>
+                            </div>
+                        </div>
+                    </volist>
+                </div>
+                <else />
+                <include file="__THEME__/no_data_w3g" />
+            </if>
+
+            <if condition="$learn_data['data']">
+                <div class="loadding">
+                    <if condition="$learn_data['nowPage'] eq $learn_data['totalPages']">
+                        <div>再拉也没有了</div><else/>正在加载更多...
+                    </if>
+                </div>
+                <a class="backtop"></a>
+            </if>
+
+        </div>
+
+    </div>
+
+    <script>
+
+        $(function () {
+            var p = 1;
+
+            $(window).scroll(function() {
+                var scrollTop = $(this).scrollTop();
+                var scrollHeight = $(document).height();
+                var windowHeight = $(this).height();
+                if (scrollTop + windowHeight == scrollHeight) {
+                    if(!p || p >= parseInt("{$learn_data['totalPages']}")){
+                        $('.loadding').html('<div>再拉也没有了</div>');
+                        return false;
+                    }else{
+                        p = p+1;
+                        ajaxBang();
+                    }
+                }
+            });
+
+            //请求事件
+            function ajaxBang(){
+                $.ajax({
+                    type: "GET",
+                    url:"{:U('home/Home/learn')}",
+                    data:"p="+p,
+                    dataType:"json",
+                    success:function(data){
+                        $(".comment_list").append(data.data);
+                        if(!p || p >= data.totalPages){
+                            $('.loadding').html('<div>再拉也没有了</div>')
+                            return false;
+                        }else{
+                            p = data.nowPage;//下一页
+                        }
+                    }
+                });
+            }
+        });
+
+        $("#timeobx").height($(window).height());
+
+        function timeclick() {
+            $("#timeobx").show()
+        }
+
+        /* boxday*/
+
+
+        //年
+        $(".boxyaer").html("")
+        for (var i=1950;i<2500;i++){
+            $(".boxyaer").html($(".boxyaer").html()+"<a>"+i+"</a>")
+        }
+
+        $(".boxyaer").on("click","a",function () {
+            $(".boxday").html("");
+            $("input[name=yaer]").val("");
+            $("input[name=month]").val("");
+            $("input[name=day]").val("");
+            $(".boxyaer a").attr("class","");
+            $(".boxmonth a").attr("class","");
+            $(".boxday a").attr("class","");
+            $(this).attr("class","on");
+            $(".boxmonth").html("");
+            for (var i=1;i<13;i++){
+                $(".boxmonth").html($(".boxmonth").html()+"<a>"+i+"</a>")
+            }
+
+            /*yaer
+            month
+            day*/
+            $("input[name=yaer]").val($(this).html())
+        });
+        $(".boxmonth").on("click","a",function () {
+            $("input[name=day]").val("");
+            $(".boxmonth a").attr("class","");
+            $(this).attr("class","on");
+            $("input[name=month]").val($(this).html());
+            var letmonth=$(this).html();
+            if(letmonth==1||letmonth==3||letmonth==5||letmonth==7||letmonth==8||letmonth==10||letmonth==12){
+                $(".boxday").html("");
+                for (var i=1;i<32;i++){
+                    $(".boxday").html($(".boxday").html()+"<a>"+i+"</a>")
+                }
+            }else{
+                $(".boxday").html("");
+               if(letmonth==2){
+                   if ($("input[name=yaer]").val()%4==0&&$("input[name=yaer]").val()%100!==0||$("input[name=yaer]").val()%400==0){
+                       for (var i=1;i<30;i++){
+                           $(".boxday").html($(".boxday").html()+"<a>"+i+"</a>")
+                       }
+                   }else{
+                       for (var i=1;i<29;i++){
+                           $(".boxday").html($(".boxday").html()+"<a>"+i+"</a>")
+                       }
+                   }
+               }else{
+                   for (var i=1;i<31;i++){
+                       $(".boxday").html($(".boxday").html()+"<a>"+i+"</a>")
+                   }
+               }
+            }
+
+
+        });
+        $(".boxday").on("click","a",function () {
+            $(".boxday a").attr("class","");
+            $(this).attr("class","on");
+            $("input[name=day]").val($(this).html())
+            $("input[name=yaer]").val();;
+
+
+
+        });
+        function confirm(a) {
+            $("#timeobx").hide();
+            var yaer =  $("input[name=yaer]").val();
+            var month =  $("input[name=month]").val();
+            var day =  $("input[name=day]").val();
+            if(a==1){
+
+            }else{
+                if(yaer!==""&&month!==""&&day!==""){
+                    /////??????????
+                    var datatime=yaer+"-"+ month+"-"+day;
+                    if(datatime){
+                        var uri = "{:U('home/Home/learn')}";
+                        if(uri.indexOf("?") != -1){
+                            window.location = "{:U('home/Home/learn')}"+"&learn_time="+datatime
+                        } else {
+                            window.location = "{:U('home/Home/learn')}"+"?learn_time="+datatime
+                        }
+                    }
+                }
+            }
+
+
+        }
+        //删除学习记录
+        function delLearn(id){
+            ui.confirm('确定要删除该学习记录吗？', {
+                yes: function () {
+                    $.post("{:U('home/User/delLearn')}", {id:id}, function(res){
+                        if(res==200){
+                            ui.success('删除成功');
+                            setTimeout(location.reload(),1500);
+                        }else{
+                            ui.error('删除失败请重试!')
+                        }
+                    });
+                }
+            });
+        }
+    </script>
+
+
+<include file="__THEME__/public_footer_w3g"/>

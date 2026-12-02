@@ -1,0 +1,224 @@
+<div class="form2">
+<!-- START TAB框 -->
+    <div class="tit_tab">
+        <ul>
+            <volist name="button" id="btn">
+            <li><a <eq name="Think.get.time" value="$key">class="on"</eq> href="{:U('admin/Home/visitorCount',['time'=>urlencode($key)])}">{$btn}</a></li>
+            </volist>
+            <li>
+                <input type="text" style="width:120px;height:12px;line-height:12px;border-radius: 7px;border: 1px solid #7A5AE8;outline:none" readonly="readonly" onfocus="core.rcalendar(this,'full');" value="{$_GET.start_ctime}" id="start_ctime" class="s-txt" name="start_ctime">
+                -
+                 <input type="text" style="width:120px;height:12px;line-height:12px;border-radius: 7px;border: 1px solid #7A5AE8;outline:none" readonly="readonly" onfocus="core.rcalendar(this,'full');" value="{$_GET.end_ctime}" id="end_ctime" class="s-txt" name="end_ctime">
+                 <input id="submit" value="查询" class="btn_b" style="height:30px;background: #7A5AE8" />
+            </li>
+        </ul>
+    </div>
+<!-- END TAB框 -->
+</div>
+<!-- START LIST -->
+<div id="{$name}_chart" style="width: {$width};height:{$height};">
+</div>
+<div id="{$name}_chart_pie" style="width: 50%;height:{$height};margin: 0 auto;">
+</div>
+<if condition="$config['show'] eq 1">
+    <div style="width: 100%;"><h2 style="width: 60px; margin: 20px auto;">详情表</h2></div>
+    <div>
+        <if condition="$data.totalPages gt 300">
+            第<input type="text" name="stratPage" style="width:20px;">页 
+            - <input type="text" name="endPage"   style="width:20px;">页
+        </if>
+        <a href="javascript:;" title="300页以内" id="export">导出详情</a>
+    </div>
+    <div class="list" id='list'>
+        <table width="100%" border="0" cellspacing="0" cellpadding="0">
+            <tr>
+                <th>用户名</th>
+                <th>访问地址</th>
+                <th>访问时间</th>
+            </tr>
+
+            <if condition="$data">
+                <volist name="data['data']" id='vo'>
+                    <tr>
+                        <td>{$vo.uname}</td>
+                        <td>{$vo.refer}</td>
+                        <td>{$vo.time}</td>
+                    </tr>
+                </volist>
+                <!-- <div class="page"><div class="pagebox">{$data.html}</div></div> -->
+            <else/>
+            <tr><td colspan='100' align="center">没有需要显示的数据!</td></tr>
+            </if>
+        </table>
+        <div class="page"><div class="pagebox">{$data.html}</div></div>
+    </div>
+    <style type="text/css">
+        .page { margin-bottom: 20px; }
+    </style>
+</if>
+<script  type="text/javascript" src="__THEME__/js/echarts/echarts.min.js"></script>
+<script type="text/javascript">
+$(function(){
+    var time = '{:date("Y-m-d")}';
+    // 折线
+    var {$name}Echarts = echarts.init(document.getElementById('{$name}_chart'));
+    // 饼图
+    var {$name}EchartsPie = echarts.init(document.getElementById('{$name}_chart_pie'));
+
+    // 指定图表的配置项和数据
+    var option = {
+        title: {
+            text: '访问统计'
+        },
+        legend: {
+            data:['游客','登录用户']
+        },
+        xAxis: {
+            type: 'category',
+            boundaryGap: false,
+            data:JSON.parse('{:json_encode($xAxis)}')
+        },
+        yAxis:{
+            type:'value',
+            minInterval:1,
+            axisLabel:{
+                formatter:'{value} 次'
+            }
+        },
+        series: [
+            {
+                name:'游客',
+                type:'line',
+                stack: '游客',
+                data:JSON.parse('{:json_encode($yAxis["guest_user"])}'),
+                markPoint : {
+                    symbolSize:40,
+                    data : [
+                        {type : 'max', name: '最高访问量'},
+                        {type : 'min', name: '最低访问量'}
+                    ]
+                },
+                smooth: true
+            },
+            {
+                name:'登录用户',
+                type:'line',
+                stack: '登录用户',
+                data:JSON.parse('{:json_encode($yAxis["login_user"])}'),
+                markPoint : {
+                    symbolSize:40,
+                    data : [
+                        {type : 'max', name: '最高访问量'},
+                        {type : 'min', name: '最低访问量'}
+                    ]
+                },
+                smooth: true
+            }
+        ],
+        tooltip: {
+            trigger: 'axis',
+            axisPointer : {
+                type : 'line',//shadow
+                lineStyle:{
+                    width:2,
+                    type:'dashed',
+                    color:'#66D7FF'
+                }
+            }
+            
+        },
+        toolbox: {
+            feature: {
+                // dataZoom:{show:true},
+                mark:{show:true},
+                magicType:{
+                    type:['line','bar']
+                },
+                restore:{},
+                saveAsImage: {
+                    name:time+'访问统计'
+                },
+                
+            }
+        },
+        grid:{
+            show:true,
+            containLabel:false
+        },
+        color:['#26eacc','#1d96e8',  '#d4237a','#2aa515', '#e0620d','#11c0b6',  '#594d9c', '#f4ba2a']
+    };
+
+    // 使用刚指定的配置项和数据显示图表。
+    {$name}Echarts.setOption(option);
+
+    $("#submit").click(function(){
+        var start_time = $("input[name='start_ctime']").val();
+        var end_time = $("input[name='end_ctime']").val();
+        window.location.href = '{:U("admin/Home/visitorCount")}&time='+start_time+' ~ '+end_time+'&start_ctime='+start_time+'&end_ctime='+end_time;
+    });
+
+    // 饼图
+    var option = {
+            title : {
+                text: '访问统计分布情况',
+                x:'center'
+            },
+            tooltip : {
+                trigger: 'item',
+                formatter: "{a} <br/>{b} : {c} ({d}%)"
+            },
+            legend: {
+                orient: 'vertical',
+                left: 'left',
+                data: ['游客访问','登录用户']
+            },
+            series : [
+                {
+                    name: '访问情况',
+                    type: 'pie',
+                    radius : '60%',
+                    center: ['50%', '50%'],
+                    data:JSON.parse('{:json_encode($pieData)}'),
+                    itemStyle: {
+                        emphasis: {
+                            shadowBlur: 10,
+                            shadowOffsetX: 0,
+                            shadowColor: 'rgba(0, 0, 0, 0.5)'
+                        }
+                    }
+                }
+            ],
+            color:['#26eacc','#1d96e8',  '#d4237a','#2aa515', '#e0620d','#11c0b6',  '#594d9c', '#f4ba2a']
+        };
+    {$name}EchartsPie.setOption(option);
+
+	//数据导出
+    $("#export").on('click', function(){
+        var totalPages= parseInt('{$data.totalPages}');
+        if( totalPages > 300){
+            var sp     = $("input[name='stratPage']");
+            var ep     = $("input[name='endPage']");
+            var spv    = sp.val();
+            var epv    = ep.val();
+
+            if( spv == '' || isNaN(spv) || parseInt(spv) == 0 ){
+                sp.focus();
+                return false;
+            }
+            if( epv == '' || isNaN(epv) || parseInt(epv) == 0 ){
+                ep.focus();
+                return false;
+            }
+            if( epv - spv > 300){
+                ui.error("超出限制");
+            }
+            var url = "{:U('admin/Home/export', array('tpl'=>'visitor', 'spv'=>'" +spv+ "', 'epv'=>'" +epv+ "'))}";
+            // var url = "{:U('admin/Home/export', 'tpl=visitor&spv=" +spv+ "&epv=" +epv+ "')}";
+            window.location.href = url;
+        }else{
+            window.location.href = "{:U('admin/Home/export', array('tpl'=>'visitor'))}";
+        } 
+        
+    });
+});
+</script>

@@ -1,0 +1,73 @@
+<include file="__THEME__/public_header" />
+<link rel="stylesheet" href="__APP__/css/index.css">
+<div class="content">
+    <div class="wrap">
+        <!--左-->
+        <include file="left" />
+        <!--中 -->
+        <div class="jgpage_right fl">
+            <div class="jgpage_right_con">
+               <!--  <div class="user-con-title"> <h5>全部消息：</h5></div> -->
+                <!--后台私信-->
+                <ul class="user-wenda">
+                    <if condition="$list['data']">
+                        <foreach name="list.data" item="l">
+                            <li class="li">
+                                <div class="discusslist padding-new" style="padding-left:0"><!--<a target="_blank" title=" " class="other-txt f228" href="#">系统提示</a>-->
+                                    <div class="detailmeg">
+                                        <div class="report">
+                                            <div class="Operation-wd">
+                                                <a href="javascript:;" onclick="delnotify('{$l.id}')"><i class="icon-sc" onclick="delNotify('{$l.id}')"></i><span onclick="delNotify('{$l.id}')">删除</span></a>
+                                            </div>
+                                            <div class="mynote">
+                                                <if condition="mb_strlen(t($l['body'])) gt 100">
+                                                    <span>{:mStr(t($l['body']),100)}</span>
+                                                    <span style="display: none;">{$l.body}</span>
+                                                    <a onclick="zhankai(this)" style="color: #00BED4;" >展开</a>
+                                                    <else/>
+                                                    <a>{$l.body}</a>
+                                                </if>
+                                            </div>
+                                        </div>
+                                        <div class="fbtime">时间：<span>{$l['ctime']|friendlyDate}</span> <php>if($l['is_read'] == 0){</php><img src="__THEME__/images/icon_new.gif" /><php>}</php></div>
+                                    </div>
+                                </div>
+                            </li>
+                        </foreach>
+                        <else/>
+                        <include file="__THEME__/no_data" />
+                    </if>
+                </ul>
+                <!--分页-->
+                <div class="sabrosus">
+                   {$list.html}
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script type="text/javascript">
+    function zhankai(a) {
+        if($(a).text()=="展开"){
+            $(a).text("收起");
+            $(a).prev().prev().hide()
+            $(a).prev().show();
+        }else{
+            $(a).text("展开");
+            $(a).prev().hide()
+            $(a).prev().prev().show();
+        }
+    }
+
+    function delNotify(id){
+        ui.confirm('确定要删除该消息？', {
+            yes: function () {
+                $.post(U('basic/Message/delnotify'),{id:id},function(){
+                    location.reload();
+                });
+            }
+        });
+    }
+</script>
+<include file="__THEME__/public_footer" />

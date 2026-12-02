@@ -1,0 +1,16 @@
+<!DOCTYPE HTML>
+<html>
+<head>
+	<meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
+    <title>{$seo['_title']}</title>
+    <meta content="{$seo['_keywords']}" name="keywords">
+	<meta content="{$seo['_description']}" name="description">
+	<meta name="viewport" content="user-scalable=no, initial-scale=1.0, maximum-scale=1.0 minimal-ui"/>
+	<meta name="apple-mobile-web-app-capable" content="yes"/>
+	<meta name="apple-mobile-web-app-status-bar-style" content="black">
+	<script type="text/javascript" src="__THEME__/js/jquery-1.8.3.min.js"></script>
+</head>
+<body>
+{:W("Webcam",['tpl'=>'w3g','status'=>1,'redirect_url'=>urldecode($_GET['redirect_url']),'verified_module'=>$_GET['verified_module']])}
+</body>
+</html>

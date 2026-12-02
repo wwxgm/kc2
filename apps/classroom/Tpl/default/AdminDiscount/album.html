@@ -1,0 +1,80 @@
+<dd id="unique_list">
+    <div id="course_list"></div>
+    <input type="text" id="salbum"  placeholder="请输入课程关键字查找"  class="s-txt <php>if($video_title){</php>hide_input<php>}</php>" style="width:200px; " />
+    <input type="hidden" name="video_ids" id="videoids" value="{$video_id}" >
+    <ul class="admin-kcid" style="display:none"></ul>
+</dd>
+<style type="text/css">
+    #course_list a{margin-right: 20px;}
+</style>
+<script>
+    // 获取对应机构的关联课程
+    $(function(){
+        $("#unique_list").prev('dd').remove();
+
+        //课程选择
+        $("#salbum").keyup(function(){
+            var sval= $.trim($("#salbum").val());
+            var video_type= $("input[name='course_type']:checked").val();
+            if(!sval){
+                return false;
+            }
+            $.ajax({
+                type: 'POST',
+                url:"{:U('classroom/AdminDiscount/seachVideo')}",
+                data:{key:sval,type:video_type},
+                dataType:"json",
+                cache: false,
+                success: function(data){
+                    $(".admin-kcid").css("display","block");
+                    $(".admin-kcid").html("");
+                    $(".admin-kcid").append(data);
+                },
+                error: function(xhr, ajaxOptions, thrownError){
+                    ui.error("未知错误!");
+                }
+            });
+        });
+
+    });
+
+    var videoids=0;
+        //选中套餐事件
+        var selectAlbum=function(cate,id){
+            videoids = $("#videoids").val();
+            /*if(videoids){
+                ui.error("已选择课程，请勿重复选择!");
+                return false;
+            }*/
+
+            if(videoids.indexOf(","+id.toString()+",")>=0){
+                ui.error("已选择此课程，请勿重复选择");
+                return;
+            }
+
+            if(!videoids){
+                videoids = ","+videoids+id.toString()+",";
+            }else{
+                videoids = videoids+id.toString()+",";
+            }
+
+            $("#videoids").val(videoids);
+            //追加html
+            $("#course_list").append("<a href=\"javascript:;\" onclick=\"removeVideo(this,"+id+")\">"+$(cate).text()+"&nbsp;×</a>");
+            //$(".admin-kcid").html("");
+            //隐藏输入框
+            //$("#salbum").hide();            
+
+        };
+
+        //删除选中套餐
+        var removeVideo=function(cate,id){
+            var gid = id.toString()+",";
+            videoids= videoids.replace(gid,"");
+            $(cate).remove();
+            $("#videoids").val(videoids);
+            //显示输入框
+            //$("#salbum").show();
+        }
+
+</script>

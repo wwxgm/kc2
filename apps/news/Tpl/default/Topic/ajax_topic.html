@@ -1,0 +1,10 @@
+<volist name="topic_data.data" id="vo">
+	<li>
+		<a href="{:U('news/Topic/view',array('id'=>$vo['id']))}">
+			<img src="{:getCover($vo['image'],150,90)}" />
+			<h3>{$vo.title|mStr=###,'25'}</h3>
+			<!-- <p>{$vo.desc|mStr=###,'85'}</p> -->
+			<div class="info"><span><i class="iconfontNEW">&#xe6e6;</i>{$vo.readcount}阅读</span><span style="float:right;transform: translateY(1px)">{$vo.dateline|friendlyDate}</span></div>
+		</a>
+	</li>
+</volist>

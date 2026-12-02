@@ -1,0 +1,142 @@
+<include file="__THEME__/admin_header" />
+<div id="container" class="so_main">
+
+    <php>if(!empty($pageTab)):</php>
+
+    <div class="tit_tab">
+        <ul>
+            <php> !$_REQUEST['tabHash'] && $_REQUEST['tabHash'] =  $pageTab[0]['tabHash'];</php>
+            <volist name='pageTab' id='t'>
+                <li><a href="{$t.url}&tabHash={$t.tabHash}" <php> if($t['tabHash'] == $_REQUEST['tabHash']){ echo 'class="on"';}</php>>{$t.title}</a></li>
+            </volist>
+        </ul>
+    </div>
+    <php>endif;</php>
+
+    <form method="POST" action="{:U('exams/AdminQuestion/doWordImport',['exams_module_type'=>$_GET['exams_module_type']])}" id="detail_form" name="detail_form">
+        <div class="form2">
+
+            <dl class="lineD" id="select_exams_subject">
+                <dt><font color="red"> * </font>分类：</dt>
+                <dd>
+                    {:W('CategoryLevel',array('table'=>'exams_subject','id'=>'exams_subject_id'))}
+                </dd>
+            </dl>
+            <dl class="lineD">
+                <dt><font color="red"> * </font>考点：</dt>
+                <dd id="select_point">
+                    请选择
+                </dd>
+            </dl>
+            <dl class="lineD">
+                <dt><font color="red"> * </font>版块：</dt>
+                <dd>
+                    <if condition="$_GET['exams_module_type'] eq 'problemQuestionBank'">
+                        视频弹题
+                    <elseif condition="$_GET['exams_module_type'] eq 'courseExamination'"/>
+                        课时考试
+                    <else/>
+                        <select name="exams_module_id">
+                            <volist name="exams_module" id="vo">
+                                <option value="{$vo.exams_module_id}">{$vo.title}</option>
+                            </volist>
+                        </select>
+                    </if>
+                </dd>
+            </dl>
+            <dl class="lineD">
+                <dt><font color="red"> * </font>难度：</dt>
+                <dd>
+                    <select name="exams_level">
+                        <volist name="exams_difficult" id="vo">
+                            <option value="{$vo.id}">{$vo.title}</option>
+                        </volist>
+                    </select>
+                </dd>
+            </dl>
+
+            <dl class="lineD dl_analyze">
+                <dt>文件：</dt>
+                <dd>
+                    {:W('Upload',array('inputname'=>'attach', 'attachIds'=>'', 'uploadType'=>'file', 'urlquery'=>'attach_type=feed_file&upload_type=file&thumb=1'))}
+                    <p>导入模板,<a target="_blank" href="/addons/excel/word.docx">点击下载</a></p>
+                    <p>系统暂支持导入'.docx'格式文件，文档中'.'符号请使用英文符号'.'，请按照导入模板样式导入。</p>
+                </dd>
+            </dl>
+
+
+            <div class="page_btm">
+                <input type="submit" class="btn_b" value="保存" id="form_submit">
+            </div>
+        </div>
+    </form>
+</div>
+<script type="text/javascript">
+    $(function(){
+        // 监听选择专业
+        $("select[id='exams_subject']").live('change',function(){
+            var subject_id = $(this).val();
+            if(subject_id == 0){
+                 ui.error("请选择分类");
+                 $("#select_point").html("请选择分类");
+                return false;
+            }
+            // 加载考点
+            $.get('{:U("exams/AdminPoint/loadPonit")}',{subject_id:subject_id},function(res){
+                if(typeof(res) != 'object'){
+                    try{
+                        var res = JSON.parse(res);
+                    }catch(e){
+                        ui.error("获取考点错误");
+                        return false;
+                    }
+                }
+
+                if(res.status == 1){
+                    var html = '<select name="exams_point_id">';
+                    $.each(res.data,function(i,v){
+                        html += '<option value="'+v.exams_point_id+'">'+v.title+'</option>';
+                    })
+                    html += '</select>';
+                    $("#select_point").html(html);
+                }else{
+                    //ui.error(res.message);
+                    $("#select_point").html(res.message);
+                    return false;
+                }
+
+            });
+        });
+        // 提交验证
+        $("#form_submit").click(function(){
+            var exams_module_type = "{$_GET['exams_module_type']}";//是否为课时弹题试题
+            var subject_id = $("select[id='exams_subject']").val();
+            var exams_point_id = $("select[name='exams_point_id']").val();
+            var exams_module_id = $("select[name='exams_module_id']").val();
+            var exams_level = $("select[name='exams_level']").val();
+            var attach_ids = $("#attach_ids").val();
+            if(subject_id == 0){
+                ui.error("请选择分类");
+                return false;
+            }
+            if(!exams_point_id || exams_point_id == 0){
+                ui.error("请选择考点");
+                return false;
+            }
+            if(exams_module_type != 'problemQuestionBank' && !exams_module_id){
+                ui.error("请选择版块");
+                return false;
+            }
+            if(!exams_level){
+                ui.error("请选择难度");
+                return false;
+            }
+            // if(!attach_ids){
+            //     ui.error("请上传附件");
+            //     return false;
+            // }
+
+        });
+    });
+</script>
+<include file="__THEME__/admin_footer" />

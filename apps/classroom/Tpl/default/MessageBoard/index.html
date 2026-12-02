@@ -1,0 +1,112 @@
+<include file="__THEME__/public_header" />
+<link rel="stylesheet" href="__APP__/css/board.css">
+<php>if(empty($_SESSION['mid'])){</php>
+<include file="__THEME__/reg_login" />
+<php>}</php>
+<div class="content">
+    <div class="wrap">
+        <div class="board">
+            <div class="board_top">
+                <h3>留言板</h3>
+                <textarea class="textcont"  placeholder="写下您要留下的内容吧"></textarea>
+                <table class="pop table-pop">
+                    <tbody>
+                    <tr>
+                        <td class="textR font12">手机：<input type="text" name="phone" placeholder="请输入您的手机号码"></td>
+                        <td class="textR font12" >邮箱：<input type="text" name="email" placeholder="请输入您的联系邮箱"></td>
+                        <td><input type="checkbox" name="fayan" id="gongkai"><label for="gongkai">公开</label></td>
+                    </tr>
+                    </tbody>
+                </table>
+                <div class="fab">
+                    <div class="fuyuan">
+                        <span></span>
+                    </div>
+                    <a href="javascript:;" id="doMessage">发表</a>
+                </div>
+            </div>
+            <div class="mess-cont">
+                <h3>留言（{$data.count}）</h3>
+                <div class="mess">
+                    <volist name="data.data" id="d">
+                    <div class="messitem">
+                        <div class="mileft">
+                            <img src="{$d['avatar']['avatar_middle']}" alt="">
+                        </div>
+                        <div class="miright">
+                            <div class="mitop">
+                                <p><a href="javascript:;">{$d.uname}</a> <span>第{$d.floor}楼</span></p>
+                                <p class="prighr">{$d.ctime}</p>
+                            </div>
+                            <div class="mibottom">
+                                <p>{$d.content}</p>
+                                <!-- <p class="prighr">回复</p> -->
+                            </div>
+                        </div>
+                    </div>
+                    </volist>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+    <script type="text/javascript">
+        if(UID=='0'){
+            reg_login();
+        }
+        $("#gongkai").prop("checked",true);
+        var wait = 50;
+        $(function(){
+            $("#doMessage").click(function(){
+                var is_open = $("#gongkai").prop("checked"),
+                    content = $("textarea").val(),
+                    phone   = $("input[name='phone']").val(),
+                    email   = $("input[name='email']").val();
+                is_open = is_open == true?1:0;
+                if(!content){
+                    ui.error("请写下留言信息");
+                    $("textarea").focus();
+                    return false;
+                }
+                if(phone && !phone.match(PHONE_MATCH)){
+                    ui.error("手机号格式错误");
+                    $("input[name='phone']").focus();
+                    return false;
+                }
+                if(email && !email.match(EMAIL_MATCH)){
+                    ui.error("邮箱格式错误");
+                    $("input[name='email']").focus();
+                    return false;
+                }
+                if(wait == 50){
+                    doBoard(is_open, content, phone, email);
+                    var sd = setInterval(function(){
+                        wait--;
+                        if( wait == 0 ){
+                            clearInterval(sd);
+                            wait = 50;
+                        }
+                    }, 100);
+                }else{
+                    ui.error('操作过于频繁');
+                }
+            });
+            function doBoard(is_open, content, phone, email){
+                if( wait == 50 ){
+                    $.post("{:U('classroom/MessageBoard/doBoard')}", {is_open:is_open, content:content, phone:phone, email:email}, function(res) {
+                        if(res.status == 1) {
+                            ui.success(res.data);
+                            window.location.reload();
+                        } else {
+                            ui.error(res.data);
+                        }
+                        return false;
+                    }, 'json');
+                }
+                
+            }
+        });
+    </script>
+<include file="__THEME__/public_footer" />
+
+    

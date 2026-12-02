@@ -1,0 +1,99 @@
+<include file="__THEME__/public_header_w3g"/>
+
+<style>
+	.commentbox .comment_list{background-color:rgba(240,240,242,1);}
+	.header2{border:none;}
+	.commentbox .comment_list li{margin:0;border-bottom:1px solid rgba(191,191,191,0.3);background-color:white;height: 69px;position:relative;}
+	.commentbox .comment_list .text{width: 110px;text-overflow: ellipsis;white-space: nowrap;overflow: hidden;padding-top: 10px;color: #999;}
+	.commentbox .comment_list .info{width:102px;position:absolute; top: 12%; right:10px;color: #999}
+	.info p{padding-top: 16px;}
+    .iconfontNEW{font-size:16px;padding-right:5px}
+    .comment_list .name a{margin-top:1%;}
+    .comment_list .info a span:first-child{vertical-align: middle}
+</style>
+<div class="content">
+    <div class="header2">
+        <a href="{:U('home/User/index')}" class="icon-back"></a>
+        <div>我的笔记</div>
+    </div>
+    <div class="body">
+        <div class="commentbox">
+            <ul class="comment_list">
+                <if condition="$note_data['data']">
+                    <volist name="note_data['data']" id="l">
+                        <li>
+                            <!-- <div class="pic"><a  href="{:U('home/UserShow/index',array('uid'=>$l['uid']))}"><img class="lazyloading"  src="{:getUserFace($l['uid'],'m')}"></a></div> -->
+                            <div class="name">
+                                <php>if($l['type']==1){</php>
+                                <a href="{:U('course/Video/view',array('id'=>$l['oid']))}">笔记：{$l.note_title}&nbsp;(<?php if($l["is_open"]==1){ ?>公开<?php }else{ ?><font style="color:#2388c0;">私密</font><?php } ?>)</a>
+                                <php>}else{</php>
+                                <a href="{:U('course/Album/view',array('id'=>$l['oid']))}">笔记：{$l.note_title}&nbsp;(<?php if($l["is_open"]==1){ ?>公开<?php }else{ ?><font style="infocolor:#2388c0;">私密</font><?php } ?>)</a>
+                                <php>}</php>
+                            </div>
+                            <div class="text"> {:mStr($l['note_description'],150)} </div>
+
+                            <div class="info">
+								{$l['ctime']|friendlyDate}
+								<p>
+									<a href="javascript:;"><span class="iconfontNEW">&#xe694;</span><span>{$l.qcount}</span></a>
+								</p>
+							</div>
+                        </li>
+                    </volist>
+                <else/>
+                    <include file="__THEME__/no_data_w3g" />
+                </if>
+            </ul>
+            <if condition="$note_data['data']">
+                <div class="loadding">
+                    <if condition="$note_data['nowPage'] eq $note_data['totalPages']">
+                        <div>再拉也没有了</div><else/>正在加载更多。。
+                    </if>
+                </div>
+                <a class="backtop"></a>
+            </if>
+        </div>
+    </div>
+</div>
+
+<script>
+    $(function () {
+        var p = 1;
+
+        $(window).scroll(function() {
+            var scrollTop = $(this).scrollTop();
+            var scrollHeight = $(document).height();
+            var windowHeight = $(this).height();
+            if (scrollHeight - (scrollTop + windowHeight) <60 ) {
+                if(!p || p >= parseInt("{$note_data['totalPages']}")){
+                    $('.loadding').html('<div>再拉也没有了</div>');
+                    return false;
+                }else{
+                    p = p+1;
+                    ajaxBang();
+                }
+            }
+        });
+
+        //请求事件
+        function ajaxBang(){
+            $.ajax({
+                type: "GET",
+                url:"{:U('home/Home/note')}",
+                data:"p="+p,
+                dataType:"json",
+                success:function(data){
+                    $(".comment_list").append(data.data);
+                    if(!p || p >= data.totalPages){
+                        $('.loadding').html('<div>再拉也没有了</div>')
+                        return false;
+                    }else{
+                        p = data.nowPage;//下一页
+                    }
+                }
+            });
+        }
+    });
+	
+</script>
+<include file="__THEME__/public_footer_w3g"/>

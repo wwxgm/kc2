@@ -1,0 +1,16 @@
+<volist name="live_data['data']" id="l">
+    <li>
+        <a href="{:U('live/index/view',array('id'=>$l['id']))}" class="img"><img src="{:getCover($l['cover'] , 580,320)}" class="lazyloading" ></a>
+        <h3>
+            <if condition="$l['mz_price']['price'] eq 0">
+                <span style="color: #56b02a;">免费</span>
+                <else/>
+                <span class="ctual_price_">¥{$l['mz_price']['price']}</span>
+            </if>
+            <a href="{:U('course/Video/view',array('id'=>$l['id']))}">{:mStr(t($l['video_title']),10)}</a>
+            <if condition="$is_me">
+                <a href="javascript:;" onclick="delLive(this,'<if condition="$_GET['tab']">{$l['cid']}<else/>{$l['oid']}</if>','{$_GET["tab"]}')"><i class="icon-02"></i></a>
+            </if>
+        </h3>
+    </li>
+</volist>

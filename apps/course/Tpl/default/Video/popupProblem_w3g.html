@@ -1,0 +1,120 @@
+<style>
+    /*习题*/
+    .test-paper-box h3{height:40px;font-size:18px;color:#00BED4}
+    .test-paper-box h3 small{color:#888;font-size:16px}
+    .test-paper-box h4{color:#656565;font-size:16px;border-left:5px solid #00BED4;padding:0 12px;margin-bottom:22px;}
+    .test-paper{border-top:1px solid #eee;display:inline-block;width:100%}
+    .test-paper h5{font-size:14px;color:#00BED4;line-height:74px}
+    .test-paper h5 small{display:inline-block;width:24px;height:24px;line-height:24px;text-align:center;background:#00BED4;color:#fff;border-radius:50%}
+    .test-paper p{font-size:16px;color:#656565;display: inline-block;}
+    .test-paper p span{display:inline-block;border-bottom:1px solid #ccc;margin:0 3px;text-align:center}
+    .test-paper p span em{display:inline-block;border-radius:50%;width:18px;height:18px;border:1px solid #9e9e9e;line-height:18px;font-size:12px;margin:0 auto;color:#888}
+    .test-paper b{color:#ea6c6c;font-size:12px}
+    .test-paper .answer{margin-left:40px}
+    .test-paper .answer li{color:#656565;font-size:14px;margin-top:25px}
+    .test-paper .answer b{color:#9e9e9e;font-size:14px}
+    .test-paper .blanks{display:inline-block;width:650px}
+    .test-paper .blanks li{text-align:center;float:left;margin-bottom:30px}
+    .test-paper .blanks b{display:inline-block;border-radius:50%;width:18px;height:18px;border:1px solid #9e9e9e;line-height:18px;font-size:12px;color:#888}
+    .test-paper .blanks input{width:100px;border:0;border-bottom:1px solid #bfbfbf;text-align:center;color:#656565;font-size:14px;margin-right:40px}
+    .test-paper .choice{float:left;width:100%;margin:36px 0;font-size:14px;color:#656565}
+    .test-paper textarea{margin-left: 40px;width:680px;min-height:68px;float:left;-webkit-border-radius:5px;-moz-border-radius:5px;border-radius:5px;border-color:#ddd;resize:none;padding:16px 20px;font-size:14px;color:#888}
+    .test-paper .choice ul{float:left;margin-left:40px}
+    .test-paper .choice li{float:left;margin-right:29px}
+    .test-paper .choice li input{margin: 5px 8px 0 0;}
+    .test-paper .choice .collection{float:right}
+    .test-paper .choice span{margin-left:50px;cursor:pointer}
+    .test-paper .choice span i{display:inline-block;width:20px;height:20px;background-position:-65px -8px;margin:-4px 5px}
+    .test-paper .choice span .iconlook{background-position:-109px -9px;transform:rotate(-180deg);-ms-transform:rotate(-180deg);-webkit-transform:rotate(-180deg);transition:.2s}
+    .test-paper .lu-ms-tim{float:left;width:100%;color:#51cb96;display: none}
+    .test-paper .lu-ms-tim em{float:left;padding:5px 50px;font-size:14px;background:#f0fefa;text-align:center;line-height:36px;font-style:normal;}
+    .test-paper .lu-ms-tim .bgco{background:#f7f7f7;color:#656565}
+    .test-paper .lu-ms-tim .co{color:#ea6c6c}
+    .test-paper .lu-ms-tim em p{font-size:14px;color:#888;text-indent:30px}
+    .test-paper .lu-ms-tim em strong{display:block;font-size:30px}
+    .test-paper p b{color:#00BED4;font-size:16px}
+    .lu-ms-tim ul li{display:inline-block;margin-right:40px;color:#656565}
+    .lu-ms-tim ul li b{display:inline-block;border-radius:50%;width:18px;height:18px;border:1px solid #9e9e9e;line-height:18px;font-size:12px;text-align:center;color:#888}
+    .lu-ms-tim .blank-cls{text-align:left!important}
+    .test-paper .fz{float:left;font-size:14px;margin:20px 0 30px;display:none}
+    .next-exercises a{display: block;margin:auto;background:#00BED4;width:300px;height:50px;border-radius: 50px;color:#fff;font-size:16px;text-align: center;line-height: 50px;}
+    .test-paper .block{display: block!important;}
+    .query_btn_a{margin-top:30px;display: inline-block;width: 260px;line-height: 32px;border: 1px solid #51cb96;border-radius: 50px;color: #656565;font-size: 14px;background: -webkit-linear-gradient(#fff,#f6fafd);background: -o-linear-gradient(#fff,#f6fafd);background: -moz-linear-gradient(#fff,#f6fafd);background: linear-gradient(#fff,#f6fafd);margin-bottom: 16px}
+    .choice ul li label input,.choice ul li label span{float:left}
+    .choice ul li label span{margin-left:0!important}
+    .layui-m-layer .layui-m-layermain .layui-m-layersection .layui-m-layerchild .layui-m-layercont{overflow-y:auto;max-height:400px}
+    .question_div{ margin: 0 20px 20px;z-index: 456 }
+</style>
+<div class="question_div">
+    <form>
+        <if condition="$question['type_info']['question_type_key'] eq 'radio' OR $question['type_info']['question_type_key'] eq 'judge'">
+            <li class="test-paper" id="ex24" data-question-num="24">
+                <h5>{$question['exams_question_type_title']}</h5>
+                <p>{$question['content']}</p>
+                <ul class="answer">
+                    <volist name="question['answer_options']" id="answer">
+                        <li><b>{$key}、</b>{$answer}</li>
+                    </volist>
+                </ul>
+                <div class="choice">
+                    <ul>
+                        <php>
+                            if($tempData){
+                            $content = isset($tempData['content'][$question['exams_question_id']]) ? $tempData['content'][$question['exams_question_id']] : [];
+                            }else{
+                            $content = [];
+                            }
+                        </php>
+                        <volist name="question['answer_options']" id="answer">
+                            <li><label><input class="anserItem" type="radio" <php>if(in_array($key,$content)){</php>checked="checked"<php>}</php> name="user_answer[{$question.exams_question_id}]" value="{$key}"><span>{$key}</span></label></li>
+                        </volist>
+                    </ul>
+
+                    <!--<div class="collection">-->
+                        <!--<span class="look"><small>查看解析</small><i class="icon iconlook"></i></span>-->
+                    <!--</div>-->
+                </div>
+                <div class="lu-ms-tim">
+                </div>
+                <div class="fz"><b>解析：</b>{$question["analyze"]}</div>
+            </li>
+            <elseif condition="$question['type_info']['question_type_key'] eq 'multiselect'"/>
+            <li class="test-paper" id="ex14" data-question-num="14">
+                <h5>{$question['exams_question_type_title']}</h5>
+                <p>{$question['content']}</p>
+                <ul class="answer">
+                    <volist name="question.answer_options" id="answer">
+                        <li><b>{$key}、</b>{$answer}</li>
+                    </volist>
+                </ul>
+                <div class="choice">
+                    <ul>
+                        <php>
+                            if($tempData){
+                            $content = isset($tempData['content'][$question['exams_question_id']]) ? $tempData['content'][$question['exams_question_id']] : [];
+                            }else{
+                            $content = [];
+                            }
+                        </php>
+                        <volist name="question.answer_options" id="answer">
+                            <li><label><input class="anserItem" type="checkbox" <php>if(in_array($key,$content)){</php>checked="checked"<php>}</php> name="user_answer[{$question.exams_question_id}][]" value="{$key}">{$key}</label></li>
+                        </volist>
+                    </ul>
+
+                    <!--<div class="collection">-->
+                        <!--<span class="look"><small>查看解析</small><i class="icon iconlook"></i></span>-->
+                    <!--</div>-->
+                </div>
+                <div class="lu-ms-tim">
+                </div>
+                <div class="fz"><b>解析：</b>{$question["analyze"]}</div>
+            </li>
+        </if>
+        <input type="hidden" name="exams_question_id" value="{$question['exams_question_id']}"/>
+        <input type="hidden" name="course_hour_id" value="{$_GET['course_hour_id']}"/>
+    </form>
+
+    <div style="text-align: center">
+        <a type="button" class="query_btn_a" onclick="isQuestion()" href="javascript:;">确定</a>
+    </div>
+</div>

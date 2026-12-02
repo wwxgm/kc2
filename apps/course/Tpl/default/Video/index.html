@@ -1,0 +1,327 @@
+
+<include file="__THEME__/public_header" />
+<link rel="stylesheet" href="__APP__/css/course.css">
+<style>
+   .classlist .pic .huodong{width:70px;height:20px;background:#FF541F;display:inline-block;position:absolute;right:4px;bottom:0;text-align:center;color:#fff;line-height:20px;border-radius: 4px;}
+   .classlist .pic .huodong i{font-size:14px;margin-right:2px;}
+   .classlist .pic .hasevent {right:80px;}
+</style>
+<!--content start-->
+<div class="content">
+   <div class="wrap">
+      <div class="class_left">
+         <div class="search-box">
+            <dl class="card-body">
+               <dd class="clearfix">
+                  <span>分类：</span>
+                  <!-- 顶级分类 -->
+                  <ul class="select-list pb20">
+                     <li class="<php>if(!$selectedCates){</php>selected<php>}</php>"><a href="{:U('course/Video/index',array_merge($default_params,['cateId'=>'']))}">不限</a></li>
+                     <volist name="selCate[0]" id="vo">
+                        <li class="<eq name='vo.zy_currency_category_id' value='$selectedCates[0]'>selected</eq>" >
+                           <a href="{:U('course/Video/index',array_merge($default_params,['cateId'=>$vo['zy_currency_category_id']]))}">{$vo['title']}</a>
+                        </li>
+                     </volist>
+                  </ul>
+                  <php>
+                     unset($selCate[0]);
+                     $level = 0;
+                     $cate_params = '';
+                  </php>
+                  <!--子级分类-->
+                  <volist name="selCate" id="subCate">
+                     <php>
+                        if(!$subCate){
+                           continue;
+                        }
+                        $cate_params .= ','.$selectedCates[$level];
+                        $level++;
+                     </php>
+                     <div class="subs">
+                        <ul class="sub-course" id="pre">
+                           <li class="<php>if(!$selectedCates[$level]){</php>selected<php>}</php>"><a href="{:U('course/Video/index',array_merge($default_params,['cateId'=>$cate_params]))}">不限</a></li>
+                           <volist name="subCate" id="vo">
+                              <li class="<eq name='vo.zy_currency_category_id' value='$selectedCates[$level]'>selected</eq>" >
+                                 <a href="{:U('course/Video/index',array_merge($default_params,['cateId'=>$cate_params.','.$vo['zy_currency_category_id']]))}">{$vo['title']}</a>
+                              </li>
+                           </volist>
+                        </ul>
+                     </div>
+                  </volist>
+               </dd>
+            </dl>
+         </div>
+
+         <php>if($vip_levels){</php>
+         <div class="search-box">
+            <dl class="card-body">
+               <dd class="clearfix">
+                  <span>会员：</span>
+                  <ul class="select-list pb20">
+                     <li <if condition="$_GET['vip_id'] eq 0">class="selected"</if>>
+                        <a href="{:U('course/Video/index',array_merge($default_params,['vip_id'=>'0']))}">不限</a>
+                     </li>
+                     <volist name="vip_levels" id="vo">
+                        <li <if condition="$_GET['vip_id'] eq $key">class="selected"</if>>
+                           <a href="javascript:;" class="screen" data-type="vip_id" data-value="{$key}">{$vo}</a>
+                        </li>
+                     </volist>
+                  </ul>
+               </dd>
+            </dl>
+         </div>
+         <php>}</php>
+
+         <div class="video-clearfix-nav">
+            <div class="nav-item">
+               <span>类型：</span>
+               <label><input type="checkbox" <eq name="vtype" value="2">checked="checked" data-type="vtype" <else/>data-type="vtype" data-value="2"</eq> class="screen" >直播</label>
+               <label><input type="checkbox" <eq name="vtype" value="1">checked="checked" data-type="vtype" <else/>data-type="vtype" data-value="1"</eq> class="screen" >点播</label>
+               <label><input type="checkbox" <eq name="vtype" value="6">checked="checked" data-type="vtype" <else/>data-type="vtype" data-value="6"</eq> class="screen" >班级</label>
+            </div>
+         </div>
+
+         <div class="content-card">
+            <dl class="card-body" style="overflow:visible">
+               <dt>
+                  <div class="nav-item <php>if(!$orderBy || $orderBy == 'default'){</php>active<php>}</php>"><a href="{:U('course/Video/index')}" >综合排序</a></div>
+                  <div class="nav-item <eq name='orderBy' value='new'>active</eq>">
+                     <a href="javascript:;" class="screen" data-type="orderBy" data-value="new">最新</a>
+                  </div>
+                  <div class="nav-item <eq name='orderBy' value='scoredesc'>active</eq>">
+                     <a href="javascript:;" class="screen" data-type="orderBy" data-value="scoredesc" id="">评分</a>
+                  </div>
+                  <div class="nav-item price-section  <if condition="$orderBy eq 't_price' OR $orderBy eq 't_price_down'">active</if>">
+                     <a href="javascript:(0);" class='screen' data-type="orderBy" data-value="<if condition='$orderBy eq "t_price"'>t_price_down<else/>t_price</if>" >价格 
+                        <span>
+                           <i class="Triangleup <if condition="$orderBy eq 't_price'">red</if>"></i>
+                           <i class="Triangledow <if condition="$orderBy eq 't_price_down'">red2</if>"></i>
+                        </span>
+                     </a>
+                  </div>
+                  <div class="nav-item price_ara">
+                     <a href="javascript:;">价格区间<i class="icon-02"></i></a>
+                     <div class="price_ara_box">
+                        <ul class="price_ara_ul">
+                           <li class="screen <eq name="lower" value="1">active</eq>" data-type="lower" data-value="1" >不限</li>
+                           <li class="screen <eq name="lower" value="0,99">active</eq>" data-type="lower" data-value="0,99" >￥0-99</li>
+                           <li class="screen <eq name="lower" value="100,499">active</eq>" data-type="lower" data-value="100,499" >￥100-499</li>
+                           <li class="screen <eq name="lower" value="500,1000">active</eq>" data-type="lower" data-value="500,1000" >￥500-1000</li>
+                           <li class="screen <eq name="lower" value="1000,">active</eq>" data-type="lower" data-value="1000," >￥1000以上</li>
+                        </ul>
+                        <div class="price_ara_sw">
+                           <input placeholder="￥" type="text" name="lower" >
+                           <span>-</span>
+                           <input placeholder="￥" type="text" name="toper" >
+                           <a class="sub screen" data-type="lower" href="javascript:;" >确定</a>
+                        </div>
+                     </div>
+                  </div>
+                  <div class="special-video">
+                     <div class="nav-item">
+                        <label><input type="checkbox" <eq name="free" value="1">checked="checked" data-type="free" <else/> data-type="free" data-value="1"</eq> class="screen"  >免费</label>
+                     </div>
+                     <div class="nav-item">
+                        <label><input type="checkbox" <eq name="best" value="1">checked="checked" data-type="best" <else/> data-type="best" data-value="1"</eq> class="screen"  >精选</label>
+                     </div>
+                     <div class="nav-item">
+                        <label><input type="checkbox" <eq name="charge" value="1">checked="checked" data-type="charge" <else/>data-type="charge" data-value="1"</eq> class="screen">可试听</label>
+                     </div>
+                     <div class="nav-item">
+                        <label><input <eq name="live" value="1">checked="checked" data-type="live" <else/>data-type="live" data-value="1"</eq>class="screen" type="checkbox" >正在直播</label>
+                     </div>
+                  </div>
+               </dt>
+            </dl>
+            <div class="card-main ">
+               <ul class="classlist clearfix">
+                  <php>if($list_data['data']){</php>
+                     <volist name="list_data['data']" id="vo">
+                        <li>
+                           <div class="pic">
+                              <php>if($vo['type'] == 1){</php>
+                                 <a href="{:U('course/Video/view',array('id'=>$vo['id']))}"><img class="lazyload" data-original="{:getCover($vo['cover'],580,320)}" alt=""></a>
+                                 <img class="img_course" src="__THEME__/images/course.png" alt="点播">
+                              <php>}else if($vo['type'] == 2){</php>
+                                 <a href="{:U('live/Index/view',array('id'=>$vo['id']))}"><img class="lazyload" data-original="{:getCover($vo['cover'],580,320)}" alt=""></a>
+                                 <div class="txt">
+                                    <eq name="live" value="1"><div class="fl orange class">直播中</div></eq>
+                                    <span class="fl">进度：{$vo['live']['now']}/{$vo['live']['count']}节</span>
+                                 </div>
+                                 <span class="span02"></span>
+                              <php>}else if($vo['type'] == 6){</php>
+                                 <a href="{:U('course/Classes/view',array('id'=>$vo['id']))}"><img class="lazyload" data-original="{:getCover($vo['cover'],580,320)}" alt=""></a>
+                                 <span class="span03"></span>
+                              <php>}</php>
+
+                              <!-- 显示活动类型 -->
+                              <if condition="$vo['has_event'] eq 1">
+                                 <span class="huodong">
+                                    <if condition="$vo['event_type_info']['type_code'] eq 1">
+                                       <i class="icon icon-zhekoudazhe" style="transform: rotateY(180deg);"></i> 
+                                    <elseif condition="$vo['event_type_info']['type_code'] eq 2"/>
+                                       <i class="icon icon-icon-test-copy"></i>
+                                    <elseif condition="$vo['event_type_info']['type_code'] eq 5"/>
+                                       <i class="icon icon-miaosha"></i>
+                                    </if>
+                                    {$vo['event_type_info']['text']}
+                                 </span>
+                              </if>
+
+                              <php>if(($vo['type'] == 6 && $vo['is_buy_video']) || ($vo['type'] == 1 && $vo['is_buy_video']) || ($vo['type'] == 2 && $vo['is_buy_live'])){</php>
+                              <span class="hasbuy <if condition="$vo['has_event'] eq 1">hasevent</if> ">已购买</span>
+                              <php>}</php>
+                           </div>
+                           <h3>
+                              <php>if($vo['type'] == 1){</php>
+                                 <a href="{:U('course/Video/view',array('id'=>$vo['id']))}">
+                              <php>}else if($vo['type'] == 2){</php>
+                                 <a href="{:U('live/Index/view',array('id'=>$vo['id']))}">
+                              <php>}else if($vo['type'] == 6){</php>
+                                 <a href="{:U('course/Classes/view',array('id'=>$vo['id']))}">
+                              <php>}</php>
+                                    {:t($vo['video_title'])}
+                                 </a>
+                           </h3>
+                           <div class="info">
+                              <div class="fr">
+                                 <php>if($marketConf['order_switch'] == 1) {</php>
+                                    {$vo['video_order_count_mark']}
+                                 <php>}else{</php>
+                                    {$vo['video_order_count']}
+                                 <php>}</php>人在学</div>
+                              <div class="price">
+                                 <php>if(($vo['type'] == 6 && $vo['is_buy_video']) || ($vo['type'] == 1 && $vo['is_buy_video']) || ($vo['type'] == 2 && $vo['is_buy_live']) || $vo['mz_price']['price'] == 0) {</php>
+                                    <span style="color: #55bc61;">免费</span>
+                                 <php>} else {</php>
+                                    ￥{$vo['mz_price']['price']}
+                                 <php>}</php> <!-- <span class="del">￥{$vo['mz_price']['oriPrice']}</span>--></div>
+                           </div>
+                           <div class="bot">
+                              <div class="std">
+                                 <a href="{:U('classroom/Teacher/view',array('id'=>$vo['teacherInfo']['teacher_id']))}">
+                                    <img class="lazyload" data-original="{:getCover($vo['teacherInfo']['head_id'],30,30)}" alt=""/>
+                                 </a>
+                                 <span><a href="{:U('classroom/Teacher/view',array('id'=>$vo['teacherInfo']['teacher_id']))}">{$vo['teacherInfo']['name']|default="暂无讲师"}</a></span>
+                              </div>
+                              <div class="name">
+                                 <a href="{$vo['mhm_info']['domain']}">{:mStr(t($vo['mhm_info']['title']),10)}</a>
+                              </div>
+                           </div>
+                        </li>
+                     </volist>
+                  <php>}else{</php>
+                     <include file="__THEME__/no_data" />
+                  <php>}</php>
+               </ul>
+            </div>
+            <php>if($list_data['data']){</php>
+               <div class="page">
+                  <div class="pagebox">
+                     {$list_data.html}
+                  </div>
+               </div>
+            <php>}</php>
+         </div>
+      </div>
+
+      <php>if($gyl_data){</php>
+      <div class="guess_like">
+         <h3 class="guess_like_tit">猜你喜欢</h3>
+         <ul class="classlist02 clearfix">
+            <volist name="gyl_data" id="val" offset="0" length='5'>
+               <li>
+                  <div class="pic">
+                     <php>if($val['type'] == 1){</php>
+                        <a href="{:U('course/Video/view',array('id'=>$val['id']))}"><img class="lazyload" data-original="{:getCover($val['cover'],580,320)}" alt=""></a>
+                     <php>}else if($val['type'] == 2){</php>
+                        <a href="{:U('live/Index/view',array('id'=>$val['id']))}"><img class="lazyload" data-original="{:getCover($val['cover'],580,320)}" alt=""></a>
+                     <php>}else if($val['type'] == 6){</php>
+                        <a href="{:U('course/Classes/view',array('id'=>$val['id']))}"><img class="lazyload" data-original="{:getCover($val['cover'],580,320)}" alt=""></a>
+                     <php>}</php>
+                     <php>if($val['type'] == 2){</php>
+                     <div class="txt">
+                        <div class="fl orange class">直播中</div>
+                        <span class="fl">进度：{$val['live']['now']}/{$val['live']['count']}节</span>
+                     </div>
+                     <php>}</php>
+                  </div>
+                  <h3>
+                     <php>if($val['type'] == 1){</php>
+                           <a href="{:U('course/Video/view',array('id'=>$val['id']))}">{$val['video_title']}
+                           <span style="float: right;border: 1px solid #2b92f9;color: #2b92f9;border-radius: 3px;padding: 0 3px;">点播</span>
+                        </a>
+                     <php>}else if($val['type'] == 2){</php>
+                     <a href="{:U('live/Index/view',array('id'=>$val['id']))}">{$val['video_title']}
+                           <span style="float: right;border: 1px solid #2b92f9;color: #2b92f9;border-radius: 3px;padding: 0 3px;">直播</span>
+                     </a>
+                     <php>}else if($val['type'] == 6){</php>
+                     <a href="{:U('course/Classes/view',array('id'=>$val['id']))}">{$val['video_title']}
+                           <span style="float: right;border: 1px solid #2b92f9;color: #2b92f9;border-radius: 3px;padding: 0 3px;">班级</span>
+                     </a>
+                     <php>}</php>
+                  </h3>
+
+                  <div class="info">
+                     <div class="price"><if condition="$val['t_price'] eq 0"><span style="color: #56b02a;">免费</span> <else/> ￥{$val['t_price']}</if>
+                        <if condition="$val['free_status']"><span class="sx">{$val['free_status']}</span></if>
+                     </div>
+                  </div>
+               </li>
+            </volist>
+         </ul>
+      </div>
+      <php>}</php>
+   </div>
+</div>
+
+<script>
+   $(function(){
+      $(".pagebox a").click(function(e){
+         e = e || window.event;
+         if(e.preventDefault) {
+            e.preventDefault();
+            e.stopPropagation();
+         }else{
+            e.returnValue = false;
+            e.cancelBubble = true;
+         }
+         var type = 'p',
+         value = $(this).attr('p'),
+         replace = {p:value},
+         baseUrl = "{:U('course/Video/index')}"; 
+         window.location.href = getRequestUrl(type,value,baseUrl,replace);
+      });
+      //同步请求
+      $(".screen").click(function(){
+         var _this = this;
+         var totalPages = "{$list_data.totalPages}";
+         var type = $(_this).data("type"),
+         value = $(_this).data("value"),
+         baseUrl = "{:U('course/Video/index')}",
+         replace = {p:1};
+         if(type == 'lower'){
+            if(!value){
+               var up = $("input[name='lower']").val();
+               var down = $("input[name='toper']").val();
+               if(up.match(/^\d+$/) && down.match(/^\d+$/)){
+                  value = up+','+down;
+               }else{
+                  ui.error("请输入数字");
+                  return false;
+               }
+            }
+         }
+         if(type == 'p'){
+            value = $("input[name='pageNum']").val();
+            if(parseInt(value) > parseInt(totalPages)){
+               value = totalPages;
+            }
+            replace = {p:value};
+         }
+         window.location.href = getRequestUrl(type,value,baseUrl,replace);
+      });
+   });
+</script>
+
+<include file="__THEME__/public_footer" />

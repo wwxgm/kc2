@@ -1,0 +1,143 @@
+<include file="__THEME__/public_header" />
+<link rel="stylesheet" href="__APP__/css/index.css">
+<link rel="stylesheet" href="__APP__/css/learn.css">
+<include file="../User/public/_top" />
+<!--centerbox end-->
+<div class="content cbg">
+    <div class="wrap">
+        <div class="center_right">
+            <div class="center_right_tit">
+                <div class="center_right_tit">
+                    <if condition="$not_mid eq 1">
+                        <h5>{:getUserName($_GET['uid'])} 的学习记录</h5>
+                    <else/>
+                        <h5><a href="{:U('home/Home/learn')}" style="color: rgba(0, 178, 204, 1);">我的学习记录</a></h5>
+                        <h5 class="wodexuexi5" sypt="true">选择日期
+                            <php>$time = $_GET['learn_time'] ? : time();</php>
+                            {:W('DateSelect',array('name'=>'learn_date','class'=>'s-txt','id'=>'learn_date','value'=>'$time','dtype'=>'Y-m-d'))}
+                            <span class="iconfontNEW">&#xe64a;</span>
+                        </h5>
+                    </if>
+                    
+                    <img src="__THEME__/images/dayinji.png" class="dayinji" onclick="doPrint()">
+                </div>
+            </div>
+
+            <if condition="$learn_data['data']">
+                <div class="center_right_con learning">
+                    <div class="learning-record">
+                        <div class="learning-record-item <eq name='_GET.time' value='today'>active</eq>">
+                            <a href="{:U('home/Home/learn',['time'=>'today'])}"><div class="learning-record-dian"></div>今天</a>
+                        </div>
+                        <div class="learning-record-item <eq name='_GET.time' value='week'>active</eq>">
+                            <a href="{:U('home/Home/learn',['time'=>'week'])}"><div class="learning-record-dian"></div>一周以内</a>
+                        </div>
+                        <div class="learning-record-item <eq name='_GET.time' value='month'>active</eq>">
+                            <a href="{:U('home/Home/learn',['time'=>'month'])}"><div class="learning-record-dian"></div>一个月之内</a>
+                        </div>
+                        <div class="learning-record-item <eq name='_GET.time' value='earlier'>active</eq>">
+                            <a href="{:U('home/Home/learn',['time'=>'earlier'])}"><div class="learning-record-dian"></div>更早</a>
+                        </div>
+                    </div>
+                    <div class="user-wenda">
+                        <!-- <div class="user-wenda_time">2019-10-10</div> -->
+                        <volist name="learn_data['data']" id="lnd" key="k">
+                            <if condition="$lnd['notShow'] neq 1"><div class="user-wenda_time">{:date('Y-m-d', $lnd['ctime'])}</div></if>
+                            <div class="user-wenda_box">
+                                <div class="user-left">
+                                    <img src="{:getCover($lnd['video_cover'],266,138);}" alt="">
+                                </div>
+                                <div class="user-right">
+                                    <a class="user-right_title" title="" href="{:U('course/Video/view',array('id'=>$lnd['vid']))}" target="_blank">{$lnd.video_title}</a>
+                                    <div class="user-right_zj">
+                                        <a href="">{$lnd.video_chapter_title}</a>
+                                        <a href="">{$lnd.video_section_title}</a>
+                                    </div>
+                                    <div class="user-right_gk">上次观看至： {$lnd.time}</div>
+
+                                    <a class="user-right_del eduline-v4 v4-iconfont-guanbi" onclick="delLearn({$lnd['id']})" href="javascript:;"></a>
+                                    <a href="{:U('course/Video/watch',array('id'=>$lnd['vid'],'s_id'=>$lnd['sid'],'cont'=>1))}" target="_blank"
+                                        class="user-right_xuexi">继续学习</a>
+                                </div>
+                            </div>
+                        </volist>
+                    </div>
+                    <if condition="$learn_data['data']">
+                        <div class="page">
+                            <div class="pagebox">
+                                {$learn_data['html']}
+                            </div>
+                        </div>
+                    </if>
+                </div>
+            <else />
+                <include file="__THEME__/no_data" />
+            </if>
+
+        </div>
+        <!--左-->
+        <include file="../User/public/_right" />
+    </div>
+</div>
+
+<script>
+    //删除学习记录
+    function delLearn(id){
+        ui.confirm('确定要删除该学习记录吗？', {
+            yes: function () {
+                $.post("{:U('home/User/delLearn')}", {id:id}, function(res){
+                    if(res==200){
+                        ui.success('删除成功');
+                        setTimeout(location.reload(),1500);
+                    }else{
+                        ui.error('删除失败请重试!')
+                    }
+                });
+            }
+        });
+    }
+    var time = "{$_GET['learn_time']}";
+    if(time&&time!=undefined){
+        $("[name=learn_date]").val(time)
+    }else{
+        $("[name=learn_date]").val("选择日期");
+    }
+
+    var inputvalyou=$("[name=learn_date]").val();
+    setInterval(function () {
+        if(inputvalyou!=$("[name=learn_date]").val()){
+            var datatime = $("[name=learn_date]").val();
+            if(datatime){
+                var uri = "{:U('home/Home/learn')}";
+                if(uri.indexOf("?") != -1){
+                    window.location = "{:U('home/Home/learn')}"+"&learn_time="+datatime
+                } else {
+                    window.location = "{:U('home/Home/learn')}"+"?learn_time="+datatime
+                }
+            }
+        }
+        inputvalyou=$("[name=learn_date]").val();
+    },500);
+
+    function doPrint(){
+        $('#print-area').css('display','block');
+        $('.noprint').css('display','none');
+        $("#print-area").jqprint({
+            debug: false, 
+            importCSS: true, 
+            printContainer: true, 
+            operaSupport: false
+        });
+        $('.noprint').css('display','block');
+        $('#print-area').css('display','none');
+    }
+
+
+    $(".learning .learning-record-item").click(function(){
+        $(this).addClass("active").siblings().removeClass("active");
+    })
+</script>
+<script type="text/javascript" src="__THEME__/js/jquery-1.8.3.min.js"></script>
+<script type="text/javascript" src="__THEME__/js/jquery.jqprint-0.3.js"></script>
+<!--footer-->
+<include file="__THEME__/public_footer" />

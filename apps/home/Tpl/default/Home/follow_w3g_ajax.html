@@ -1,0 +1,29 @@
+<if condition="$_GET['tab'] eq null">
+	<foreach name="data['data']" item="l" key="k">
+		<php>if($l['tid'] != 0){</php>
+		<div class="lecturer-item">
+			<div class="pic" onclick="window.location.href='{:U('classroom/teacher/view',array('id'=>$l['tid']))}'">
+				<img class="lazyload" data-original="{:getAttachUrlByAttachId($l['head_id'])}" alt="">
+			</div>
+			<div class="info" onclick="window.location.href='{:U('classroom/teacher/view',array('id'=>$l['tid']))}'">
+				<div class="name">{$l.name}</div>
+				<div class="number">粉丝：{$l.follower}</div>
+			</div>
+			<div class="cancel" onclick="delFollow('{$l[\'follow_id\']}','teacher')">取消关注</div>
+		</div>
+		<php>}</php>
+	</foreach>
+<else/>
+	<foreach name="data['data']" item="l" key="k">
+		<div class="lecturer-item">
+			<div class="pic" onclick="window.location.href='{:U('home/UserShow/index',array('uid'=>$l['user']['uid']))}'">
+				<img class="lazyload" data-original="{$l['user']['avatar_big']}" alt="">
+			</div>
+			<div class="info" onclick="window.location.href='{:U('home/UserShow/index',array('uid'=>$l['user']['uid']))}'">
+				<div class="name">{$l['user']['uname']}</div>
+				<div class="number">粉丝：{$l.follower}</div>
+			</div>
+			<div class="cancel" onclick="setFollow({$l['fid']}, false)">取消关注</div>
+		</div>
+	</foreach>
+</if>

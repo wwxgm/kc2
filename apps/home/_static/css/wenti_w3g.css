@@ -1,0 +1,23 @@
+.centerbox{padding:0}
+.comment_list{padding:0}
+.comment_list>li{padding:0;padding:3% 0 0 0;background-color:#fff}
+.comment_list_li{overflow:hidden}
+.comment_list .comment_list_section,.comment_list .comment_list_top{width:89.2%;margin:0 auto}
+.comment_list .comment_list_section{color:#5B5B5B;clear:both}
+.comment_list .comment_list_top img{float:left;width:14%;border-radius:50%;padding-right:2%}
+.comment_list_top div:nth-child(2){overflow:hidden}
+.comment_list_top div:nth-child(2) p:nth-child(1){font-size:14px;float:left;color:#5A5A5A}
+.comment_list_top div:nth-child(3){color:#C0BEBE}
+.comment_list_top div:nth-child(2) p:nth-child(2){color:#C0BEBE;float:right}
+.comment_list_footer{padding:0 5.4%;color:#909090;overflow:hidden;border-top:1px solid rgba(229,229,229,.5)}
+.comment_list_footer div{overflow:hidden;float:left;width:30%;transform:translateY(27%)}
+.comment_list_footer div:nth-child(2){overflow:hidden;float:right;width:20%}
+.comment_list_footer p{float:left}
+.iconfontNEW{font-size:150%;padding-right:10%}
+.transformTan{line-height:17px}
+.centerbox{background:0 0}
+.comment_list li{margin-bottom:10px}
+.fqalistnav{margin-bottom:0;border-bottom:1px solid rgba(229,229,229,.5);margin-top:10px}
+.comment_list_section{padding:1% 0}
+.comment_list .li{padding:10px 10px 10px 85px}
+body{background-color:#EFEFEF}

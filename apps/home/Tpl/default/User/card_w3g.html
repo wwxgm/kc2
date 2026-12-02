@@ -1,0 +1,382 @@
+<include file="__THEME__/public_header_w3g"/>
+<link rel="stylesheet" href="__APP__/css/card_w3g.css">
+
+<div class="header2">
+    <a href="{:U('home/User/index')}" class="icon-back"></a>
+    <div>绑定银行卡</div>
+</div>
+
+<div class="covers"></div>
+
+<div class="body">
+    <div class="center_right_con Manage_all" style="display:block;">
+        <if condition="$_GET['edit'] eq 'yes'">
+            <div class="user-Release">
+                <form method="post" action="{:U('home/User/card')}" class="infobox">
+                    <hr>
+                    <dl>
+                        <dt>姓名：</dt>
+                        <dd>
+                            <input type="text" class="inp01" rel="开户姓名" id= "cardname"  name="accountmaster" value="" placeholder="">
+                        </dd>
+                    </dl>
+                    <dl>
+                        <dt>卡号：</dt>
+                        <dd>
+                            <input type="text" id ="bankcard" class="inp01" rel="银行帐号" name="account" value="" placeholder="">
+                        </dd>
+                    </dl>
+                    <dl>
+                        <dt>手机号码：</dt>
+                        <dd>
+                            <input type="text" class="inp01" id="head_search" rel="手机" name="tel_num" value="" placeholder="">
+                        </dd>
+                    </dl>
+                    <hr>
+                    <hr>
+                    <dl>
+                        <dt>开户行：</dt>
+                        <dt><i class="iconfontNEW">&#xe681;</i></dt>
+                            <select class="inputcheckbox select" name="accounttype">
+                                <option value="">-选择银行-</option>
+                                <?php foreach($banks as $bank):?>
+                                <option <?php echo $data['accounttype']==$bank?' selected="selected"':''?> value="{$bank}">{$bank}</option>
+                                <?php endforeach;?>
+                            </select>
+                    </dl>
+
+                    <dl class="pos-btns">
+                        <dt>开户地区：</dt>
+                        <dd>
+                            <p id="position" class="colorhui"></p>
+
+                        </dd>
+                        <input type="hidden" name="province" value=""/>
+                        <input type="hidden" name="city" value=""/>
+                        <input type="hidden" name="area" value=""/>
+                        <span class="iconfontNEW floatright">&#xe681;</span>
+                    </dl>
+                    <!--选择地址弹出框-->
+                    <dl class="gender-box">
+                        <dt><span class="cancel">取消</span><span class="confirm" id="ConSelect">确定</span></dt>
+                        <dd>
+                            <!--menu01-->
+                            <ul class="menu01">
+                                <volist name="area" id="arc" >
+                                    <li><a href="javascript:(0)" onclick="choiceCity(this,{$arc['area_id']})" value="{$arc['area_id']}">{$arc.title}</a>
+                                        <!--menu02-->
+                                        <ul class="menu02" id="city">
+                                        </ul>
+                                    </li>
+                                </volist>
+                            </ul>
+                        </dd>
+                    </dl>
+                    <dl>
+                        <dt>开户分行地址：</dt>
+                        <textarea class="tex01" id="bankarea"  name="bankofdeposit" rows="3" cols="20" placeholder="请输入详细的分行地址"></textarea>
+                    </dl>
+                    <a href="javascript:;" class="btn" type="button" onclick="saveCard(this)">提 交</a>
+                </form>
+
+                <style type="text/css">
+                    .user-Release dt{color:#333;line-height: 36px;}
+                    .user-Release dt span{color:#f23838;padding: 0 5px}
+                    .user-Release dd select{padding: 0 15px;}
+                    .user-Release dd select,.user-Release dd input{border:1px solid #eee;height: 30px;background: #f7f7f7;border-radius: 4px}
+                    .user-Release dd textarea{width: 100%;line-height: 18px;border: 1px solid #eee;background: #f7f7f7;padding: 0 5px;border-radius: 4px;}
+                    .user-Release dd p{color:#888;font-size: 12px;line-height: 30px;}
+                    .user-Release dd input{width:100%;height: 36px;}
+                    .user-Release .btn{width: 92%;margin: 0 auto;background-color: #00bed4;color: #fff;font-size: 16px;text-align: center;margin-top: 20px;border-radius: 4px;line-height: 40px;}
+                    .user-set-sz .label{ width:110px}
+                    .user-set-sz li p{ left:115px}
+                    .user-set-sz{ padding-left:130px}
+                    .user-set-sz .user-submit{ width:332px;}
+                </style>
+            </div>
+            <else/>
+
+            <style>
+                .back_list{position:relative}
+                .back_list div{position:absolute;top:16%;left:24%;color:#fff}
+                .back_list div h3:nth-child(1),.back_list div p:nth-child(3){font-size:18px}
+                .back_list div p:nth-child(3){margin-top:10%}
+                .back_list a{position:absolute;bottom:2%;right:2%;color:#fff}
+                @media screen and (max-width:375px){
+                    .back_list div h3:nth-child(1),
+                    .back_list div p:nth-child(3){font-size:15px}
+                    .back_list div p:nth-child(3){margin-top:5%}
+                }
+            </style>
+            <!--<div class="cent_r_box pb40 clearfix">
+                <div class="box_block">
+                    <ul>
+                        <li class="back_list">
+                            <img src="__APP__/images/back/back1.png" alt="">
+                            <div>
+                                <h3>广东浦发银行</h3>
+                                <p>储蓄卡</p>
+                                <p>6222************2523</p>
+                            </div>
+                            <a href="#">解绑</a>
+                        </li>
+                    </ul>
+                </div>
+            </div>-->
+
+            <if condition="$isEditCard">
+                <div class="cent_r_box pb40 clearfix">
+                    <div class="box_block">
+                            <ul>
+                                <volist name="card_data" id="data">
+                                <li class="back_list">
+                                    <if condition="$data['accounttype'] eq '中国银行'">
+                                        <img src="__APP__/images/back/back1.png" alt="中国银行">
+                                        <!--中国银行背景-->
+                                        <elseif  condition="$data['accounttype'] eq '中国工商银行'"/>
+                                        <img src="__APP__/images/back/back2.png" alt="中国工商银行">
+                                        <!--中国工商银行背景-->
+                                        <elseif  condition="$data['accounttype'] eq '中国农业银行'"/>
+                                        <img src="__APP__/images/back/back3.png" alt="中国农业银行">
+                                        <elseif  condition="$data['accounttype'] eq '中国建设银行'"/>
+                                        <img src="__APP__/images/back/back4.png" alt="中国建设银行">
+                                        <elseif  condition="$data['accounttype'] eq '交通银行'"/>
+                                        <img src="__APP__/images/back/back5.png" alt="交通银行">
+                                        <elseif  condition="$data['accounttype'] eq '招商银行'"/>
+                                        <img src="__APP__/images/back/back6.png" alt="招商银行">
+                                        <elseif  condition="$data['accounttype'] eq '民生银行'"/>
+                                        <img src="__APP__/images/back/back7.png" alt="民生银行">
+                                        <elseif  condition="$data['accounttype'] eq '中信银行'"/>
+                                        <img src="__APP__/images/back/back8.png" alt="中信银行">
+                                        <elseif  condition="$data['accounttype'] eq '北京银行'"/>
+                                        <img src="__APP__/images/back/back9.png" alt="北京银行">
+                                        <elseif  condition="$data['accounttype'] eq '广东发展银行'"/>
+                                        <img src="__APP__/images/back/back10.png" alt="广东发展银行">
+                                        <elseif  condition="$data['accounttype'] eq '上海浦东发展银行'"/>
+                                        <img src="__APP__/images/back/back11.png" alt="上海浦东发展银行">
+                                        <elseif  condition="$data['accounttype'] eq '中国邮政储蓄银行'"/>
+                                        <img src="__APP__/images/back/back12.png" alt="中国邮政储蓄银行">
+                                    </if>
+                                    <div>
+                                        <h3>{$data['accounttype']}</h3>
+                                        <p>{$data['accountmaster']}</p>
+                                        <p>{$data['account']}</p>
+                                    </div>
+                                    <a href="javascript:;" onclick="doBond({$data['id']})">解绑</a>
+                                </li>
+                               </volist>
+                            </ul>
+                            <div class="back_card">
+                              <span class="creat_card"></span>
+                              <a href="{:U('home/User/card', array('edit'=>'yes'))}"><span class="icon icon-jia"><span/></a>
+                          </div>
+                    </div>
+                </div>
+                <else/>
+                <ul>
+                  <li class="creat_card bumt">
+                    <div class="back_card">
+                      <!--<span class="creat_card">添加银行卡</span>-->
+                      <a href="{:U('home/User/card', array('edit'=>'yes'))}"><span class="icon icon-jia"></span></a>
+                    </div>
+                  </li>
+                </ul>
+            </if>
+        </if>
+        <?php if($isEditCard):?>
+
+        <?php else:?>
+
+        <?php endif;?>
+    </div>
+</div>
+
+<script type="text/javascript">
+    /*所需银行
+    * 中国银行          back1
+    *中国工商银行        back2
+    * 中国农业银行       back3
+    * 中国建设银行       back4
+    * 交通银行          back5
+    * 招商银行          back6
+    * 民生银行          back7
+    * 中信银行          back8
+    * 北京银行          back9
+    * 广东发展银行       back10
+    * 上海浦东发展银行    back11
+    * 中国邮政储蓄银行    back12
+    *
+    * */
+    function saveCard(o){
+
+        if(!$('#cardname').val()){
+            ui.error('请输入开户姓名');
+            $('#cardname').focus(); return false;
+        }
+        if(!/^\d{16,19}$/.test($('#bankcard').val())){
+            ui.error('请正确的银行帐号');
+            $('#bankcard').focus(); return false;
+        }
+        if(!PHONE_MATCH.test($('#head_search').val())){
+            ui.error('请输入正确的手机');
+            $('#head_search').focus(); return false;
+        }
+
+        var form = $(o).parents('form');
+        var val = form.find('select:first').children(':selected').val();
+        if(!$.trim(val)){
+            ui.error('请选择开户银行');
+            form.find('select:first').focus();
+            return false;
+        }
+        var province = form.find('[name=province]').val();
+        var city = form.find('[name=city]').val();
+        if(province<=0||city<=0){
+            ui.error('请选择开户地区');
+            return false;
+        }
+
+        var itxts = form.find('input:text');
+        if(!$('#bankarea').val()){
+            ui.error('请输入详细开户行');
+            $('#bankarea').focus(); return false;
+        }
+        
+        
+        $.post("{:U('home/User/card')}", form.serialize(), function(data){
+            if(data.status){
+                ui.success('保存成功');
+                setTimeout(function(){
+                    window.location = "{:U('home/User/card')}";
+                }, 2000);
+            }else{
+                ui.error('保存失败');
+            }
+        }, 'json');
+    }
+
+    function doBond(id){
+        if(id == '' || !id){
+            ui.error("请选择要解绑的银行卡");return false;
+        }
+
+        ui.confirm('确定解绑该银行卡？', {
+            yes: function () {
+                $.post("{:U('home/User/doBondUncard')}", {id:id}, function(data){
+                    if(data.status){
+                        ui.success(data.info);
+                        setTimeout(function(){
+                            window.location = "{:U('home/User/card')}";
+                        }, 2000);
+                    }else{
+                        ui.error(data.info);
+                    }
+                }, 'json');
+            }
+        });
+    }
+    /*显示地址菜单选择*/
+    $(".pos-btns").on("click",function(){
+        $(".covers").show();
+        $(this).siblings(".gender-box").show(200);
+        $("body").css("overflow","visible");
+    })
+
+    /*隐藏地址菜单选择*/
+    $(".gender-box .cancel,.covers").on("click",function(){
+        $(".gender-box").hide(200)
+        $(".covers").hide();
+        $("body").css("scr","auto");
+    })
+
+    $(".gender-box dd .menu01 li a").on("click",function(){
+        $(this).addClass("gen-on").parent().siblings().find("a").removeClass("gen-on")
+    });
+    //城市选择
+    function choiceCity(cate,id){
+        $.ajax({
+            type:'POST',
+            url:"{:U('home/User/getAreaList')}",
+            data:{id:id},
+            dataType:'json',
+            success:function(res){
+                if (typeof res != 'object') {
+                    var res = eval('(' + res + ')');
+                }
+                $("input[name='province']").val(id);
+                var addHtml = '';
+                $(cate).next("#city").html('');
+                //$(cate).next("#area").html('');
+                if (res.status == 1) {
+                    $.each(res.data,function(i,n){
+                        addHtml += '<li><a href="javascript:(0)" onclick="choiceArea(this,'+n.area_id+')" value="'+n.area_id+'">';
+                        addHtml += n.title+'</a><ul class="menu03" id="area"></ul></li>';
+                    });
+                    $(cate).next("#city").append(addHtml);
+                    //$(cate).next("#area").append(addHtml);
+                }else{
+                    $(cate).next("#city").append(addHtml);
+                    //$(cate).next("#area").append(addHtml);
+                }
+            }
+        });
+    }
+    //县区选择
+    function choiceArea(cate,id){
+        $.ajax({
+            type:'POST',
+            url:"{:U('home/User/getAreaList')}",
+            data:{id:id},
+            dataType:'json',
+            success:function(res){
+                if (typeof res != 'object') {
+                    var res = eval('(' + res + ')');
+                }
+                $("input[name='city']").val(id);
+                var addHtml = '';
+                $(cate).next("#area").html('');
+                if (res.status == 1) {
+                    $.each(res.data,function(i,n){
+                        addHtml += '<li><a href="javascript:(0)" value="'+n.area_id+'">';
+                        addHtml += n.title+'</a></li>';
+                    });
+                    $(cate).next("#area").append(addHtml);
+                }else{
+                    $(cate).next("#area").append(addHtml);
+                }
+                $(cate).addClass('gen-on').parent('li').siblings().children('a').removeClass('gen-on');
+            }
+        });
+    }
+    $("#area a").live("click",function(){
+        var aid = $(this).attr('value');
+        $("input[name='area']").val(aid);
+        $(this).addClass('gen-on').parent('li').siblings().children('a').removeClass('gen-on');
+    });
+    //城市确认选择
+    $("#ConSelect").click(function(){
+        var province = $("input[name='province']").val();
+        var city     = $("input[name='city']").val();
+        var area     = $("input[name='area']").val();
+        $.ajax({
+            type:'POST',
+            url:"{:U('home/User/getAreaInfo')}",
+            data:{province:province,city:city,area:area},
+            dataType:'json',
+            success:function(res){
+                if (typeof res != 'object') {
+                    var res = eval('(' + res + ')');
+                }
+                if (res.status == 1) {
+                    $("#position").text(res.data);
+                    $(".gender-box").css("display","none");
+                    $(".covers").hide();
+                }else{
+                    return false;
+                }
+            }
+        });
+    });
+</script>
+
+<include file="__THEME__/public_footer_w3g" />

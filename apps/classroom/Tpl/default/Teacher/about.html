@@ -1,0 +1,31 @@
+<!--header-->
+<include file="__THEME__/public_header" />
+<link rel="stylesheet" href="__APP__/css/teacher_view.css">
+<!--header end-->
+
+<style media="screen">
+    .card-main{margin: 30px 0;line-height: 25px;background-color: #fff;padding:10px;}
+</style>
+<!--top-->
+<include file="./top" />
+<!--top end-->
+
+<!--content-->
+<div class="main">
+
+    <div class="card-main">
+        {$data.info}
+    </div>
+</div>
+<!--content end-->
+
+<script type="text/javascript">
+   $(".tab_box li").click(function(){
+      var tab_index=$(this).index();
+      $(this).parents(".tab_box").siblings(".tab_list_box").eq(tab_index).show().siblings(".tab_list_box").hide();
+      $(this).addClass("on").siblings().removeClass("on");
+   })
+</script>
+
+<!--footer-->
+<include file="__THEME__/public_footer" />

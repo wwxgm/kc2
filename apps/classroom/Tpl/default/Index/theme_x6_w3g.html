@@ -1,0 +1,218 @@
+<include file="__THEME__/public_header_w3g"/>
+<link rel="stylesheet" href="__APP__/css/index_x6_3g.css">
+<link rel="stylesheet" href="__THEMEW3G__/css/idnger_swiper.css">
+<script src="__THEME__/js/jquery.SuperSlide.2.1.1.js" charset="utf-8"></script>
+<script src="__THEMEW3G__/js/idenger_swiper.js" charset="utf-8"></script>
+<!--header end-->
+<div class="min-height-wrap">
+<!--banner start-->
+<div class="device">
+    <div class="swiper-container">
+        <div class="swiper-wrapper">
+            <volist name="ad_list" id="adlt">
+                <div class="swiper-slide">
+                        <a href="{$adlt['bannerurl']}" title="{$adlt['banner_title']}">
+                            <img src="{:getCover($adlt['banner'],720,300)}" alt="{$adlt['banner_title']}" >
+                        </a>
+                    </div>
+                </volist>
+            </div>
+        </div>
+    <div class="pagination"></div>
+</div>
+<!--banner end-->
+<volist name="config_index.item" id="item_name">
+<eq name="item_name" value="bestCourse_three">
+    <!-- 畅销好课 -->
+    <if condition="$info_data['bestCourse_three'][0]">
+    <section>
+        <div class="enterprise_title">
+            <h3 style="font-size: 14px;display: block;margin-top: 8px;">畅销好课</h3><a href="{:U('course/Video/index')}">更多<i class="icon icon-youjiantou"></i></a>
+        </div>
+        <div class="boutique_course">
+            <php>$course_one = $info_data['bestCourse_three'][0];</php>
+            <ul>
+                <volist name="course_one" id="vo" offset="0" length='4'>
+                    <li>
+                        <div class="div_box">
+                            <switch name="vo.type">
+                             <case value="1">
+                                 <a href="{:U('course/Video/view',array('id'=>$vo['id']))}">
+                                    <img class="lazyload" data-original="{:getCover($vo['cover'] ,580 , 320 )}" alt="" />
+                                 </a>
+                            </case>
+                             <case value="2">
+                                <a href="{:U('live/Index/view',array('id'=>$vo['id']))}">
+                                    <img class="lazyload" data-original="{:getCover($vo['cover'] ,580 , 320 )}" alt="" />
+                                 </a>
+                            </case>
+                             <case value="6">
+                                <a href="{:U('course/Classes/view',array('id'=>$vo['id']))}">
+                                    <img class="lazyload" data-original="{:getCover($vo['cover'] ,580 , 320 )}" alt="" />
+                                 </a>
+                            </case>
+                             </switch>
+                            <div class="pub_box">
+                                <p>{$vo.video_title}</p>
+                                <div class="content">
+                                    <div class="fl">
+                                        <i class="icon icon-yanjing3"></i>
+                                        <span class="num"><php>if($marketConf['view_switch'] == 1) {</php>{$vo['view_nums_mark']}<php>}else{</php>{$vo['view_nums']}<php>}</php></span>
+                                        <i class="icon icon-pinglun2"></i>
+                                        <span class="num">{$vo.comment_num}</span>
+                                    </div>
+                                    <b class="fr"><if condition="$vo['t_price'] eq 0"><span style="color: #56b02a;">免费</span> <else/> ￥{$vo['t_price']}</if></b>
+                                </div>
+                            </div>
+                        </div>
+                    </li>
+                </volist>
+            </ul>
+        </div>
+    </section>
+    </if>
+    <!-- 热门直播 -->
+    <if condition="$info_data['bestCourse_three'][1]">
+    <section>
+        <div class="enterprise_title">
+            <h3>热门直播</h3><a href="{:U('course/Video/index',array('vtype'=>2))}">更多<i class="icon icon-youjiantou"></i></a>
+        </div>
+        <div class="boutique_course">
+            <php>$course_two = $info_data['bestCourse_three'][1];</php>
+            <ul>
+                <volist name="course_two" id="vo" offset="0" length='4'>
+                    <li>
+                        <div class="div_box">
+                            <a href="{:U('live/Index/view',array('id'=>$vo['id']))}">
+                                <img class="lazyload" data-original="{:getCover($vo['cover'] ,580 , 320 )}" alt="">
+                            </a>
+                            <div class="pub_box">
+                                <p>{$vo['video_title']}</p>
+                                <div class="content">
+                                    <div class="fl">
+                                        <i class="icon icon-yanjing3"></i>
+                                        <span class="num"><php>if($marketConf['view_switch'] == 1) {</php>{$vo['view_nums_mark']}<php>}else{</php>{$vo['view_nums']}<php>}</php></span>
+                                        <i class="icon icon-pinglun2"></i>
+                                        <span class="num">{$vo.comment_num}</span>
+                                    </div>
+                                    <b class="fr"><if condition="$vo['t_price'] eq 0"><span style="color: #56b02a;">免费</span> <else/> ￥{$vo['t_price']}</if></b>
+                                </div>
+                            </div>
+                        </div>
+                    </li>
+                </volist>
+            </ul>
+        </div>
+    </section>
+    </if>
+</eq>
+
+<eq name="item_name" value="teacher_three">
+    <!-- 推荐名师 -->
+    <section>
+        <div class="enterprise_title">
+            <h3>推荐名师</h3><a href="{:U('classroom/Teacher/index')}">更多<i class="icon icon-youjiantou"></i></a>
+        </div>
+        <div class="famous_list">
+            <ul>
+                <volist name="info_data.teacher_three" id="vo" offset="0" length="3">
+                    <li>
+                        <div class="div_box">
+                            <div class="pub_box">
+                                <a href="{:U('classroom/Teacher/view',array('id'=>$vo['id']))}">
+                                    <img class="lazyload" data-original="{:getCover($vo['head_id'],200,200)}" alt="">
+                                    <div class="fl">
+                                        <p class="name">{:t($vo['name'])}</p>
+                                        <p class="school">{$tea.teacher_title|default='普通讲师'}</p>
+                                    </div>
+                                </a>
+                            </div>
+                            <p class="text">{:mStr(t($vo['info']),40)}</p>
+                        </div>
+                    </li>
+                </volist>
+            </ul>
+        </div>
+    </section>
+</eq>
+
+<!--<eq name="item_name" value="group_three">-->
+    <!--&lt;!&ndash; 热门小组 &ndash;&gt;-->
+    <!--<section>-->
+        <!--<div class="enterprise_title">-->
+            <!--<h3>热门小组</h3><a href="{:U('group/Index/index')}">更多<i class="icon icon-youjiantou"></i></a>-->
+        <!--</div>-->
+        <!--<ul class="hot_list">-->
+            <!--<volist name="info_data.group_three" id="group">-->
+                <!--<li>-->
+                    <!--<div class="div_box">-->
+                        <!--<div class="img_box">-->
+                            <!--<img src="{$group.logo}" alt="">-->
+                            <!--<div class="opcity_box">-->
+                                <!--<if condition="$group['is_join'] eq ''">-->
+                                    <!--<a href="javascript:;" onclick =joingroup("{$group['id']}");>立即</br>加入</a>-->
+                                    <!--<elseif condition="$group['is_join'] eq 0"/>-->
+                                    <!--<a href="javascript:;">等待</br>审核</a>-->
+                                    <!--<else/>-->
+                                    <!--<a href="javascript:;">已经</br>加入</a>-->
+                                <!--</if>-->
+                            <!--</div>-->
+                        <!--</div>-->
+                        <!--<a href="{:U('group/Index/view',array('gid'=>$group['id']))}">-->
+                        <!--<span class="name">{:msubstr(t($group['name']),0,7,'utf-8',true)}</span>-->
+                        <!--<p class="text">{:msubstr(t($group['intro']),0,10,'utf-8',true)}</p>-->
+                        <!--</a>-->
+                    <!--</div>-->
+                <!--</li>-->
+            <!--</volist>-->
+        <!--</ul>-->
+    <!--</section>-->
+<!--</eq>-->
+
+<eq name="item_name" value="topic_three">
+    <!-- 热门资讯 -->
+    <section>
+        <div class="enterprise_title">
+            <h3>热门资讯</h3><a href="{:U('news/Topic/index')}">更多<i class="icon icon-youjiantou"></i></a>
+        </div>
+        <div class="information_list">
+            <ul>
+                <volist name="info_data.topic_three" id="vo" offset="0" length="3">
+                    <li>
+                        <a href="{:U('news/Topic/view',array('id'=>$vo['id']))}" class="div_box">
+                            <div class="img_p">
+                                <img class="lazyload" data-original="{:getCover($vo['image'],170,120)}" alt="">
+                            </div>
+                            <div class="content">
+                                <div><span class="title_box">{:t($vo['title'])}</span></div>
+                                <p>{:mStr(t($vo['text']),50)}</p>
+                                <span class="time">{:friendlyDate($vo['dateline'])}</span><span class="seen">{$vo.readcount}次浏览</span>
+                            </div>
+                        </a>
+                    </li>
+                </volist>
+            </ul>
+        </div>
+    </section>
+</eq>
+</volist>
+
+</div>
+
+<include file="__THEME__/public_footer_w3g"/>
+<script type="text/javascript">
+$(document).ready(function(){
+    $(".nav_list ul li:eq(0)").addClass("on");
+});
+$(function(){
+    //banner
+    var mySwiper = new Swiper('.swiper-container',{
+        pagination: '.pagination',
+        loop:true,
+        grabCursor: true,
+        paginationClickable: false,
+        autoplayDisableOnInteraction:false,
+        autoplay :4000,
+    })
+})
+</script>

@@ -1,0 +1,16 @@
+<?php
+define('EcmsAdminLogin','EmpireCMS');
+define('EcmsAdminLoginDEF','dg3849aba9e780a85aa0049c7d74a0c275');
+$ecms_adminloginr=array();
+$ecms_adminloginr=Array('userid'=>'2',
+'ernd'=>'8zrOw6gEneVHAAhYaK9ZEvMcUAn',
+'erndtwo'=>'VF0WAmwD6vypiOe5PGZN',
+'erndadd'=>'9KXkPLOVoxqtASgLUCPCvnHDzEhJkHqw',
+'ehash'=>'ioDqwUBm2x2rbJIzmmbH',
+'ehashname'=>'ehash_FQRdn',
+'rhash'=>'Hmj93iBwZiyw',
+'rhashname'=>'rhash_9JqQW',
+'eckdiyvar'=>'emecrnCKMKCN',
+'eckdiyval'=>'fo8J3jlhIbB7hYOrtG',
+'edbdata'=>'0');
+?>

@@ -1,0 +1,180 @@
+
+<!DOCTYPE html>
+<html>
+
+<head>
+	<meta charset="utf-8">
+	<title>
+		{$info.name}-档案
+	</title>
+	<style>
+		canvas{
+			display: none;
+		}
+	</style>
+</head>
+<style type="text/css">
+.query_box{width:600px;margin:0 auto;}
+table{ line-height: 30px;  text-align: center;}
+table tr td{padding:0 2px;border-top: 1px solid #e3e3e3;border-left: 1px solid #e3e3e3;}
+.down_box{width: 100%;height: 100px;margin-top: 20px;text-align: center;}
+#download{margin: 20px auto;}
+#download,#print{display: inline-block;;width: 60px;height: 30px;line-height: 30px;color: #888;text-align: center;margin-left: 10px;border: 1px solid #dcdcdc;text-decoration: none;}
+.printImg , canvas{display: none;}
+img .img{max-width: 500px;}
+</style>
+<body>
+
+	<div class="query_box">
+		<table cellpadding="0" cellspacing="0" border="0" width="100%" style="border-right:1px solid #e3e3e3;border-bottom:1px solid #e3e3e3;">
+			<tbody>
+				<tr>
+					<td width="100">姓名</td><td width="200">{$info.name}</td>
+					<td width="100">性别</td><td width="50">{$info.sex}</td>
+					<td width="100">民族</td><td width="50">{$info.nation}</td>
+					<td width="140" rowspan="3" colspan="1" cellpadding="0"><img src="{$info.head_img}"></td>
+				</tr>
+				<tr>
+					<td width="100" >出生时间</td><td width="200" >{$info.birthday}</td>
+					<td width="100" >培训形式</td><td width="50" >{$info.px_way}</td>
+					<td width="100" >文化程度</td><td width="50" >{$info.edu_level}</td>
+				</tr>
+				<tr>
+					<td width="100" >家庭住址</td><td align="left" rowspan="1" colspan="5">{$info.address}</td>
+				</tr>
+				<eq name="info.type" value="1">
+					<tr>
+						<td width="100" >特种作业类别</td><td rowspan="1" colspan="2">{$info.zy_class}</td>
+						<td width="100" >准操项目</td><td rowspan="1" colspan="3">{$info.item}</td>
+					</tr>
+				</eq>
+				<eq name="info.type" value="2">
+					<tr>
+						<td width="100" >工作岗位</td><td rowspan="1" colspan="2">{$info.job}</td>
+						<td width="100" >身份证号码</td><td rowspan="1" colspan="3">{$info.id_no}</td>
+					</tr>
+				</eq>
+				<tr>
+					<td width="100" >从业单位</td><td rowspan="1" colspan="2">{$info.company}</td>
+					<td width="100" >联系电话</td><td rowspan="1" colspan="3">{$info.phone}</td>
+				</tr>
+				<tr>
+					<td width="100" >工作简历</td><td rowspan="1" colspan="6" align="left">{$info.resume}</td>
+				</tr>
+				<tr>
+					<td width="100" >培训情况</td><td rowspan="1" colspan="6" align="left">{$info.training}</td>
+				</tr>
+				<eq name="info.type" value="2">
+					<tr>
+						<td width="100" >违规记录</td><td rowspan="1" colspan="6" align="left">{$info.record}</td>
+					</tr>
+				</eq>
+				<eq name="info.type" value="1">
+					<tr>
+						<td width="100" >其他复印件</td><td rowspan="1" colspan="6" cellpadding="0">
+							<volist name="info.attach" id="vo">
+								<img src="{$vo}" width="500px"><br>
+							</volist>
+						</td>
+					</tr>
+					<tr>
+						<td width="100" >健康证明</td><td class="img" rowspan="1" colspan="6" cellpadding="0"><img src="{$info.prove}" width="500px"></td>
+					</tr>
+				</eq>
+				<tr>
+					<td width="100" >学员签名</td><td rowspan="1" colspan="6" align="left"></td>
+				</tr>
+			</tbody>
+		</table>
+	</div>
+	<div class="printImg">
+		<img src="" />
+	</div>
+	<div class="down_box">
+		<!-- <a id="download" href="javascript:">下载</a> -->
+		<a id="print" href="javascript:">打印</a>
+	</div>
+</body>
+
+</html>
+
+<script type="text/javascript" src="__THEME__/js/jquery-1.8.3.min.js"></script>
+<script type="text/javascript" src="__THEME__/js/bluebird.js"></script>
+<script type="text/javascript" src="__THEME__/js/html2canvas.js"></script>
+<script type="text/javascript" src="__THEME__/js/jquery.jqprint-0.3.js"></script>
+
+<script type="text/javascript">
+	$(function () {
+		html2canvas(document.querySelector(".query_box"), {
+			width: 600
+		}).then(function (canvas) {
+			$(".printImg img").attr("src", canvas.toDataURL());
+			console.log(canvas.toDataURL())
+		});
+		// 打印证书
+		$("#print").click(function () {
+			$(".printImg").jqprint({
+				importCSS: false,
+				printContainer: false,
+			});
+		});
+
+		// 下载证书
+
+		function isIE() {
+			if (!!window.ActiveXObject || "ActiveXObject" in window)
+				return true;
+			else
+				return false;
+		}
+
+		function convertCanvasToImage(canvas) {
+
+			//新Image对象,可以理解为DOM;
+			var image = new Image();
+
+			//canvas.toDataURL返回的是一串Base64编码的URL,当然,浏览器自己肯定支持
+			//指定格式PNG
+			image.src = canvas.toDataURL("image/png");
+			return image;
+		}
+		if (isIE()) { /*IE*/
+			var type = 'png';
+			var filename = '{$info.name}-档案下载.' + type;
+			html2canvas(document.getElementsByClassName("query_box")[0]).then(function (canvas) {
+				document.body.appendChild(canvas);
+			});
+
+			$("#download").click(function () {
+				var canvas = document.getElementsByTagName("canvas")[0]
+				console.log(canvas.toDataURL("image/png"))
+				var blob = canvas.msToBlob();
+				navigator.msSaveBlob(blob, filename);
+			});
+		} else { /*not IE*/
+			$("#download").click(function () {
+				var type = 'png';
+				var imgdata = $(".printImg img").attr("src");
+				var fixtype = function (type) {
+					type = type.toLocaleLowerCase().replace(/jpg/i, 'jpeg');
+					var r = type.match(/png|jpeg|bmp|gif/)[0];
+					return 'image/' + r;
+				};
+				imgdata = imgdata.replace(fixtype(type), 'image/octet-stream');
+				var savaFile = function (data, filename) {
+					var save_link = document.createElementNS('http://www.w3.org/1999/xhtml', 'a');
+					save_link.href = data;
+					save_link.download = filename;
+					var event = document.createEvent('MouseEvents');
+					event.initMouseEvent('click', true, false, window, 0, 0, 0, 0, 0, false, false, false, false, 0, null);
+					save_link.dispatchEvent(event);
+				};
+				var filename = '{$info.name}-档案下载.' + type;
+				savaFile(imgdata, filename);
+			});
+		}
+
+
+
+	});
+</script>

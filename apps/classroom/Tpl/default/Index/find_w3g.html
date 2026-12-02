@@ -1,0 +1,103 @@
+<include file="__THEME__/public_header_w3g"/>
+<link rel="stylesheet" href="__THEMEW3G__/css/style.css">
+<link rel="stylesheet" href="__APP__/css/find_3g.css">
+
+<div class="my_top">发现</div>
+<hr>
+<section>
+  <ul class="more_list">
+    <volist name="site_top_nav" id="vo">
+      <php>if(isset($vo['navi_key'])){</php>
+        <if condition="!in_array($vo['navi_key'], ['index', 'course', 'live', 'more'])">
+          <li>
+            <a href="{$vo['url']}">
+              <div class="min-moreList">
+                <div>
+                  <img src="__APP__/images/faxian_{:lcfirst($vo['navi_key'])}.png" alt="{$vo.navi_name}">
+                  <span class="moreListTitle">{$vo.navi_name}</span>
+                </div>
+                <div>
+                  <i class="icon icon-youjiantou"></i>
+                </div>
+              </div>
+            </a>
+          </li>
+        <elseif  condition="$vo['navi_key'] eq 'more'"/>
+          <volist name="vo.child" id="child">
+            <li>
+              <a href="{$child['url']}">
+                <div class="min-moreList">
+                  <div>
+                    <img src="__APP__/images/faxian_{:lcfirst($child['navi_key'])}.png" alt="{$child.navi_name}">
+                    <span class="moreListTitle">{$child.navi_name}</span>
+                  </div>
+                  <div>
+                    <i class="icon icon-youjiantou"></i>
+                  </div>
+                </div>
+              </a>
+            </li>
+          </volist>
+        </if>
+      <php>}else{</php>
+        <if condition="!in_array($vo['app_name'], ['Index', 'Album', 'more'])">
+          <if condition="$vo.child neq '' and $vo['app_name'] eq 'Video'">
+            <volist name="vo.child" id="child">
+              <if condition="in_array($child['app_name'], ['lineclass', 'Album', 'classes'])">
+                <li>
+                  <a href="{$child['url']}">
+                    <div class="min-moreList">
+                      <div>
+                        <img src="__APP__/images/faxian_{:lcfirst($child['app_name'])}.png" alt="{$child.navi_name}">
+                        <span class="moreListTitle">{$child.navi_name}</span>
+                      </div>
+                      <div>
+                        <i class="icon icon-youjiantou"></i>
+                      </div>
+                    </div>
+                  </a>
+                </li>
+              </if>
+            </volist>
+            <else/>
+            <li>
+              <a href="{$vo['url']}">
+                <div class="min-moreList">
+                  <div>
+                    <img src="__APP__/images/faxian_{:lcfirst($vo['app_name'])}.png" alt="{$vo.navi_name}">
+                    <span class="moreListTitle">{$vo.navi_name}</span>
+                  </div>
+                  <div>
+                    <i class="icon icon-youjiantou"></i>
+                  </div>
+                </div>
+              </a>
+            </li>
+          </if>
+        <elseif condition="$vo['app_name'] eq 'more'"/>
+          <volist name="vo.child" id="child">
+            <li>
+              <a href="{$child['url']}">
+                <div class="min-moreList">
+                  <div>
+                    <img src="__APP__/images/faxian_{:lcfirst($child['app_name'])}.png" alt="{$child.navi_name}">
+                    <span class="moreListTitle">{$child.navi_name}</span>
+                  </div>
+                  <div>
+                    <i class="icon icon-youjiantou"></i>
+                  </div>
+                </div>
+              </a>
+            </li>
+          </volist>
+        </if>
+      <php>}</php>
+    </volist>
+  </ul>
+</section>
+<script type="text/javascript">
+  $(document).ready(function(){
+    $(".nav_list ul li:eq(2)").addClass("on");
+  });
+</script>
+<include file="__THEME__/public_footer_w3g"/>

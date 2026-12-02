@@ -1,0 +1,322 @@
+<include file="__THEME__/public_header" />
+<link href="__APP__/css/mount.css" rel="stylesheet" type="text/css" />
+<style>
+  #course-nav a.select {border:1px solid rgba(60,193,208,1);color:#00BED4;background:#ffffff;}
+  #course-content-main .course_nav_display{display:none;}
+  #course-content-main .show{display: block;}
+  #J_course_cl .odd .add-course-box{    height: 30px;bottom: 4px;left: 0;width: 250px;color: #fff;position:absolute;}
+  #J_course_cl .odd .add-course-box .add-course{line-height:30px;color:rgba(255,255,255,1);font-size:18px;text-align:center;display:inline-block;width:270px;height:30px;background:rgba(4,135,150,0.9);}
+  #J_course_cl .odd .add-course-box .ok-course{line-height:30px;color:rgba(255,255,255,1);font-size:18px;text-align:center;display:inline-block;width:270px;height:30px;background:rgba(0,0,0,0.5);}
+  #J_course_cl .odd{margin:10px 21px;display:inline-block;display:inline-block;}
+  .fixed{position:sticky;position: -webkit-sticky;top:0px;height: 100%;}
+  .bannerwrap{height: auto;background-color: #f0f0f2;float: none;}
+</style>
+<div class="bannerwrap clearfix">
+  <div class="wrap" style="margin-bottom:0px;">
+    <div class="content-main courseList">
+      <div class="content-head clearfix">
+        <div class="_header">
+          <div class="head-left clearfix">
+            <h1>分销-套餐课程</h1>
+          </div>
+          <div class="head-right clearfix">
+            <a href="{:U('classroom/Mount/index')}" class="order-course">点播直播班级课程分销</a>
+            <div class="search-wrap">
+              <i class="search_start icon icon-sousuo" style="font-size: 18px;vertical-align: middle;color:#808080;"></i>
+              <input type="text" class="search-key" style="position: relative;left: -7px;" placeholder="请输入课程名称相关信息">
+            </div>
+            <a href="javascript:;" class="search-btn" style="width: 70px;line-height: 40px;color:#fff;text-align: center;margin-right: 37px;height: 40px;background:rgba(0,190,212,1);
+            border:2px solid rgba(60,193,208,1);">搜索</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+<div class="bannerwrap clearfix">
+  <div class="wrap">
+    <div class="content-main courseList">
+      <div class="detial_cw clearfix">
+        <div class="left_dcw">
+          <ul class="category_list">
+            <li class="all_link all_link_cl" data-id="">
+              <div class="text_cl">全部分类</div>
+            </li>
+            <volist name="mount_currency_category" id="cay">
+              <li class="topic_name_cl" mount_cid="{$cay.id}">
+                <div class="text_cl"> <span class="bluebar-title"></span> <span>{:mStr(t($cay['title']),12)}</span> </div>
+                <volist name="cay.child" id="cchd">
+                  <ul class="mysecond">
+                    <li class="second_category_cl">
+                      <ul class="sec_list_cl">
+                        <li class="sec_item_cl link_cl level_1" mount_cid="{$cchd.id}" data-parent="{$cay.title}" data-parent1="{$cchd.title}">
+                          <div class="text_cl">
+                            <!-- <span class="bluebar"></span> -->
+                            <span class="itemname">{:mStr(t($cchd['title']),10)}</span><span class="categ-expand"></span> </div>
+                          </li>
+                          <volist name="cchd.child" id="chdcld">
+                            <li class="second_category_cl level_2">
+                              <ul class="third_list_cl">
+                                <li class="third_item_cl menu level_3" mount_cid="{$chdcld.id}" data-parent1="{$cchd.title}" data-parent2="{$chdcld.title}">
+                                  <div class="text_cl"> <span class="itemname">{:mStr(t($chdcld['title']),8)}</span></div>
+                                </li>
+                              </ul>
+                            </li>
+                          </volist>
+                        </ul>
+                      </li>
+                    </ul>
+                  </volist>
+                </li>
+              </volist>
+            </ul>
+          </div>
+          <div class="right_dcw">
+            <div class="sort-wrap clearfix">
+              <div class="category-nav" style="display: none;">
+                <a href="{:U('classroom/Mount/albumIndex')}" class="all_course">全部套餐</a><span class="all_course_span"> &gt;</span>
+                <a href="javascript:;" class="second_item"></a><span class="second_item_span">&gt;</span>
+                <a href="javascript:;" class="third_item"></a>
+              </div>
+              <ul class="sort-right clearfix">
+                <li class="sort-first mount_type_li selected" data-type="default">综合</li>
+                <li class="sort-first mount_type_li " data-type="time">最新</li>
+                <style>
+                  .sort-second:hover .price{display: block;}
+                </style>
+                <li class="sort-second" data-dir="desc">
+                  <div class="show-sort">　价格排序　<i class="asc"></i><i class="desc"></i></div>
+                  <ul class="menu clearfix price">
+                    <li class="mount_type_price" data-dir="asc" data-type="price_asc">价格从低到高</li>
+                    <li class="mount_type_price" data-dir="desc" data-type="price_desc">价格从高到低</li>
+                  </ul>
+                </li>
+              </ul>
+            </div>
+            <div class="content_cl">
+              <div id="J_course_cl_wrapper" class="dataTables_wrapper change_mount_tbody" role="grid">
+                <div id="J_course_cl" class="dataTable" aria-describedby="J_course_cl_info">
+                  <div role="alert" aria-live="polite" aria-relevant="all">
+                    <volist name="mount_data['data']" id="mda">
+                      <div class="odd">
+                        <div class="text-left text-width">
+                          <div class="item clearfix">
+                            <div class="item-content">
+                              <ul class="course-content-to clearfix">
+                                <li class="img-wrap">
+                                  <a href="{:U('course/Album/view',array('id'=>$mda['id']))}" target="_blank"><img class="dianbo" src="__APP__/images/taocan.png" alt="" style="position: absolute;top:-1px;">
+                                    <img src="{:getCover($mda['cover'],270,150)}" alt="{$fll['video_title']}" class="lazyloading" id="courseimg"  width="270" height="150">
+                                  </a>
+                                  <div class="add-course-box">
+                                    <php>if($mda['mount_status'] == 1){</php>
+                                    <a class="ok-course" href="javascript:;" data-id="{$mda['mount_id']}">已加入分销</a>
+                                    <php>}else{</php>
+                                    <a class="add-course" href="javascript:;" data-id="{$mda['id']}" data_price="{$mda['mount_price']}">加入网校分销</a>
+                                    <php>}</php>
+                                  </div>
+
+                                </li>
+                                <li class="course-info">
+                                  <div class="title-wrap clearfix">
+                                    <a href="{:U('course/Album/view',array('id'=>$mda['id']))}" target="_blank" class="title">{$mda.album_title}</a>
+                                  </div>
+                                  <div class="bottom-wrap clearfix" style="margin-top:5px;">
+                                    <div style="display:inline-block;float:left;">
+                                      <p class="price-count clearfix">
+                                        <span style="color:rgba(213,18,18,1);margin-bottom: 7px;white-space: nowrap;overflow: hidden;">￥{$mda.mount_price}</span>
+                                      </p>
+                                    </div>
+                                    <div class="course-detail" style="float:right;"><span class="course-count">预计收入：<i style="color:rgba(213,18,18,1);">￥{$mda.mountPrice}</i></span></div>
+                                  </div>
+                                </li>
+                              </ul>
+                            </div>
+                          </div>
+                        </div>
+                      </div>
+                    </volist>
+                  </div>
+                </div>
+                <div class="ui-bbar clearfix" style="display: block;">
+                  <div class="pagebox" style="float: right;">
+                    {$mount_data.html}
+                  </div>
+                </div>
+                <div class="dataTables-total">共{$mount_data.count}条</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+<input type="hidden" id="mount_cate">
+<input type="hidden" id="mount_map">
+<input type="hidden" id="mount_order">
+<script>
+  var navOffset = $(".left_dcw").offset().top;
+  //offset();方法获取的元素相对于当前document元素的位置，可以将其理解为一个绝对位置 
+  $(window).scroll(function() {
+    var scrollPos = $(window).scrollTop();
+    if (scrollPos >= navOffset) {
+      $(".left_dcw").addClass("fixed");
+    } else {
+      $(".left_dcw").removeClass("fixed");
+    }
+  });
+  var uid = '{$uid}';
+  $('.category_list .mysecond').hide()
+  $('.category_list .topic_name_cl').click(function(e){
+    e.stopPropagation();
+    $(this).find(".mysecond").toggle();
+    $(this).find(".bluebar-title").addClass("bluebar");
+    $(this).siblings().find(".mysecond").hide();
+    $(this).siblings().find(".bluebar-title").removeClass("bluebar");
+    if($(this).find(".mysecond").length < 1){
+      // 不存在子分类,直接加载
+      $('#mount_cate').val($(this).attr('mount_cid'));
+      loadHtml();
+    }
+  });
+  $('.category_list li.level_1').click(function () {
+    $('.second_item').html($(this).attr('data-parent1'));
+    $('.all_course_span').show();
+    $('.second_item_span').hide();
+    $('li').removeClass('current_cl');
+    $(this).addClass('current_cl');
+    $('#mount_cate').val($(this).attr('mount_cid'));
+
+  });
+  $('.mount_type_price').click(function () {
+    var mount_type = $(this).attr('data-type');
+    if(mount_type == 'price_asc' || mount_type == 'price_desc'){
+      $(this).hide();
+      $(this).siblings().show();
+      $('.show-sort').html($(this).html()+'<i class="asc"></i><i class="desc"></i>');
+      $('#mount_order').val(mount_type);
+    }
+    loadHtml();
+  });
+  $('.mount_type_li').click(function () {
+    var mount_type = $(this).attr('data-type');
+    if(mount_type != 'price_asc' || mount_type != 'price_desc'){
+      $('.mount_type_li').removeClass('selected');
+      $(this).addClass('selected');
+      $('#mount_map').val(mount_type);
+    }
+
+    loadHtml();
+  });
+  var mount_cid = 0;
+  var mount_order = '';
+  var mount_map = '';
+  var search_key = '';
+  var p = 0;
+
+  // 分页点击事件
+  $('.change_mount_tbody').on('click', '.pagebox a', function(e) {
+    if (e && e.preventDefault) {
+      //阻止默认浏览器动作(W3C) 
+      e.preventDefault();
+    } else {
+      //IE中阻止函数器默认动作的方式 
+      window.event.returnValue = false;
+    }
+    p = $(this).attr('p');
+    loadHtml();
+    return false;
+  });
+
+  $('.category_list ul.sec_list_cl li.level_1,.category_list ul.third_list_cl li.level_3').click(function () {
+    loadHtml();
+  });
+
+  // 加载绑定
+  $(".search-btn").on('click', loadHtml);
+
+  function loadHtml() {
+    mount_cid = $('#mount_cate').val();
+    mount_order = $('#mount_order').val();
+    mount_map = $('#mount_map').val();
+    search_key = $('.search-key').val();
+
+    ajaxHtml();
+  }
+
+  function ajaxHtml(){
+    var height = document.documentElement.clientHeight;
+    var width = document.documentElement.clientWidth;
+    var index = ui.open({
+      type:3,
+      icon:2,
+      shade: [0.7, '#fff'], //0.1透明度的白色背景
+      offset: [height / 2+'px', width / 2+'px'],
+    });
+    $.ajax({
+      type: "POST",
+      url:"{:U('classroom/Mount/change_album_mount')}",
+      data:"p="+p+"&mount_cid="+mount_cid+"&mount_map="+mount_map+"&mount_order="+mount_order+"&search_key="+search_key,
+      dataType:"json",
+      success:function(data){
+        $(".change_mount_tbody").html("");
+        if(data.data==""){
+          $(".change_mount_tbody").append('<table id="J_course_cl" class="dataTable" aria-describedby="J_course_cl_info" style="width: 960px;"><thead><tr role="row"><th class="sorting_disabled text-center" tabindex="0" rowspan="1" colspan="1" style="width: 48px;"><span></span></th><th class="sorting_disabled text-left text-width" tabindex="0" rowspan="1" colspan="1" style="width: 670px;"><span></span></th><th class="sorting_disabled text-center text-padding" tabindex="0" rowspan="1" colspan="1" style="width: 242px;"><span></span></th></tr></thead><tbody role="alert" aria-live="polite" aria-relevant="all" class="change_mount_tbody"><tr class="odd"><td valign="top" colspan="3" class="dataTables_empty"><div id="J_emptyInit">暂无相关课程</div></td></tr></tbody></table>');
+        }else{
+          $(".change_mount_tbody").append(data.data);
+        }
+
+        layer.close(index);
+        $('body,html').animate({
+          scrollTop: 0
+        }, 300);
+      }
+    });
+  }
+  $('.change_mount_tbody').on('click','.add-course',function () {
+    var mount_id = $(this).attr('data-id');
+    ui.confirm('确定对该课程分销销售吗？',{
+      yes:function(){
+        if(MID<=0){
+          reg_login();
+          return false;
+        }
+        $.post("{:U('classroom/Mount/doMount')}", {mount_id:mount_id,type:3}, function (e) {
+          if(e.status == 1){
+            ui.success(e.info);
+            $('.message_prompt_box,.mask').hide();
+
+            mount_cid = $('#mount_cate').val();
+            mount_order = $('#mount_order').val();
+            mount_map = $('#mount_map').val();
+            search_key = $('.search-key').val();
+
+            ajaxHtml();
+          }else{
+            ui.error(e.info);
+          }
+        }, 'json');
+      }
+    });
+  });
+  $('.change_mount_tbody').on('click','.ok-course',function () {
+    var mount_id = $(this).attr('data-id');
+    ui.confirm('确定取消该课程分销销售吗？',{
+      yes:function(){
+        if(MID<=0){
+          reg_login();
+          return false;
+        }
+        $.post("{:U('classroom/Mount/doUmount')}", {mount_id:mount_id}, function (e) {
+          if(e.status == 1){
+            ui.success(e.info);
+            ajaxHtml();
+          }else{
+            ui.error(e.info);
+          }
+        }, 'json');
+      }
+    })
+  });
+</script>
+<include file="__THEME__/public_footer" />

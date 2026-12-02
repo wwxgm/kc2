@@ -1,0 +1,147 @@
+<include file="__THEME__/public_header" />
+<link rel="stylesheet" type="text/css" href="__APP__/css/style.css">
+<link rel="stylesheet" href="__APP__/css/exam_list.css">
+<style>
+    .full-course:hover ul{display:block}
+    .full-course ul{display:none}
+    .search-box .card-body .subs{width:-webkit-fill-available}
+    .topbox{margin-top:20px}
+    /*ie 10 11*/
+    @media all and (-ms-high-contrast: none), (-ms-high-contrast: active) {
+        .pattern-worap{bottom: auto!important;top: 35%;}
+    }
+    .card-main .classlist li small.price{margin-left: 70px;}
+</style>
+<!--[if lte IE 9]>
+    <style>.pattern-worap{bottom: auto!important;top: 35%;}</style>
+<![endif]-->
+<!-- 面包屑导航 start -->
+<!-- <div class="topbox bg3f">
+    <div class="screen-outer">
+        <div class="search-box clearfix">
+            <dl class="card-body">
+                <dd class="clearfix">
+                    {$selcate}
+                </dd>
+            </dl>
+        </div>
+    </div>
+</div> -->
+<!-- 面包屑导航 end -->
+
+<!--模块列表 start-->
+<div class="screen-outer mr01">
+	<div class="screen-outer">
+	    <div class="search-box clearfix">
+	        <dl class="card-body clearfix">
+	            <dd class="clearfix">
+	                {$selcate}
+	            </dd>
+	        </dl>
+	    </div>
+	</div>
+    <dl class="card-body clearfix" style="overflow:visible">
+        <dt class="clearfix">
+            <div class="nav-item <eq name='order' value='default'>active</eq>">
+                <a href="{:U('exams/Index/paper',['module_id'=>$module_id,'c'=>$exams_subject_id,'order'=>'default','level'=>$level])}">综合排序</a>
+            </div>
+            <div class="nav-item <eq name='order' value='new'>active</eq>">
+                <a href="{:U('exams/Index/paper',['search'=>$search, 'module_id'=>$module_id,'c'=>$exams_subject_id,'order'=>'new','level'=>$level])}">最新</a>
+            </div>
+            <div class="nav-item <eq name='order' value='hot'>active</eq>">
+                <a href="{:U('exams/Index/paper',['search'=>$search, 'module_id'=>$module_id,'c'=>$exams_subject_id,'order'=>'hot','level'=>$level])}">最热</a>
+            </div>
+            <div class="special-video">
+            	<php>
+            		$levelArr = explode(',',$level);
+            	</php>
+                <h5>按难度：</h5>
+                <volist name="exams_difficult" id="vo">
+                    <div class="nav-item">
+                        <label><input type="checkbox" <php>if(in_array($vo['id'],$levelArr)){echo "checked";}</php> name="level" value="{$vo.id}">{$vo.title}</label>
+                    </div>
+                </volist>
+            </div>
+        </dt>
+    </dl>
+
+    <div class="card-main">
+		<php>if(!$list['data']){</php>
+			<div class="noContent">暂无内容</div>
+		<php>}else{</php>
+			<ul class="classlist">
+				<volist name="list.data" id="vo">
+					<li>
+						<div class="li-name">
+							{$vo['exams_paper_title']}
+						</div>
+						<div class="li-count">
+							{$vo.exams_count|default='0'}人参考
+						</div>
+						<div class="li-price">
+							<if condition="$vo['price'] neq 0">
+							<div class="unmber">&yen;{$vo.price}</div>
+							<else/>
+							<div class="free">免费</div>
+							</if>
+						</div>
+						<div class="li-info">
+							<if condition="($vo['price'] eq 0) OR ($vo['is_buy'] eq 1)">
+								<a href="javascript:;" class="go_exam" data-paper_id="{$vo.exams_paper_id}" data-is_practice="{$exams_module.is_practice|default=0}" data-price="{$vo.price}">{$exams_module.btn_text|default='开始练习'}</a>
+							<else/>
+								<a href="javascript:;" onclick="payExams(this,{$vo['exams_paper_id']})">立即购买</a>
+							</if>
+						</div>
+					</li>
+				</volist>
+			</ul>
+		<php>}</php>
+        <div class="page">
+			<div class="pagebox">
+				{$list.html}
+			</div>
+		</div>
+    </div>
+</div>
+<include file="__THEME__/public_footer" />
+<script src="__APP__/js/public_header.js"></script>
+<script src="__APP__/js/view.js"></script>
+
+<script type="text/javascript">
+    /** 选择难度 **/
+	$(".special-video input[name='level']").click(function(){
+		var url = "{:U('exams/Index/paper',['search'=>$search, 'module_id'=>$module_id,'c'=>$exams_subject_id,'order'=>$order])}";
+		var level = '';
+		$(".special-video input[name='level']:checked").each(function(i,v){
+			level += $(this).val()+',';
+		});
+		level = level.substr(0,level.length-1);
+		window.location.href = url+'&level='+level;
+	});
+
+    //试卷购买方法
+    var payExams=function(cate,id){
+        if(MID <= 0){
+            reg_login();
+            return true;
+        }
+        $.ajax({
+            type: "POST",
+            url: "{:U('exams/index/getPayUrl')}",
+            data:{
+                paper_id:id,
+            },
+            dataType:"json",
+            success:function(res){
+                var res = getResponseData(res);
+                if(res.status == 1){
+                    window.location.href = res.data;
+                }else{
+                    ui.error(res.message);
+                    return false;
+                }
+            }
+        });
+    }
+
+</script>

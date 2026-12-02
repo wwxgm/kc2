@@ -1,0 +1,43 @@
+<if condition="$data['data']">
+    <foreach name="data['data']" item="l">
+        <li style="height:200px;">
+            <!--<h2><a href="{:U('course/Video/view',array('id'=>$l['id']))}">{$l.course_name}</a></h2>-->
+            <div class="position-rt">
+                <div class="Operation-list" >
+                    <a href="javascript:;" onclick="delcourse(this,{$l.id})">删除<span></span></a>
+                </div>
+                <div class="user-imglistbt">
+                    课程名称：<a href="{:U('classroom/LineClass/view',array('id'=>$l['video_id']))}">{:mStr($l['course_name'], 10)}</a><br/>
+                    老师： {$l.tname}<br/>
+                    联系方式：<font color="#2388c0">
+                        <if condition="$l['tphone']">
+                            {$l.tphone}
+                            <elseif condition="$l['temail']"/>
+                            {$l.temail}
+                        <else/>
+                          暂无联系方式
+                        </if>
+                    </font><br/>
+                    授课方式：线下授课<br/>
+                    订单状态：{$l.pay_status}<br/>
+                    订单时间：{:date("Y-m-d H:i",$l['ctime'])}<br/>
+                    价格：<font color="#2388c0">{$l.price}</font><br/>
+                </div>
+            </div>
+            <if condition="$l['learn_status'] == 1">
+                <a href="javascript:;"  class="finish" style="color: #fff;display: block;">待讲师确认</a>
+                <else/>
+                <if condition="$l['learn_status'] != 2">
+                    <a href="javascript:;"  class="finish" onclick="saveFinished('{$l.id}',1)">确定完成</a>
+                </if>
+            </if>
+        </li>
+    </foreach>
+    <div class="page">
+        <div class="pagebox">
+            {$data['html']}
+        </div>
+    </div>
+<else/>
+    <include file="__THEME__/no_data" />
+</if>

@@ -1,0 +1,544 @@
+<include file="__THEME__/admin_header" />
+<link rel="stylesheet" href="__APP__/css/wxindex.css">
+<script src="https://apps.bdimg.com/libs/jquery/1.8.2/jquery.min.js"></script>
+<script src="__APP__/js/jquery-ui.min.js"></script>
+<div id="container" class="so_main">
+    <div class="tit_tab">
+        <!-- START TAB框 -->
+        <if condition="$pageTitle and $pageTab">
+            <if condition="$pageTab">
+                <ul>
+                    <php> !$_REQUEST['tabHash'] && $_REQUEST['tabHash'] = $pageTab[0]['tabHash'];</php>
+                    <volist name='pageTab' id='t'>
+                        <li><a href="{$t.url}&tabHash={$t.tabHash}" <php> if($t['tabHash'] == $_REQUEST['tabHash']){ echo 'class="on"';}</php> >{$t.title}</a></li>
+                    </volist>
+
+                    <php>if(C('DEVELOP_MODE')==true && $is_admin){</php>
+                    <li style="float:right"><a href="javascript:" onclick="admin.fold('page_config')">[页面配置]</a>
+                    </li>
+                    <php>}</php>
+                </ul>
+            </if>
+            <else/>
+            <if condition="$pageTitle">
+                <ul>
+                    <li><a href="javascript:" class="on">{$pageTitle}</a></li>
+                    <php>if(C('DEVELOP_MODE')==true && $is_admin){</php>
+                    <li style="float:right"><a href="javascript:" onclick="admin.fold('page_config')">[页面配置]</a>
+                    </li>
+                    <php>}</php>
+                </ul>
+            </if>
+
+            <if condition="$pageTab">
+                <ul>
+                    <php> !$_REQUEST['tabHash'] && $_REQUEST['tabHash'] = $pageTab[0]['tabHash'];</php>
+                    <volist name='pageTab' id='t'>
+                        <li><a href="{$t.url}&tabHash={$t.tabHash}" <php> if($t['tabHash'] == $_REQUEST['tabHash']){ echo 'class="on"';}</php> >{$t.title}</a></li>
+                    </volist>
+
+                    <php>if(C('DEVELOP_MODE')==true && $is_admin){</php>
+                    <li style="float:right"><a href="javascript:" onclick="admin.fold('page_config')">[页面配置]</a>
+                    </li>
+                    <php>}</php>
+                </ul>
+            </if>
+        </if>
+    <!-- END TAB框 -->
+    <div class="wx_content">
+        <div class="panel-body">
+            <div class="panel-header">
+                <div class="panel-header-left">
+                    <div class="panel-header-left-header">公众号</div>
+                    <ul class="panel-header-left-footer">
+                        <php>$count = $list['button'] ? count($list['button']) : 0;</php>
+                        <volist name="list.button" id="menu">
+                        <php>$type = ($menu['type'] == 'click') ? 'key' : 'url';</php>
+                        <li>
+                            <a class="menu-link" href="javascript:;" data-type="{$menu.type}" data-action="{$type}" data-value="{$menu[$type]}">
+                                <i class="menu_left"></i>
+                                <span>{$menu.name}</span>
+                            </a>
+                            <div class="menu-box">
+                                <ul>
+                                    <php>
+                                        $sub_count = 0;
+                                        if($menu['sub_button']){
+                                            $sub_count = count($menu['sub_button']);
+                                    </php>
+                                        <volist name="menu.sub_button" id="sub_menu">
+                                            <php>$type = ($sub_menu['type'] == 'click') ? 'key' : 'url';</php>
+                                            <li><a class="addmenuclick" href="javascript:;" data-type="{$sub_menu.type|default='view'}" data-action="{$type|default='url'}" data-value="{$sub_menu[$type]}"><span>{$sub_menu.name}</span></a></li>
+                                        </volist>
+                                    <php>}</php>
+                                    <li <php>if($sub_count >=5 ){</php>style="display:none;"<php>}</php>><a href="javascript:;"><span><i></i></span></a></li>
+                                </ul>
+                                <i class="menu-box-i-top"></i>
+                                <i class="menu-box-i-bottom"></i>
+                            </div>
+                        </li>
+                        </volist>
+                        <li class="add-li" <php>if($count >=3 ){</php>style="display:none;"<php>}</php>><a class="add-menu-link" href="javascript:;"><span><i></i></span></a></li>
+                    </ul>
+                </div>
+                <div class="panel-header-right">
+                    <div class="Tips">点击左侧菜单进行编辑操作</div>
+                    <div class="panel-header-right-box">   
+                        <div class="wx-content">
+                            <div class="header">
+                                <h4></h4>
+                                <div class="item-delete"><a href="javascript:;">删除菜单</a></div>   
+                            </div>
+                            <div class="section">
+                                <dl class="menu_title">
+                                    <dt><span class="sub_text">子</span>菜单标题：</dt>
+                                    <dd>
+                                        <div class="input-box">
+                                            <input id="item_title" name="name" type="text" value="" class="listenValue">
+                                        </div>
+                                    </dd>
+                                </dl>
+                                <dl class="menu_content">
+                                    <dt><span class="sub_text">子</span>菜单内容：</dt>
+                                    <dd>
+                                        <!--<div class="item">
+                                            <input id="type1" type="radio" name="type" value="click">
+                                            <label for="type1">发送消息</label>
+                                        </div>-->
+                                        <div class="item">
+                                            <input id="type1" type="radio" name="type" value="view">
+                                            <label for="type1">跳转网页</label>
+                                        </div>
+                                        <!--
+                                        <div class="item">
+                                            <input id="type1" type="radio" name="type" value="scancode_push">
+                                            <label for="type1">扫码推</label>
+                                        </div>
+                                        <div class="item">
+                                            <input id="type1" type="radio" name="type" value="scancode_waitmsg">
+                                            <label for="type1">扫码推提示框</label>
+                                        </div>
+                                        <div class="item">
+                                            <input id="type1" type="radio" name="type" value="pic_sysphoto">
+                                            <label for="type1">拍照发图</label>
+                                        </div>
+                                        <div class="item">
+                                            <input id="type1" type="radio" name="type" value="pic_photo_or_album">
+                                            <label for="type1">拍照相册发图</label>
+                                        </div>
+                                        <div class="item">
+                                            <input id="type1" type="radio" name="type" value="pic_weixin">
+                                            <label for="type1">相册发图</label>
+                                        </div>
+                                        <div class="item">
+                                            <input id="type1" type="radio" name="type" value="location_select">
+                                            <label for="type1">地理位置选择</label>
+                                        </div>-->
+                                    </dd>
+                                </dl>
+                                <div class="item_content menu_content">
+                                    <!--<div class="addResources" style="display: none;">
+                                        <div class="addItem">
+                                            <div>资源名:联系客服</div>
+                                            <a utype="use" href="javascript:;">
+                                                <i></i>
+                                                <span>添加现有资源</span>
+                                            </a>
+                                        </div>
+                                        <div class="addItem">
+                                            <a utype="new" href="javascript:;">
+                                                <i></i>
+                                                <span>添加新资源</span>
+                                            </a>
+                                        </div>
+                                    </div>-->
+                                    <div class="linkjump">
+                                        <p class="linkJump-title">点击该<span class="sub_text">子</span>菜单会跳到以下链接</p>
+                                        <dl>
+                                            <dt>页面地址：</dt>
+                                            <dd>
+                                                <div class="input-box"><input type="text" id="url" name="url" class="listenValue"></div>
+                                            </dd>
+                                        </dl>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="panel-footer">
+                <p><i></i><span>公众号菜单因缓存可能不会立即生效!</span></p>
+                <p><i></i><span>如需测试,请先取消关注后再关注即可.</span></p>
+                <div>
+                    <a href="javascript:;">保存并发布</a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+
+
+    <!-- 两个菜单 选择-->
+    <!--
+    <div id="use" style="display: none">
+        <div class='wx_use_head'>
+            <div><label>ID</label><input type="text" placeholder='ID'></div>
+            <div><label>类型</label><input type="text" placeholder='类型'></div>
+            <div><label>标题</label><input type="text" placeholder='标题'></div>
+            <div><label>event</label><input type="text" placeholder='event'></div>
+            <div class='wx_use_head_footer'>
+                <button class='but btn-success'>提交</button>
+                <button class='but btn-default'>重置</button>
+            </div>
+        </div>
+        <div class='wx_use_secction'>
+            <div class="wx_use_sec_head">
+                <button utype="flase" class="search_but but"><i class="iconfont  icon-sousuo1"></i></button>
+                <div class="therebut">
+                    <button class="but qie">
+                        <i class="iconfont icon-yewucaozuo"></i>
+                    </button>
+                    <button utype="false" uid="lie" class="showclick but lie">
+                        <i class="iconfont icon-caidan2"></i>
+                        <span></span>
+                        <a href="javascript:;">
+                             <label><input uid="ID" type="checkbox" checked> ID</label>
+                             <label><input uid="class" type="checkbox" checked> 类型</label>
+                             <label><input uid="title" type="checkbox" checked> 标题</label>
+                             <label><input uid="event" type="checkbox" checked> Event</label>
+                             <label><input uid="state" type="checkbox" checked> 状态</label>
+                             <label><input uid="operation" type="checkbox"  checked> 操作</label>
+                        </a>
+                    </button>
+                    <button  utype="false" uid="dao" class="showclick but dao">
+                        <i class="iconfont icon-daochu"></i>
+                        <span></span>
+                        <span class="daolie">
+                               <a href="">JSON</a>
+                               <a href="">XML</a>
+                               <a href="">CSV</a>
+                               <a href="">TXT</a>
+                               <a href="">MS-Word</a>
+                               <a href="">MS-Excel</a>
+                        </span>
+                    </button>
+    
+                </div>
+                <div class="search_input">
+                    <input type="text" placeholder="搜索">
+                </div>
+            </div>
+        </div>
+        <div class="section-table">
+            <table width='100%'>
+                <thead>
+                    <tr>
+                        <th><input name="btSelectAll" type="checkbox"></th>
+                        <th class="ID">ID</th>
+                        <th class="class">类型</th>
+                        <th class="title">标题</th>
+                        <th class="event">Event</th>
+                        <th class="state">状态</th>
+                        <th class="operation">操作</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td><input name="btSelectAll" type="checkbox"></td>
+                        <td>1</td>
+                        <td>text</td>
+                        <td>自动回复</td>
+                        <td>-</td>
+                        <td><span><i class="text-success"></i> 正常</span></td>
+                        <td><a class='but_xz' href="javascript:;"><i class="iconfont icon-gou"></i>选择</a></td>
+                    </tr>
+                </tbody>
+            </table>
+            <p>显示第 1 到第 5 条记录，总共 5 条记录</p>
+        </div>
+    </div>-->
+
+    <!-- 添加 -->
+    <!--
+    <div id="add" style="display: none">
+        <div class="content">
+            <div>
+                    <label class="title">资源标题：</label> 
+                    <div>
+                            <input style="margin: 0;" type="text">
+                    </div>
+            </div>
+            <div>
+                    <label>备注：</label> 
+                    <div>
+                            <textarea name="s" id="" cols="30" rows="2"></textarea> <span class="tpis">文本不能为空</span>
+                    </div>
+            </div>
+            <div>   
+                    <label>类型：</label>
+                    <div class="radio"> 
+                        <input checked type="radio" id="type-text" name="row[type]">   <label for="type-text">文本</label>
+                        <input type="radio" id="type-app" name="row[type]">   <label for="type-app">应用</label>
+                    </div>
+            </div>
+            <div>
+                <label>文本内容：</label>
+                <div> 
+                        <textarea name="s" id="" cols="30" rows="2"></textarea> <span class="tpis">文本不能为空</span>
+                        <a href="">插入链接</a>
+                </div>
+            </div>
+            <div>
+                <label>状态</label>
+                <div class="radio">
+                        <input id="row[status]-normal" name="row[status]" checked type="radio">   <label for="row[status]-normal">正常</label>
+                        <input id="row[status]-hidden" name="row[status]" type="radio">   <label for="row[status]-hidden">隐藏</label>
+                </div>
+            </div>
+            <div class="footer">
+                    <a class="but btn-success" href="javascript:;">确定</a>
+                    <a class="but btn-default" href="javascript:;">重置</a>
+            </div>
+        </div>-->
+</div>
+
+<include file="__THEME__/admin_footer"/>
+<script type="text/javascript">
+$(function(){
+  
+    /**$(".showclick").on("click", function() {
+        $(".therebut button").children("a").hide();
+        $(".therebut button").children(".daolie").hide();
+        if ($(this).attr("uid") == "lie") {
+            if ($(this).attr("utype") == "true") {
+                $(".therebut button").attr("utype", "false")
+                $(this).children("a").hide()
+            } else {
+                $(".therebut button").attr("utype", "false")
+                $(this).attr("utype", "true")
+                $(this).children("a").show()
+            }
+        } else {
+            if ($(this).attr("utype") == "true") {
+                $(".therebut button").attr("utype", "false")
+                $(this).children(".daolie").hide()
+            } else {
+                $(".therebut button").attr("utype", "false")
+                $(this).attr("utype", "true")
+                $(this).children(".daolie").show()
+            }
+        }
+    });
+    $(".search_but").click(function() {
+        if ($(this).attr("utype") == "true") {
+            $(this).attr("utype", "false")
+            $(".wx_use_head").hide()
+        } else {
+            $(this).attr("utype", "true")
+            $(".wx_use_head").show()
+        }
+    });**/
+    $(".panel-header-left-footer").on("click", " ul li:last-child", function() {
+        var menu_length = $(this).siblings("li").length;
+        if (menu_length < 5) {
+            $(this).before("<li><a class='addmenuclick' href='javascript:;' data-type='view' data-action='url' data-value=''><span>添加子菜单</span></a></li>");
+            menu_length += 1;
+        }
+        if(menu_length >= 5){
+            $(this).css("display", "none");
+        }
+        if($(".click_item").hasClass("menu-link")){
+            $(".sub_text").hide();
+            $(".menu_content").hide();
+        }else{
+            $(".sub_text").show();
+            $(".menu_content").show();
+        }
+    });
+    // 点击后的菜单类型,区分是顶级菜单还是子菜单
+    var menu_type = 0;
+    // 点击子菜单
+    $(".panel-header-left-footer").on("click", ".addmenuclick", function() {
+        menu_type = 1;
+        $(".click_item").removeClass('click_item');
+        $(this).addClass('click_item');
+        $(".border").removeClass("border");
+        $(this).addClass('border');
+        $(".wx-content .header h4").html($(this).children("span").text());
+        $("#item_title").val($(this).children("span").text());
+        $(".wx-content input[value='"+$(this).data('type')+"']").prop('checked',true);
+        $(".wx-content input[name='"+$(this).data('action')+"']").val($(this).data("value"));
+        if($(this).data('type') == 'view'){
+            $(".item_content .linkjump").show();
+        }
+        $(".sub_text").show();
+        $(".menu_content").show();
+        return false;
+    })
+    // 显示子菜单
+    $(".panel-header-left-footer").on("click", ".menu-link", function() {
+        menu_type = 0;
+        $(".click_item").removeClass('click_item');
+        var menu_box = $(this).next(".menu-box");
+        if (menu_box.is(":hidden")) {
+            $(".border").removeClass("border");
+            $(this).addClass("border");
+            $(".menu-link").next().hide();
+            menu_box.show();
+            
+        } else {
+            $(this).removeClass("border");
+            menu_box.hide();
+        }
+
+        $(".panel-header-right-box").show();
+        $(".Tips").hide();
+        $(".wx-content .header h4").html($(this).children("span").text());
+        $("#item_title").val($(this).children("span").text());
+
+        // 同步内容
+        $(".wx-content input[value='"+$(this).data('type')+"']").prop('checked',true);
+        if($(this).data('type') == 'view'){
+            $(".item_content .linkjump").show();
+        }
+        if($(this).next(".menu-box").find("ul li").length > 1){
+            // 含有子菜单
+            $(".sub_text").hide();
+            $(".menu_content").hide();
+        }else{
+            // 显示当前菜单
+            $(".sub_text").hide();
+            $(".menu_content").show();
+        }
+        // 同步值
+        $(".wx-content input[name='"+$(this).data('action')+"']").val($(this).data("value"));
+        $(this).addClass('click_item');
+        
+    })
+    // 删除 菜单 
+    $(".item-delete a").click(function() {
+        // 移除
+        var item = $(".click_item").parent("li").next('li');
+        $(".click_item").parent("li").remove();
+        if(menu_type == 0){
+            var widthNum = 9 - $(".menu-link").length * 3;
+            if (widthNum > 0) {
+                $(".add-li").removeClass().addClass("add-li "+"add-li-"+widthNum).show();
+            }
+            var item_count = item.parent().find("li").length - 1;
+
+            // 默认选择
+            if(item_count == 0){
+                $(".panel-header-right-box").hide();
+                $(".Tips").show();
+            }else if(item.next("li").length > 0){
+                item.find(".menu-link").click();
+            }else{
+                item.prev("li").find(".menu-link").click();
+            }
+        }else{
+            var item_count = item.parent().find("li").length - 1;
+            if(item_count < 5){
+                item.parent().find("li").last().show();
+            }
+            // 默认选择
+            if(item_count == 0){
+                item.parents("li").find(".menu-box").hide();
+                item.parents("li").find("a:eq(0)").click();
+            }else if(item.next("li").length > 0){
+                item.find("a").click();
+            }else{
+                item.prev("li").find("a").click();
+            }
+        }
+        
+        
+    });
+    // 添加菜单  
+    $(".panel-header-left-footer").on("click", ".add-menu-link", function() {
+        var num = $(".menu-link").length;
+        if(num >= 3){
+            return false;
+        }
+        $(".add-li").before("<li> " + "<a class='menu-link' href='javascript:;' data-type='view' data-action='url' data-value=''>" + " <i class='menu_left'></i>" + "<span>添加菜单</span>" + "</a>" + " <div class='menu-box'>" + "<ul>" + " <li><a href='javascript:;'><span><i></i></span></a></li>" + " </ul>" + "<i class='menu-box-i-top'></i>" + " <i class='menu-box-i-bottom'></i>" + "</div>" + "</li>");
+        var widthNum = 9 - $(".menu-link").length * 3;
+        if (widthNum > 0) {
+            $(".add-li").removeClass().addClass("add-li "+"add-li-"+widthNum).show();
+        }else{
+            $(".add-li").hide();
+        }
+    });
+    // 同步变动类容
+    $(".listenValue").on("input propertychange",function(){
+        if($(this).attr("name") == 'name'){
+            $(".click_item").find("span").text($(this).val());
+        }else {
+            $(".click_item").data('value',$(this).val());
+        }
+    });
+    /**
+    //添加新资源
+    $(".addItem a").click(function() {
+        if ($(this).attr("utype") == "new") {
+            layer.open({
+                type: 1,
+                title: '添加',
+                shadeClose: true,
+                shade: false,
+                maxmin: true, //开启最大化最小化按钮
+                area: ['893px', '600px'],
+                content: $("#add")
+            });
+        } else {
+            layer.open({
+                type: 1,
+                title: '选择',
+                shadeClose: true,
+                shade: false,
+                maxmin: true,
+                area: ['893px', '600px'], //宽高
+                content: $("#use")
+            });
+        }
+    });**/
+    // 点击保存按钮 
+    $(".panel-footer div a").click(function() {
+        var buttons = [];
+        $(".panel-header-left-footer>li").not($(".panel-header-left-footer>li:eq(-1)")).each(function(v,element){
+            var item = {};
+            var sub_buttons = [];
+            item.name = $(element).find("a:eq(0) span").text();
+            // 是否有子菜单
+            if($(element).find(".menu-box ul li").length > 1){
+                // 组装子菜单
+                $(element).find(".menu-box ul li").not($(element).find(".menu-box ul li:eq(-1)")).each(function(sub_v,sub_element){
+                    var sub_item = {};
+                    sub_item.name = $(sub_element).find("a span").text();
+                    sub_item.type = $(sub_element).find("a").data("type");
+                    sub_item.action = $(sub_element).find("a").data("action");
+                    sub_item.value = $(sub_element).find("a").data("value");
+                    sub_buttons.push(sub_item);
+                });
+                item.sub_button = sub_buttons;
+            }else{
+                item.type = $(element).find("a").data("type");
+                item.action = $(element).find("a").data("action");
+                item.value = $(element).find("a").data("value");
+            }
+            buttons.push(item);
+        });
+        ui.confirm('确定现在发布？', {
+            yes:function(){
+                $.post(U('admin/Config/wxmenu'),{buttons:buttons},function(res){
+                    if(res.status == 0){
+                        ui.error(res.message);
+                    } else {
+                        ui.success(res.message);
+                    }
+                },'json');
+            }
+        });
+    });
+});
+</script>

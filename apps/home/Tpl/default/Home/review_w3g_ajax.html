@@ -1,0 +1,32 @@
+<if condition="$review_data['data']">
+    <foreach name="review_data.data" item="l" key='k'>
+        <li class="comment_list_li">
+            <div class="comment_list_top">
+                <a href="{:U('home/UserShow/index',array('uid'=>$l['uid']))}"><img class="lazyloading" src="{:getUserFace($l['uid'],'m')}"></a>
+                <div>
+                    <p>{:mStr($l['title'],8)}</p>
+                    <p>{$l['ctime']|friendlyDate}</p>
+                </div>
+                <div class="star">
+                    
+                    <php>for($i=0;$i<$l['star'];$i++){</php>
+                    <span></span>
+                    <php>}</php>
+                    <php>for($i=5;$i>$l['star'];$i--){</php>
+                    <span class="no"></span>
+                    <php>}</php>
+                </div>
+            </div>
+            <div class="comment_list_section">
+                {$l.review_description}
+            </div>
+            <div class="comment_list_footer">
+                <div><p class="transformTan">{$l.review_source}</p></div>
+                <div><p class="iconfontNEW">&#xe842;</p><p class="transformTan">{$l.review_comment_count}</p></div>
+            </div>
+        </li>
+        <hr style="display: block;height: 10px;width: 100%;background-color: #EFEFEF">
+    </foreach>
+    <else/>
+    <include file="__THEME__/no_data_w3g" />
+</if>

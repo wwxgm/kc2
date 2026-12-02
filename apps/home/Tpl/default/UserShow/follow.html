@@ -1,0 +1,88 @@
+<include file="__THEME__/public_header" />
+<link rel="stylesheet" href="__APP__/css/usershow.css">
+<include file="public/_top" />
+<!--main-->
+    <div class="worap position-rt">
+        <!--左-->
+        <div class="left-all-content-per fl user-pbottom">
+            <div class="center_right_tit">
+                <div class="user-con-title">
+                    <!--<a <?php echo $type!='follower'?' class="onactive"':''?> href="{:U('home/UserShow/fans', array('type'=> 'following','uid'=>$_GET['uid']))}">关注（{$count['following']}）</a>-->
+                    <h5>关注（{$count['following']}）</h5>
+                </div>
+            </div>
+            <!--下面这个盒子user-Release 内容都要被替换-->
+            <div class="user-Release" style="padding-top:0;">
+                <div class="pb40 clearfix Manage_all" style="display:block">
+                    <?php if($count['following']<=0):?>
+                    <include file="__THEME__/no_data" />
+                    <?php else:?>
+                    <div class="clearfix">
+                        <?php foreach($data['data'] as $i=>$rs):?>
+                        <div class="box_block">
+                            <img src="{$rs['user']['avatar_middle']}" width="60" height="60"  class="fl">
+                            <div class="clearfix " style="width:740px; float:right;">
+                                <a class="daren_name_a fl " href="{:U('home/UserShow/index',array('uid'=>$rs['user']['uid']))}" {:empty($rs['user']['user_group'])?' style="background:none;"':''}>{$rs['user']['uname']}</a>
+                               <php>if($_GET['uid']==$mid){</php>
+                                <div class="box_gf fr" style="width:40px; text-align:center;float:right;">
+                                    <!--<a href="javascript:;">{$followState[$rs['fid']]['follower']==1?'相互关注':'已关注'}</a>&nbsp;&nbsp;|&nbsp;&nbsp;<a class="green_txt" href="javascript:;" onclick="setFollow({$rs['fid']}, false)">取消</a>-->
+                                    <a href="javascript:;" onclick="setFollow({$rs['fid']}, false)">取消</a>
+                                </div>
+                               <php>}</php>
+                                <php> if(!empty($rs['user']['intro'])): </php>
+                                    <p  style="width:740px; float:right;">{:mStr($rs['user']['intro'], 60);}</p>
+                                <php> else: </php>
+                                    <p  style="width:740px; float:right;">这个人很懒，什么都没有留下~</p>
+                                <php> endif; </php>
+
+
+                            </div>
+
+                        </div>
+                        <?php endforeach;?>
+                        <div class="follow_page">共关注{$data.totalRows}人</div>
+                        <div class="page">
+                            <div class="pagebox">
+                                {$data.html}
+                            </div>
+                        </div>
+                    </div>
+                    <?php endif;?>
+                </div>
+            </div>
+            <!--关注页面---------------
+            <div class="user-gz-box">
+            <p>暂时还没有关注他人 </p>
+            <p>去邀请好友页面和朋友们打个招呼吧~</p>
+          <ul>
+            <li class="user-gz"><img src="../image/img/th2.jpg"  class="img fl">
+              <div class="user-gzcon-box">
+                <h2><a href="#">zhuyudong@higher-edu.cn</a></h2>
+                <p>账户信息或这非法所得故更好反感很反感账户信息或这非法所得故更好反感很反感</p>
+              </div>
+              <a href="#" class="gz-submit fr">+ 关注</a></li>
+        </ul>
+        <div class="p fl">共1个粉丝</div>
+        </div>
+            -->
+        </div>
+    </div>
+    <!--右-->
+    <include file="public/_right"/>
+
+<!--footer-->
+<include file="__THEME__/public_footer" />
+<script type="text/javascript">
+    function setFollow(uid, follow){
+        action = follow?'doFollow':'unFollow';
+        $.post(U('basic/Follow/'+action), {fid:uid}, function(data){
+            if(data.status){
+                ui.success('操作成功');
+                setTimeout('window.location.reload()', 1500);
+            }else{
+                ui.error('操作失败');
+            }
+        }, 'json');
+    }
+
+</script>

@@ -1,0 +1,68 @@
+<!-- 邀请好友砍价 -->
+<link href="https://cdn.bootcss.com/Swiper/4.5.0/css/swiper.min.css" rel="stylesheet">
+<script src="https://cdn.bootcss.com/Swiper/4.5.0/js/swiper.min.js"></script>
+<div class="kan-box">
+	<div class="my-pic">
+		<img src="{:getUserFace($spr_uid, 'b')}" alt="">
+	</div>
+	<div class="kan-box-process">
+		<div class="kan-money">{$money_tip}</div>
+		<div class="kan-neir">好友砍价详情</div>
+		<div class="hx"></div>
+		<!-- <div class="friends-picss">
+			<volist name="bgn_list" id="bgn">
+				<div class="friends-picss-item">
+					<div class="friends-picss-pic">
+						<img src="{:getUserFace($bgn['this_uid'], 'm')}" alt="">
+					</div>
+					<div class="friends-picss-price">
+						<span>{$bgn['bargain_price']}</span><em>元</em>
+					</div>
+				</div>
+			</volist>
+		</div> -->
+		<div class="swiper-container">
+			<div class="swiper-wrapper">
+				<volist name="bgn_list" id="bgn">
+					<div class="swiper-slide">
+						<div class="friends-picss">
+							<volist name="bgn" id="b">
+								<div class="friends-picss-item">
+									<div class="friends-picss-pic">
+										<img src="{:getUserFace($b['this_uid'], 'm')}" alt="">
+									</div>
+									<div class="friends-picss-price">
+										<span>{$b['bargain_price']}</span><em>元</em>
+									</div>
+								</div>
+							</volist>
+						</div>
+					</div>
+				</volist>
+			</div>
+		</div>
+	</div>
+
+	<div class="kan-box-help" style="display: none;">
+		<div class="kan-box-help-name">
+			感谢你的帮助，成功为好友砍价<em></em>元
+		</div>
+	</div>
+	<if condition="$finished">
+		<div class="kan-btn" id="charge_video">立即购买</div>
+	<elseif condition="$sponsor" />
+		<div class="kan-btn bargaining">为好友砍价</div>
+	<else />
+		<div class="kan-btn sharebargain">邀请好友砍价</div>
+	</if>
+	
+
+</div>
+
+<script type="text/javascript">
+// 砍价
+var swiper = new Swiper('.kan-box .swiper-container',{
+	observer: true,
+	observeParents: true,
+});
+</script>

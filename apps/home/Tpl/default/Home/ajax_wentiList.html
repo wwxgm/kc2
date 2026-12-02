@@ -1,0 +1,114 @@
+<foreach name="data" item="l" key='k'>
+<php>if(empty($l['wenti'])){</php>
+
+    <li class="comment_list_li">
+        <div class="comment_list_top">
+            <a title="{:getUserName($l['uid'])}" href="{:U('home/UserShow/index',array('uid'=>$l['uid']))}"  ><img width="60" height="60" src="{:getUserFace($l['uid'],'m')}"></a>
+            <div>
+                <php>if($l['type']==1){</php>
+                <p><a title="{:getUserName($l['uid'])}" href="{:U('course/Video/view',array('id'=>$l['oid']))}" >{:getUserName($l['uid'])}</a></p>
+                <php>}elseif($l['type'] == 6){</php>
+                <p><a title="{:getUserName($l['uid'])}" href="{:U('course/Classes/view',array('id'=>$l['oid']))}" >{:getUserName($l['uid'])}</a></p>
+                <php>}else{</php>
+                <p><a title="{:getUserName($l['uid'])}" href="{:U('home/UserShow/index',array('uid'=>$l['uid']))}">{:getUserName($l['uid'])}</a>    <a title="{:getUserName($l['uid'])}" href="{:U('course/Album/view',array('id'=>$l['oid']))}" >{$l.course_title}</a></p>
+                <php>}</php>
+                <p>{$l.ctime|date="Y/m/d H:i",###}</p>
+            </div>
+            <div>{$l.qcount}个回答</div>
+        </div>
+        <div class="comment_list_section">
+            <php>if($l['type']==1){</php>
+            <a href="{:U('course/Video/view',array('id'=>$l['oid']))}">{:mStr($l['qst_description'],150)} </a>
+            <php>}else{</php>
+            <a href="{:U('course/Album/view',array('id'=>$l['oid']))}">{:mStr($l['qst_description'],150)} </a>
+            <php>}</php>
+        </div>
+        <div class="comment_list_footer">
+            <div><p class="iconfontNEW">&#xe6e6;</p><p class="transformTan">{$l.wd_browse_count}</p></div>
+            <div><p class="iconfontNEW">&#xe842;</p><p class="transformTan">{$l.qcount}</p></div>
+        </div>
+    </li>
+
+
+    <!--<li>
+        <div class="pic"> <a title="{:getUserName($l['uid'])}" href="{:U('home/UserShow/index',array('uid'=>$l['uid']))}"  ><img width="60" height="60" src="{:getUserFace($l['uid'],'m')}"></a></div>
+
+    <php>if($l['type']==1){</php>
+        <a title="{:getUserName($l['uid'])}" href="{:U('course/Video/view',array('id'=>$l['oid']))}" >源自：{$l.course_title}</a>
+        <div class="text"><a href="{:U('course/Video/view',array('id'=>$l['oid']))}">{:mStr($l['qst_description'],150)} </a> </div>
+    <php>}else{</php>
+        <div class="pic"><a title="{:getUserName($l['uid'])}" href="{:U('home/UserShow/index',array('uid'=>$l['uid']))}">{:getUserName($l['uid'])}</a>源自:<a title="{:getUserName($l['uid'])}" href="{:U('course/Album/view',array('id'=>$l['oid']))}" >{$l.course_title}</a></div>
+        <div class="text"><a href="{:U('course/Album/view',array('id'=>$l['oid']))}">{:mStr($l['qst_description'],150)} </a> </div>
+    <php>}</php>
+        <div class="info">
+            <a href="#">
+                <span class="icon-zan"></span>
+                {$l.qst_help_count}
+            </a>
+            <a href="#">
+                <span class="icon-pl"></span>
+                {$l.qcount}
+            </a>
+            时间：{$l.ctime|date="Y/m/d H:i",###}
+        </div>
+    </li>-->
+
+
+<php>}else{</php>
+    <li  class="li">
+        <div class="pic"> <a title="{:getUserName($l['wenti']['uid'])}" class="otherHead" href="{:U('home/UserShow/index',array('uid'=>$l['wenti']['uid']))}"><img width="60" height="60" src="{:getUserFace($l['wenti']['uid'],'m')}"></a></div>
+            <div class="detailmeg">
+                <div class="report">
+                	<php>if($l['type']==1){</php>
+                    <a title="{:getUserName($l['uid'])}" href="{:U('course/Video/view',array('id'=>$l['oid']))}" >源自：{$l.course_title} {:mStr($l['wenti']['qst_description'],120)} </a>
+                    <php>else if($l['type']==6){</php>
+                    <a title="{:getUserName($l['uid'])}" href="{:U('course/Classes/view',array('id'=>$l['oid']))}" >源自：{$l.course_title} {:mStr($l['wenti']['qst_description'],120)} </a>
+                	<php>}else{</php>
+                    <a title="{:getUserName($l['uid'])}" href="{:U('course/Video/view',array('id'=>$l['oid']))}" >源自：{$l.course_title} {:mStr($l['wenti']['qst_description'],120)} </a>
+                	<php>}</php>
+                </div>
+                <!--<div class="firendreply"> <a  title="{:getUserName($l['uid'])}" class="firendHead" ><img src="{:getUserFace($l['uid'],'s')}"></a>-->
+                    <div class="lzreply"> <span>我：</span> <em>{:mStr($l['qst_description'],150)}</em> </div>
+                </div>
+                <div class="info"><a href="#"><span class="icon-zan"></span>{$l.wenti.qst_help_count}</a><a href="#"><span class="icon-pl"></span>{$l.wenti.qcount}</a>时间：{$l.ctime|date="Y/m/d H:i",###}</div>
+            </div>
+        </div>
+    </li>
+<php>}</php>
+</foreach>
+
+
+<script>
+    $(function(){
+        var p="{$wentidata['nowPage']}";
+        var type='{$type}';
+
+        $(window).scroll(function() {
+            var scrollTop = $(this).scrollTop();
+            var scrollHeight = $(document).height();
+            var windowHeight = $(this).height();
+            if (scrollTop + windowHeight == scrollHeight) {
+                if (!p || parseInt(p) >= "{$wentidata['totalPages']}") {
+                    return false;
+                } else {
+                    p = p+1;
+                    ajaxReturn(url,type);
+                }
+            }
+        });
+        //请求事件
+        function ajaxReturn(url,type) {
+            $.ajax({
+                type: "POST",
+                url: url,
+                data: {p:p,type:type},
+                dataType: "json",
+                success: function (data) {
+                    appendHtml(data);
+                }
+            });
+        }
+    });
+</script>
+
+

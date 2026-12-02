@@ -1,0 +1,12 @@
+#!/usr/bin/env php
+<?php
+header('Content-type:text/html;charset=UTF-8;');
+error_reporting(E_ALL ^ E_NOTICE ^ E_DEPRECATED);
+//网站根路径设置
+define('SITE_PATH', dirname(__FILE__));
+
+// 载入核心文件
+require SITE_PATH . '/core/core.php';
+
+// 初始化
+\Eduline\Console::init();

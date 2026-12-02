@@ -1,0 +1,75 @@
+<include file="__THEME__/public_header_w3g"/>
+    <div class="header2">
+    	<a href="{:U('home/User/index')}" class="icon-back"></a>
+    	<div>我的卡券</div>
+    </div>
+    <div class="body">
+        <ul class="cardlistnav">
+            <li><a href="{:U('home/User/videoCoupon')}">优惠券</a></li>
+            <li class="on"><a href="{:U('home/User/discount')}">打折</a></li>
+            <li><a href="{:U('home/User/vipCard')}">会员</a></li>
+            <li><a href="{:U('home/User/rechargeCard')}">充值卡</a></li>
+            <li><a href="{:U('home/User/courseCard')}">课程卡</a></li>
+        </ul>
+        <ul class="card2list">
+            <if condition="$data">
+                <volist name="data" id="vo">
+                   <!-- <li class="<if condition='$vo["status"] eq 0'>stamp02<elseif condition='$vo["status"] egt 1'/>stamp03<elseif condition='$vo["etime"] lt time()'/>stamp04</if>">
+                    <div class="top">
+                        <div class="info">
+                            <div class="price">{$vo.discount}折</div>
+                            <p>打折卡</p>
+                            <p>{:date("Y.m.d",$vo['stime'])} - {:date("Y.m.d",$vo['etime'])}</p>
+                        </div>
+                        <php>if($vo['status'] == 0 && $vo['etime'] - time() > 86400*2){</php>
+                        <i style="display: none;"></i>
+                        <php>}else{</php>
+                        <i></i>
+                        <php>}</php>
+                    </div>
+                    <div class="bot">
+                        <p>券编号&nbsp;:&nbsp;{$vo.code}</p>
+                        <if condition="OPEN_SCHOOL">
+                            <p>发卡单位：{$vo.school_title}</p>
+                        </if>
+
+                    </div>
+                    </li>-->
+                    <!--改版新-->
+                    <li style="width: 100%;" class="<if condition='$vo["status"] eq 0'>stamp02<elseif condition='$vo["status"] egt 1'/>stamp03<elseif condition='$vo["etime"] lt time()'/>stamp04</if>">
+                       <div class="divBox">
+                           <img src="__THEME__/images/bg_coupon.png" alt="" />
+                           <php>if($vo['status'] == 0 && $vo['etime'] - time() > 86400*2){</php>
+
+                           <php>}else{</php>
+                                <p class="Use Usegthere guoqile">已过期</p>
+                           <php>}</php>
+                           <p class="divBoxTltle"><span class="num">{$vo.discount}</span><span>折</span><span>打折卡</span></p>
+                           <p class="divBoxDay">券编号: <span>{$vo.code}</span></p>
+                           <p class="divBoxlimit">发卡单位: <span>{$vo.school_title}</span></P>
+                           <p class="divBoxBot">{:date("Y.m.d",$vo['stime'])} - {:date("Y.m.d",$vo['etime'])}</p>
+                           <p class="Use useplay"> <a href="{:U('course/Video/index',array('mhm_id'=>$vo['sid']))}">立即使用</a></p>
+                       </div>
+                   </li>
+
+                </volist>
+                <else/>
+                <include file="__THEME__/no_data_w3g" />
+            </if>
+        </ul>
+    </div>
+
+<script>
+    $(function() {
+        $(".header").hide();
+    });
+    for (var s=1;s<$(".guoqile").length;s++){
+        if($($(".guoqile")[s]).html()=="已过期"){
+            $(".guoqile").prev().attr("src","__THEME__/images/guoqui.png")
+            $(".divBox .divBoxTltle>span:nth-child(3),.divBox .divBoxDay, .divBox .divBoxlimit,.divBox .divBoxDay, .divBox .divBoxlimit").css("color","white")
+        }
+
+    }
+</script>
+
+<include file="__THEME__/public_footer_w3g"/>

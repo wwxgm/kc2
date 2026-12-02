@@ -1,0 +1,191 @@
+<include file="__THEME__/public_header_w3g"/>
+<link rel="stylesheet" type="text/css" href="__APP__/css/line_class_3g.css">
+<script src="__THEMEW3G__/js/clipboard.min.js"></script>
+<style>
+    .icon-arrowDown{background: transparent;}
+    body,html{background: #fff;}
+    #share_my_firends .bdsharebuttonbox .iconQQ{width:41px;height:40px;background:url("__THEMEW3G__/icon/loginicon.png") -94px -5px no-repeat;background-size:250px auto;display:inline-block}#share_my_firends .bdsharebuttonbox .iconWX{width:41px;height:40px;background:url("__THEMEW3G__/icon/loginicon.png") -5px -5px no-repeat;background-size:250px auto;display:inline-block}
+    .iconposition {position: relative;z-index: 9999}
+    .iconposition .shareP{background-color: rgba(0,0,0,0.5);width: 50px;height: 50px;text-align: center;line-height: 70px;border-radius: 10px;position: absolute;left: 50%;font-size: 12px;transform: translateX(-50%);top: -5px;z-index: -1}
+</style>
+<div class="course-deta">
+    <div class="img-box">
+        <img src="{:getCover($data['cover'] ,580 , 320 )}" style="max-height: 190px;">
+        <i class="icon icon-fenxiang iconposition">
+            <p class="shareP">分享</p>
+        </i>
+    </div>
+    <div class="course-deta-per-box">
+        <dl>
+            <dt><h3>{:mStr(t($data['course_name']),25)}</h3></dt>
+            <dd><p>主讲人：{:mStr(t($data['user']['name']),10)}</p></dd>
+            <dd><p>已报名：<php>if($marketConf['order_switch'] == 1) {</php>{$data['course_order_count_mark']}<php>}else{</php>{$data['course_order_count']}<php>}</php>人</p></dd>
+            <dd><p>开课时间：{:date('Y-m-d',$data['listingtime'])}～{:date('Y-m-d',$data['uctime'])}</p></dd>
+            <dd><p>授课地点：{$data['address']|default='暂无'}</p></dd>
+            <!--<dd><p class="top01">原价：<small>¥96</small></p></dd>-->
+            <dd><b><strong>优惠价：</strong><if condition="$data['price'] eq 0"><span style="color: #56b02a;">免费</span> <else/>¥{$data['price']}</if></b></dd>
+        </dl>
+        <div class="course-deta-service">
+            <if condition="$data['is_buy'] eq 1"><button>已预约</button><else/><button onclick="meetingteacher(this,{$data['course_id']},{$data['user']['id']},{$data['price']})">预约课程</button></if>
+            <php>if($data['is_collect']){</php>
+                <span><i class="icon icon-shoucang1" style="color: rgb(251, 132, 132);" onClick="collectVideo(this,{$vid},0)"></i></span>
+            <php>}else{</php>
+                <span><i class="icon icon-shoucang" onClick="collectVideo(this,{$vid},1)"></i></span>
+            <php>}</php>
+        </div>
+    </div>
+</div>
+<hr/>
+
+<!-- 课程详情 and 课程评价 -->
+<div class="course-evaluate">
+    <ul class="course-evaluate-head">
+        <li>课程简介</li>
+        <!--<li>课程评价</li>-->
+    </ul>
+    <div class="course-evaluate-content">
+        <!-- 课程详情 -->
+        <div class="somle som01">
+            <p>{$data.course_intro}</p>
+        </div>
+    </div>
+</div>
+
+
+<!--footer start-->
+<div class="footer" style="display: none;">
+        <!-- 回到顶部 -->
+    <span class="icon icon-huidaodingbu"></span>
+</div>
+<!--footer end-->
+
+<!-- cover -->
+<div class="cover" style="top:0;z-index:100"></div>
+<!-- 评论框 -->
+<!--<div class="text-speak">
+    <div class="com-star">
+        <i class="icon icon-xingji-yiping"></i>
+        <i class="icon icon-xingji-yiping"></i>
+        <i class="icon icon-xingji-yiping"></i>
+        <i class="icon icon-xingji-yiping"></i>
+        <i class="icon icon-xingji-yiping"></i>
+        <small>（0.0分）</small>
+    </div>
+    <div class="textarea-box">
+        <textarea placeholder="说点什么..." autofocus oninput="keys()"></textarea>
+        <button>提交</button>
+    </div>
+</div>-->
+
+<script>
+      var share_url = "{$share_url}";
+     //第三方分享
+    $(".iconposition").click(function(){
+        var clipboard = new Clipboard('.iconposition', { text: function() { var copy=share_url; return copy; } });
+        if(clipboard.text()!=undefined&&clipboard.text()!=""){
+            ui.success('已复制链接，请打开QQ或微信发送给好友');
+
+        }else{
+            ui.error("复制失败");
+        }
+    });
+    //收藏课程
+    function collectVideo(cate,vid,type){
+        if(UID<=0){
+            reg_login();
+            return;
+        }
+        $.ajax({
+            type: 'POST',
+            url:"{:U('classroom/Public/collect')}",
+            data:{type:type,sctype:7,source_id:vid,is_video:5},
+            dataType:"json",
+            cache: false,
+            success: function(data){
+                if(data.status == '0'){
+                    ui.error(data.info);
+                } else {
+                    ui.success(data.info, {
+                        end: function() {
+                            window.location.reload();
+                        }
+                    });
+                }
+            },
+        });
+    }
+
+    //约课
+    function meetingteacher(sbt,cid,tuid,price){
+        var vtype = "zy_line_course";
+        if(MID<=0){
+            ui.confirm('请先登录', {
+                yes: function () {
+                    window.location.href = "{:U('basic/Passport/login')}";
+                }
+            });
+            return false;
+        }
+        if(tuid  == MID)
+        {
+            ui.error("该课程不需要您购买！");
+            return ;
+        }
+        if(price <= 0){
+            ui.confirm('该线下课程需要加入我的看单后方可学习，确定加入？', {
+                yes: function () {
+                    $.post(U("course/PayVideo/add_order"),{vid:cid,vtype:vtype},function(data){
+                        if(data.status == 1){
+                            ui.success(data.info);
+                            window.location.reload();
+                        } else {
+                            ui.error(data.info);
+                            return false;
+                        }
+                    },'json');
+                }
+            });
+            return false;
+        }
+        $.post(U("course/PayVideo/checkPay"),{vid:cid,money:price,vtype:vtype},function(data){
+            if(data.status == 1){
+                window.location.href = "{:U('course/PayVideo/index',['vst'=>$pay_url])}";
+            } else {
+                ui.error(data.info);
+                return false;
+            }
+        },'json');
+    }
+
+</script>
+<script src="__THEMEW3G__/js/details_h5.js"></script>
+
+
+<if condition="$is_wx">
+    <script src="https://res.wx.qq.com/open/js/jweixin-1.2.0.js"></script>
+    <script>
+        var jsconfig = JSON.parse('{$jsconfig}');
+        wx.config(jsconfig);
+        var desc = "{$seo['_keywords']}",
+            share_url = "{$share_url}",
+            img_url = "{:getCover($data['cover'] ,640 , 340 )}";
+        // var link = window.location.href;
+        // if( link.indexOf('code') == -1 && share_url.indexOf("code") != -1 ){ // code 是url中自定义参数
+        //     window.location.href = share_url;
+        // }
+        wx.ready(function(){
+            var wxData = {
+                link: share_url,
+                desc: desc,
+                imgUrl: img_url,
+            };
+            wx.onMenuShareTimeline(wxData);
+            wx.onMenuShareAppMessage(wxData);
+            wx.onMenuShareQQ(wxData);
+            wx.onMenuShareWeibo(wxData);
+            wx.onMenuShareQZone(wxData);
+        });
+
+    </script>
+</if>
+<include file="__THEME__/public_footer_w3g"/>

@@ -1,0 +1,32 @@
+<if condition="$_GET['tab'] eq null">
+	<!-- 资讯 -->
+	<foreach name="data['data']" item="l" key="k">
+		<div class="informat-item">
+			<div class="pic">
+				<img class="lazyload" data-original="" alt="" src="{:getCover($l['image'],150,90)}">
+			</div>
+			<div class="info">
+				<div class="name"><a   href="{:U('news/Topic/view',array('id'=>$l['source_id']))}">{$l.topictitle|mStr=28}</a></div>
+				<div class="cancel">
+					<span class="time">{$l.ctime|friendlyDate}</span>
+					<span class="browse">
+						<i class="eduline-v4 v4-iconfont-liulan1"></i>{$l.commentcount}
+					</span>
+				</div>
+			</div>
+		</div>
+	</foreach>
+
+<else/>
+
+	<!-- 机构 -->
+	<foreach name="data['data']" item="l" key='k'>
+		<div class="institut-item">
+			<div class="pic">
+				<img class="lazyload" data-original="" alt="" src="{:getCover($l['cover'],60,60)}">
+			</div>
+			<div class="name">{$l.title}</div>
+			<div class="cancel"><a href="javascript:;" onclick="delCollect('{$l[\'collection_id\']}','school')" >取消收藏</a></div>
+		</div>
+	</foreach>
+</if>

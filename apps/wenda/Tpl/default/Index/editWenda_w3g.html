@@ -1,0 +1,140 @@
+<include file="__THEME__/public_header_w3g"/>
+<style>
+   .content{height:auto}
+dl select{min-width:70px;border-radius:4px;border:solid 1px #b6c7d6;line-height:34px;padding-left:5px}
+.header2 .save{top:0;height:40px;line-height:40px}
+.jgzlbox dl{border:none;padding:0}
+.jgzlbox dt{margin:0;position:static}
+.jgzlbox>dl{padding:0 10px}
+.jgzlbox>dl>dd>div{float:left}
+.jgzlbox>dl>dd>dl{float:left;height:auto;width:85%;-webkit-transform:translateY(4px);-moz-transform:translateY(4px);-ms-transform:translateY(4px);-o-transform:translateY(4px);transform:translateY(4px);padding-bottom:10px}
+.jgzlbox>dl>dd>dl dd{float:left;width:20%;height:30px;line-height:30px;text-align:center;background-color:#F1F2F4;color:#575757;-webkit-border-radius:5px;-moz-border-radius:5px;border-radius:5px;padding:0 1px;margin:5px 0 5px 10px;font-size:12px}
+.textarea{padding:0 10px}
+.textarea textarea{width:94%;border:1px solid rgba(229,229,229,1);padding:2% 3%;color: #9B9999;}
+.footer_save{position:relative}
+.footer_save .save{padding:5px 10px;background-color:#00BED4;color:#fff;display:inline-block;-webkit-border-radius:5px;-moz-border-radius:5px;border-radius:5px;position:absolute;right:10px;top:10px}
+</style>
+<!--main-->
+<div class="content" >
+    <div class="header2">
+        <a href="{:U('wenda/Index/index')}" class="icon-back"></a>
+        <div>发问题</div>
+    </div>
+    <div class="jgzlbox">
+        <dl>
+            <dd>
+                <div>
+                    分类:
+                </div>
+                <dl>
+                    <volist name="wenda_cate" id="vo">
+                        <dd class="dd" value="{$vo.zy_wenda_category_id}">{:mStr(t($vo['title']),12)}</dd>
+                    </volist>
+                    <input type="hidden" name="wdtype" value="" />
+                </dl>
+            </dd>
+            <dd></dd>
+        </dl>
+        <div class="textarea">
+            <textarea name="" id="content" cols="30" rows="10" placeholder="简单描述下你的问题吧">{$data['wd_description']}</textarea>
+        </div>
+        <div class="footer_save">
+            <a href="javascript:;" class="save" onclick="subWenda()">发布</a>
+        </div>
+        
+    </div>
+</div>
+
+<script>
+    $(function(){
+        $(".header").hide();
+
+        //切换验证码
+        $('.verifyimg').click(function (){
+            var url = "{:U('wenda/Index/verify')}";
+            $('.verifyimg').removeAttr('src');
+            $('.verifyimg').attr('src',url);
+        });
+
+        //热门标签添加
+        $('#hot_tag').change(function() {
+            var hot_tag = $(this).val();
+            var tag = $("input[name='str_tag']").val();
+            if (tag == '') {
+                $("input[name='str_tag']").val(hot_tag);
+            }else {
+                $("input[name='str_tag']").val(tag + ',' + hot_tag);
+            }
+        });
+    });
+    /**
+     * 提交发布
+     */
+    function subWenda(){
+        var tagids="";
+        if(MID==0){
+            ui.confirm('请先登录', {
+                yes: function () {
+                    window.location.href = "{:U('basic/Passport/login')}";
+                }
+            });
+            return false;
+        }
+        var wdtype = $.trim($("input[name='wdtype']").val());//获取标题
+        var tag = $.trim($("#str_tag").val());// 获取标签名称
+        var count = $.trim($("#content").val());//获取内容
+        var verify = $.trim($("#login_verify").val()); //获取验证码
+        if(wdtype==""){
+            ui.error("请选择分类");
+            return;
+        }
+        if(count==""){
+            ui.error("内容不能为空");
+            return;
+        }
+        if(count.length<3){
+            ui.error("内容最少为3个字符");
+            return;
+        }
+//        if(verify==""){
+//            ui.error("验证码不能为空");
+//            return;
+//        }
+
+        $("#tagcontent").children().each(function(i,n){
+            var obj=$(n).attr("id");
+            tagids+=obj+",";
+        });
+        $(".publishbtn").text("发布中...");
+        $(".publishbtn").attr('disabled',"true");
+        $.ajax({
+            type: "POST",
+            url:"{:U('wenda/Index/doAddWenda')}",
+            data:"typeid="+wdtype+"&content="+count+"&verify="+verify+"&tag="+tag ,
+            dataType:"text",
+            success:function(data){
+                if(isNaN(data)){
+                    ui.error(data);
+                }else{
+                    ui.success("发布成功！");
+                    location.href = U('wenda/Index/detail')+'&id='+data;
+                }
+                $(".publishbtn").text("发布");
+                $(".publishbtn").removeAttr("disabled");
+
+            }
+        });
+    }
+//选择分类
+$('#wdtype').change(function() {
+        var type = $(this).val();
+        $("input[name='wdtype']").val(type);
+    });
+    $(".jgzlbox").on("click",".dd",function () {
+        $(".dd").css("color","#575757");
+        $(this).css("color","#43D6F6");
+        $("input[name='wdtype']").val($(this).attr("value"));
+    })
+</script>
+<!--footer-->
+<include file="__THEME__/public_footer_w3g"/>

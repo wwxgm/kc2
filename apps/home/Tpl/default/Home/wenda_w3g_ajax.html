@@ -1,0 +1,30 @@
+<php>if($wendadata['data']){</php>
+<volist name="wendadata['data']" id="vo">
+    <li>
+        <div>
+            <a target="_blank" title="{:getUserName($vo['uid'])}" href="{:U('home/UserShow/index',array('uid'=>$vo['uid']))}" class="otherHead" ><img class="lazyloading" src="{:getUserFace($vo['uid'],'m')}"></a>
+            <a href=""> <p>{:getUserName($vo['uid'])}</p></a>
+            <p>{$vo['ctime']|friendlyDate}</p>
+            <php>if($wenda!="meque"){</php>
+                <php>if(!empty($vo['commentid'])){</php>
+                    <a href="javascript:;" class="iconfontNEW" onclick="delWendaComment({$vo['commentid']})"  >&#xe62c;</a>
+                <php>}  else {</php>
+                    <a href="javascript:;" onclick="delWenda({$vo['id']})" class="fr iconfontNEW"><i></i>&#xe62c;</a>
+                    <if condition="$vo.wd_url neq ''">
+                        <a href="{$vo['wd_url']}" class="iconfontNEW">
+                    <else />
+                        <a href="{:U('wenda/Index/editWenda',array('wid'=>$vo['id']))}" class="iconfontNEW">
+                    </if>&#xe6c8;</a>
+                <php>} </php>
+            <php>}</php>
+        </div>
+        <div>
+            <p><a target="_blank" href="{:U('wenda/Index/detail',array('id'=>$vo['id']))}">{:mStr(t($vo['wd_description']) , 50)}</a></p>
+            <php>if(!empty($vo['duid'])){</php>
+                <div class="lzreply"> <span>我：</span> <em>{:mStr($vo['description'],150)}</em> </div>
+            <php>}</php>
+        </div>
+    </li>
+    <hr style="display: block;height: 10px;width: 100%;background-color: #EFEFEF">
+</volist>
+<php>}</php>

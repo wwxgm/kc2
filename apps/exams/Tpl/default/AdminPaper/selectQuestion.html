@@ -1,0 +1,249 @@
+<style type="text/css">
+	#bg{ display: none; position: absolute; top: 0%; left: 0%; width: 100%; height: 100%; background-color: black; z-index:1001; -moz-opacity: 0.7; opacity:.70; filter: alpha(opacity=70);}
+	#show{display: none; position: fixed;top:10%; left: 10%; width: 80%; height: 600px; padding: 8px; background-color: white; z-index:1002; overflow: hidden;}
+	#list{height: 500px;overflow: auto;}
+	#list table td{text-align: center;}
+	.allexams{float:left;}
+	#point{padding-top: 1px;}
+	.confirm{background: white;position: absolute;width: 100%;bottom:0;left: 0;text-align: left; padding: 1%;}   
+</style>
+<div id="bg"></div>
+<div id="show">
+	<table  border="0" cellpadding="3" width="100%" cellspacing="1" style="background-color: #ececec;">
+		<dd style="text-align: left;">
+	      	<input type="text" id="title" name="title" placeholder="请输入试题内容进行搜索" />
+	      	<select name="point_title" id="point">
+				<option value="0">所有考点</option>
+				<volist name="point" id="p">
+				<option value="{$p.exams_point_id}">{$p.title}</option>
+				</volist>
+	      	</select>
+	      	<select name="module" id="module">
+				<option value="-">所有板块</option>
+				<volist name="module" id="m">
+				<option value="{$m.exams_module_id}">{$m.title}</option>
+				</volist>
+	      	</select>
+	      <input type="button" class="btn_b" onclick="getData(1)" value="搜索" />
+	    </dd>
+	  <tr style="text-align: center; BACKGROUND-COLOR: #d2dbea; font-weight: bold">
+	    <th width="5%"><input type="checkbox" id="checkbox_handle" onclick="admin.checkAll(this)" value="0"></th>
+	    <th width="5%">ID</th>
+	    <th width="30%">试题内容</th>
+	    <th width="10%">试题专业</th>
+	    <th width="10%">试题考点</th>
+	    <th width="10%">试题题型</th>
+	    <th width="10%">试题难度</th>
+	    <th width="10%">试题版块</th>
+	  </tr>
+	</table>
+	<div class="list bottom" id="list">
+	    <table width="100%" border="0" cellspacing="0" cellpadding="0">
+	        <tbody></tbody>
+	    </table>
+    	<div class="Toolbar_inbox">
+    		<div style="padding:21px;margin-top:12px;float:left;cursor:pointer;" onclick="checkAllExams();">
+		    	<input class="allexams" type="checkbox" id="checkbox_all" value=""  onclick="checkAllExams();">
+		    	<span class="allexams">选择全部试题</span>
+    		</div>
+    		<div id="page" class="page right"></div>
+    	</div>
+    </div>
+    <input type="hidden" name="question_type" value="">
+    <div class="confirm">
+		<input class="btn_b" type="button" value="确定" onclick="hidediv();"/>
+		<input class="btn_w" type="button" value="取消" onclick="closediv();"/>
+	</div>
+</div>
+
+<script type="text/javascript">
+	$(function(){
+		$("#page span a").live('click',function(){
+		        var rel = $(this).attr("rel");
+		        if(rel){
+		            getData(rel);
+		        }
+		    });
+	});
+	function showdiv(type_id) {
+		$("input[name='question_type']").val(type_id);
+		getData(1);
+		$("#bg").css("padding-top",document.body.offsetHeight);
+		document.getElementById("bg").style.display ="block";
+		document.getElementById("show").style.display ="block";
+
+	}
+
+	function closediv(){
+		document.getElementById("bg").style.display ='none';
+		document.getElementById("show").style.display ='none';
+	}
+
+	function hidediv() {
+
+		var paper_question 	=	"";
+		$("input[name=checkbox]:checked").each(function() {
+            paper_question += 	","+$(this).val();
+        });
+        var paper_question 	=	paper_question.substring(1);
+        var is_all 			= 	$("input[id=checkbox_all]").attr('checked');
+        if(is_all){
+			paper_question 	= 	$("input[id=checkbox_all]").val();
+		}
+		if(paper_question){
+    		$.post(U('exams/AdminPaper/doAssembly'),{type:1,question_type:$("input[name='question_type']").val(),paper_id:$("input[name='paper_id']").val(),paper_question:paper_question},
+			function(res){
+				if(typeof(res) != 'object'){
+                    try{
+                        var res = JSON.parse(res);
+                    }catch(e){
+						ui.error("处理失败,请重新尝试");
+                        return false;
+                    }
+                }
+                if(res.status == 1){
+                	document.getElementById("bg").style.display ='none';
+					document.getElementById("show").style.display ='none';
+                	window.location.reload();
+                }else{
+					ui.error(res.message);
+                	return false;
+                }
+			},'json');
+		}else{
+			ui.error("请选择试题");
+        }
+	}
+
+	var curPage = 1; //当前页码
+	var total,pageSize,totalPage; //总记录数，每页显示数，总页数
+
+	//获取数据
+	function getData(page){
+	    var question_type = $("input[name='question_type']").val();
+	    var title         = $('#title').val();
+	    var point_title   = $('#point').val();
+	    var module   = $('#module').val();
+	    var check 		  = $("input[id=checkbox_all]");
+	    $("input[name='checkbox']").removeAttr('checked');
+    	check.removeAttr('checked');
+    	check.val('');
+	    $.ajax({
+	        type: 'POST',
+	        url: "{:U('exams/AdminPaper/getQuestionLists')}",
+	        data: {module:module,p:page,question_type:question_type,paper_id:$("input[name='paper_id']").val() , search_title:title,point_title:point_title},
+	        dataType:'json',
+	        beforeSend:function(){
+	            $("#list tbody").append("<tr><td>loading...</td></li>");//显示加载动画
+	        },
+	        success:function(json){
+	        	if(typeof(json) != 'object'){
+                    try{
+                        var json = JSON.parse(json);
+                    }catch(e){
+						ui.error("获取试题数据错误,请重新尝试");
+                        return false;
+                    }
+                }
+                var data = json.data;
+	            $("#list tbody").empty();//清空数据区
+	            total     = data.totalRows; //总记录数
+	            pageSize  = data.limit; //每页显示条数
+	            curPage   = data.nowPage; //当前页
+	            totalPage = data.totalPages; //总页数
+	            var html  = "";
+	            var list  = data.data;
+	            if(list) {
+	              $.each(list,function(index,array){ //遍历json数据列
+	                html += "<tr>";
+	                html += "<td width='5%'><input type='checkbox' value="+array['exams_question_id']+"  name='checkbox'></td>";
+	                html += "<td width='5%'>"+array['exams_question_id']+"</td>";
+	                html += "<td width='30%'>"+array['content']+"</td>";
+	                html += "<td width='10%'>"+array['question_subject']+"</td>";
+	                html += "<td width='10%'>"+array['exams_point_title']+"</td>";
+	                html += "<td width='10%'>"+array['exams_question_type_title']+"</td>";
+	                html += "<td width='10%'>"+array['level_title']+"</td>";
+	                html += "<td width='10%'>"+array['exams_module_title']+"</td>";
+	                html += "</tr>";
+	              })
+	            } else {
+	              html += "<tr><td>没有需要显示的数据</td></tr>";
+	            }
+	            $("#list tbody").append(html);
+	            checkAllExamsPages();
+	        },
+	        complete:function(){ //生成分页条
+	            getPageBar();
+	        },
+	        error:function(){
+	            ui.error("数据加载失败");
+	        }
+	    });
+	}
+
+	//获取数据Id 
+	function getDataId(){  
+	    var question_type      = $("input[name='question_type']").val();
+	    var title              = $('#title').val();
+	    var point_title 	   = $('#point').val();
+	    $.ajax({ 
+	        type: 'POST', 
+	        url: "{:U('exams/AdminPaper/getQuestionIds')}",
+	        async: false,
+	        data: {question_type:question_type,paper_id:$("input[name='paper_id']").val() , search_title:title,point_title:point_title}, //
+	        dataType:'json',
+	        success:function(data){
+	        	data=data.substring(1);
+	        	$("input[id=checkbox_all]").val(data);
+	        }
+	    }); 
+	}
+
+	//获取分页条
+	function getPageBar(){
+	    //页码大于最大页数
+	    if(curPage>totalPage) curPage=totalPage;
+	    //页码小于1
+	    if(curPage<1) curPage=1;
+	    pageStr = "<span>共"+total+"条</span><span>"+curPage
+	    +"/"+totalPage+"</span>";
+
+	    //如果是第一页
+	    if(curPage==1){
+	        pageStr += "<span>首页</span><span>上一页</span>";
+	    }else{
+	        pageStr += "<span><a href='javascript:void(0)' rel='1'>首页</a></span> <span><a href='javascript:void(0)' rel='"+(curPage-1)+"'>上一页</a></span>";
+	    }
+
+	    //如果是最后页
+	    if(curPage>=totalPage){
+	        pageStr += "<span>下一页</span><span>尾页</span>";
+	    }else{
+	        pageStr += "<span><a href='javascript:void(0)' rel='"+(parseInt(curPage)+1)+"'> 下一页</a></span><span><a href='javascript:void(0)' rel='"+totalPage+"'>尾页</a> </span>";
+	    }
+
+	    $("#page").html(pageStr);
+	}
+
+    function checkAllExams(){
+    	var check = $("input[id=checkbox_all]");
+        var is_all = check.attr('checked');
+        if(is_all){
+        	$("input[name='checkbox']").removeAttr('checked');
+        	check.removeAttr('checked');
+        	$("input[id=checkbox_all]").val('');
+        }else{
+        	$("input[name='checkbox']").attr('checked','checked');
+            check.attr('checked','checked');
+            getDataId();
+        }
+    }
+    
+    function checkAllExamsPages(){
+    	var check = $("input[id=checkbox_all]");
+        var is_all = check.attr('checked');
+        if(is_all){
+        	$("input[name='checkbox']").attr('checked','checked');
+        }
+    }
+</script>

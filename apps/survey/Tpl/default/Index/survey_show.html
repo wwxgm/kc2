@@ -1,0 +1,65 @@
+<include file="__THEME__/public_header" />
+<link rel="stylesheet" href="__APP__/css/survey.css">
+<div class="survey-show container">
+	<div class="survey-show-title">
+		{$title}-在线调查统计
+	</div>
+	<div class="survey-show-list">
+		<volist name="list" id="vo">
+			<div class="survey-show-item" id="show{$key}"></div>
+		</volist>
+	</div>
+</div>
+
+<script src="__APP__/js/highcharts.js"></script>
+<script type="text/javascript">
+	var list = {$list_json};
+	$(function() {
+		$(list).each(function(i, val) {
+			$('#show' + i).highcharts({
+				chart: {
+					type: 'column'
+				},
+				title: {
+					text: val['title']
+				},
+				subtitle: {
+					text: ''
+				},
+				xAxis: {
+					type: 'category'
+				},
+				yAxis: {
+					title: {
+						text: '投票数量'
+					}
+
+				},
+				legend: {
+					enabled: false
+				},
+				plotOptions: {
+					series: {
+						borderWidth: 0,
+						dataLabels: {
+							enabled: true,
+							format: '{point.y:.1f}'
+						}
+					}
+				},
+
+				tooltip: {
+					enabled: false, //禁用鼠标移动提示框
+				},
+
+				series: [{
+					name: 'Brands',
+					colorByPoint: true,
+					data: val['options']
+				}],
+			});
+		});
+	});
+</script>
+
+<include file="__THEME__/public_footer" />

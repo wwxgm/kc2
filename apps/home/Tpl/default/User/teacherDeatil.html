@@ -1,0 +1,202 @@
+<include file="__THEME__/public_header"/>
+<link href="__APP__/css/teacher.css" rel="stylesheet" type="text/css"/>
+<link href="__APP__/css/right.css" rel="stylesheet" >
+<style type="text/css">
+    .ico_btm,.ico_top{width:12px;height:14px;background:url(__THEME__/images/admin/ico_top_btm.gif) no-repeat scroll 0 0 transparent;}
+    .ico_btm,.ico_top{display:inline-block;vertical-align:middle;}
+    .ico_top{background-position:-12px 0;}
+    .ico_btm{background-position:-24px 0;}
+    .ico_top:hover{background-position:0 0;}
+    .ico_btm:hover{background-position:-35px 0;}
+    .user-con-title a{float:left;width:auto;}
+    .center_left{float:left;overflow:hidden;border-radius:4px;}
+    .center_right{float:right;}
+    .position-rt-float{width:248px;}
+    .user-imglist li .img{height:138px;}
+    .user-imglist .position-rt{width:248px;height:138px;}
+    .user-imglist li h2{padding:0 20px;}
+    .user-con-title .on{color:#00BED4;}
+    .user-wenda .user_li{margin:30px 0 40px 30px;padding:0 0 20px;border:none;color:#333;}
+    .user-imglist.showPhoto .li{padding:0 0 20px;border:none;font-size:12px;}
+</style>
+
+<div class="content cbg">
+    <div class="wrap">
+        <include file="../User/public/_left_setting"/>
+
+        <div class="center_right">
+            <div class="center_right_tit">
+                <div class="user-con-title">
+                    <a href="javascript:void(0);" class="<eq name='Think.get.tab' value='0'>on</eq>">教师信息</a>
+                </div>
+            </div>
+
+            <!--我的教师信息-->
+            <div class="center_right_con Manage_all" style="display: block">
+                <form method="POST" action="{:U('home/User/doteacherDeatil')}" id="detail_form" name="detail_form"
+                      onsubmit="return j_validateCallback(this,checkForm,post_callback)">
+                    <div class="infobox" style="margin-top:30px;">
+                        <dl>
+                            <dt><span>*</span>姓名：</dt>
+                            <dd>
+                                <input type="text" name="name" id="name" class="inp01" value="{$teacher_info.name}">
+                            </dd>
+                        </dl>
+                        
+                        <dl>
+                            <dt>头像：</dt>
+                            <dd>
+                                <php>if($teacher_info['head_id']){</php>
+                                <div id="width_150 sc_img">
+                                    <div id="divup_9999" type="file" rel="9999">
+                                        <input type="file" name="middle_ids" rel="9999" onchange="largeCover(this)" urlquery="attach_type=feed_image&amp;upload_type=image&amp;thumb=1" class="file ck">
+                                    </div>
+                                    <div id="show_cover" class="show_cover_diy">
+                                        <img class="pic-size show_cover_img" src="{:getCover($teacher_info['head_id'],100,100)}" width="80" height="80">
+                                    </div>
+                                    <p>请上传至少 160*160 尺寸的图片</p>
+                                    <input name="large_cover" id="large_cover" type="hidden" value="{$teacher_info['head_id']}" class="s-txt">
+                                </div>
+                                <php>}else{</php>
+                                <div id="width_150 sc_img">
+                                    <div id="divup_9999" type="file" rel="9999">
+                                        <input type="file" name="middle_ids" rel="9999" onchange="largeCover(this)"
+                                               urlquery="attach_type=feed_image&amp;upload_type=image&amp;thumb=1" class="file ck">
+                                    </div>
+                                    <div id="show_cover" class="show_cover_diy"></div>
+                                    <p>请上传至少 160*160 尺寸的图片</p>
+                                    <input name="large_cover" id="large_cover" type="hidden" value="{$teacher_info['head_id']}" class="s-txt">
+                                </div>
+                                <php>}</php>
+                            </dd>
+                        </dl>
+                        <script>
+                            function largeCover(obj) {
+                                if ("undefined" != typeof(core.uploadFile)) {
+                                    core.uploadFile.filehash = new Array();
+                                }
+                                core.plugInit('uploadFile', obj, function (data) {
+                                    $(obj).parents('#divup_9999').siblings('#show_cover').html('<img class="pic-size" width="80" height="80" src="' + data.src + '">');
+                                    $(obj).parents('#divup_9999').siblings('#large_cover').val(data.attach_id);
+                                }, 'image');
+                            }
+                            function largeCover2(obj) {
+                                if ("undefined" != typeof(core.uploadFile)) {
+                                    core.uploadFile.filehash = new Array();
+                                }
+                                core.plugInit('uploadFile', obj, function (data) {
+                                    $(obj).parents('#divup_8888').siblings('#show_cover').html('<img class="pic-size" width="400" height="83" src="' + data.src + '">');
+                                    $(obj).parents('#divup_8888').siblings('#background_cover').val(data.attach_id);
+                                }, 'image');
+                            }
+                        </script>
+                        <dl>
+                            <dt>背景：</dt>
+                            <dd>
+                                <php>if($teacher_info['background_id']){</php>
+                                <div id="width_150 sc_img">
+                                    <div id="divup_8888" type="file" rel="8888">
+                                        <input type="file" name="middle_ids" rel="8888" onchange="largeCover2(this)"
+                                               urlquery="attach_type=feed_image&amp;upload_type=image&amp;thumb=1" class="file ck">
+                                    </div>
+                                    <div id="show_cover" class="show_cover_diy">
+                                        <img class="pic-size show_cover_img" src="{:getCover($teacher_info['background_id'],400,83)}" width="400" height="83">
+                                    </div>
+                                    <p>请上传至少为 1920 * 400 尺寸的图片</p>
+                                    <input name="background" id="background_cover" type="hidden" value="{$teacher_info['background_id']}" class="s-txt">
+                                </div>
+                                <php>}else{</php>
+                                <div id="width_150 sc_img">
+                                    <div id="divup_8888" type="file" rel="8888">
+                                        <input type="file" name="middle_ids" rel="8888" onchange="largeCover2(this)"
+                                               urlquery="attach_type=feed_image&amp;upload_type=image&amp;thumb=1" class="file ck">
+                                    </div>
+                                    <div id="show_cover" class="show_cover_diy"></div>
+                                    <p>请上传至少为 1920 * 400 尺寸的图片</p>
+                                    <input name="background" id="background_cover" type="hidden" value="{$teacher_info['background_id']}" class="s-txt">
+                                </div>
+                                <php>}</php>
+                            </dd>
+                        </dl>
+                        
+                        <dl>
+                            <dt>简介</dt>
+                            <dd>
+                                {:W('Editor',array('contentName'=>'info','value'=>$teacher_info['info'],'width'=>'99%','height'=>'350'))}
+                            </dd>
+                        </dl>
+                        
+                        <dl>
+                            <dd>
+                                <input type="hidden" name="id" id="teacher_id" value="{$teacher_info.id}">
+                                <input type="hidden" name="teacher_schedule" id="teacher_schedule"
+                                       value="{$teacherschedule}">
+                                <input class="btn" type="submit" style="line-height: 0;" value="保 存">
+                            </dd>
+                        </dl>
+                    </div>
+                </form>
+            </div>
+
+        </div>
+    </div>
+</div>
+<script type="text/javascript">
+
+    function j_validateCallback(form, call, callback) {
+        var $form = $(form);
+        if (typeof call != 'undefined' && call instanceof Function) {
+            $i = call($form);
+            if (!$i) {
+                return false;
+            }
+        }
+        var _submitFn = function () {
+            $.ajax({
+                type: form.method || 'POST',
+                url: $form.attr("action"),
+                data: $form.serializeArray(),
+                dataType: "json",
+                cache: false,
+                success: function (xMLHttpRequest, textStatus, errorThrown) {
+                    if (typeof callback != 'undefined' && callback instanceof Function) {
+                        callback($form, xMLHttpRequest);
+                    }
+                },
+                error: function (xhr, ajaxOptions, thrownError) {
+                    ui.error("未知错误!");
+                }
+            });
+        }
+        _submitFn();
+        return false;
+    }
+    function checkForm(form) {
+        if ($("#name").val() == "") {
+            ui.error("请输入姓名!");
+            return false;
+        }
+
+        return true;
+    }
+    function post_callback(_form, data) {
+        if (data.status != undefined) {
+            if (data.status == '0') {
+                ui.error(data.info);
+            } else {
+                ui.success(data.info);
+                window.location.href = U('home/User/teacherDeatil');
+            }
+        }
+    }
+    function callback(data) {
+        $("#" + data.input_id + "_cover").remove();
+        $("#image_" + data.input_id).append(
+                '<div id=' + data.input_id + '_cover>'
+                + '<img style="max-width:100px;padding:2px; border:1px solid #ccc" src=' + UPLOAD_URL + '/' + data.src + ' />'
+                + '</div>'
+        ).find('input:file').val('');
+        $("#" + data.input_id + "_ids").val(data.attach_id);
+    }
+</script>
+<include file="__THEME__/public_footer"/>

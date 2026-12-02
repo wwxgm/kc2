@@ -1,0 +1,49 @@
+<div id="J_course_cl" class="dataTable" aria-describedby="J_course_cl_info">
+    <div role="alert" aria-live="polite" aria-relevant="all">
+    <volist name="mount_data['data']" id="mda">
+        <div class="odd">
+            <div class="text-left text-width">
+                <div class="item clearfix">
+                    <div class="item-content">
+                        <ul class="course-content-to clearfix">
+                            <li class="img-wrap">
+                                <a href="{:U('course/Album/view',array('id'=>$mda['id']))}" target="_blank"><img class="dianbo" src="__APP__/images/dianbo.png" alt="" style="position: absolute;top:-1px;">
+                                <img src="{:getCover($mda['cover'],270,150)}" alt="{$fll['video_title']}" class="lazyloading" id="courseimg"  width="270" height="150">
+                                </a>
+                                <div class="add-course-box">
+                                    <php>if($mda['mount_status'] == 1){</php>
+                                        <a class="ok-course" href="javascript:;" data-id="{$mda['mount_id']}">已加入分销</a>
+                                    <php>}else{</php>
+                                        <a class="add-course" href="javascript:;" data-id="{$mda['id']}" data_price="{$mda['mount_price']}">加入网校分销</a>
+                                    <php>}</php>
+                                </div>
+
+                            </li>
+                            <li class="course-info">
+                                <div class="title-wrap clearfix">
+                                    <a href="{:U('course/Album/view',array('id'=>$mda['id']))}" target="_blank" class="title">{$mda.album_title}</a>
+                                </div>
+                                <div class="bottom-wrap clearfix" style="margin-top:5px;">
+                                    <div style="display:inline-block;float:left;">
+                                        <p class="price-count clearfix">
+                                            <span style="color:rgba(213,18,18,1);margin-bottom: 7px;white-space: nowrap;overflow: hidden;">￥{$mda.mount_price}</span>
+                                        </p>
+                                    </div>
+                                    <div class="course-detail" style="float:right;"><span class="course-count">预计收入：<i style="color:rgba(213,18,18,1);">￥{$mda.mountPrice}</i></span></div>
+                                </div>
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </volist>
+    </div>
+</div>
+<div class="ui-bbar clearfix" style="display: block;">
+    <div class="pagebox" style="float: right;">
+        {$mount_data.html}
+    </div>
+    </div>
+    <div class="dataTables-total">共{$mount_data.count}条</div>
+</div>

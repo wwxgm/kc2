@@ -1,0 +1,242 @@
+<include file="__THEME__/public_header" />
+
+<link  href="__APP__/css/mall.css" rel="stylesheet" type="text/css">
+<link rel="stylesheet" href="__THEME__/css/swiper_banner.css">
+<!-- <link rel="stylesheet" href="__THEME__/../_static_simple/css/swiper02.css"> -->
+<script src="__THEME__/js/swiper-3.4.2.min.js" charset="utf-8"></script>
+<script src="__THEME__/js/jquery.SuperSlide.2.1.1.js" charset="utf-8"></script>
+
+<style>
+	.iconfontNEW{
+		font-family:"iconfontNEW"!important;
+	}
+	.contentTitle h2{
+		background-image:none;
+	}
+	.contentTitle h2 p{
+		float:right;
+		color:#B2B3B4;
+		font-size:24px;
+	}
+	.contentTitle h2 p:hover{
+		cursor:pointer;
+	}
+	.divBox{
+		overflow: hidden;
+	}
+	.item,.item img{
+		width:292px;
+		line-height: 30px;
+		background-color: white;
+		border-radius:8px 8px 0px 0px;
+	}
+	.item{
+		box-shadow:0px 0px 0px rgba(115,109,109,0.15);
+		display:inline-block;
+		margin: 4px;
+	}
+	.item:hover{
+		box-shadow:5px 5px 5px rgba(115,109,109,0.3);
+	}
+	.item div p:nth-child(1){
+		font-size:16px;
+	}
+	.item div p:nth-child(2){
+		font-size: 16px;
+		color: #5C5C5C;
+	}
+	.item div div span{
+		color: #F85300;
+	}
+	.item>div{
+		padding: 10px;
+	}
+	.item>div>div{
+		color: #AAAAA9;
+		font-size: 16px;
+		overflow:hidden;
+	}
+	.item>div>div p:nth-child(1){float:left;}
+	.item>div>div p:nth-child(2){float:right;}
+	.overflowHidden{
+		width: 100%;
+		text-overflow: ellipsis;
+		white-space: nowrap;
+		overflow: hidden;
+	}
+</style>
+<section>
+    <div class="swiper-container">
+        <div class="swiper-wrapper">
+            <volist name="ad_list" id="vo">
+                <div class="swiper-slide">
+                    <a href="{$vo.bannerurl}">
+                        <img src="{:getAttachUrlByAttachId($vo['banner'])}" >
+                        <!-- <img style="height:400px;" src="__THEME__/images/no-data.png" alt=""> -->
+                    </a>
+                </div>
+            </volist>
+        </div>
+        <!-- Add Pagination -->
+        <div class="swiper-pagination swiper-pagination-white"></div>
+        <!-- Add Arrows -->
+        <div class="swiper-button-next icon icon-rightarrow"></div>
+        <div class="swiper-button-prev icon icon-leftarrow"></div>
+    </div>
+</section>
+<!--banner-->
+ <div class="device">
+    <div class="swiper-container">
+        <div class="swiper-wrapper">
+            <php>if($ad_list){</php>
+                <volist name="ad_list" id="vo">
+                    <div class="swiper-slide swiper-no-swiping" style="background-image: url({:getAttachUrlByAttachId($vo['banner'])}) center no-repeat;background-size:cover;">
+                        <a target="_blank" href="{$vo.bannerurl}">
+                        </a>
+                    </div>
+                </volist>
+            <php>}else{</php>
+                <div class="swiper-slide swiper-no-swiping"><img class="lazyload" data-original="http://www.ichangfu.com/images/banner06.jpg"> </div>
+                <div class="swiper-slide swiper-no-swiping"><img class="lazyload" data-original="http://abc.2008php.com/2013_Website_appreciate/2013-07-08/20130708131255.jpg"> </div>
+                <div class="swiper-slide swiper-no-swiping"><img class="lazyload" data-original="http://cdn.shenghuoxiangdao.com/Images/shxd/big/201608/2016082816465498fafc7d54844d47920cc2382a6e3a9c.jpg"></div>
+            <php>}</php>
+        </div>
+    </div>
+    <div class="pagination"></div>
+</div> 
+
+<!--hot-goods-->
+<div class="content">
+    <div class="wrap hot-goods-box">
+		<div class="contentTitle">
+			<h2>热销商品
+				<p> <a href="{:U('mall/Goods/index',array('sort_type'=>'hot'))}">更多</a> </p>
+			</h2>
+		</div>
+		
+		<!-- 原有布局
+        <div class="picScroll-left">
+            <div class="bd">
+                <ul class="picList" style="height: auto">
+                    <volist name="ranking_list" id="vo">
+                        <li>
+                            <div class="pic">
+                                <a href="{:U('mall/Goods/view',array('id'=>$vo['goods_id']))}">
+                                <img class="lazyload" data-original="{:getCover($vo['cover_ids'],160,160)}" />
+                                </a>
+                            </div>
+                            <div class="title">
+                                <h6><a href="{:U('mall/Goods/view',array('id'=>$vo['goods_id']))}">{:msubstr(t($vo['title']),0,10,'utf-8',true)}</a></h6>
+                                <p><b>{$vo.price}积分</b><small>{$vo.stock}库存</small></p>
+                            </div>
+                            <a href="{:U('mall/Goods/view',array('id'=>$vo['goods_id']))}" class="shopping-goods">立即兑换</a>
+                        </li>
+                    </volist>
+                </ul>
+            </div>
+            <div class="hd">
+                <a class="next icon icon-youjiantou"></a>
+                <a class="prev icon icon-zuojiantou"></a>
+            </div>
+        </div>
+		-->
+		<div class="divBox">
+			<volist name="ranking_list" id="vo">
+				<div class="item">
+					<a href="{:U('mall/Goods/view',array('id'=>$vo['goods_id']))}">
+					<img  class="lazyload" data-original="{:getCover($vo['cover_ids'],292,292)}" />
+					</a>
+					<div>
+						<p class="overflowHidden">{:mStr(t($vo['title']),15)}</p>
+						<div>
+							<p><i class="iconfontNEW">&#xe6aa;</i>	积分：<span>{$vo.price}</span></p>
+							<p><span>{$vo.num}</span>人兑换</p>
+						</div>
+					</div>
+				</div>
+			</volist>
+		</div>
+    </div>
+</div>
+
+<!--最近上新-->
+<div class="content">
+    <div class="wrap new-goods-box">
+       <div class="contentTitle">
+			<h2>最新上线
+				<p> <a href="{:U('mall/Goods/index')}">更多</a> </p>
+			</h2>
+		</div>
+		<div class="divBox">
+			<volist name="new_goods" id="new" offset="0" length="3">
+				<div class="item">
+					<a href="{:U('mall/Goods/view',array('id'=>$new['id']))}">
+					<img  class="lazyload" data-original="{:getCover($new['cover'],292,292)}" />
+					</a>
+					<div>
+						<p class="overflowHidden">{:mStr(t($new['title']),15)}</p>
+						<div>
+							<p><i class="iconfontNEW">&#xe6aa;</i>	积分：<span>{:intval($new['price'])}</span></p>
+							<p><span>{$new.num}</span>人兑换</p>
+						</div>
+					</div>
+				</div>
+			</volist>
+		</div>
+    </div>
+</div>
+
+<!--精选兑换 start-->
+<div class="content">
+    <div class="wrap selected-goods-box">
+       <div class="contentTitle">
+			<h2>精选兑换
+				<p> <a href="{:U('mall/Goods/index',array('sort_type'=>1))}">更多</a>  </p>
+			</h2>
+		</div>
+		
+        <div class="selected-goods-head">
+            <ul>
+                <foreach name="good_category" item="cate"><li><a href="javascript:(0)">{$cate.cate_name}</a></li></foreach>
+            </ul>
+            <a href="{:U('mall/Goods/index')}" class="more-selected-goods">更多分类</a>
+        </div>
+		 <div class="selected-goods-content">
+			<foreach name="good_category" item="cate" key="k">
+				<ul class="divBox selected-01"  id="selected-{$k}">
+					<foreach name="cate.data_list" item="vo" >
+						<div class="item">
+							<a href="{:U('mall/Goods/view',array('id'=>$vo['goods_id']))}">
+							<img  class="lazyload" data-original="{:getCover($vo['cover_ids'],292,292)}"/>
+							</a>
+							<div>
+								<p class="overflowHidden">{:mStr(t($vo['title']),15)}</p>
+								<div>
+									<p><i class="iconfontNEW">&#xe6aa;</i>	积分：<span>{$vo.price}</span></p>
+									<p><span>{$vo.num}</span>人兑换</p>
+								</div>
+							</div>
+						</div>
+					</foreach>	
+				</ul>
+			 </foreach>	
+		 </div>
+    </div>
+</div>
+<script>
+$(function(){
+   $("#selected-0").siblings().hide();
+   var swiper = new Swiper('.swiper-container', {
+       pagination: '.swiper-pagination',
+       nextButton: '.swiper-button-next',
+       prevButton: '.swiper-button-prev',
+       paginationClickable: true,
+       spaceBetween: 30,
+       centeredSlides: true,
+       autoplay: 2500,
+       autoplayDisableOnInteraction: false
+   });
+});
+</script>
+<script src="__APP__/js/mall.js"></script>
+<include file="__THEME__/public_footer" />

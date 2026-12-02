@@ -1,0 +1,26 @@
+<php>if($data['data']){</php>
+<volist name="data.data" id="vo">
+	<li>
+		<div class="line-course-img-txt">
+			<a href="{:U('course/LineClass/view',array('id'=>$vo['course_id']))}">
+				<span class="img">
+					<img src="{:getCover($vo['cover'],580,320)}" style="max-height: 112px;">
+				</span>
+				<span class="txt">
+					<h4>{:t($vo['course_name'])}</h4>
+					<if condition="$vo['price'] eq 0"><b style="color: #56b02a;">免费 </b><else/><b>¥{$vo['price']}</b></if>
+					<p>{:date('Y-m-d',$vo['listingtime'])}～{:date('Y-m-d',$vo['uctime'])}</p>
+				</span>
+			</a>
+		</div>
+		<div class="line-course-service">
+			<a href="javascript:ui.sendmessage({$vo['teacher_uid']}, 0)">在线咨询</a>
+			<if condition="$vo['is_buy']">
+				<a href="{:U('course/LineClass/view',array('id'=>$vo['course_id']))}">已购买</a>
+				<else/>
+				<a href="javascript:;" data-url="{:U('course/PayVideo/index',['vst'=>$vo['pay_url']])}" data-id="{$vo['course_id']}" data-price="{$vo['price']}" id="buy_line_course">立即购买</a>
+			</if>
+		</div>
+	</li>
+</volist>
+<php>}</php>

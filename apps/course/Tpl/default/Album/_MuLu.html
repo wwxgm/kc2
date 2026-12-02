@@ -1,0 +1,8 @@
+<dt></dt>
+<volist name="data" id="vo">
+<dd>
+	<div class="fr"><a href="{:U('course/Album/watch','type=1&aid='.$vo['id'].'&vsum='.($key+1))}"></a></div>
+    <div class="fl"><span>课程{$key+1}</span>{$vo.video_title|mStr=###,80}</div>
+    <i></i>
+</dd>
+</volist>

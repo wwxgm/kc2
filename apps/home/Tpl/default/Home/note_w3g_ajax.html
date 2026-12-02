@@ -1,0 +1,21 @@
+<if condition="$note_data['data']">
+    <volist name="note_data['data']" id="l">
+        <li>
+            <!-- <div class="pic"><a  href="{:U('home/UserShow/index',array('uid'=>$l['uid']))}"><img class="lazyloading"  src="{:getUserFace($l['uid'],'m')}"></a></div> -->
+            <div class="name">
+                <php>if($l['type']==1){</php>
+                <a href="{:U('course/Video/view',array('id'=>$l['oid']))}">笔记：{$l.note_title}&nbsp;(<?php if($l["is_open"]==1){ ?>公开<?php }else{ ?><font style="color:#2388c0;">私密</font><?php } ?>)</a>
+                <php>}else{</php>
+                <a href="{:U('course/Album/view',array('id'=>$l['oid']))}">笔记：{$l.note_title}&nbsp;(<?php if($l["is_open"]==1){ ?>公开<?php }else{ ?><font style="color:#2388c0;">私密</font><?php } ?>)</a>
+                <php>}</php>
+            </div>
+            <div class="text"> {:mStr($l['note_description'],150)} </div>
+
+            <div class="info">
+				{$l['ctime']|friendlyDate}
+				<p>
+                    <a href="javascript:;"><span class="iconfontNEW">&#xe694;</span><span>{$l.qcount}</span></a>
+				</p>
+        </li>
+    </volist>
+</if>

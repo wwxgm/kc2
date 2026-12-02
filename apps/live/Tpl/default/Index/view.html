@@ -1,0 +1,772 @@
+<include file="__THEME__/public_header" />
+<link rel="stylesheet" href="__APP__/css/live_view.css">
+<script src="__THEME__/js/jquery.SuperSlide.2.1.1.js" charset="utf-8"></script>
+<script src="__THEMEW3G__/js/clipboard.min.js"></script>
+<div class="mask"></div>
+<include file="course@Video/bargain" />
+<!--content start-->
+<div class="topbox bgf7">
+    <div class="wrap">
+        <div class="livetopbox">
+            <div class="left">
+                <img src="{:getCover($data['cover'] ,580 , 320 )}" alt="" class="style-btn">
+
+                <php>if($data['is_buy']){</php>
+                    <a href="{:U('live/Index/watch',array('id'=>$lid))}" class="sign">
+                        <b><i class="icon-01"></i>进入直播</b>
+                    </a>
+                <php>}else if($enough == 1){</php>
+                    <a href="javascript:;" class="sign" >报名<php>if($marketConf['order_switch'] == 1) {</php>{$data['video_order_count_mark']}<php>}else{</php>{$data['video_order_count']}<php>}</php>人已满</a>
+                <php>}else {</php>
+                    <form action="{:U('course/PayVideo/index')}" method="POST" target="_blank" id="pay_form">
+                        <input type="hidden" value="{$data['id']}" name="vid" />
+                        <input type="hidden" value="zy_live" name="check_type" />
+                        <input type="hidden" value="直播：{$data['video_title']}" name="title" />
+                        <input type="hidden" id="money" value="{$data['mz_price']['price']}" name="money" />
+                    </form>
+                    <a href="javascript:;" class="sign" id="charge_video01"><!-- 报名{$data['video_order_count']}人<em>|</em> --><b><i class="icon-01"></i>进入直播</b>
+                    </a>
+                <php>}</php>
+                <!-- <div class="tip">
+                    服务承诺：<em>资</em><span>资金安全</span>
+                </div> -->
+            </div>
+            <div class="right">
+                <div class="head_box">
+                    <h3>{:t($data['video_title'])}</h3>
+                    <!--<a href="javascript:;" class="money">打赏</a>-->
+                </div>
+                <div class="livetopitem" style="border-bottom: 1px solid #eee;padding-bottom: 10px;">
+                    <strong><i class="icon-01"></i>在学<span><php>if($marketConf['order_switch'] == 1) {</php>{$data['video_order_count_mark']}<php>}else{</php>{$data['video_order_count']}<php>}</php></span></strong>
+                    <strong><i class="icon-02"></i>课时数<span>{$data['sectionNum']}</span></strong>
+                    <strong><i class="icon-03"></i>浏览量<span><php>if($marketConf['view_switch'] == 1) {</php>{$data['view_nums_mark']}<php>}else{</php>{$data['view_nums']}<php>}</php></span></strong>
+                </div>
+                <div class="livetopitem txt-style">
+                    <div class="f1" style="float: left;">主讲人：</div><div class="fl">{:mStr(t($data['user']['name']),10)}</div>
+                </div>
+                <div class="livetopitem txt-style">
+                    <div class="fl">有效期：</div>
+                    <div class="fl">自报名之日起<span><php>echo $data['term'] ? $data['term'].'日': '永久';</php>有效</span></div>
+                </div>
+				
+				<php>if(!empty($receiveCoupon)){</php>
+                    <!-- 优惠券 -->
+                    <div class="coupons">
+                        <div class="face">优惠</div>
+                  <volist name="receiveCoupon" id="coupon">
+                  <switch name="coupon.type">
+                    <case value="1">
+                      <a href="javascript:void(0)" data-coupon-code="{$coupon.id}" class="disc small">满{$coupon.maxprice}减{$coupon.price}<a>
+                    </case>
+                    <case value="2">
+                      <a href="javascript:void(0)" data-coupon-code="{$coupon.id}" class="disc small">{$coupon.discount}折卡</a>
+                    </case>
+                    <case value="5">
+                    <a href="javascript:void(0)" data-coupon-code="{$coupon.id}" class="disc small">课程卡</a>
+                    </case>
+                  </switch>
+                  </volist>
+                        <a href="{:U('classroom/CardReceipt/index',['tab'=>'coupon'])}" class="more">更多</a>
+                    </div>
+					<php>}else{</php>
+					<div class="coupons"></div>
+                <php>}</php>
+
+                <php>if($course_event){</php>
+                    <include file="course@Video/event" />
+                <php>}else{</php>
+                    <div class="activityDiv threeD" style="background: none;"></div>
+                <php>}</php>
+                <!--
+                <div class="livetopitem txt-style">
+                    <div class="fl">周期：</div>
+                    <div class="f1">
+                        <php>echo date('Y-m-d',$data['listingtime']);</php>开课-<php>echo date('Y-m-d',$data['uctime'])</php>结课
+                    </div>
+                </div>
+                -->
+                <div class="price">
+                 <php> if($free_btn) {</php> 
+                    <div class="new_price"><span  style="color: #56b02a;">免费</span></div>
+                 <php> } else {</php>
+                    <div class="new_price">¥<span>
+                        <if condition="$course_event.user_asb and $course_event.user_asb.is_refund">
+                            {$data['mz_price']['selPrice']}
+                        <else/>
+                            <if condition="$course_event.event_type eq 3 and $course_event.is_start eq 1">{$course_event['event_price']}<else />{$data['mz_price']['price']}</if>
+                        </if>   
+                    </span></div>
+                 <php>}</php>
+                    <div class="old_price">原价：<span>¥
+                        <php>if($off_price){</php>
+                            {$data['mz_price']['selPrice']}
+                        <php>}else{</php>
+                            {$data['mz_price']['oriPrice']}
+                        <php>}</php>
+                    </span></div>
+                </div>
+                <!-- 购买按钮 -->
+                <include file="buy_button" />
+
+                <div class="livetopitem info clearfix">
+                    <div class="fr ewm1" style="float: right;">
+                        <i class="icon-07"></i>手机查看
+                        <div class="qrcode-wrap">
+                            <span></span>
+                            <div id="qrcode" class="fxp">
+                                {:qrcode_img(U('live/Index/view', array('id' => $data['id'])),['margin'=>0]);}
+                            </div>
+                        </div>
+                    </div>
+                    <php>if($data['iscollect']){</php>
+                    <a href="javascript:;" onClick="collectVideo(this,{$lid},0)" class="f1"><i class="icon icon-shoucang1" style="color:#fe575f"></i>已收藏</a>
+                    <php>}else{</php>
+                    <a href="javascript:;" onClick="collectVideo(this,{$lid},1)" class="f1"><i class="icon icon-shoucang1"></i>收藏</a>
+                    <php>}</php>
+                    <!-- 分享好友 -->
+                    <div class="fx f1 zhuang-left" style="position: relative;"><a href="javascript:;" ><i class="icon icon-fenxiang1"></i>分享</a>
+                        <include file="__THEME__/bd_share" />
+                    </div>
+                    <if condition="$thirdServiceUrl">
+                        <div class="f1 kefu">
+                            <a href="{$thirdServiceUrl}" target="_blank"><i class="eduline-v4 v4-iconfont-kefu"></i>客服</a>
+                        </div>
+                    </if>
+                    <!-- <if condition="is_admin($_SESSION['mid'])">
+                    <div class="fr">
+                        <a class="downbtn" href="{:U('course/Video/downQrcode',array('id'=>$data['id'],'type'=>2))}">二维码下载</a>
+                    </div>
+                    </if> -->
+                </div>
+            </div>
+            <div class="clear"></div>
+        </div>
+    </div>
+</div>
+<div class="content pt20 bgf7">
+    <div class="wrap">
+        <div class="livemain">
+            <div class="livemain-hd" id="view_main_nav">
+                <ul id="view_main_ul">
+                    <li class="on"><a href="javascript:;" onclick="switchnav(this,'dagang')">直播课表</a></li>
+                    <li><a href="javascript:;" onclick="switchnav(this,'xiangqing')">课程简介</a></li>
+                    <li><a href="javascript:;" onclick="switchnav(this,'pingjia')">课程评价</a></li>
+                    <!-- <if condition="$thirdServiceUrl">
+                    <li><a href="{$thirdServiceUrl}" class="kefu" target="_blank">客服</a></li>
+                    </if> -->
+                </ul>
+            </div>
+            <div class="livemain-bd">
+                <div class="livemain_con">
+                    <div class="livemain_item teachoutline" id="dagang">
+                        <if condition="$live_menu">
+                            <div class="title">直播课表（{$live_end['count']}）</div>
+                            <div class="timearrange"> <php>echo date('m-d',$live_bef['beginTime']);</php>开课－<php>echo date('Y-m-d',$live_end['endTime'])</php>结课 共{$live_end['count']}节,已上{$live_end['endCount']}节</div>
+                            <div class="details">
+                                <table><tbody>
+                                <volist name="live_menu" id="vo" key="k">
+                                    <if condition="$vo.notestate eq 1"> 
+                                        <tr class="classOver">
+                                    <else />
+                                        <tr>
+                                    </if>
+                                        <td>第{$k}节&nbsp;&nbsp;&nbsp;</td>
+                                        <td>{:mStr(t($vo['title']),30)}</td>
+                                        <td><php>echo date('Y-m-d H:i',$vo['startDate']);</php> - <php>echo date('Y-m-d H:i',$vo['invalidDate']);</php></td>
+                                        <td><if condition="$vo['free_note']">{$vo['free_note']}</if></td>
+                                        <td>{$vo['note']}</td>
+                                        <if condition="$course_qrcode eq 1">
+                                        <php>if( strpos($vo['note'],'直播') !== false || strpos($vo['note'],'回放') !== false ){</php>
+                                        <td>
+                                            <div class="box_h5look"> 
+                                                <i class="iconfontNEW phone">&#xe72b;</i>
+                                                <div class="imgpos">
+                                                    <img src="{$vo['qrcode_url']}" data-bd-imgshare-binded="1">
+                                                </div>
+                                            </div>
+                                        </td>
+                                        <php>}</php>
+                                        </if>
+                                    </tr>
+                                    <if condition="$vo['count_down']">
+                                        <script>
+                                            $(function(){
+                                                var countDownBox = $("#countDown_{$vo['id']}");
+                                                setInterval(function show(){
+                                                    var time = parseInt(countDownBox.data('time')) - 1;
+                                                    if(time > 0){
+                                                        countDownBox.html(formatSeconds(time));
+                                                        countDownBox.data('time',time);
+                                                    }else{
+                                                        clearTimeout(show());
+                                                    }
+                                                },1000);
+                                                function formatSeconds(value) {
+                                                    var leftsecond = parseInt(value);
+                                                    var day1=Math.floor(leftsecond/(60*60*24));
+                                                    var hour=Math.floor((leftsecond-day1*24*60*60)/3600);
+                                                    var minute=Math.floor((leftsecond-day1*24*60*60-hour*3600)/60);
+                                                    var second=Math.floor(leftsecond-day1*24*60*60-hour*3600-minute*60);
+                                                    return day1+"天"+hour+"时"+minute+"分"+second+"秒";
+                                                    var theTime = parseInt(value);// 秒
+                                                    var theTime1 = 0;// 分
+                                                    var theTime2 = 0;// 小时
+                                                    if(theTime > 60) {
+                                                        theTime1 = parseInt(theTime/60);
+                                                        theTime = parseInt(theTime%60);
+                                                        if(theTime1 > 60) {
+                                                            theTime2 = parseInt(theTime1/60);
+                                                            theTime1 = parseInt(theTime1%60);
+                                                        }
+                                                    }
+                                                    var result = ""+parseInt(theTime)+"秒";
+                                                    if(theTime1 > 0) {
+                                                        result = ""+parseInt(theTime1)+"分"+result;
+                                                    }
+                                                    if(theTime2 > 0) {
+                                                        result = ""+parseInt(theTime2)+"小时"+result;
+                                                    }
+                                                    return result;
+                                                }
+
+                                            });
+                                        </script>
+                                    </if>
+                                </volist>
+                                </tbody></table>
+                            </div>
+                            <!--
+                            <php>if(count($live_menu) > 10){</php>
+                                <div class="view_catalog_all viewAll">查看全部</div>
+                            <php>}</php>
+                            -->
+                        <else/>
+                            <div class="view_catalog_all" style="cursor: inherit;margin: 0;font-size: 16px;">暂时没有直播课表。。</div>
+                        </if>
+                    </div>
+
+                    <div class="livemain_item coursedetail" id="xiangqing">
+                        <div class="title">课程简介</div>
+                        <div class="details">
+                            {$data.video_intro}
+                        </div>
+                    </div>
+                    
+                    <div class="livemain_item course-comment" id="pingjia">
+                        <div class="title">课程评价</div>
+                        <ul class="course-tab-nav">
+                            <li class="active"><a href ="javascript:;" class="navClick" type="all">全部评价（{$reviews['reviewCount']}）</a></li>
+                            <li><a href ="javascript:;" class="navClick"  type="good">好评（{$reviews['good']}）</a></li>
+                            <li><a href ="javascript:;" class="navClick"  type="middle">中评（{$reviews['middle']}）</a></li>
+                            <li><a href ="javascript:;" class="navClick"  type="bad">差评（{$reviews['bad']}）</a></li>
+                        </ul>
+                        <div class="details">
+                            {:W('Resource',array('type'=>2,'ispage'=>true,'kztype'=>1,'kzid'=>$lid,'switch'=>$switch,'startype'=>'all','template'=>'album_review'))}
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+        <div class="liveside sideBar">
+            <php>$data['user'];</php>
+            <php>if($data['user']){</php>
+            <div class="teacher card" style="margin-top: 0px;">
+                <h3 class="title">讲师信息</h3>
+                <div class="details">
+                    <div class="photo"><a href="{:U('classroom/Teacher/view',array('id'=>$data['user']['id']))}" target="_blank"><img src="{:getCover($data['user']['head_id'] ,120 , 120 )}" width="120" height="120"></a></div>
+                    <div class="right">
+                        <div class="name"><a href="{:U('classroom/Teacher/view',array('id'=>$data['user']['id']))}" target="_blank">{:mStr(t($data['user']['name']),10)}</a></div>
+                        <div class="info">
+                            <p>{:mStr($data['user']['info'],50)}</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <php>}</php>
+
+            <if condition="$mhmData">
+            <div class="org card">
+                <h3 class="title">机构信息</h3>
+                <div class="details">
+                    <div class="photo"><a href="{$mhmData.domain}" target="_blank"><img src="{:getCover($mhmData['pc_cover'],120,120)}"></a></div>
+                    <div class="right">
+                        <div class="name"><a href="{$mhmData.domain}" target="_blank">
+                            {:mStr(t($mhmData['title']),20)}</a></div>
+                        <div class="info"><p>{:mStr($mhmData['info'],50)}</p></div>
+                    </div>
+                </div>
+                <ul class="class_jg_ul">
+                    <li>
+                        <p>课程数</p>
+                        <span>{$mhmData.count.video_count}</span>
+                    </li>
+                    <li>
+                        <p>讲师数</p>
+                        <span>{$mhmData.count.teacher_count}</span>
+                    </li>
+                    <li>
+                        <p>学生数</p>
+                        <span>{$mhmData.count.student_count}</span>
+                    </li>
+                </ul>
+            </div>
+            </if>
+        </div>
+    </div>
+</div>
+<script type="text/javascript" src="__THEME__/js/jquery.qrcode.min.js"></script>
+<script>
+    var view_main_nav = document.getElementById('view_main_nav');
+    window.onload=function(){
+        window.onscroll = function(){
+            var scrollTop = document.documentElement.scrollTop || document.body.scrollTop;
+            if(scrollTop <= 673){
+                $('.livetopitem_btn').hide();
+                $('#view_main_nav').removeAttr("style");
+            }else if(scrollTop > view_main_nav.offsetTop && scrollTop <= 673){
+                $('#view_main_nav').removeAttr("style");
+            }else if(scrollTop > view_main_nav.offsetTop){
+                $('.livetopitem_btn').show();
+                $('#view_main_nav').attr("style","position: fixed;top: 0;z-index: 9;width:1200px;");
+            }else{
+                $('#view_main_nav').removeAttr("style");
+            }
+        }
+    };
+
+    //评价头部点击事件
+    $(".course-tab-nav").on("click","li",function () {
+        var _this= $(this).children()[0];
+        navClick($(_this),$(_this).attr("type"));
+    });
+
+    function navClick(cate,type){
+        startype  = type;
+        $('#ordertype').val(type);
+        $(".user-wenda").html("");
+        $(".indo-mess").html("");
+        type = type;
+        $("li").removeClass("active");
+        cate.parent("li").addClass("active");
+        p=1;
+        getReview(p);
+    }
+
+	var uid    = '{$mid}';
+    var liveid = '{$lid}';
+    var arrb   = ['他妈的', '你妈的', '傻×', '衮蛋', '你妹儿'];
+    $(function(){
+		//点击购买
+        $('#charge_video,#charge_video2,.charge_video3,#charge_video01').click(function () {
+            var asb = $(this).data('asb');
+            if(asb == 2){
+                var asb_user = $(this).data('user');
+                $("#transparent").hide();
+                $(".continue-balance").hide();
+            }
+
+            if(UID<=0){
+                reg_login();
+                return false;
+            }
+            var form  = $('#pay_form');
+            var vid = form.find('input:hidden[name="vid"]').val();
+            var vtype = form.find('input:hidden[name="check_type"]').val();
+
+            if(!vid || !vtype){
+                ui.error('参数错误');
+                return false;
+            }
+
+            var money = form.find('input:hidden[name="money"]').val();
+            if(money <= 0){
+                ui.confirm('确定加入该课程？', {
+                    yes: function () {
+                        var form  = $('#pay_form');
+                        var vid = form.find('input:hidden[name="vid"]').val();
+                        var vtype = form.find('input:hidden[name="check_type"]').val();
+
+                        $.post(U("course/PayVideo/add_order"),{vid:vid,vtype:vtype},function(data){
+                            if(data.status == 1){
+                                ui.success(data.info, {
+                                    end: function() {
+                                        window.location.reload();
+                                    }
+                                });
+                                return false;
+                            } else {
+                                ui.error(data.info);
+                                return false;
+                            }
+                        },'json');
+                    }
+                });
+                return false;
+            }
+
+            $.post(U("course/PayVideo/checkPay"),$('#pay_form').serialize(),function(data){
+                if(data.status == 1){
+                    var url = '';
+                    var pay_url = "{$pay_url}";
+                    
+                    if(asb == 0){
+                        url = "{:U('course/PayVideo/index',['vst'=>$pay_url, 'asb'=>$jmasb['one']])}";
+                    }else if(asb == 1){
+                        url = "{:U('course/PayVideo/index',['vst'=>$pay_url, 'asb'=>$jmasb['ep']])}";
+                    }else if(asb == 2){
+                        url = SITE_URL + '/pay/' + pay_url + '.html?asb=' + asb_user;
+                    }else{
+                        url = "{:U('course/PayVideo/index',['vst'=>$pay_url])}";
+                    }
+                    // console.log(asb,url);
+                    window.location.href = url;
+                } else if(data.status == 9){
+                    ui.success(data.info, {
+                        end: function() {
+                            window.location.reload();
+                        }
+                    });
+                    return false;
+                } else {
+                    ui.error(data.info, function(){
+                        //关闭后的操作
+                    });
+                    return false;
+                }
+            },'json');
+        });
+		//同意协议
+		$('.agreement #protocol').click(function(){
+			var type = $(this).attr('class');
+			if(type == 'no-agree'){
+				$(this).attr('class','agree');
+			}else{
+				$(this).attr('class','no-agree');
+			}
+		});
+		//进入直播
+		$('#go_live').click(function(){
+			if(uid <= 0){
+                reg_login();
+				return false;
+			}
+		});
+
+        $(".hide_box").fadeToggle();
+        $(".shang_box").fadeToggle();
+        // 切换课表、简介和评价
+        $('#xiangqing').css('display','none');
+        $('#dagang').css('display','block');
+        $('#pingjia').css('display','none');
+    });
+    // 微信支付
+    function dashangToggle(){
+        $('.mask').hide();
+        $(".hide_box").fadeToggle();
+        $(".shang_box").fadeToggle();
+    }
+
+    //收藏课程
+    function collectVideo(cate,vid,type){
+        if(UID=='0'){
+            reg_login();
+            return;
+        }
+        $.ajax({
+            type: 'POST',
+            url:"{:U('classroom/Public/collect')}",
+            data:{type:type,sctype:2,source_id:vid,is_video:2},
+            dataType:"json",
+            cache: false,
+            success: function(data){
+                if(data.status == 0){
+                    ui.error(data.info);
+                } else {
+                    ui.success(data.info, {
+                        end: function() {
+                            window.location.reload();
+                        }
+                    });
+                }
+            },
+        });
+    }
+
+    function switchnav(obj, id){
+        $('body,html').animate({scrollTop:470},200);//673
+
+        $('li').removeClass('on');
+        $(obj).parent().addClass('on');
+        if( id == 'xiangqing') {
+            $('#xiangqing').css('display','block');
+            $('#dagang').css('display','none');
+            $('#pingjia').css('display','none');
+        }
+        if( id == 'dagang') {
+            $('#dagang').css('display','block');
+            $('#xiangqing').css('display','none');
+            $('#pingjia').css('display','none');
+        }
+        if( id == 'pingjia') {
+            $('#pingjia').css('display','block');
+            $('#dagang').css('display','none');
+            $('#xiangqing').css('display','none');
+        }
+    }
+
+    // 领取优惠券
+    $(".coupons .disc").click(function(){
+        ui.success("领取成功，请及时使用");
+    });
+</script>
+
+<script type="text/javascript" id="commentjs">
+    $(document).ready(function(){
+        // $(".js-reply-ipt-default").mousedown(function(){
+        //     $(".qa-reply-footright").css("display","block");
+        // });
+    
+        // $("#video_insearch").mousedown(function(){
+        //     $(".qa-reply-footright").css("display","block");
+        // });
+    
+        //点击评论取消按钮
+        $('.js-ipt-cancel').live('click',function(){
+            var cancel_id = $(this).siblings('button.js-ipt-submit').attr('sub_id');
+            var cancel_type = $(this).siblings('button.js-ipt-submit').attr('type');
+            $("#"+cancel_type+'_'+cancel_id).prev().find('.js-qa-tr-num').show();
+            $("#"+cancel_type+'_'+cancel_id).prev().find('.qa-tr-up').hide();
+            $("#"+cancel_type+'_'+cancel_id).hide();
+
+
+            //背景样式
+            $("#"+cancel_type+'_'+cancel_id).prev().find(".qa-total-reply.qa-icon").css("background-position","-25px -83px");
+            $("#"+cancel_type+'_'+cancel_id).prev().find(".js-qa-tr-num").css("display", "inline");
+        });
+    
+        //点击收起评论
+        $('.qa-total-reply span.qa-tr-up').live('click',function(){
+            var cancel_id = $(this).attr('cancel_id');
+            var ctype = $(this).attr('type');
+            $("#"+ctype+"_"+cancel_id).hide();
+
+            $(this).css("display", "none");
+            $(this).siblings(".qa-total-reply .qa-icon").css("background-position","-25px -83px");
+            $(this).siblings(".js-qa-tr-num").css("display", "inline");
+        });
+    
+        //显示评论
+        $('.qa-total-reply .js-qa-tr-num').live('click',function(){
+            if(MID ==0){
+                reg_login();
+                return;
+            }
+            $(this).css("display", "none"); //隐藏js-qa-tr-num
+            $(this).siblings(".qa-icon").css("background-position","-25px -107px"); //显示js-qa-tr-num同级的qa-icon  hover事件
+            $(this).siblings(".qa-tr-up").css({"display":"inline","color":"#333333"}); //显示js-qa-tr-num同级的qa-tr-up
+            var show_id = $(this).attr('show_id');
+            var stype = $(this).attr('type');
+            eval('var kztype='+stype+'_kztype');  //数据分类 1:课程;2:套餐;
+            eval('var kzid='+stype+'_kzid');  //课程或者套餐ID
+            eval('var type='+stype+'_type');  //分类类型 1:提问,2:点评,3:笔记
+            // eval('var limit='+stype+'_limit');  //查询条数
+            eval('var page='+stype+'_page');  //当前分页
+            $("#"+stype+"_"+show_id).show();
+            $.post("{:U('widget/Resource/getListForId')}",{id:show_id,type:type,limit:6},function(txt){
+                showComment(txt.data,stype,show_id,txt.nowPage,txt.count);
+            },'json');//post
+        });
+
+        //显示更多
+        $('.qa-reply-more .loadMore').live('click',function(){
+            var id = $(this).attr('more_id');
+            var moreType = $(this).attr('type');
+            var page = $(this).attr('page');
+            eval('var moreTypes='+moreType+'_type');  //分类类型 1:提问,2:点评,3:笔记
+            eval('var limit='+moreType+'_limit');  //查询条数
+            $.post("{:U('widget/Resource/getListForId')}",{id:id,type:moreTypes,limit:limit,p:page},function(txt){
+                showComment(txt.data,moreType,id,txt.nowPage,txt.count);
+            },'json');
+        });
+    
+        //@回复
+        $('.qst_reply').live('click',function(){
+            var atype = $(this).attr('type');
+            var reply_id = $(this).attr('reply_uid');
+            var id = $(this).attr('reply_id');
+            var name = $(this).parents('.qa-reply-item-foot').siblings('.username').find('a').text();
+            $('#'+atype+'f_'+id).val('回复@'+name+':');
+            $(this).parents('.qa-reply-c').siblings('.qa-reply-ibox').find('.reply_uid').val(reply_id);
+            //$('#'+atype+'_'+reply_id).val(reply_uid).attr('checktxt','回复@'+name);
+        });
+    
+        //点评前判断
+        $('.js-reply-ipt-default').live('click',function(){
+            if(id<=0){
+                reg_login();
+                return false;
+            }
+        });
+    });
+    //控制回答别人回复下面的textarea 提交按钮
+    function showComment(data,type,id,nowPage,count){
+        var html = '';
+        $.each(data,function(i,k){
+            html += '<div class="qa-reply-item">';
+            html += '<a class="qa-reply-item-author" href="'+k.user_src+'" title="&#12288;"><img width="40" height="40" src="'+k.userface+'"></a>';
+            html += '<div class="qa-reply-item-inner">';
+            html += '<p class="username"> <a href="'+k.user_src+'" class="qa-reply-nick">'+k.username+'</a> : </p>';
+            if(k.reply_user != ''){
+                html += '<p class="q-reply-item-c">回复@<span class="user-reply">'+k.reply_user+'</span>:'+k.content+' </p>';
+            }else{
+                html += '<p class="q-reply-item-c">'+k.content+' </p>';
+            }
+            html += '<div class="qa-reply-item-foot clearfix"> <span class="reply-item-index r">#</span> <span>'+k.strtime+'</span> <span class="qa-reply-item-reply js-reply-item-reply qst_reply" reply_uid="'+k.uid+'" type="'+type+'" reply_id="'+k.parent_id+'"><i class="qa-icon"></i>回复</span> </div>';
+            html += '</div>';
+            html += '</div>';
+        });
+        html += '<div class="qa-reply-more"><a page="'+(parseInt(nowPage)+1)+'" class="loadMore" type="'+type+'" more_id="'+id+'" href="javascript:;">击显示更多</a></div>';
+        if(nowPage <= 1){
+            $("#"+type+"_"+id).find('.qa-reply-c').html('');
+        }
+        $("#"+type+"_"+id).find('.qa-reply-c').append(html);
+        $("#"+type+"_"+id).show();
+        if(count <= $("#"+type+"_"+id).find('.qa-reply-item').size()){
+            $("#"+type+"_"+id).find('div.qa-reply-more').hide();
+        }
+    }
+    window.onload=function(){
+        $("td>.colorOn").parent().parent().css("color","#333")
+    }
+</script>
+
+<script type="text/javascript" id="eventjs">
+    /*拼团弹出层*/
+    function assemble(vip,type,rtype){
+        $("#transparent").show();
+        $(".continue-balance").show();
+    }
+    function removeAssemble(){
+        $("#transparent").hide();
+        $(".continue-balance").hide();
+    }
+    $(function(){
+        // 检查砍价
+        if("{$sponsor}" !== "0"){
+          $(".mask, .kan-box").show();
+        }
+    });
+
+
+    // 砍价
+    function showBargainList(){
+      if(MID<=0){
+        reg_login();
+        return false;
+      }
+      $(".mask, .kan-box").show();
+    }
+
+    $(".mask").on('click', function(){
+      if("{$sponsor}" === "0" || $(".kan-box-help").css('display') == 'flex'){
+        $(".mask, .kan-box").hide();
+      }
+    });
+
+    //邀请砍价
+    $(".sharebargain").click(function() {
+      var share_url = "{$bgnurl}";
+      var clipboard = new Clipboard('.sharebargain', {
+        text: function () {
+          return share_url;
+        }
+      });
+      
+      if (clipboard.text() != undefined && clipboard.text() != "") {
+        ui.success('已复制链接，请打开QQ或微信发送给好友');
+        $('.addclas').removeClass('active')
+      } else {
+        ui.error("复制失败，请手动复制");
+        layer.open({
+          title: [
+            '长按复制链接',
+            'background-color: #00cccd; color:#fff;'
+          ],
+          content: "<textarea id='textcopy' autofocus readonly='readonly' onfocus='this.select()'  style='width:100%;' type='text'>"+share_url+"</textarea>",
+          btn:false
+        });
+        setTimeout(()=>{
+          document.querySelector("#textcopy").onfocus()
+        },200)
+      }
+    });
+
+    // 为他砍价
+    $(".bargaining").click(function () {
+      
+      if(MID<=0){
+        $(".mask, .kan-box").hide();
+        reg_login();
+        return false;
+      }
+      var vid     = "<?php echo $_GET['id']; ?>",
+          sponsor = "{$sponsor}";
+      $.ajax({
+        type      : 'POST',
+        url       : "{:U('course/Video/bargaining')}",
+        data      : {vid:vid, sponsor:sponsor, vtype:2},
+        dataType  : "json",
+        success   : function(data){
+          if (data.status == 9) {
+            return false;
+          } else if(data.status == 0) {
+            ui.error(data.info);
+            return false;
+          } else if(data.status == 1) {
+            $(".kan-box-process").css('display', 'none');
+            $(".kan-box-help").css('display', 'flex');
+            $(".kan-box-help-name em").text(data.info);
+            $(".kan-btn").hide();
+            setTimeout(function(){
+              window.location.href = data.url;
+            }, 1500);
+            // $(".kan-btn").removeClass('bargaining').addClass('mebgn').text('我也要砍价');
+            return false;
+          }
+        },
+      });
+    });
+    // 领取优惠券
+    $(".coupons .disc").click(function(){
+        if(MID == 0){
+            reg_login();
+            return false;
+        }
+        var coupon_id = $(this).data('coupon-code');
+        $.post(U('classroom/CardReceipt/saveUSerCoupon'),{coupon_id:coupon_id},function(data){
+            if(data.status){
+                ui.success(data.info,{
+                  end:function(){
+                    window.location.reload();
+                  }
+                });
+            }else{
+                ui.error(data.info);
+            }
+        },'json');
+    })
+</script>
+
+<script type="text/javascript" src="__THEME__/js/lazyload.js"></script>
+
+<style>
+    .zhuang-left:hover ._share_my_firends{display:block}
+    ._share_my_firends{height:62px;position:absolute;right:44px;bottom:3px;width:168px;top:0;left:0;display:none;margin-top:20px}
+    ._share_all_channel{margin-top:13px;width:155px;background-color:#fff;border-radius:4px;box-shadow:0 2px 8px rgba(83,87,88,.2);margin-top:10px}
+    .side-ills-fell{width:0!important;position:absolute;height:0!important;top:5px;left:11px;border-left:6px solid transparent;border-right:6px solid transparent;border-bottom:5px solid #FFF}
+</style>
+</div>
+	</div>
+<!--footer-->
+<include file="__THEME__/public_footer" />

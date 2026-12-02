@@ -1,0 +1,177 @@
+<!-- 助力 -->
+<div class="get-friend-box">
+	<div class="my-pic">
+		<img src="__APP__/images/hot.png" alt="">
+	</div>
+	<div class="friends-num">获得<em>5</em>个好友助力，即可获得免费听课资格</div>
+	<div class="get-btn iconposition">分享给好友</div>
+	<div class="noget">暂时没人为你助力，快去分享吧~<em>5</em></div>
+	<div class="hx"></div>
+	<!-- <ul class="friends-pic">
+		<li><img src="__APP__/images/hot.png" alt=""></li>
+		<li><img src="__APP__/images/hot.png" alt=""></li>
+		<li><img src="__APP__/images/hot.png" alt=""></li>
+		<li><img src="__APP__/images/hot.png" alt=""></li>
+		<li><img src="__APP__/images/hot.png" alt=""></li>
+		<li><img src="__APP__/images/hot.png" alt=""></li>
+		<li><img src="__APP__/images/hot.png" alt=""></li>
+	</ul> -->
+	<div class="swiper-container">
+		<div class="swiper-wrapper">
+			<div class="swiper-slide">
+				<ul class="friends-pic">
+					<li><img src="__APP__/images/hot.png" alt=""></li>
+					<li><img src="__APP__/images/hot.png" alt=""></li>
+					<li><img src="__APP__/images/hot.png" alt=""></li>
+					<li><img src="__APP__/images/hot.png" alt=""></li>
+					<li><img src="__APP__/images/hot.png" alt=""></li>
+					<li><img src="__APP__/images/hot.png" alt=""></li>
+					<li><img src="__APP__/images/hot.png" alt=""></li>
+				</ul>
+			</div>
+		</div>
+	</div>
+	<div class="getfriend-ok"><a href="">助力说明</a></div>
+	<div class="get-help-hx"></div>
+</div>
+
+<!-- 砍价 -->
+<div class="get-mon-box">
+	<div class="my-pic">
+		<img src="{:getUserFace($spr_uid, 'b')}" alt="">
+	</div>
+	<div class="bargain">
+		<div class="have-mon">{$money_tip}</div>
+		<if condition="$finished">
+			<div class="get-mon-btn" id="charge_video">立即购买</div>
+			<elseif condition="$sponsor" />
+			<div class="get-mon-btn bargaining">为好友砍价</div>
+			<else />
+			<div class="get-mon-btn sharebargain">邀请好友砍价</div>
+		</if>
+
+		<div class="get-mon-process">
+			<div class="friend-mon">好友砍价详情</div>
+			<div class="flish-hx"></div>
+			<!-- <ul class="friends-picss">
+                <volist name="bgn_list" id="bgn">
+        			<li>
+        				<div class="friends-picss-pic"><img src="{:getUserFace($bgn['this_uid'], 'm')}" alt=""></div>
+        				<div class="friends-picss-price"><span>{$bgn['bargain_price']}</span><em>元</em></div>
+        			</li>
+                </volist>
+    		</ul> -->
+			<!-- <div class="friends-picss">
+				<div class="swiper-container">
+					<div class="swiper-wrapper">
+						<volist name="bgn_list" id="bgn">
+							<div class="swiper-slide">
+								<volist name="bgn" id="b">
+									<div class="friends-picss-item">
+										<div class="friends-picss-pic"><img src="{:getUserFace($b['this_uid'], 'm')}" alt=""></div>
+										<div class="friends-picss-price"><span>{$b['bargain_price']}</span><em>元</em></div>
+									</div>
+								</volist>
+							</div>
+						</volist>
+					</div>
+				</div>
+			</div> -->
+
+			<div class="swiper-container">
+				<div class="swiper-wrapper">
+					<volist name="bgn_list" id="bgn">
+					<div class="swiper-slide">
+						<div class="friends-picss">
+							<volist name="bgn" id="b">
+							<div class="friends-picss-item">
+								<div class="friends-picss-pic"><img src="{:getUserFace($b['this_uid'], 'm')}" alt=""></div>
+								<div class="friends-picss-price"><span>{$b['bargain_price']}<span><em>元</em></div>
+							</div>
+							</volist>
+						</div>
+					</div>
+					</volist>
+				</div>
+			</div>
+
+		</div>
+	</div>
+	<div class="get-mon-help">
+		<div class="get-mon-instructions"><a href="">砍价说明</a></div>
+	</div>
+	<div class="kan-box-help" style="display: none;">
+		<div class="kan-box-help-name">
+			感谢你的帮助<br />成功为好友砍价<em></em>元
+		</div>
+	</div>
+</div>
+
+<script type="text/javascript">
+	var swiper = new Swiper('.get-friend-box .swiper-container', {
+		noSwiping: false,
+		noSwipingSelector: 'div',
+		observer: true,
+		observeParents: true,
+	});
+	var swiper = new Swiper('.get-mon-box .swiper-container', {
+		noSwiping: false,
+		noSwipingSelector: 'div',
+		observer: true,
+		observeParents: true,
+	});
+</script>
+
+<!-- 
+
+<div class="help-friend-box">
+    <div class="fri-pic">
+        <img src="__APP__/images/hot.png" alt="">
+    </div>
+    <p class="help-you">免费听课就靠你的助力啦</p>
+    <div class="help-btn">
+        为好友助力
+    </div>
+    <p class="noget">
+        已有10人为你助力~
+    </p>
+    <div class="hx"></div>
+    <ul class="friends-pics">
+        <li><img src="__APP__/images/hot.png" alt=""></li>
+        <li><img src="__APP__/images/hot.png" alt=""></li>
+        <li><img src="__APP__/images/hot.png" alt=""></li>
+        <li><img src="__APP__/images/hot.png" alt=""></li>
+        <li><img src="__APP__/images/hot.png" alt=""></li>
+        <li><img src="__APP__/images/hot.png" alt=""></li>
+        <li><img src="__APP__/images/hot.png" alt=""></li>
+        <li><img src="__APP__/images/hot.png" alt=""></li>
+        <li><img src="__APP__/images/hot.png" alt=""></li>
+        <li><img src="__APP__/images/hot.png" alt=""></li>
+    </ul>
+    <p class="getfriend-say">
+        助力说明    
+    </p>   
+    <div class="help-hx"></div> 
+</div>
+<div class="flish-help-box">
+    <div class="fri-pic">
+        <img src="__APP__/images/hot.png" alt="">
+    </div>
+    <p class="thank-you">感谢你的助力，我已经领取到课程了</p>
+    <div class="flish-btn">
+        我 也 想 听 课
+    </div>
+    <p class="flish-num">
+        已有3人为你助力~
+    </p>
+    <div class="flish-hx"></div>
+    <ul class="flish-friends-pics">
+        <li><img src="__APP__/images/hot.png" alt=""></li>
+        <li><img src="__APP__/images/hot.png" alt=""></li>
+        <li><img src="__APP__/images/hot.png" alt=""></li>
+    </ul>
+    <p class="flish-getfriend-say">
+        助力说明    
+    </p>   
+    <div class="help-hx"></div> 
+</div> -->

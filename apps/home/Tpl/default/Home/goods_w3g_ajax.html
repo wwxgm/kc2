@@ -1,0 +1,42 @@
+<if condition="$goods_order_data['data']">
+    <volist name="goods_order_data['data']" id="vo">
+        <li class="new_discusslist">
+            <div class="new_discusslist_top">
+                <img src="{:getCover($vo['goods_info']['cover_id'],190,190)}" alt="{$vo.goods_info.title}">
+                <div>
+                    <p><a href="{:U('mall/Goods/view',array('id'=>$vo['goods_info']['goods_id']))}" target="_blank">{$vo.goods_info.title}</a></p>
+                    <if condition="$vo['pay_type'] eq 'alipay' OR $vo['pay_type'] eq 'wxpay'">
+                        <p>¥{$vo.pay_price}</p>
+                        <else/>
+                        <p>{$vo.price}积分</p>
+                    </if>
+
+                </div>
+                <div>
+                    <if condition="$vo['pay_type'] eq 'alipay' OR $vo['pay_type'] eq 'wxpay'">
+                        <else/>
+                        <p>运费 {$vo.fare}积分</p>
+                    </if>
+
+                    <p>×{$vo.count}</p>
+                </div>
+            </div>
+            <div class="new_discusslist_section">
+                <i class="iconfontNEW">&#xe6c1;</i>
+                <p><span>{$vo.address_info.name}</span>&nbsp;&nbsp;<span>{$vo.address_info.phone}</span></p>
+                <p>{$vo.address_info.location}&nbsp;&nbsp;{$vo.address_info.address}</p>
+            </div>
+            <div class="new_discusslist_bottom">
+                <!--判断支付方式-->
+                <if condition="$vo['pay_type'] eq 'alipay' OR $vo['pay_type'] eq 'wxpay'">
+                    <p>支付方式:&nbsp;&nbsp;<if condition="$vo['pay_type'] eq 'alipay'">支付宝<else/>微信</if></p>
+                </if>
+                <p>兑换时间:&nbsp;&nbsp;{$vo['ctime']|friendlyDate}</p>
+            </div>
+            <if condition="$vo['order_number']"><a href="javascript:;"  data-order_number="{$vo['order_number']}" class="g-btns seen_order lookwuliu">查看物流</a></if>
+        </li>
+        <hr style="display: block;height: 10px;width: 100%;background-color: #EFEFEF">
+    </volist>
+    <else/>
+    <include file="__THEME__/no_data_w3g" />
+</if>

@@ -1,0 +1,231 @@
+<include file="__THEME__/public_header" />
+<link rel="stylesheet" href="__APP__/css/index.css">
+<include file="../User/public/_top" />
+<link rel="stylesheet" href="__APP__/css/goods.css">
+<style>
+    .information_box .order_list ul{margin-bottom:10px;}
+    .ddnum{color:#888;}
+</style>
+<!--centerbox end-->
+<div class="content cbg">
+    <div class="wrap">
+        <div class="center_right">
+            <div class="center_right_tit">
+                <div class="center_right_tit">
+                    <h5>我的兑换记录</h5>
+                </div>
+            </div>
+            <div class="center_right_con">
+                <ul class="user-wenda">
+                    <if condition="$goods_order_data['data']">
+                        <volist name="goods_order_data['data']" id="vo">
+                            <li>
+                                <div>
+                                    <div>
+                                        <a target="_blank" ><img src="{:getCover($vo['goods_info']['cover_id'],110,110)}"></a>
+                                        <p>
+                                            <a href="{:U('mall/Goods/view',array('id'=>$vo['goods_info']['goods_id']))}" target="_blank">{$vo.goods_info.title}</a>
+
+                                            <if condition="$vo['pay_type'] eq 'alipay' OR $vo['pay_type'] eq 'wxpay'">
+                                                <span>¥{$vo.pay_price}</span>
+                                                <else/>
+                                                <span>{$vo.price}积分</span>
+                                            </if>
+                                            <if condition="$vo['order_code']"><span class="ddnum">订单号:{$vo.order_code}</span></if>
+                                        </p>
+                                        
+                                        <if condition="$vo['pay_type'] eq 'alipay' OR $vo['pay_type'] eq 'wxpay'">
+                                            <p>支付金额: ¥{$vo.pay_price} <span>×{$vo.count}</span></p>
+                                            <else/>
+                                            <p>邮费：{$vo.fare}积分 <span>×{$vo.count}</span></p>
+                                        </if>
+                                        <p>
+                                            <if condition="$vo['pay_type'] eq 'alipay' OR $vo['pay_type'] eq 'wxpay'">
+                                                <span>支付方式：<if condition="$vo['pay_type'] eq 'alipay'">支付宝<else/>微信</if></span>
+                                                <else/>
+                                                <span>所用积分：{$vo.price_post}积分</span>
+                                            </if>
+
+                                            <span>兑换时间：{$vo.ctime|date="Y-m-d H:i",###}</span>
+                                        </p>
+                                        <a href="javascript:;" onclick="delGoodsOrder({$vo['goods_order_id']})" ><i class="iconfontNEW">&#xe62c;</i></a>
+
+                                    </div>
+                                </div>
+                                <div>
+                                    <div>
+                                        <i></i>
+                                        <p>{$vo.address_info.name} <span>{$vo.address_info.phone}</span></p>
+                                        <p>{$vo.address_info.location}&nbsp;&nbsp;{$vo.address_info.address}</p>
+                                        <if condition="$vo['order_number']"><a href="javascript:;"  data-order_number="{$vo['order_number']}" class="g-btns seen_order">查看物流</a></if>
+                                    </div>
+                                </div>
+                            </li>
+                            <hr>
+                            <!--<li  class="li">
+                                <div class="discusslist">
+                                    <div class="detailmeg">
+                                        <div class="mynote">
+											<a target="_blank" class="otherHead" ><img width="40" height="40" src="{:getCover($vo['goods_info']['cover_id'],40,40)}"></a>
+                                            <em>商品名称:</em> <a href="{:U('mall/Goods/view',array('id'=>$vo['goods_info']['goods_id']))}" target="_blank">{$vo.goods_info.title}</a>
+                                            &lt;!&ndash;   判断支付方式   &ndash;&gt;
+                                            <if condition="$vo['pay_type'] eq 'alipay' OR $vo['pay_type'] eq 'wxpay'">
+                                                <em>支付方式:</em><a><if condition="$vo['pay_type'] eq 'alipay'">支付宝<else/>微信</if></a>
+                                                <em>支付金额:</em><a>￥{$vo.pay_price}</a>
+                                                <else/>
+                                                <em>所用积分:</em><a>{$vo.price}积分</a>
+                                                <em>运费:</em><a>{$vo.fare}积分</a>
+                                            </if>
+                                            <em>兑换数量:</em><a>{$vo.count}</a> 
+                                        </div>
+                                        <div class="fbtime">
+                                            <em>收货人:</em><a>{$vo.address_info.name}</a> <br/>
+                                            <em>联系方式:</em><a>{$vo.address_info.phone}</a> <br/>
+                                            <em>收货地址:</em><a>{$vo.address_info.location}&nbsp;&nbsp;{$vo.address_info.address}</a> <br/>
+                                            兑换时间：
+                                            <span>{$vo.ctime|date="Y/m/d H:i",###}</span>
+                                            <div class="Operation-wd">
+                                                <a href="javascript:;" onclick="delGoodsOrder({$vo['goods_order_id']})" ><i></i><span>删除</span></a>
+                                                <if condition="$vo['order_number']"><a href="javascript:;"  data-order_number="{$vo['order_number']}" class="g-btns seen_order">查看物流</a></if>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </li>-->
+                        </volist>
+                        <if condition="$goods_order_data['totalPages'] gt 1">
+                            <div class="page">
+                                <div class="pagebox">
+                                    {$goods_order_data.html}
+                                </div>
+                            </div>
+                        </if>
+                        <else/>
+                        <include file="__THEME__/no_data" />
+                    </if>
+                </ul>
+            </div>
+        </div>
+        <!--左-->
+        <include file="../User/public/_right" />
+    </div>
+</div>
+
+<!-- 物流信息 -->
+<div class="g-modle-box">
+    <div class="information_box">
+        <div class="head_box">
+            订单信息<i class="icon icon-guanbi"></i>
+        </div>
+        <div class="order_list">
+            <ul>
+                <li><span>订单号:</span><span id="number"></span></li>
+                <li><span>快递公司:</span><span id="company"></span></li>
+            </ul>
+        </div>
+        <div class="right_box">
+            <ul class="logistics_list"></ul>
+        </div>
+    </div>
+</div>
+
+<script>
+    var type;
+    var p = '{$p}';
+    if(!p)
+    {
+        p ==1 ;
+    }
+    var url="{:U('home/Home/getlearnlist')}";
+
+    //获取物流信息
+    var code = $(this).data("order_number");
+    $(function(){
+        $.ajax({
+            type:"POST",
+            url:"{:U('home/Home/getOrderLogistics')}",
+            data:{code:code},
+            dataType:"json",
+            success:function(res){
+                var data = res.data;
+                if(res.status == 1){
+                    var html = '';
+                    $(".g-modle-box").show();
+                    $("#number").text(data.nu);
+                }
+            }
+        });
+    })
+    $(".seen_order").click(function(){
+        $.ajax({
+            type:"POST",
+            url:"{:U('home/Home/getOrderLogistics')}",
+            data:{code:code},
+            dataType:"json",
+            success:function(res){
+                var data = res.data;
+                if(typeof res.data != 'object'){
+                    data = eval('('+res.data+')');
+                }
+                if(res.status == 1){
+                    var html = '';
+                    $(".g-modle-box").show();
+                    $("#number").text(data.nu);
+                    $("#company").text(data.company);
+                    $.each(data.data,function(i,n){
+                        html += '<li>';
+                        html += '<div class="first_div">';
+                        html += '<p class="time"><span class="day">'+ n.time +'</span></p>';
+                        html += '<p class="address">'+ n.context +'</p></div>';
+                        html += '<i class="icon icon-dian"></i>';
+                        html += '</li>';
+                    });
+                    $(".logistics_list").append(html);
+                } else {
+                    ui.error(res.info);
+                    return false;
+                }
+            }
+        });
+    });
+    //隐藏物流信息
+    $(".head_box .icon-guanbi").click(function(){
+        $(".g-modle-box").hide();
+    });
+    //追加html
+    function appendHtml(data){
+            $(".more").remove();
+            if(data.data==""){
+                $(".user-wenda").append("<span>你还没有记学习记录哦~</span>");
+            }else{
+                $(".user-wenda").append(data.data);
+            }
+            if(data.nowPage+1>data.totalPages){
+                return;
+            }else{
+                var html="<div class=\"more\" ><a href=\"javascript:void(0)\" onclick='fallBang(this)' id=\""+type+"\" >查看更多</a></div>"
+                $(".user-con").append(html);
+                p=data.nowPage+1;//下一页
+            }
+    }
+
+    //删除兑换记录
+    function delGoodsOrder(id){
+        var id=id;
+        ui.confirm('确定要删除该商品兑换记录吗？', {
+            yes: function () {
+                $.post("{:U('home/User/delGoodsOrder')}", {id:id}, function(res){
+                    if(res==200){
+                        ui.success('删除成功');
+                        location.reload();
+                    }else{
+                        ui.error('删除失败请重试!');
+                        return false;
+                    }
+                });
+            }
+        });
+    }
+</script>
+<!--footer-->
+<include file="__THEME__/public_footer" />

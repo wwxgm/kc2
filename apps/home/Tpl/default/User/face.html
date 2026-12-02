@@ -1,0 +1,40 @@
+<include file="__THEME__/public_header" />
+<link rel="stylesheet" href="__APP__/css/address.css">
+<link rel="stylesheet" href="__APP__/css/right.css">
+<!--header end-->
+<style type="text/css">
+    .center_left{border-radius: 4px;overflow:hidden;float: left;}
+    .center_right{float: right;}
+    .center_right_tit div .on{color:#00BED4;}
+</style>
+<div class="content cbg" >
+    <div class="wrap">
+        <include file="../User/public/_left_setting" />
+            <div class="center_right">
+                <div class="center_right_tit">
+                    <h5>人脸识别</h5>
+                </div>
+                <div class="center_right_con">
+                    <php>if($status == 1 || $status == 2){</php>
+                    <style type="text/css">
+                    .identify-success{display:-webkit-box;display:-webkit-flex;display:flex;flex-direction:column;-webkit-align-items:center;align-items:center;-webkit-justify-content:center;justify-content:center;margin: 100px 0;}
+                    .identify-success .pic{width:162px;height:0;padding-top:147px;position:relative}
+                    .identify-success .pic img{position:absolute;left:0;top:0}
+                    .identify-success .desc{margin-top:30px;font-size:15px;color:rgba(62,62,62,1)}
+                    </style>
+                    <div class="identify-success">
+                        <div class="pic">
+                            <img src="__APP__/images/faceid_icon.png" alt="">
+                        </div>
+                        <div class="desc">
+                            人脸已绑定，可正常使用相关功能
+                        </div>
+                    </div>
+                    <php>}else{</php>
+                    {:W("Webcam",['status'=>$status])}
+                    <php>}</php>
+                </div>
+            </div>
+    </div>
+</div>
+<include file="__THEME__/public_footer" />

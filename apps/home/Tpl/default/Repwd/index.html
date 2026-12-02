@@ -1,0 +1,242 @@
+<include file="__THEME__/_header"/>
+
+<div class="header">
+    <div class="loginhead">
+        <div class="wrap" style="margin-top:0">
+            <php>if($register_type == 'open'):</php>
+            <php>endif;</php>
+            <div class="fr" style="margin-top: 31px;font-size: 14px;color:#fff;">已有账号？<a href="{:U('basic/Passport/login')}" style="color:#fff;margin-left: 15px;padding-left: 15px;border-left: solid 1px #a0a0a0;">登录</a>
+            </div>
+            <div class="logo"><a href="/" title="{$site['site_keyword']}在线教育系统"><img style="margin: 4px 0px;"src="{$site.logo_head}" width="150"height="65"/></a></div>
+        </div>
+    </div>
+</div>
+<!--header end-->
+
+<script>
+    var REPOHNE_VAR = "{:U('home/Repwd/getVrifi')}";
+    var REPWDHANDLE = "{:U('home/Repwd/repwdhandle')}";
+    var REPWDEMAIL = "{:U('basic/Passport/doFindPasswordByEmail')}";
+    var OKEMAILADD = "{:U('basic/Passport/okemailadd')}";
+</script>
+<!--main-->
+<div class="content">
+    <div class="wrap">
+        <div class="logincontent">
+            <div class="title"><em></em>找回密码</div>
+
+            <ul class="loginstep">
+                <li class="on first">
+                    <span>1</span>
+                    <div>验证账号</div>
+                </li>
+                <li><p><em></em><em></em><em></em></p></li>
+                <li class="second">
+                    <span>2</span>
+                    <div>重置密码</div>
+                </li>
+                <li><p><em></em><em></em><em></em></p></li>
+                <li class="third">
+                    <span>3</span>
+                    <div>完成</div>
+                </li>
+            </ul>
+            <form class="loginform phone">
+                <div class="verify">
+                    <dl>
+                        <dd>
+                            <!--<div style="margin-left:-100px; font-size:14px;">您的账号已绑定手机183****4020，您可以通过短信验证码找回密码</div>-->
+                        </dd>
+                    </dl>
+                    <dl>
+                        <dt><span>*</span>手机:</dt>
+                        <dd>
+                            <input class="inp" type="text" maxlength="11" id="rephoneval" placeholder="请输入注册的手机号">
+                            <p class="p" id="tsrephone"></p>
+                        </dd>
+                    </dl>
+                    <dl>
+                        <dt><span>*</span>验证码:</dt>
+                        <dd>
+                            <input class="inp" style="width:145px;" type="text" id="repverval" maxlength="6"
+                                   placeholder="请输入收到的验证码">
+                            <a class="yzm width80" href="javascript:;" onclick="getRepPhoneVerify()">获取验证码</a>
+                            <span class="width97" style="display:none;"><a id="dctime"></a>秒后重新发送</span>
+                        </dd>
+                    </dl>
+                    <dl>
+                        <dd>
+                            <a class="btn" href="javascript:;" onclick="okPhonecode(this)">下一步</a>
+                            <p style="text-align:center;">或使用<a href="javascript:;" id="showEmail">邮箱验证</a></p>
+                        </dd>
+                    </dl>
+                </div>
+
+
+                <div class="reset" style="display: none;">
+                    <dl>
+                        <dt><span>*</span>新密码:</dt>
+                        <dd>
+                            <input class="inp" id="ppwd" maxlength="30" type="password" placeholder="请输入新密码，6-20个字符">
+                            <p class="p" id="tsrephonepwd"></p>
+                        </dd>
+                    </dl>
+                    <dl>
+                        <dt><span>*</span>确认密码:</dt>
+                        <dd>
+                            <input class="inp" id="ppwds" type="password" maxlength="30" placeholder="重复密码">
+                            <p class="p" id="tsrephonepwds"></p>
+                        </dd>
+                    </dl>
+                    <dl>
+                        <dd>
+                            <a class="btn" href="javascript:;" onclick="okPhonepwd(this)">下一步</a>
+                        </dd>
+                    </dl>
+                </div>
+
+
+                <div class="completebox com_phone" style="display: none;">
+                    <h3>密码找回成功！</h3>
+                    <a href="{:U('basic/Passport/login')}">点此返回登录页面</a>
+                </div>
+            </form>
+
+
+            <form class="loginform email" style="display: none;">
+                <dl>
+                    <dd>
+                        <!--<div style="margin-left:-100px; font-size:14px;">您的账号已绑定邮箱admin@****com，您可以通过邮箱找回密码</div>-->
+                    </dd>
+                </dl>
+                <dl>
+                    <dt><span>*</span>用户邮箱:</dt>
+                    <dd>
+                        <input class="inp" id="repemail" maxlength="30" type="text" placeholder="请输入注册时用的邮箱">
+                    </dd>
+                </dl>
+                <dl>
+                    <dt><span>*</span>验证码:</dt>
+                    <dd>
+                        <input type="text" id="repcode" style="width:190px;" maxlength="6" class="inp" placeholder="请输入右侧验证码"/>
+                        <span id="verifyimg_loading">验证码加载中...</span>
+                        <div class="yam" style="display: none;"><img  class="width108 resetcode" id="verifyimgs" title="点击刷新" src="/"></div>
+                        <p class="p" id="repmsgcode"></p>
+                    </dd>
+                </dl>
+                <dl>
+                    <dd>
+                        <a class="btn" href="javascript:;" onclick="repEmailNext(this)">下一步</a>
+                        <p style="text-align:center;">或使用<a href="javascript:;" id="showPhone">手机验证</a></p>
+                    </dd>
+                </dl>
+            </form>
+            <div class="completebox com_email" style="display: none;">
+                <img src="__THEME__/icon/ok.png" alt=""/>
+                <p>验证信息已成功发至您的邮箱，请登录邮箱完成操作</p>
+                <a href="{:U('basic/Passport/login')}">点此返回登录页面</a>
+            </div>
+        </div>
+    </div>
+</div>
+
+<include file="__THEME__/public_footer" />
+
+<script type="text/javascript">
+    $(function () {
+        $("#showEmail").click(function () {
+            $(".phone").hide();
+            $(".email").show();
+        });
+        $("#showPhone").click(function () {
+            $(".email").hide();
+            $(".phone").show();
+        });
+
+        var codeSrc = "{:captcha_src('resetPwd',['imageW'=>128,'imageH'=>40])}&!"+Math.random();
+        
+        $(".resetcode").attr('src',codeSrc).load(function(){
+            $("#verifyimg_loading").remove();
+            $(this).parent().show();
+        });
+        /** 刷新验证码 */
+        $('.resetcode').click(function(){
+            $(".resetcode").attr('src',function(){
+                var index = this.src.indexOf('&!');
+                if(index !== -1){
+                    return this.src.substr(0,index)+'&!'+Math.random();
+                }
+                return this.src+'&!'+Math.random();
+            });
+        });
+        // 每60s 刷新一次验证码
+        setInterval(function(){
+            $(".resetcode").click();
+        },120*1000);
+    });
+    function okPhonecode() {
+        phone = $('#rephoneval').val();
+        code = $('#repverval').val();
+        $.ajax({
+            type: "POST",
+            url: "{:U('home/Repwd/repwdhandle')}",
+            data: "phone=" + phone + "&code=" + code,
+            dataType: "json",
+            success: function (data) {
+                var data = getResponseData(data);
+                if (data.status == '1') {
+                    $(".second").addClass("on");
+                    $(".verify").css("display", "none");
+                    $(".reset").css("display", "block");
+                    $("#phonecode").val(code);
+                }
+                else {
+                    ui.error(data.info);
+                }
+            }
+
+        });
+    }
+
+
+    function okPhonepwd() {
+        phone = $('#rephoneval').val();
+        code = $('#repverval').val();
+        pwd = $('#ppwd').val();
+        pwds = $('#ppwds').val();
+        
+        if (!pwd) {
+            ui.error("请输入新密码！");
+            return;
+        }
+        if (!pwds) {
+            ui.error("请输入确认密码！");
+            return;
+        }
+
+        if (pwd != pwds) {
+            ui.error("新密码与确认密码请保持一致");
+            return;
+        }
+
+        $.ajax({
+            type: "POST",
+            url: "{:U('home/Repwd/repwdhandle')}",
+            data: "phone=" + phone + "&code=" + code + "&pwd=" + pwd + "&repwd=" + pwds,
+            dataType: "json",
+            success: function (data) {
+                var data = getResponseData(data);
+                if (data.status == '1') {
+                    $(".third").addClass("on");
+                    $(".reset").css("display", "none");
+                    $(".com_phone").css("display", "block");
+                }
+                else {
+                    ui.error(data.info);
+                    return;
+                }
+            }
+
+        });
+    }
+</script>

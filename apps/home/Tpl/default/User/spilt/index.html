@@ -1,0 +1,254 @@
+<include file="__THEME__/public_header" />
+<link rel="stylesheet" href="__APP__/css/right.css">
+<!--centerbox end-->
+<style media="screen">
+	.center_left{float:left;overflow:hidden;border-radius:4px}
+.center_right{float:right}
+.center_right_tit div .on{color:#00BED4}
+.user-con-title a{float:left;width:auto}
+form{display:inline-block;margin-top:20px}
+.tixian input{display:none;}
+.foni_rea_lik label{margin-bottom: 15px;}
+#get_wxauth{cursor: pointer;}
+</style>
+<div class="content cbg">
+	<div class="wrap">
+		<include file="../../User/public/_left" />
+
+		<div class="center_right">
+			<div class="center_right_tit">
+				<div class="user-con-title">
+					<include file="_tab" />
+				</div>
+			</div>
+
+			<div class="center_right_con Manage_all" style="padding: 0 25px;">
+				<p class="txt_r ft24 pb20"> 收入：
+					<em class="green_txt ft30 mlr22">¥{$spilt['total']}(可使用金额：￥{$spilt['balance']})</em>
+				</p>
+				<div class="oline_pay_div">
+					<span class="selected_title">提现</span>
+					<div class="withdrawals_box">
+						<span>¥</span>
+						<input value="0" type="text" name="exchange_balance" id="exchange_balance" onkeyup="formatMoneyWith6digts(this);" />
+					</div>
+					<p class="have-price"><span id="lan_txt_ols">提现金额¥0</span> <a href="javascript:void(0)" id="all_with">全部提现</a></p>
+					<span class="selected_title">提现方式：</span>
+					<php>$firstPayWay = current($payWay);</php>
+					<div class="tixian foni_rea_lik">
+						<if condition="in_array('alipay',$payConfig['pay'])">
+							<label class="zfbox">
+								<img src="__APP__/images/zfb.png" alt="">
+								<input type="radio" name="tw_type" value="alipay" />支付宝<i>({$alipay_info['account']})</i><em <if condition="$firstPayWay eq alipay">class="ch_z"
+						</if>></em>
+						</label>
+						</if>
+						<if condition="in_array('wxpay',$payConfig['pay'])">
+							<label class="zfbox">
+								<img src="__APP__/images/weixin.png" alt="">
+								<input type="radio" name="tw_type" value="wxpay" />微信<i>(<span id="wxauthaccunt"></span> <span id="get_wxauth">点击获取授权</span>)</i><em
+								 <if condition="$firstPayWay eq wxpay">class="ch_z" </if>></em>
+						</label>
+						</if>
+						<if condition="in_array('lcnpay',$payConfig['pay'])">
+							<label class="zfbox">
+								<img src="__APP__/images/yue.png" alt="">
+								<input type="radio" name="tw_type" value="lcnpay" />余额<i>(当前余额¥{$account_balance})</i><em <if condition="$firstPayWay eq lcnpay">class="ch_z"
+						</if>></em>
+						</label>
+						</if>
+						<label class="zfbox yhklist"><img src="__APP__/images/yhk.png" alt=""><input type="radio" name="tw_type" value="unionpay" />
+							<if condition="$card_list">
+								<select name="card_id" id="card_id">
+									<volist name="card_list" id="calt">
+										<option value="{$calt.id}" <php>if($mhm_id == $calt['id']){</php>selected="selected"<php>}</php>>{$calt.card_info}</option>
+									</volist>
+								</select>
+								<else />
+								银行卡
+								<i>({$card_info})</i>
+							</if>
+							<em <if condition="$firstPayWay eq ''">class="ch_z" </if>></em>
+						</label>
+					</div>
+					<b style="margin-top:40px;">注：提现到余额后不能再转至银行卡或支付宝，提现比例为1：1</b>
+				</div>
+				<div class="sjo_ing_plmb">
+					<!--<a id="buy-s-1r" class="topics_up color_wen9 fl pos_r"> <b class="Test_True"></b> 同意<em class="green_txt">《Eduline虚拟货币服务协议》</em> </a>-->
+					<a class="btn_big" type="button" value="" onclick="conTransfer();">确认</a>
+					<p>应付：<em id="lan_txt_cost" class="lan_txt ft18 ml15">¥0
+						</em></p>
+				</div>
+			</div>
+		</div>
+
+	</div>
+</div>
+<script>
+	// 储存微信账号
+	var wx_account = '';
+	$("#xzyhk").on("click", function(e) {
+		e.stopPropagation()
+		$(".yhk-list").toggle()
+		$(".touming").show()
+		alert(1)
+	})
+	$(".touming").on("click", function(e) {
+		e.stopPropagation()
+		$(".yhk-list").hide();
+		$(".touming").hide()
+		alert(2)
+	})
+	$('.tixian label:first').click();
+	$('.tixian label').click(function() {
+		$(this).siblings().find('em').removeClass('ch_z');
+		$(this).find('em').addClass('ch_z');
+		var checked = $(this).find("input").is(':checked');
+		if (event.target.nodeName === "INPUT") return;
+		if (checked === false) {
+			$(this).find("input").prop("checked", true);
+		} 
+		
+		// $(this).parents('form').find('input:hidden[name="pay"]').val($(this).attr('val'));
+
+		// var pay   = $(this).parents('form').find('input:hidden[name="pay"]').val();
+
+		// if(pay == 'cardpay'){
+		//     $('#oline_pay_div').hide(100);
+		//     $(' .pay_money_p').hide(100);
+		//     $('#cardpay_div').show(100);
+		// }else{
+		//     $('#oline_pay_div').show(100);
+		//     $('.pay_money_p').show(100);
+		//     $('#cardpay_div').hide(100);
+		// }
+	});
+
+	$('#all_with').click(function() {
+		$('#exchange_balance').val("{$spilt['balance']}");
+		$('#lan_txt_cost').html("¥{$spilt['balance']}");
+		$('#lan_txt_ols').html("提现金额¥{$spilt['balance']}");
+	});
+
+	//手动输入
+	$('#exchange_balance').keyup(function() {
+		var exchange_balance = $(this).val();
+
+		$('#lan_txt_cost').html("¥" + exchange_balance);
+		$('#lan_txt_ols').html("提现金额¥" + exchange_balance);
+	});
+
+	function formatMoneyWith6digts(obj) {
+		obj.value = obj.value.replace(/\D|^0/g, '')
+		var stock = parseInt('{$balance}');
+		if (stock <= 0) {
+			stock = 0;
+		}
+		if (obj.value <= 0 || obj.value == '') {
+			obj.value = 0;
+		}
+		if (obj.value > stock) {
+			obj.value = stock;
+		}
+	}
+
+	var conTransfer = function() {
+		var exchange_balance = $.trim($('#exchange_balance').val());
+		if (exchange_balance == '') {
+			ui.error('请输入提现金额');
+			return false;
+		}
+
+		var basenum = parseInt('{$withdraw_basenum}');
+		var tw_type = $('input:radio[name="tw_type"]:checked').val();
+
+		if ((tw_type == 'unionpay' || tw_type == 'alipay' || tw_type == 'wxpay') && (exchange_balance < 0 ||
+				exchange_balance < basenum || exchange_balance % basenum != 0)) {
+			ui.error('只允许提现为' + basenum + '的倍数');
+			return false;
+		} else {
+			if (exchange_balance < 1) {
+				ui.error('提现金额最少为1元');
+				return false;
+			}
+		}
+
+		var card_id = $('#card_id').val();
+		if (tw_type == 'unionpay' && !card_id) {
+			ui.error('请先绑定银行卡');
+			return false;
+		}
+		// if(tw_type == 'unionpay'){
+		//     var card_id = $('#card_id').val();
+		//     ui.error('暂不支持提现至银行卡');
+		//     return false;
+		// }
+		if (tw_type == 'wxpay' && !wx_account) {
+			ui.error('请先绑定微信提现账号');
+			return false;
+		}
+		doSummit(tw_type, exchange_balance, card_id);
+	};
+
+	var s = 0;
+	// 获取微信授权
+	$("#get_wxauth").click(function() {
+		$.get(U('basic/Thirdparty/getWxAuthQrcode'), {}, function(res) {
+			$("body").append(res.data.html);
+			$(".hide_box,.shang_box").show();
+			var getWxmpUserInfo = function() {
+				$.get(U('basic/Thirdparty/getWxmpUserInfo'), {
+					uid: MID
+				}, function(res) {
+					if (res.status == 1) {
+						// 授权成功
+						$("#wxauthaccunt").html(res.data.nickname);
+						wx_account = res.data.nickname;
+						$("#get_wxauth").html('点击更换');
+						$(".hide_box,.shang_box").remove();
+						clearInterval(s);
+					}
+				});
+			}
+
+			s = setInterval(getWxmpUserInfo, 3000);
+		});
+	});
+
+	function dashangToggle() {
+		$(".hide_box,.shang_box").remove();
+		clearInterval(s);
+	}
+
+	function doSummit(tw_type, exchange_balance, card_id) {
+		$.ajax({
+			type: "POST",
+			url: "{:U('home/User/applySpiltWithdraw')}",
+			data: "tw_type=" + tw_type + "&exchange_balance=" + exchange_balance + "&card_id=" + card_id,
+			dataType: "json",
+			success: function(e) {
+				if (typeof(e) != 'object') {
+					try {
+						e = JSON.parse(e);
+					} catch (e) {
+						ui.error("处理异常，请稍后再试");
+						return false;
+					}
+				}
+				if (e.status == 1) {
+					ui.success(e.info, {
+						end: function() {
+							location.reload();
+						}
+					});
+					return false;
+				} else {
+					ui.error(e.info);
+				}
+			}
+		});
+	}
+</script>
+
+<!--footer-->
+<include file="__THEME__/public_footer" />

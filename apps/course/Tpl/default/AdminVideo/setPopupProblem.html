@@ -1,0 +1,282 @@
+<style type="text/css">
+    #show_icon img {width: 100px;height: 100px;}
+    .pop-area .l {width: auto;}
+    .pop-area .r {margin: 0;}
+    .pop-area .r span {padding: 5px 10px;background-color: #2E4C8C;color: #FFF;margin-right: 10px;cursor: pointer;}
+    .pop-area .r span.on {background-color: #1D325F;}
+    .bottom {margin-bottom: 20px;}
+    .list tr {cursor: pointer;}
+    #confirm{
+        background: white;
+        position: absolute;
+        top: 100%;
+        width: 100%;
+        left: 0;
+        text-align: left;
+        padding: 1% 0;
+    }   
+    #confirm .btn_b{
+        margin-left: 9%;
+    }
+</style>
+
+<dl class="pop-area" style="width: 800px;">
+    <dt class="mb10" style="overflow:hidden;*zoom:1;text-align: left">
+        <div class="l">弹题时间：</div>
+        <div class="r">
+            <input type="text" id="popup_problem_time" name="popup_problem_time" value="{$popup_problem_time}" class="s-txt"
+                   placeholder="当前视频总时长为：{$duration}" style="width:245px;">当前视频总时长为：{$duration}
+        </div>
+        视频弹题时间，格式为00:10:10，不能大于视频总时长，课件为视频时可用，设置为0则为随机时长弹题
+    </dt>
+
+    <!--试题搜索-->
+    <dd style="text-align: left;">
+        {:W('CategoryLevel', array('table' => 'exams_subject', 'id' => 'exams_subject_id'))}
+        <select id="s_type">
+            <option value="0">不限</option>
+            <volist name="question_type" id="qnt">
+                <option value="{$qnt['exams_question_type_id']}">{$qnt['question_type_title']}</option>
+            </volist>
+        </select>
+        <input type="text" id="q_content">
+        <input type="button" class="btn_b" onclick="getQuestionData(1)" value="搜索"/>
+        <br/>可按住ctrl或shift进行多选操作
+    </dd>
+
+    <div class="list">
+        <table width="100%" border="0" cellspacing="0" cellpadding="0">
+            <tbody>
+            <tr>
+                <th class="line_l">试题ID</th>
+                <th class="line_l">试题内容</th>
+                <th class="line_l">分类</th>
+                <th class="line_l">	名称</th>
+                <th class="line_l">	试题类型</th>
+                <th class="line_l">难度</th>
+            </tr>
+            </tbody>
+        </table>
+    </div>
+
+    <div class="list bottom" id="list" style="text-align: left;">
+        <table width="100%" border="0" cellspacing="0" cellpadding="0">
+            <tbody></tbody>
+        </table>
+        <div class="Toolbar_inbox">
+            <div id="page" class="page right"></div>
+        </div>
+    </div>
+
+    
+
+    <div class="clear"></div>
+
+</dl>
+
+<script type="text/javascript">
+    // 给数组对象添加方法   indexOf 查找 remove 删除
+    Array.prototype.indexOf = function(val) {
+        for (var i = 0; i < this.length; i++) {
+            if (this[i] == val) return i;
+        }
+        return -1;
+    };
+    Array.prototype.remove = function(val) {
+        var index = this.indexOf(val);
+        if (index > -1) {
+            this.splice(index, 1);
+        }
+    };
+    // 禁止选取内容
+    document.onselectstart = function(){
+        event.returnValue = false;
+    };
+    // 或者直接返回整个事件
+    document.onselectstart = function(){
+        return false;
+    };
+    
+    $(function(){
+        $(".layui-layer-title").before('<div id="confirm">'+
+        '<input type="hidden" id="qid" value="{$qid}" class="s-txt" style="width:245px;">'+
+       ' <input type="button" class="btn_b" onclick="setQuestion()" value="确定"/>'+
+       ' <input type="button" class="btn_w ml10" onclick="ui.box.close()" value="取消"/>'+ '</div>')
+
+
+
+
+        getQuestionData(1);
+        $("#page a").live('click',function(){
+            $(this).attr('disabled',"true").removeAttr("href");
+            var page = $(this).attr("p");
+            if(page){
+                getQuestionData(page);
+            }
+        });
+
+        var onkeycode;
+        var  qid = []; // id 数组  存放当前页面的选中id
+        var start = [];    // 数组记录开始和结束 下标
+        var shift = 0;  // 记录shift 次数
+        document.onkeydown="";
+        document.onkeyup="";
+        document.onkeydown = function(e) {
+            onkeycode=e.keyCode;
+        };
+        document.onkeyup=function(e){
+            onkeycode="";
+        };
+        $('#list tr').die("click");
+        $('#list tr').live('click' , function(){
+            if(qid==""){   //  加载初始选中
+                $("[type=true]").each(function (i,index) {
+                    qid.push($(index).attr("data-id"))
+                });
+            }
+            var _this = this;
+            if(onkeycode==17){  // 多选
+                
+                if($(this).attr("type")=="true"){  //当前为选中状态
+                    $(_this).attr("type","false");
+                    $(_this).removeClass('bg_hover');
+                    qid.remove($(_this).attr("data-id"));
+                }else{  //当前为未选中状态
+                    $(this).attr("type","true");
+                    qid.push($(_this).attr('data-id'));
+                    $(_this).addClass('bg_hover');
+                }
+                $('#qid').val(qid);
+            }else if(onkeycode==16){
+               
+                shift++;
+                start.push($(_this).index());
+                if(shift==2){   // shift点击第二次
+                    let mytwoclick=start[1];
+                    $(_this).parent().children().attr("type","false");
+                    $(_this).parent().children().removeClass('bg_hover');
+                    qid=[];
+                    if(start[0]>start[1]){ // 反向
+                        let one = start[0];
+                        let two = start[1];
+                        start=[two,one];
+                    }else   if(start[0]<start[1]){  //正常 不做处理
+
+                    }else if (start[0]=start[1]) { //等于
+
+                    }
+                    for (i=start[0];i<=start[1];i++){
+                        qid.push($($("#list tr")[i]).attr("data-id"));
+                        $($("#list tr")[i]).attr("type","true");
+                        $($("#list tr")[i]).addClass('bg_hover');
+                    }
+                    shift=1;
+                    start=[mytwoclick];
+                    $('#qid').val(qid);
+                }else{   // shift点击第一次
+                    qid = [$(_this).attr('data-id')];
+                    $(_this).siblings('tr').attr("type","false");
+                    $(_this).attr("type","true");    //选中自己
+                    $(_this).siblings('tr').removeClass('bg_hover');
+                    $(_this).addClass('bg_hover');
+                    $('#qid').val(qid);
+                }
+            }else{      //单选
+                start=[];
+                shift=0;
+              
+                if($(_this).attr("type")=="true"){  //当前为选中状态
+                    $(_this).parent().children().attr("type","false");
+                    $(_this).parent().children().removeClass('bg_hover');
+                    qid=[];
+                }else{  //当前为未选中状态
+                    start.push($(_this).index());
+                    shift++;
+                    $(_this).siblings('tr').attr("type","false");
+                    $(_this).attr("type","true");    //选中自己
+                    qid = [$(_this).attr('data-id')];
+                    $(_this).siblings('tr').removeClass('bg_hover');
+                    $(_this).addClass('bg_hover');
+                }
+                $('#qid').val(qid);
+            }
+
+           // var qid   = $(_this).attr('data-id');// 原来的
+        })
+    })
+
+    //搜索题库
+    function getQuestionData(page) {
+        var exams_question_type_id  = $('#s_type option:selected').val();
+        var exams_subject_id  = $('#exams_subject_idhidden').val();
+        var q_content = $('#q_content').val();
+
+        var query_qid_list = JSON.parse('{$qid}');
+        $.ajax({
+            type: 'POST',
+            url: "{:U('course/AdminVideo/problemQuestionBank')}",
+            data: {'p':page ,exams_question_type_id:exams_question_type_id ,exams_subject_id:exams_subject_id ,content:q_content},
+            dataType:'json',
+            success:function(json){
+                $("#list tbody").empty();//清空数据区
+                var html  = "";
+                var list  = json.data;
+                var bg_hover;
+                if(list) {
+                    $.each(list,function(index,array){ //遍历json数据列
+                        bg_hover = '';
+                        var buerzhi = 'false';
+
+                        if($.inArray(array['exams_question_id'].toString(), query_qid_list) != -1){
+                            bg_hover = 'bg_hover';
+                            var buerzhi= 'true';
+                        }
+                        html += "<tr data-id="+array['exams_question_id']+" class='"+bg_hover+"' type='"+buerzhi+"'><td>"+array['exams_question_id']+"</td></td><td>"+array['content']+"</td><td>"+array['question_subject']+"</td><td>"+array['exams_point_title']+"</td><td>"+array['exams_question_type_title']+"</td><td>"+array['level_title']+"</td></tr>";
+                    });
+                } else {
+                    html += "<tr><td>没有试题了。。</td></tr>";
+                }
+                $("#list tbody").append(html);
+                $("#page").html(json.html);
+            },
+            error:function(){
+                ui.error("数据加载失败。。");
+            }
+        });
+    }
+
+    function setQuestion() {
+
+        var id   = "{$zy_video_section_id}";
+        var qid   = $.trim($('#qid').val());//试题id
+        var popup_problem_time = $.trim($('#popup_problem_time').val());
+
+        if(!id) {
+            ui.error('请选择课时');
+            return false;
+        }
+
+        // if(qid === '' || qid === '[') {
+        //     ui.error('请选择试题');
+        //     return false;
+        // }
+
+        //// 判断是否输入内容
+        //if(popup_problem_time === '') {
+        //    ui.error('请输入弹题时间');
+        //    return false;
+        //}
+
+        var data = {id:id,qid:qid,popup_problem_time:popup_problem_time};
+        // 提交添加
+        $.post(U('course/AdminVideo/setQuestionLesson'), data, function(data) {
+            if(data.status == 1) {
+                ui.success(data.info);
+                ui.box.close();
+            } else {
+                ui.error(data.info);
+                return false;
+            }
+        }, 'json');
+    }
+</script>

@@ -1,0 +1,223 @@
+<include file="__THEME__/public_header_w3g"/>
+<link rel="stylesheet" href="__APP__/css/spilt_index_w3g.css">
+<div class="el-integral-recharge">
+    <div class="el-header-nav">
+        <a href="{:U('home/User/index')}" class="icon-back"></a>
+        <div>我的收入</div>
+        <h5 class="Detailed">
+            <a class="DetailedText" href="{:U('home/User/spilt', array('tab'=>1))}">明细</a>
+        </h5>     
+    </div>
+    <div class="el-min-box">
+        <p><span style="vertical-align: middle;">我的收入：</span> <span style="font-size: 21px;vertical-align: middle;">{$spilt['balance']}</span></p>
+        <p class="el-min-twelve">（提现到余额后不能再转至银行卡或支付宝，提现比例1:1）</p>
+    </div>
+</div>
+<div class="body">
+    <ul class="fqalistnav" style="margin-bottom:0"></ul>
+    <div class="centerbox">
+        <div class="center-type-hd li_asliebd_bind">
+            <a class="choose" href="javascript:;">提现</a>
+            <div class="slin-okn">
+                <span>¥</span>
+                <input value="0" type="text" name="exchange_balance" id="exchange_balance" onkeyup="formatMoneyWith6digts(this);"/>
+            </div>
+            <p><span id="lan_txt_ols">提现金额¥0</span> <a id="all_with">全部提现</a></p>
+        </div>
+
+        <div class="mynoLsjfd">
+            <a class="choose" href="javascript:;">到账方式</a>
+        </div>
+        <div class="marsty_docse inpounfryt">
+            <if condition="in_array('lcnpay',$payConfig['pay'])">
+                <label data-value="lcnpay"><img src="__APP__/images/yue.png" alt=""><em>余额（当前余额¥{$account_balance}元）</em><i class="yuan"></i></label>
+            </if>
+            <eq name="is_weixin" value="1">
+                <if condition="in_array('wxpay',$payConfig['pay'])">
+                    <label data-value="wxpay"><img src="__APP__/images/weixin.png" alt=""><em>微信</em> <i class="yuan"></i></label>
+                </if>
+            </eq>
+            <if condition="in_array('alipay',$payConfig['pay'])">
+                <label data-value="alipay"><img src="__APP__/images/zfb.png" alt=""><em>支付宝（{$alipay_info['account']}）</em> <i class="yuan"></i></label>
+            </if>
+            <label data-value="unionpay" onclick="cardBox(this)"> <img src="__APP__/images/yhk.png" alt=""> <em>银行卡</em>
+                <if condition="$card_list">
+                    <div class="modal_box" id="cardBox" style="display: none">
+                        <ul id="choice_card">
+                            <li class="choice_card">选择银行卡<span class="icon icon-weibiaoti101"></span></li>
+                            <volist name="card_list" id="calt">
+                                <li class="card_list" data-cardid="{$calt.id}" data-text="{$calt.card_info}">{$calt.card_info}<span class="weixuan"></span></li>
+                            </volist>
+                            <a class="creat_card" href="{:U('home/User/card', array('edit'=>'yes'))}">
+                              <div class="box_p">
+                                <p><span class="icon icon-tianjia1"></span></p>
+                                <p class="new_p">添加新卡</p>
+                                   </div>
+                              </a>
+
+                        </ul>
+                    </div>
+                </if>{$card_info}<i class="yuan"></i></label>
+            <ul class="pub_card">
+            </ul>
+        </div>
+        
+        <div class="foot_menu_fix">
+            <a class="btn_b" type="button" value="" onclick="conTransfer();">提现</a>
+        </div>
+    </div>
+
+</div>
+<input name="tw_type" type="hidden" />
+<input name="card_id" id="card_id" type="hidden" />
+
+<script>
+    $('#all_with').click(function(){
+        $('#exchange_balance').val("{$spilt['balance']}");
+        // $('#lan_txt_cost').html("¥{$balance}");
+        $('#lan_txt_ols').html("提现金额¥{$spilt['balance']}");
+    });
+
+    //手动输入
+    $('#exchange_balance').keyup(function(){
+        var exchange_balance = $(this).val();
+
+        // $('#lan_txt_cost').html("¥"+exchange_balance);
+        $('#lan_txt_ols').html("提现金额¥"+exchange_balance);
+    });
+
+    function formatMoneyWith6digts( obj ){
+        obj.value = obj.value.replace(/\D|^0/g,'')
+        var stock = parseInt('{$balance}');
+        if(stock <= 0){
+            stock = 0;
+        }
+        if(obj.value <= 0 || obj.value == ''){
+            obj.value = 0;
+        }
+        if(obj.value > stock){
+            obj.value = stock;
+        }
+    }
+
+    //选择银行卡
+    function cardBox(obj){
+        $('#cardBox').show();
+    }
+    $('#choice_card li.card_list').click(function(){
+        $('#card_id').val($(this).data('cardid'));
+        $('.pub_card').html('<li>'+$(this).data('text')+'<span class="icon icon-rightarrow"></span></li>');
+        $('#cardBox').hide(100);
+    });
+
+    var conTransfer = function () {
+        var exchange_balance = $.trim($('#exchange_balance').val());
+        if (exchange_balance == '') {
+            ui.error('请输入提现金额');
+            return false;
+        }
+
+        var tw_type = $('input:hidden[name="tw_type"]').val();
+        var basenum = parseInt('{$withdraw_basenum}');
+
+        if((tw_type == 'unionpay' || tw_type == 'alipay' || tw_type == 'wxpay') && (exchange_balance<0||exchange_balance<basenum||exchange_balance%basenum!=0)){
+            ui.error('只允许提现为'+basenum+'的倍数');
+            return false;
+        } else {
+            if (exchange_balance < 1) {
+                ui.error('提现金额最少为1元');
+                return false;
+            }
+        }
+
+        var card_id = $('#card_id').val();
+        if(tw_type == 'unionpay' && !card_id){
+            ui.error('请先绑定银行卡');
+            return false;
+        }
+        // if(tw_type == 'unionpay'){
+        //     var card_id = $('#card_id').val();
+        //     ui.error('暂不支持提现至银行卡');
+        //     return false;
+        // }
+        <php>if($is_weixin){</php>
+        if(tw_type == 'wxpay'){
+            var post_data = {
+                key:'applySpiltWithdraw',
+                data:{
+                    tw_type:tw_type,
+                    exchange_balance:exchange_balance,
+                }
+            }
+            // 请求后端保存
+            $.post(U('home/User/savePOstData'),post_data,function(res){
+                var res = JSON.parse(res);
+                if(res.status){
+                    // 唤起微信授权 -- 引导用户到微信授权页面
+                    window.location.href=res.data.auth_url;
+                }else{
+                    ui.error('唤起微信授权失败,请刷新重试');
+                }
+            });
+            // 授权跳转到指定页面
+            // 其他处理
+        }else{
+            doSummit(tw_type,exchange_balance,card_id);
+        }
+        <php>}else{</php>
+        doSummit(tw_type,exchange_balance,card_id);
+        <php>}</php>
+
+        
+    };
+
+    function doSummit(tw_type,exchange_balance,card_id) {
+        $.ajax({
+            type: "POST",
+            url:"{:U('home/User/applySpiltWithdraw')}",
+            data:"tw_type="+tw_type+"&exchange_balance="+exchange_balance+"&card_id="+card_id,
+            dataType:"json",
+            success:function(res){
+                if(typeof (res) != 'object'){
+                    try {
+                        res = JSON.parse(res);
+                    }catch (e){
+                        ui.error("处理异常，请稍后再试");
+                        return;
+                    }
+                }
+                if(res.status == 1){
+                    ui.success(res.info);
+                    setTimeout(function () {
+                        location.reload();
+                    }, 1000);
+                }else{
+                    ui.error(res.info);
+                }
+            }
+        });
+    }
+
+    $(".marsty_docse label").on("click",function(){
+        $('input:hidden[name="tw_type"]').val($(this).data("value"));
+        $(this).addClass("selected").siblings().removeClass("selected");
+        $(".selected i").addClass("icon icon-xuanze").removeClass('yuan').parents('.marsty_docse label').siblings('label').find("i").addClass("yuan").removeClass('icon icon-xuanze')
+        if($(this).data("value") == 'unionpay'){
+            $(".pub_card").show();
+        }else{
+            $(".pub_card").hide();
+        }
+    });
+
+    $(".marsty_docse label:first-child").click();
+
+  $(".card_list").click(function(){
+        $(this).children("span").css("background-position", "-614px -259px");
+        $(this).siblings("li").children("span").css("background-position", "-644px -259px");
+  })
+  $(".icon-weibiaoti101").click(function(){
+       $('#cardBox').hide(100);
+  })
+</script>
+
+<include file="__THEME__/public_footer_w3g"/>

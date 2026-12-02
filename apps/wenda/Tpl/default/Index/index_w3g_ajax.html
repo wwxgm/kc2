@@ -1,0 +1,37 @@
+<volist name="wendaList.data" id="vo">
+    <li>
+        <div class="imgtop">
+            <a href="{:U('home/UserShow/index',array('uid'=>$vo['uid']))}">
+                <img src="{:getUserFace($vo['uid'])}" alt="">
+            </a>
+            <div>
+                <p><a href="{:U('home/UserShow/index',array('uid'=>$vo['uid']))}">{:getUserName($vo['uid'])}</a></p>
+                <p>{$vo.ctime}</p>
+            </div>
+        </div>
+        <div class="textcontent">
+            <p>
+                <a href="{:U('wenda/Index/detail',array('id'=>$vo['id']))}">
+                    {:mStr($vo['wd_description'],30)}
+                </a>
+                <a class="title" href="{:U('wenda/Index/detail',array('id'=>$vo['id']))}">
+                    <h2>{$vo.wd_title}</h2>
+                </a>
+            </p>
+
+            <ul>
+                <volist name="vo.wd_attr" id="var" offset="0">
+                    <li class="pub_box">
+                        <div class="img_box">
+                            <img class="lazyload" data-original="{:getCover($var,277,180);}" alt="">
+                        </div>
+                    </li>
+                </volist>
+            </ul>
+        </div>
+        <div class="textfooter">
+            <p><i class="iconfontNEW">&#xe6e6;</i>{$vo.wd_browse_count} <span><i class="iconfontNEW">&#xe842;</i> {$vo.wd_comment_count}</span></p>
+        </div>
+    </li>
+    <hr>
+</volist>

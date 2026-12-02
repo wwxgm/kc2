@@ -1,0 +1,15 @@
+# 依赖，克隆后执行 composer install
+/vendor/
+
+# 运行时缓存
+/_runtime/
+
+# 数据库账号和密码，只留在本地
+/config/config.inc.php
+/config/uc_config.inc.php
+/e/config/config.php
+
+# 站点备份包。tar.gz 超过 GitHub 单文件 100MB 限制
+/www.kehaiyang.com_RrehL.tar.gz
+/addons_6sPjB.zip
+/data/upgrade/4.2.0.zip

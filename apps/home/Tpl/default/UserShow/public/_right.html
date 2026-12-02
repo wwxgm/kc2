@@ -1,0 +1,85 @@
+        <style type="text/css">
+            .user-rVisitor{overflow:hidden;padding-bottom:20px;width:290px;border-radius:4px;background-color:#fff;}
+            .main-sidebar-title{margin:0;padding:0 20px;}
+            .space-visitors{width:100%;}
+            .space-visitors li{float:left;margin:0;margin-top:8px;padding:0;width:30.33%;height:auto;border:0;text-align:center;}
+            .space-visitors .avatar{position:relative;display:inline-block;overflow:hidden;width:56px;height:56px;border-radius:50%;}
+            .space-visitors .avatar img{width:56px;min-height:56px;}
+            .space-visitors .nickname{display:block;}
+        </style>
+
+        <div class="center_left">
+            <div class="top">
+                <?php $credits = getUserCredit($userid);?>
+                <?php $tmp = getFollowCount(array($userid));?>
+                <ul>
+                    <li><p>{$videocont}</p><span>课程</span></li>
+                    <!--<li><p>{$gcount}</p><span>小组</span></li>-->
+                    <li><p>{$note}</p><span>笔记</span></li>
+                    <!--<li><p>{$user['credit_user']}</p><span>积分</span></li>
+                    <li><p>{$twcont}</p><span>提问</span></li>-->
+                    <li><p>{$tmp[$uid]['follower']}</p><span>粉丝</span></li>
+                </ul>
+            </div>
+
+            <div class="my-data-ul">
+                <ul>
+                    <li><h5>昵称：</h5><small>{$user['uname']}</small></li>
+                    <li><h5>性别：</h5><small>{$user['sex'] ==1 ? 男 : 女}</small></li>
+                    <li><h5>地区：</h5><small>{$user['location']|default="暂未完善信息"}</small></li>
+                    <li><h5>个性签名：</h5><small><if condition="$user['intro']">{$user.intro}<else/>这个人不懒，什么都没留下。。</if></small></li>
+                </ul>
+            </div>
+
+            <!--最近访客-->
+            <div class="user-rVisitor back fl">
+                <div class="main-sidebar-title">
+                    <div class="tit">
+                        <h5>最近访客</h5>
+                        <!--<a class="fr" href="#">更多></a>-->
+                    </div>
+                </div>
+                <ul class="space-visitors">
+                    <foreach name="vrlist" item="vl">
+                        <li>
+                            <a title="{:getUserName($vl['uid'])}"  event-node="face_card" uid="{$vl['uid']}" show="no" class="avatar" target="_blank" href="{:U('home/UserShow/index',array('uid'=>$vl['uid']))}">
+                                <img width="40" height="40" src="{:getUserFace($vl['uid'],'m')}">
+                            </a>
+                            <a title="{:getUserName($vl['uid'])}" class="nickname" target="_blank" href="{:U('home/UserShow/index',array('uid'=>$vl['uid']))}">{:getUserName($vl['uid'])}</a>
+                            <php>if(!empty($vl['userinfo']['profession'])){</php>
+                            <php>}else{</php>
+                            <php>}</php>
+                        </li>
+                    </foreach>
+
+                </ul>
+            </div>
+        </div>
+
+        <script>
+            function followyou(cate,uid){
+                if(MID=='0'){
+                    reg_login();
+                    return;
+                }
+                $.ajax({
+                    type: "POST",
+                    url:"{:U('classroom/Public/followyou')}",
+                    data:"fid="+uid,
+                    dataType:"json",
+                    success:function(data){
+                        if(data.status=='0'){
+                            ui.error(data.info)
+                            return;
+                        }else{
+                            $(cate).text("已关注对方");
+                        }
+
+                    }
+                });
+            }
+
+            $(".my-data-ul li:first").css("border","0");
+        </script>
+    </div>
+</div>

@@ -1,0 +1,147 @@
+<include file="__THEME__/admin_header"/>
+
+<style type="text/css">
+    .ico_btm, .ico_top { background: url(__THEME__/images/admin/ico_top_btm.gif) no-repeat scroll 0 0 transparent; height: 14px; width: 12px }
+    .ico_btm, .ico_top { display: inline-block; vertical-align: middle }
+    .ico_top { background-position: -12px 0 }
+    .ico_btm { background-position: -24px 0 }
+    .ico_top:hover { background-position: 0 0 }
+    .ico_btm:hover { background-position: -35px 0 }
+    .sort .l1 { float: left; overflow: hidden; width: 15% }
+    .sort .c1 { float: left; overflow: hidden; width: 15% }
+    .sort li.underline { height: 30px }
+    .underline:hover { background: #E3E6EB }
+</style>
+
+<div id="container" class="so_main">
+    <div class="tit_tab">
+        <ul>
+            <li><a href="javascript:" class="on">{$pageTitle}</a></li>
+        </ul>
+    </div>
+    <!-- START TAB框 -->
+    <if condition="$pageTab neq []">
+        <div class="tit_tab">
+            <ul>
+                <php> !$_REQUEST['tabHash'] && $_REQUEST['tabHash'] = $pageTab[0]['tabHash'];</php>
+                <volist name='pageTab' id='t'>
+                    <li><a href="{$t.url}&tabHash={$t.tabHash}"
+                        <if condition="$t['tabHash'] eq $_REQUEST['tabHash']">class="on"</if>
+                        >{$t.title}</a></li>
+                </volist>
+            </ul>
+        </div>
+    </if>
+    <!-- END TAB框 -->
+
+    <!-- START TOOLBAR -->
+    <div class="Toolbar_inbox">
+        <a href="javascript:void(0);" class="btn_a"
+           onclick="admin.addTreeCategory(0, '{$limit}','');"><span>添加</span></a>
+    </div>
+    <!-- END TOOLBAR -->
+
+    <!-- START LIST -->
+    <div class="list">
+        <ul class="sort">
+            <li class="title">
+                <div class="line-l c1">菜单名称</div>
+                <div class="line-l l1">应用名称</div>
+                <div class="line-l l1">权限规则</div>
+                <div class="line-l l1">备注</div>
+                <div class="line-l c2">操作</div>
+            </li>
+        </ul>
+
+        <if condition="$pageTab neq null">
+            <span class="textC" style="line-height:26px;display:block">没有相关数据!</span>
+            <else/>
+            {:showPermTreeCategory($tree, 0, $delParam, $level, $extra, 1, $limit, $type)}
+        </if>
+    </div>
+    <!-- END LIST -->
+</div>
+<script type="text/javascript">
+    /**
+     * 收起与展开效果
+     * @param integer cid 菜单ID
+     * @return boolean false
+     */
+    admin.foldCategory = function (cid) {
+        var offImg = THEME_URL + '/images/admin/off.png';
+        var onImg = THEME_URL + '/images/admin/on.png';
+        $('#sub_' + cid).toggle();
+        $img = $('#img_' + cid);
+        if ($img.attr('src') == offImg) {
+            $img.attr('src', onImg);
+        } else {
+            $img.attr('src', offImg);
+        }
+        return false;
+    };
+
+    /**
+     * 添加子菜单
+     * @parma integer cid 菜单ID
+     * @param string stable 所操作的数据表
+     * @parma integer limit 字数限制
+     * @param integer type 菜单所属 云课堂特有
+     * @return boolean false
+     */
+    admin.addTreeCategory = function (id, limit, box_title) {
+        if (typeof id === "undefined") {
+            return false;
+        }
+        admin.foldCategory(id);
+        var box_title = box_title ? box_title : "添加菜单";
+        ui.box.load(U('admin/Apps/addPermTreeCategory') + '&id=' + id + '&limit=' + limit, box_title);
+        return false;
+    };
+    /**
+     * 编辑菜单
+     * @param integer cid 菜单ID
+     * @param integer type 菜单所属 云课堂特有
+     * @return boolean false
+     */
+    admin.upTreeCategory = function (id, limit, box_title) {
+        if (typeof id === "undefined") {
+            return false;
+        }
+        ui.box.load(U('admin/Apps/upPermTreeCategory') + '&id=' + id + '&limit=' + limit, box_title);
+        return false;
+    };
+    /**
+     * 删除菜单
+     * @param integer cid 菜单ID
+     * @return boolean false
+     */
+    admin.rmTreeCategory = function (id, is) {
+        if (typeof id === "undefined") {
+            return false;
+        }
+        if (is === 9) {
+            ui.error("当前菜单下存在子菜单");
+            return false;
+        }
+
+        // 删除操作
+        ui.confirm('是否删除该菜单？', {
+            yes: function () {
+                $.post(U('admin/Apps/delPermNode'), {
+                    id: id,
+                }, function (e) {
+                    if (e.status == 1) {
+                        ui.success(e.info);
+                        location.href = location.href;
+                        return false;
+                    } else {
+                        ui.error(e.info);
+                        return false;
+                    }
+                }, 'json');
+            }
+        });
+    };
+</script>
+
+<include file="__THEME__/admin_footer"/>

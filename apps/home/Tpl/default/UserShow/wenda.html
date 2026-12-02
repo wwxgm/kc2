@@ -1,0 +1,46 @@
+<include file="__THEME__/public_header" />
+<link rel="stylesheet" href="__APP__/css/usershow.css">
+<include file="public/_top" />
+<!--main-->
+<!--畅销榜单-->
+<div class="worap position-rt">
+    <div class="left-all-content-per fl user-pbottom">
+        <div class="center_right_tit">
+            <div class="user-con-title">
+                <h5>问答</h5>
+            </div>
+        </div>
+        <!--问答内容-->
+        <ul class="user-wenda">
+            <php>if(!empty($wdlist['data'])){</php>
+            <!--提问循环-->
+            <volist name="wdlist.data" id="wd">
+                <li class="li">
+                    <div class="discusslist"> <a  title="#" class="otherHead" href="javascript:;"><img width="40" height="40" src="{:getUserFace($wd['uid'],'m')}"></a>
+                        <div class="detailmeg">
+                            <div class="mynote"><a title="哈哈哈" href="javascript:;">{:getUserName($wd['uid'])}</a> <em> 发布问题</em></div>
+                            <p class="mynote"><a target="_blank" href="{:U('wenda/Index/detail',array('id'=>$wd['id']))}">{:mStr(t($wd['wd_description']),50)}</a> </p>
+                            <div class="fbtime fl"><span class="fl">时间：{:date('Y-m-d H:m',$wd['ctime'])}</span>
+                                <!--问答评论可见项--><span class="qa-comment-support fr"><i class="icon icon-dianzan2"></i><span>{$wd['wd_help_count']}</span></span>
+                                <span class="qa-total-reply fr"><i class="icon icon-pinglun3"></i><span><a target="_blank" href="javascript:;">{$wd['wd_comment_count']}</a></span></span><!---->
+                            </div>
+                        </div>
+                    </div>
+                </li>
+            </volist>
+            <php>}else{</php>
+            <include file="__THEME__/no_data" />
+            <php>}</php>
+        </ul>
+        <div class="page">
+            <div class="pagebox">
+                {$wdlist['html']}
+            </div>
+        </div>
+    </div>
+</div>
+
+<!--左-->
+<include file="public/_right" />
+<!--footer-->
+<include file="__THEME__/public_footer" />

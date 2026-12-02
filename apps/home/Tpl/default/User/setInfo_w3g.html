@@ -1,0 +1,694 @@
+<include file="__THEME__/public_header_w3g" />
+<script src="__THEMEW3G__/js/flexible.js"></script>
+<link rel="stylesheet" href="__APP__/css/setinfo_w3g.css">
+<style>
+    .body .button-sub {
+        background: #00bed4;
+        color: #fff;
+        font-size: 16px;
+        text-align: center;
+        border-radius: 4px;
+        width: 94%;
+        left: 3%;
+        top: 80px;
+        position: absolute
+    }
+
+    .body .submitBC {
+        background: #00bed4;
+        color: #fff;
+        text-align: center;
+        border-radius: 4px;
+        position: absolute;
+        line-height: 50px;
+        width: 94%;
+        left: 3%;
+        top: 80px;
+        z-index: 100
+    }
+
+    .iconfontNEW {
+        font-size: 20px
+    }
+
+    .colorhui {
+        color: #939393
+    }
+
+    .jgzlbox dl {
+        border-bottom: solid 1px rgba(206, 206, 206, .2);
+        padding: 10px 0 10px 60px
+    }
+
+    .jgzlbox dt {
+        color: #393939;
+        margin-left: -43px;
+        top: 50%;
+        transform: translateY(-50%);
+    }
+
+    .jgzlbox dd .head span,
+    .jgzlbox dd img {
+        width: 70px;
+        height: 70px
+    }
+
+    .jgzlbox dd img {
+        border: none
+    }
+
+    .jgzlbox>dl:first-child {
+        height: 70px;
+    }
+
+    .gender-box dt {
+        margin-left: 0
+    }
+
+    .floatright {
+        position: absolute;
+        right: 10px;
+        top: 11px;
+        color: #939393
+    }
+
+    #position {
+        position: relative
+    }
+
+    .jgzlbox {
+        margin: 0;
+    }
+
+    .jgzlbox .leftMore {
+        padding: 10px 0 10px 100px;
+    }
+
+    .jgzlbox .leftMore dt {
+        margin-left: -82px;
+    }
+
+    .jgzlbox dd textarea {
+        line-height: 50px;
+    }
+
+    .jgzlbox dd label input,
+    .jgzlbox dd label span {
+        vertical-align: middle
+    }
+
+    .jgzlbox .modify_phone .new_phone {
+        margin-left: 43px;
+    }
+
+    .is_bind{
+        float: right;
+        margin-right: 30px;
+    }
+</style>
+<script type="text/javascript" src="__THEME__/js/core.js"></script>
+<div style="position:relative;" class="body">
+    <!--挡板-->
+    <div class="covers"></div>
+
+    <if condition="$_GET['tab'] eq 'info' || $_GET['tab'] eq 'head_portrait' || $_GET['tab'] eq 'password'">
+        <form>
+            <div class="header2">
+                <a href="{:U('home/User/index')}" class="icon-back"></a>
+                <div>修改个人资料</div>
+                <!--  -->
+                <a href="javascript:;" class="save " type="submit" onclick="setUserInfo(this)">完成</a>
+            </div>
+            <hr style="display: block;height: 10px;width: 100%;background-color: #EFEFEF">
+            <div class="jgzlbox">
+                <dl>
+                    <dt>头像</dt>
+                    <dd><a href="javascript:(0)" onclick="upfile()" class="head" style="float: right;"><span
+                                id="show_cover" class="show_cover_diy"><img
+                                    src="{:getUserFace($user['uid'],'b')}"></span></a>
+                        <input type="file" name="userCover" rel="9999" onchange="largeCover(this)"
+                            urlquery="attach_type=avatar&amp;upload_type=image&amp;thumb=1" class="file" id="File"
+                            style="width: 27%;margin-left: 40%;display: none;" />
+                    </dd>
+                    <input name="userCover" id="large_cover" type="hidden" value="" class="s-txt">
+                </dl>
+                <dl>
+                    <dt>昵称</dt>
+                    <dd><input type="text" class="colorhui" name="uname"
+                            value="{:strpos($user['uname'],'@')?'':$user['uname']}"></dd>
+                </dl>
+                <dl>
+                    <dt>性别</dt>
+                    <dd class="colorhui">
+                        <style>
+                            .jgzlbox dd label {
+                                margin-right: 20px;
+                                display: initial;
+                            }
+
+                            .jgzlbox dd label input {
+                                width: auto;
+                                height: 15px;
+                                display: initial;
+                            }
+                        </style>
+                        <label><input type="radio" name="sex" value="1" value="男" {$user['sex']==1?'checked':''}
+                                id="RadioGroup1_0"><span>男</span></label>
+                        <label><input type="radio" name="sex" value="2" value="女" {$user['sex']==2?'checked':''}
+                                id="RadioGroup1_1"><span>女</span></label>
+                    </dd>
+                </dl>
+                <dl>
+                    <dt>简介</dt>
+                    <dd><textarea name="intro" class="colorhui">{$user.intro}</textarea></dd>
+                </dl>
+                <hr style="display: block;height: 10px;width: 100%;background-color: #EFEFEF">
+                <dl class="leftMore">
+
+                    <dt>联系电话</dt>
+                    <dd class="colorhui">
+                        <php>;$phone = $user['phone']?substr($user['phone'],0,3).'****'.substr( $user['phone'] ,
+                            7):'未设置'</php>
+                        <a id="modify_phone" href="javascript:;" style="margin-right:10px;"
+                            class="fr iconfontNEW">{$user['phone']?'&#xe8cf;':'设置'}</a>
+                        {$phone}
+                    </dd>
+                </dl>
+
+                <php>if($user['phone']):</php>
+                <dl class="modify_phone" style="display:none">
+                    <dt><span>*</span>原手机号：</dt>
+                    <dd class="new_phone">
+                        <php>$phone = substr($user['phone'],0,3).'****'.substr( $user['phone'] , 7);</php>
+                        <strong>{$phone}</strong><a href="javascript:;" type="code" step="1" class="fr"
+                            style="margin-right:10px;">获取验证码</a>
+                    </dd>
+                </dl>
+                <dl class="modify_phone" style="display:none">
+                    <dt><span>*</span>验证码：</dt>
+                    <dd style="margin-left: 20px;">
+                        <input type="text" value="" class="inp01 colorhui" style="width: 180px;" />
+                        <a class="fr button-sub" href="javascript:;" type="submit" step="1">下一步</a>
+                    </dd>
+                </dl>
+
+                <php>endif;</php>
+
+                <!-- 新号码 -->
+                <dl class="modify_phone" style="display:none">
+                    <dt><span>*</span>新手机号：</dt>
+                    <dd class="new_phone">
+                        <input type="text" value="" class="inp01" style="width: 110px;" />
+                        <a href="javascript:;" type="code" step="2" class="fr" style="margin-right:10px;">获取验证码</a>
+                    </dd>
+                </dl>
+                <dl class="modify_phone" style="display:none">
+                    <dt><span>*</span>验证码：</dt>
+                    <dd style="margin-left: 20px;">
+                        <input type="text" value="" class="inp01" style="width: 150px;" />
+                        <a href="javascript:;" class="fr submitBC" type="submit" step="2"
+                            style="margin:0 10px 0 0;">提交</a>
+                    </dd>
+                </dl>
+
+                <dl class="modify_email leftMore">
+                    <dt>常用邮箱</dt>
+                    <dd class="colorhui">
+                        <div id="modify_pe_show">
+                            <a class="fr iconfontNEW" href="javascript:;" type="edit"
+                                style="margin-right: 10px;">&#xe8cf;</a>
+                            <span class="user_email">{$user.email}</span>
+                            <php>if($user['email']):</php>
+                            <a style="color:#188eee; float: right;" href="javascript:;"
+                                {$user['mail_activate']?'':'type="activate"'}>{$user[' mail_activate']?'已验证':'验证邮箱'}</a>
+                                <php>endif;</php>
+                        </div>
+                        <div id="modify_pe_edit" style="display:none">
+                            <input type="text" value="{$user.email}" old="{$user.email}" class="inp01"
+                                style="width: 180px;" />
+                            <a href="javascript:;" class="fr" type="save" style="margin:0 10px 0 0;">保存</a>
+                        </div>
+                    </dd>
+                </dl>
+                <dl>
+                            <dt>姓名：</dt>
+                            <dd>
+                                <input class="inp01" name="name" type="text" placeholder="" value="{$user['name']}">
+                            </dd>
+                        </dl>
+				<dl>
+                    <dt>公司：</dt>
+                    <dd>
+                        <input class="inp01" name="comp" type="text" placeholder="" value="{$user['comp']}">
+                    </dd>
+                </dl>
+                <dl>
+                    <dt>职务：</dt>
+                    <dd>
+                        <input class="inp01" name="job" type="text" placeholder="" value="{$user['job']}">
+                    </dd>
+                </dl>
+                <dl class="leftMore">
+                    <dt>身份证号：</dt>
+                    <dd>
+                        <input class="inp01" name="idcard" type="text" placeholder="" value="{$user['idcard']}">
+                    </dd>
+                </dl>
+                <dl class="pos-btns leftMore">
+                    <dt>地区</dt>
+                    <dd>
+                        <p id="position" class="colorhui">{$user.location}</p>
+                        <span class="iconfontNEW floatright">&#xe681;</span>
+                    </dd>
+                    <input type="hidden" name="province" value="{$user['province']}" />
+                    <input type="hidden" name="city" value="{$user['city']}" />
+                    <input type="hidden" name="area" value="{$user['area']}" />
+                </dl>
+                <!--选择地址弹出框-->
+                <dl class="gender-box">
+                    <dt><span class="cancel">取消</span><span class="confirm" id="ConSelect">确定</span></dt>
+                    <dd>
+                        <!--menu01-->
+                        <ul class="menu01">
+                            <volist name="area" id="arc">
+                                <li><a href="javascript:(0)" onclick="choiceCity(this,{$arc['area_id']})"
+                                        value="{$arc['area_id']}">{$arc.title}</a>
+                                    <!--menu02-->
+                                    <ul class="menu02" id="city">
+                                    </ul>
+                                </li>
+                            </volist>
+                        </ul>
+                    </dd>
+                </dl>
+            </div>
+        </form>
+    </if>
+
+    <if condition="$_GET['tab'] eq 'account_bind'">
+        <style>
+            header,
+            .nav_list {
+                display: none;
+            }
+        </style>
+        <div class="bar-nav">
+            <a href="javascript:history.go(-1)" class="bar-btn eduline-v4 v4-iconfont-houtui"></a>
+            <div class="bar-title">绑定管理</div>
+        </div>
+        <div class="account-ment">
+            <!-- 判断是否绑定 -->
+            <?php if(isset($bindType['qzone'])):$rs = $bindData[$bindType['qzone']];?>
+
+            <?php if($rs['isBind']):?>
+            <a href="javascript:;" onclick="unbind('{$rs.name}','{$rs.type}','{$rs.addon}','{$rs.unbind_hook}');">
+            <?php else:?>
+            <a href="{:Eduline\\Addons::createAddonShow($rs['addon'],$rs['bind_hook'],array('type'=>$rs['type'],'do'=>'bind'))}">
+            <?php endif;?>
+            <div class="account-item">
+                <div class="pic">
+                    <img src="__APP__/icon/qq.png" alt="">
+                </div>
+                <div class="name">QQ<?php if($rs['isBind']):?><span class="is_bind">已绑定</span><?php endif;?></div>
+                <div class="more v4-iconfont-more eduline-v4"></div>
+            </div>
+            </a>
+            <?php endif;?>
+			<!-- <div class="account-item">
+			    <div class="pic">
+			        <img src="__APP__/icon/weixin.png" alt="">
+			    </div>
+			    <div class="name">微信</div>
+			    <div class="more v4-iconfont-more eduline-v4"></div>
+			</div> -->
+            <?php if(isset($bindType['sina'])):$rs = $bindData[$bindType['sina']];?>
+            <?php if($rs['isBind']):?>
+            <a href="javascript:;" onclick="unbind('{$rs.name}','{$rs.type}','{$rs.addon}','{$rs.unbind_hook}');">
+            <?php else:?>
+            <a href="{:Eduline\\Addons::createAddonShow($rs['addon'],$rs['bind_hook'],array('type'=>$rs['type'],'do'=>'bind'))}">
+            <?php endif;?>
+            <div class="account-item">
+                <div class="pic">
+                    <img src="__APP__/icon/weibo.png" alt="">
+                </div>
+                <div class="name">微博<?php if($rs['isBind']):?><span class="is_bind">已绑定</span><?php endif;?></div>
+                <div class="more v4-iconfont-more eduline-v4"></div>
+            </div>
+            </a>
+            <?php endif;?>
+        </div>
+    </if>
+
+</div>
+
+<script>
+    function upfile() {
+        return $("#File").click();
+    }
+    function largeCover(obj) {
+        if ("undefined" != typeof (core.uploadFile)) {
+            core.uploadFile.filehash = new Array();
+        }
+        core.plugInit('uploadFile', obj, function (data) {
+            $(obj).prev('.head').children('#show_cover').html('<img class="pic-size" width="80" height="80" src="' + data.src + '">');
+            var picurl = data.save_path + data.save_name;
+            $.ajax({
+                type: "POST",
+                url: "{:U('basic/Account/doSaveAvatar',array('step'=>'save'))}",
+                data: "picurl=" + picurl + "&picwidth=" + 300 + "&x1=" + 300 + "&y1=" + 300 + "&x2=" + 300 + "&y2=" + 300 + "&w=" + 300 + "&h=" + 300,
+                async: false,
+                dataType: "text",
+                success: function (data) {
+                    if (data) {
+                        $(obj).parents('dd').next('#large_cover').val(data.attach_id);
+                        ui.success('头像修改成功');
+                    } else {
+                        ui.error('头像修改失败');
+                    }
+                }
+            });
+        }, 'image');
+    }
+
+    /*$("#upload_file").click();
+    $("#upload_file").on("change", function () {
+        $.ajax({
+            type:"POST",
+            url:"{:U('widget/Upload/save',array('attach_type'=>'ad_image'))}",
+            data: "",
+            async:false,
+            dataType:"text",
+            success:function(data){
+            
+            }
+        });
+    });*/
+
+    /*$("#file0").change(function(){
+        // getObjectURL是自定义的函数，见下面
+        // this.files[0]代表的是选择的文件资源的第一个，因为上面写了 multiple="multiple" 就表示上传文件可能不止一个
+        // ，但是这里只读取第一个
+        var objUrl = getObjectURL(this.files[0]) ;
+        if (objUrl) {
+            // 在这里修改图片的地址属性
+            $("#img0").attr("src", objUrl) ;
+        }
+    }) ;
+    //建立一個可存取到該file的url
+    function getObjectURL(file) {
+        var url = null ;
+        // 下面函数执行的效果是一样的，只是需要针对不同的浏览器执行不同的 js 函数而已
+        url = window.webkitURL.createObjectURL(file) ;
+        return url ;
+    }*/
+
+    $(function () {
+        $(".header").hide();
+
+        $('#modify_phone').click(function () {
+            $(this).parents('.jgzlbox').children().hide();
+            $('.modify_phone').hide().slice(0, 2).show();
+            $(".save").css("display", "none")
+        });
+        $('.modify_phone a').click(function () {
+            var _this = $(this);
+            if (_this.data('locked')) return;
+            _this.data('locked', true);
+            var type = _this.attr('type');
+            var step = _this.attr('step');
+            var span = _this.next();
+            var input = _this.prev();
+            input.val($.trim(input.val()));
+            if (type == 'code') {
+                _this.text('正在发送');
+                if (_this.attr('step') == 2) {
+                    if (!input.val()) {
+                        ui.error('请先输入手机号');
+                        input.focus(); _this.data('locked', false); return;
+                    }
+                    var post = { phone: input.val() }
+                } else {
+                    post = {}
+                }
+                $.post(U('home/User/sendCode'), post, function (data) {
+                    if (data == 'ok') {
+                        ui.success('短信验证码已发送至您的手机，请输入后继续');
+                        var time = 90;
+                        var _codesetInterval = setInterval(function () {
+                            if (time <= 0) {
+                                _this.text('获取验证码').data('locked', false);
+                                clearInterval(_codesetInterval);
+                            } else {
+                                _this.text('重新获取( ' + time + ' )');
+                                time--;
+                            }
+                        }, 1000);
+                    } else {
+                        span.removeClass().addClass('err').text(data);
+                        ui.error(data);
+                        _this.text('获取验证码').data('locked', false);
+                    }
+                });
+            } else if (type == 'submit') {
+                span.removeClass().text('')
+                if (!input.val()) {
+                    ui.error('请输入验证码');
+                    input.focus(); _this.data('locked', false); return;
+                }
+                var post = { code: input.val() };
+                if (_this.attr('step') == 2) {
+                    var input0 = _this.parents('.modify_phone').prev().find('input:first');
+                    if (!input0.val()) {
+                        input0.next().next().removeClass()
+                        ui.error('请先输入手机号');
+                        _this.data('locked', false);
+                        input0.focus(); return;
+                    }
+                    post.phone = input0.val();
+                }
+                $.post(U('home/User/checkCode'), post, function (data) {
+                    if (data == 'ok') {
+                        if (typeof post.phone == 'undefined') {
+                            var box = $('.modify_phone').hide();
+                            $(".button-sub").css("display", "none") //消失
+                            box.slice(0, 2).hide(); box.slice(2, 4).show();
+                        } else {
+                            ui.success('手机号已经成功更改');
+                            setTimeout('window.location.reload()', 2000);
+                        }
+                    } else {
+                        span.addClass('err').text(data);
+                        ui.error(data);
+                        _this.data('locked', false);
+                    }
+                });
+            }
+        });
+        $('.modify_email a').click(function () {
+            var _this = $(this);
+            var type = _this.attr('type');
+            if (type == 'edit') {
+                $('#modify_pe_show').hide();
+                $('#modify_pe_edit').show();
+                //            _this.hide();
+                _this.siblings('p').find('span').text('用于密码找回和重要信息接收');
+            } else if (type == 'save') {
+                var input = _this.prev();
+                input.val($.trim(input.val()));
+                if (!input.val() || input.val().toLowerCase()
+                    == input.attr('old').toLowerCase()) {
+                    $('#modify_pe_show').show();
+                    _this.parent().hide().prev().show();
+                    input.val(input.attr('old'));
+                } else if (!/^([a-zA-Z0-9]+[_|\_|\.]?)*[a-zA-Z0-9]+@([a-zA-Z0-9]+[_|\_|\.]?)*[a-zA-Z0-9]+\.[a-zA-Z]{2,3}$/.test(input.val())) {
+                    ui.error('请输入正确的电子邮箱地址！'); return;
+                } else {
+                    $.post(U('home/User/setEmail'), { email: input.val() }, function (data) {
+                        if (data == 'ok') {
+                            ui.success('Email已经成功更改');
+                            $('.user_email').html(input.val());
+                            input.val(input.val()).attr('old', input.val());
+                            _this.parent().hide().prev().show();
+                            $('#modify_pe_show').show();
+                            //                        $('#modify_pe_show').find('a').text('验证邮箱').attr('type', 'activate').data('locked', false);
+                            $('#modify_pe_show span').text(input.val());
+                            $('#set_user_login').text(input.val());
+                            _this.parent().siblings('p').find('span').text('用于密码找回和重要信息接收');
+                            setTimeout('window.location.reload()', 1500);
+                        } else {
+                            ui.error(data);
+                        }
+                    });
+                }
+            } else if (type == 'activate') {
+                var _this = $(this);
+                if (_this.data('locked')) {
+                    return;
+                }
+                _this.text('正在发送').data('locked', true);
+                $.post(U('home/User/sendEmailActivate'), function (data) {
+                    var span = _this.parent().siblings('p').find('span');
+                    if (data == 'ok') {
+                        ui.success('邮件已经发送成功！');
+                        _this.text('发送成功');
+                        span.removeClass().addClass('ok').text('激活邮件已发送，请登录邮箱点击链接进行验证');
+                    } else {
+                        ui.error(data);
+                        _this.text('重新发送').data('locked', false);
+                        span.removeClass().addClass('err').text(data);
+                    }
+                });
+            }
+        });
+    });
+
+    //城市选择
+    function choiceCity(cate, id) {
+        $.ajax({
+            type: 'POST',
+            url: "{:U('home/User/getAreaList')}",
+            data: { id: id },
+            dataType: 'json',
+            success: function (res) {
+                if (typeof res != 'object') {
+                    var res = eval('(' + res + ')');
+                }
+                $("input[name='province']").val(id);
+                var addHtml = '';
+                $(cate).next("#city").html('');
+                //$(cate).next("#area").html('');
+                if (res.status == 1) {
+                    $.each(res.data, function (i, n) {
+                        addHtml += '<li><a href="javascript:(0)" onclick="choiceArea(this,' + n.area_id + ')" value="' + n.area_id + '">';
+                        addHtml += n.title + '</a><ul class="menu03" id="area"></ul></li>';
+                    });
+                    $(cate).next("#city").append(addHtml);
+                    //$(cate).next("#area").append(addHtml);
+                } else {
+                    $(cate).next("#city").append(addHtml);
+                    //$(cate).next("#area").append(addHtml);
+                }
+            }
+        });
+    }
+    //县区选择
+    function choiceArea(cate, id) {
+        $.ajax({
+            type: 'POST',
+            url: "{:U('home/User/getAreaList')}",
+            data: { id: id },
+            dataType: 'json',
+            success: function (res) {
+                if (typeof res != 'object') {
+                    var res = eval('(' + res + ')');
+                }
+                $("input[name='city']").val(id);
+                var addHtml = '';
+                $(cate).next("#area").html('');
+                if (res.status == 1) {
+                    $.each(res.data, function (i, n) {
+                        addHtml += '<li><a href="javascript:(0)" value="' + n.area_id + '">';
+                        addHtml += n.title + '</a></li>';
+                    });
+                    $(cate).next("#area").append(addHtml);
+                } else {
+                    $(cate).next("#area").append(addHtml);
+                }
+                $(cate).addClass('gen-on').parent('li').siblings().children('a').removeClass('gen-on');
+            }
+        });
+    }
+    $("#area a").live("click", function () {
+        var aid = $(this).attr('value');
+        $("input[name='area']").val(aid);
+        $(this).addClass('gen-on').parent('li').siblings().children('a').removeClass('gen-on');
+    });
+    //城市确认选择
+    $("#ConSelect").click(function () {
+        var province = $("input[name='province']").val();
+        var city = $("input[name='city']").val();
+        var area = $("input[name='area']").val();
+        $.ajax({
+            type: 'POST',
+            url: "{:U('home/User/getAreaInfo')}",
+            data: { province: province, city: city, area: area },
+            dataType: 'json',
+            success: function (res) {
+                if (typeof res != 'object') {
+                    var res = eval('(' + res + ')');
+                }
+                if (res.status == 1) {
+                    $("#position").text(res.data);
+                    $(".gender-box").css("display", "none");
+                    $(".covers").hide();
+                } else {
+                    return false;
+                }
+            }
+        });
+    });
+
+    function setUserInfo(a) {
+        var form = $(a).parents('form');
+        //var province = form.find('select#province option:selected').val();
+        //var city     = form.find('select#city option:selected').val();
+        var province = $("input[name='province']").val();
+        var city = $("input[name='city']").val();
+        var uname = form.find('input[name=uname]');
+        var intro = form.find('input[name=intro]');
+        if (!$.trim(uname.val())) {
+            ui.error('昵称必须要填写');
+            uname.focus(); return false;
+        }
+        if (!/^[\u4E00-\u9FA5\w]{1,}$/.test(uname.val())) {
+            ui.error('昵称仅支持中英文、数字、下划线');
+            uname.focus(); return false;
+        }
+        if (province <= 0 || city <= 0) {
+            ui.error('请先选择地区');
+            return false;
+        }
+        $.post(U('home/User/saveUser'), form.serialize(), function (data) {
+            if (data.status) {
+                ui.success('基本信息更改成功');
+                setTimeout('window.location.reload();', 2000);
+            } else {
+                ui.error(data.info);
+            }
+        }, 'json');
+    }
+
+    /*显示地址菜单选择*/
+    $(".pos-btns").on("click", function () {
+        $(".covers").show();
+        $(this).siblings(".gender-box").show(200);
+        $("body").css("overflow", "visible");
+    })
+
+    /*隐藏地址菜单选择*/
+    $(".gender-box .cancel,.covers").on("click", function () {
+        $(".gender-box").hide(200)
+        $(".covers").hide();
+        $("body").css("scr", "auto");
+    })
+
+    $(".gender-box dd .menu01 li a").on("click", function () {
+        $(this).addClass("gen-on").parent().siblings().find("a").removeClass("gen-on")
+    });
+
+
+    //取消第三方帐号绑定
+    function unbind(name,type,addon,hooks){
+        ui.confirm('确认要取消绑定'+name+'？', {
+            yes: function () {
+                $.post( U('basic/Widget/addonsRequest'),{addon:addon,hook:hooks,type:type},function(txt){
+                    if(txt){
+                        window.location = '{:U(APP_NAME."/".MODULE_NAME."/".ACTION_NAME, array("tab"=>'account_bind'))}';
+                    }
+                });
+            }
+        });
+    }
+</script>
+
+<include file="__THEME__/public_footer_w3g" />

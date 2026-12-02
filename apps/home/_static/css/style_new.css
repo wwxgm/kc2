@@ -1,0 +1,42 @@
+@charset "utf-8";
+/***************************/
+.content{background-color:#f0f0f2;}
+.cbg{min-height: 550px;}
+
+.center_right{width:870px;background-color:#fff;border-radius: 4px;padding-bottom: 20px;}
+.center_right_tit{height:50px;line-height: 50px;background-color:#fff;border-bottom:1px solid #e7e6e5;}
+.center_right_tit li{float:left;}
+.center_right_tit li a{display:block;padding:0 25px;font-size:16px;}
+.center_right_tit div a{display:block;padding:0 25px;height:54px;font-size:16px;line-height:54px;color:#333;}
+.center_right_tit li.on a{border-color:#00BED4;background-color:#fff;color:#00BED4;}
+.center_right .center_right_tit .query{display: inline-block;width: 98px;height: 32px;border-radius: 32px;border: 1px solid #dcdcdc;line-height: 32px;text-align: center;margin-top: 8px;padding: 0px;margin-right: 20px;float: right;}
+.center_right_tit .query:hover{border-color:#00BED4;}
+.center_right_tit .query:hover a{border-color:#00BED4;background-color:#fff;color:#00BED4;border-radius: 38px;}
+.center_right .center_right_tit .query a{padding: 0;display: inline-block;width: 100%;}
+.center_right_tit h5{float:left;color:#656565;padding:0 25px;font-size:16px}
+.center_right_tit a{float:right;color:#656565;padding:0 20px;font-size:16px}
+
+.adrtable{margin-bottom:20px;color:#333;font-size:14px;}
+.adrtable.line{border:solid 1px #eee;}
+.adrtable caption{padding:10px;color:#00BED4;font-size:14px;}
+.adrtable td,.adrtable th{padding:10px 12px;height:30px;border:solid 1px #eee;border-width:1px 0;}
+.adrtable th{background-color:#f6f9fc;}
+.adrtable label{cursor:pointer;}
+.adrtable input[type=checkbox]{margin:-3px 4px 0 0;}
+.adrtable th b{margin-right:30px;}
+.adrtable th span{margin-right:30px;}
+.adrtable td,.adrtable th{padding:10px 12px;}
+.adrtable td a.cc{color:#00BED4;}
+.adrtable td a.cc:hover{text-decoration:underline;}
+.adrtable td span{margin:0 5px;}
+.adrtable td img{width:124px;height:76px;}
+.adrtable td.bl{border-left:solid 1px #eee;}
+.adrtable a.fr{margin-left:5px;width:54px;height:24px;border:solid 1px #bdb6b6;border-radius:3px;color:#999;text-align:center;line-height:24px;}
+.adrtable a.fr:hover{color:#333;}
+.adrtable .or_btn{position:relative;color:#333;}
+.adrtable .or_lin{display:block;width:100px;height:40px;line-height:40px;}
+.adrtable .or_lin i{margin-left:3px;width:8px;height:5px;background-position:-171px -23px;}
+.adrtable .or_box{position:absolute;top:40px;left:0;width:90px;border:solid 1px #bdb6b6;background-color:#fff;line-height:34px;}
+.adrtable .or_box a{display:block;padding-left:10px;}
+.adrtable .or_box .on a,.adrtable .or_box a:hover{background-color:#00BED4;color:#fff;}
+

@@ -1,0 +1,14 @@
+<if condition="$listData">
+    <volist name="listData" id="vo">
+        <li style="width: 48%;margin:6px 1% 0">
+            <a href="{:U("mall/Goods/view",array('id'=>$vo['goods_id']))}">
+            <img src="{:getCover($vo['cover_ids'],360,360)}" class="lazyloading" alt="{$vo.title}" />
+            <h3>{$vo.title}</h3>
+            <div class="info">
+                <div class="num"><span><if condition="in_array('credpay',$payConfig['pay'])">{$vo.price}积分<else/>￥{$vo['price']/$sple_score}</if></span></div>                                        
+                <div class="num" style="float:right;">库存:{$vo.stock}</div>
+            </div>
+            </a>
+        </li>
+    </volist>
+</if>

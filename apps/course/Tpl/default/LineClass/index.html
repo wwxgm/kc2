@@ -1,0 +1,301 @@
+<include file="__THEME__/public_header" />
+<link rel="stylesheet" type="text/css" href="__APP__/css/line_class.css">
+<link href="__THEME__/js/tbox/box.css" rel="stylesheet" type="text/css">
+<div class="mask"></div>
+    <!-- 面包屑导航 start -->
+    <div class="grid-total">
+        <div class="screen-outer">
+
+            <div class="line-course-menu">
+                <div class="one-line-course-menu">
+                    <!-- 一级 -->
+                    <h5>分类：
+                        <ul class="one-menu">
+                            <li class="<php>if(!$selectedCates){</php>active-on01<php>}</php>"><a href="{:U('course/LineClass/index')}">全部</a></li>
+                            <volist name="selCate[0]" id="vo">
+                                <li class="<eq name='vo.zy_currency_category_id' value='$selectedCates[0]'>active-on01</eq>" >
+                                    <a href="{:U('course/LineClass/index',array_merge($default_params,['cateId'=>$vo['zy_currency_category_id']]))}">{$vo['title']}</a>
+                                </li>
+                            </volist>
+                        </ul>
+                    </h5>
+                </div>
+                <!-- 子级 -->
+                <php>
+                unset($selCate[0]);
+                $level = 0;
+                $cate_params = '';
+                </php>
+                <!--子级分类-->
+                <volist name="selCate" id="subCate">
+                <php>
+                    if(!$subCate){
+                        continue;
+                    }
+                    $cate_params .= ','.$selectedCates[$level];
+                    $level++;
+                </php>
+                <div class="two-menu-box">
+                    <ul class="two-menu">
+                        <li class="<php>if(!$selectedCates[$level]){</php>active-on01<php>}</php>">
+                            <a href="{:U('course/LineClass/index',array_merge($default_params,['cateId'=>$cate_params]))}">全部</a>
+                        </li>
+                        <volist name="subCate" id="vo">
+                            <li class="<eq name='vo.zy_currency_category_id' value='$selectedCates[$level]'>active-on01</eq>" >
+                                <a href="{:U('course/LineClass/index',array_merge($default_params,['cateId'=>$cate_params.','.$vo['zy_currency_category_id']]))}">{$vo['title']}</a>
+                            </li>
+                        </volist>
+                    </ul>
+                </div>
+                </volist>
+            </div>
+            <div class="all-find">
+                <if condition="OPEN_SCHOOL">
+                    <h5>选择机构：</h5>
+                    <dl class="school-choice fi-look-date">
+                        <dd <if condition="$_GET['mhm_id'] eq ''">class="active-on01"</if> ><a href="javascript:void(0)" attr="0" class="screen" data-type="mhm_id" data-value="0">全部</a></dd>
+                        <foreach name="school" item="mhm" key="k">
+                            <dd <if condition="$_GET['mhm_id'] eq $k">class="active-on01"</if>>
+                            <a href="javascript:void(0)" attr="{$k}" class="screen" data-type="mhm_id" data-value="{$k}">{$mhm}</a>
+                            </dd>
+                        </foreach>
+                    </dl>
+                </if>
+            </div>
+            <div class="all-find">
+                <dl class="school-choice date-choice">
+                    <dt><h5>开班时间：</h5></dt>
+                    <dd class="region_dd">
+                        <div class="region">
+                           <span>
+                               <input name="listingtime" type="text" value="{$listingtime}" class="s-txt" onfocus="core.rcalendar(this,'full');" readonly="readonly">
+                               <!--<p attr="8">{:date("Y-m-d", time())}</p>-->
+                               <!--<i class="icon icon-xia"></i>-->
+                           </span>
+                        </div>
+                    </dd>
+                    <em>至</em>
+                    <dd class="region_dd">
+                        <div class="region">
+                            <span>
+                                <input name="uctime" type="text" value="{$uctime}" class="s-txt" onfocus="core.rcalendar(this,'full');" readonly="readonly">
+                                <!--<p attr="8">{:date("Y-m-d", time()+86400)}</p><i class="icon icon-xia"></i>-->
+                            </span>
+                        </div>
+                    </dd>
+                    <dd class="region_dd">
+                        <div class="region ensure"><a class="timeSearch" href="javascript:;">确定</a></div>
+                    </dd>
+                </dl>
+            </div>
+        </div>
+    </div>
+    <!-- 面包屑导航 end -->
+
+    <!-- 课程列表 start -->
+    <div class="crumbs-clearfix">
+        <div class="screen-outer">
+            <div class="group-name">
+                <ul>
+                    <li <if condition="!$orderBy OR $orderBy eq 'default'">class="name-on"</if>><a href="{:U('course/LineClass/index')}" >综合排序：</a></li>
+                    <li <eq name="orderBy" value="new">class="name-on"</eq>><a href="javascript:;" class="screen" data-type="orderBy" data-value="new">最新</a></li>
+                    <li <eq name="orderBy" value="hot">class="name-on"</eq>><a href="javascript:;" class="screen" data-type="orderBy" data-value="hot">最热</a></li>
+<!--
+                    <li <if condition="$orderBy eq 't_price' OR $orderBy eq 't_price_down'">class="name-on"</if>>价格
+                    <div>
+                        <a href="javascript:;" class="screen price-on" data-type="orderBy" data-value="t_price">价格从低到高</a>
+                        <a href="javascript:;" class="screen" data-type="orderBy" data-value="t_price_down">价格从高到低</a>
+                    </div>
+                    </li>-->
+
+                    <li class="">
+                        <if condition="$orderBy eq 't_price'">
+                            <a href="javascript:;" class="screen" data-type="orderBy" data-value="t_price_down">价格<span><i class="Triangleup red"></i><i class="Triangledow"></i></span></a>
+                        <elseif condition="$orderBy eq 't_price_down'"/>
+                            <a href="javascript:;" class="screen price-on" data-type="orderBy" data-value="t_price">价格<span><i class="Triangleup"></i><i class="Triangledow red2"></i></span></a>
+                        <else/>
+                            <a href="javascript:;" class="screen price-on" data-type="orderBy" data-value="t_price">价格<span><i class="Triangleup"></i><i class="Triangledow"></i></span></a>
+                        </if>
+                    </li>
+
+
+                </ul>
+            </div>
+        </div>
+        <!-- 课程列表 -->
+        <div class="screen-outer course-all-tab">
+            <php>if($data['data']){</php>
+                <div class="max_box_item">
+                    <volist name="data.data" id="vo">
+                        <div class="lineclass_box">
+                            <a href="{:U('course/LineClass/view',array('id'=>$vo['course_id']))}"><img class="lazyload" data-original="{:getCover($vo['cover'],360,200)}" style="max-height: 158px;"></a>
+                            <div>
+                                <p><a href="{:U('course/LineClass/view',array('id'=>$vo['course_id']))}">{:t($vo['course_name'])}</a>
+                                    <span><php>if($marketConf['order_switch'] == 1) {</php>{$vo['course_order_count_mark']}<php>}else{</php>{$vo['course_order_count']}<php>}</php>人预约</span></p>
+                                <p>开课时间：{:date('Y-m-d',$vo['listingtime'])}～{:date('Y-m-d',$vo['uctime'])} <span><if condition="$vo['price'] eq 0"><span style="color: #55bc61;">免费</span> <else/><span style="color: #fe6d00;">¥{$vo['price']}</span></if></span></p>
+                            </div>
+                        </div>
+                    </volist>
+                </div>
+            <php>}else{</php>
+                <include file="__THEME__/no_data" />
+            <php>}</php>
+
+            <!-- 分页 -->
+            <php>if($data['data']){</php>
+            <div class="page">
+                <div class="pagebox">
+                    {$data.html}
+                </div>
+            </div>
+            <php>}</php>
+        </div>
+    </div>
+<script>
+    $(function(){
+        //搜索线下课
+        $('#btn_search').click(function(){
+            search();
+        });
+        $(document).keydown(function (event) {
+            if (event.keyCode == 13) {
+                search();
+            }
+        });
+        function search(){
+            var search_course_input = $('#search_course_input').val();
+            if(search_course_input != ''){
+                var type = 'search',
+                    value = search_course_input,
+                    replace = {p:1},
+                    baseUrl = "{:U('course/LineClass/index')}";
+                window.location.href = getRequestUrl(type,value,baseUrl,replace);
+            }
+        }
+        //分页处理
+        $(".pagebox a").click(function(e){
+            e = e || window.event;
+            if(e.preventDefault) {
+                e.preventDefault();
+                e.stopPropagation();
+            }else{
+                e.returnValue = false;
+                e.cancelBubble = true;
+            }
+            var type = 'p',
+                value = $(this).attr('p'),
+                replace = {p:value},
+                baseUrl = "{:U('course/LineClass/index')}";
+            window.location.href = getRequestUrl(type,value,baseUrl,replace);
+        });
+        //同步请求
+        $(".screen").click(function(){
+            var _this = this;
+            var totalPages = "{$data.totalPages}";
+            var type = $(_this).data("type"),
+                    value = $(_this).data("value"),
+                    baseUrl = "{:U('course/LineClass/index')}",
+                    replace = {p:1};
+            if(type == 'lower'){
+                if(!value){
+                    var up = $("input[name='lower']").val();
+                    var down = $("input[name='toper']").val();
+                    if(up.match(/^\d+$/) && down.match(/^\d+$/)){
+                        value = up+','+down;
+                    }else{
+                        ui.error("请输入数字");
+                        return false;
+                    }
+                }
+            }
+            if(type == 'p'){
+                value = $("input[name='pageNum']").val();
+                if(parseInt(value) > parseInt(totalPages)){
+                    value = totalPages;
+                }
+                replace = {p:value};
+            }
+            window.location.href = getRequestUrl(type,value,baseUrl,replace);
+        });
+
+        //时间搜索
+        $(".timeSearch").click(function(){
+            var listingtime = $("input[name='listingtime']").val().substring(0,10).replace(/-/g,"/");
+
+            var listingtime2 = Date.parse(new Date(listingtime));
+            listingtime2 = listingtime2 / 1000;
+            var uctime = $("input[name='uctime']").val().substring(0,10).replace(/-/g,"/");
+            var uctime2 = Date.parse(new Date(uctime));
+            uctime2 = uctime2 / 1000;
+            var nowTime = Date.parse(new Date());
+            nowTime = nowTime / 1000;
+            if(listingtime2 >= uctime2){
+                ui.error("开始时间必须小于结束时间");
+                return false;
+            }
+            /*if(listingtime2 >= nowTime){
+                ui.error("开课时间必须小于当前时间");
+                return false;
+            }
+            if(uctime2 <= nowTime){
+                ui.error("结束时间必须大于当前时间");
+                return false;
+            }*/
+            var type = 'time',
+                value = listingtime2+','+uctime2,
+                baseUrl = "{:U('course/LineClass/index')}",
+                replace = {p:1};
+            window.location.href = getRequestUrl(type,value,baseUrl,replace);
+        });
+    });
+
+    $('#buy_line_course').live('click',function () {
+        if(MID<=0){
+            reg_login();
+            return false;
+        }
+
+        var id = $(this).data('id'),
+            price = $(this).data('price'),
+            url = $(this).data('url');
+
+        if(!id || id == ''){
+            ui.error("请选择线下课程");
+            return false;
+        }
+
+        if(parseInt(price) <= 0){
+            ui.confirm('确定加入该课程？', {
+                yes: function () {
+                    $.post(U("course/PayVideo/add_order"),{vid:id,vtype:'zy_line_course'},function(data){
+                        if(data.status == 1){
+                            ui.success(data.info, {
+                                end: function() {
+                                    window.location.reload();
+                                }
+                            });
+                        } else {
+                            ui.error(data.info);
+                            return false;
+                        }
+                    },'json');
+                }
+            });
+            return false;
+        }
+
+        $.post(U("course/PayVideo/checkPay"),{vid:id,money:price,check_type:'zy_line_course'},function(data){
+            if(data.status == 1){
+                window.location.href = url;
+            } else {
+                ui.error(data.info);
+                return false;
+            }
+        },'json');
+    });
+
+</script>
+
+<script src="__APP__/js/course.js"></script>
+<!--footer-->
+<include file="__THEME__/public_footer" />

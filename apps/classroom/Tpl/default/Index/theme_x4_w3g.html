@@ -1,0 +1,240 @@
+<include file="__THEME__/public_header_w3g"/>
+<link rel="stylesheet" href="__APP__/css/index_x4_3g.css">
+<link rel="stylesheet" href="__THEMEW3G__/css/idnger_swiper.css">
+<script src="__THEMEW3G__/js/idenger_swiper.js" charset="utf-8"></script>
+<div class="min-height-wrap">
+<volist name="config_index.item" id="item_name">
+<eq name="item_name" value="today_live_one">
+    <if condition="$info_data['today_live_one'] and count($info_data['today_live_one'])">
+    <section>
+        <div class="title_p">
+            <p>最近直播</p>
+            <span></span>
+        </div>
+        <div class="soon_live">
+            <ul>
+                <volist name="info_data.today_live_one" id="vo" offset="0" length="4">
+                    <li>
+                        <div class="div_box">
+                            <a href="{:U('live/Index/view',array('id'=>$vo['id']))}">
+                                <img class="lazyload" data-original="{:getCover($vo['cover'] ,580 , 320 )}" alt="">
+                                <p class="time"><span>{:date('m-d H:i',$vo['beginTime'])}-{:date('m-d H:i',$vo['endTime'])}</span></p>
+                            </a>
+                            <div class="pub_box">
+                                <p>{$vo['video_title']}</p>
+                                <div class="content">
+                                    <span class="num"><php>if($marketConf['order_switch'] == 1) {</php>{$vo['video_order_count_mark']}<php>}else{</php>{$vo['video_order_count']}<php>}</php>人在学</span><span class="price"><if condition="$vo['t_price'] eq 0"><span style="color: #56b02a;">免费</span> <else/> ￥{$vo['t_price']}</if></span>
+                                </div>
+                            </div>
+                        </div>
+                    </li>
+                </volist>
+            </ul>
+            <!-- 查看更多 -->
+            <div class="more_box">
+                <a href="{:U('course/Video/index',array('vtype'=>2))}">查看更多</a>
+            </div>
+        </div>
+    </section>
+    </if>
+</eq>
+
+<eq name="item_name" value="fineCourse_one">
+    <!-- 精品课程 -->
+    <section>
+        <div class="title_p">
+            <p>精品课程</p>
+            <span></span>
+        </div>
+        <div class="boutique_course">
+            <ul>
+                <volist name="info_data.fineCourse_one" id="vo" offset="0" length='4'>
+                    <li>
+                        <div class="div_box">
+                            <switch name="vo.type">
+                             <case value="1">
+                                 <a href="{:U('course/Video/view',array('id'=>$vo['id']))}">
+                                    <img class="lazyload" data-original="{:getCover($vo['cover'] ,580 , 320 )}" alt="" />
+                                 </a>
+                                 
+                            </case>
+                             <case value="2">
+                                <a href="{:U('live/Index/view',array('id'=>$vo['id']))}">
+                                    <img class="lazyload" data-original="{:getCover($vo['cover'] ,580 , 320 )}" alt="" />
+                                 </a>
+                            </case>
+                             <case value="6">
+                                <a href="{:U('course/Classes/view',array('id'=>$vo['id']))}">
+                                    <img class="lazyload" data-original="{:getCover($vo['cover'] ,580 , 320 )}" alt="" />
+                                 </a>
+                            </case>
+                             </switch>
+                             <div class="pub_box">
+                                <p>{$vo.video_title}</p>
+                                <div class="content">
+                                    <div class="fl">
+                                        <i class="icon icon-yanjing3"></i>
+                                        <span class="num"><php>if($marketConf['view_switch'] == 1) {</php>{$vo['view_nums_mark']}<php>}else{</php>{$vo['view_nums']}<php>}</php></span>
+                                        <i class="icon icon-pinglun2"></i>
+                                        <span class="num">{$vo.comment_num}</span>
+                                    </div>
+                                    <b class="fr"><if condition="$vo['t_price'] eq 0"><span style="color: #56b02a;">免费</span> <else/> ￥{$vo['t_price']}</if></b>
+                                </div>
+                            </div>
+                        </div>
+                    </li>
+                </volist>
+            </ul>
+            <!-- 查看更多 -->
+            <div class="more_box">
+                <a href="{:U('course/Video/index',array('best'=>1))}">查看更多</a>
+            </div>
+        </div>
+    </section>
+</eq>
+
+<eq name="item_name" value="banner_one">
+    <!--banner start-->
+    <div class="device">
+        <div class="swiper-container">
+            <div class="swiper-wrapper">
+                <volist name="ad_list" id="adlt">
+                    <div class="swiper-slide">
+                        <a href="{$adlt['bannerurl']}" title="{$adlt['banner_title']}">
+                            <img src="{:getCover($adlt['banner'],720,300)}" alt="{$adlt['banner_title']}" >
+                        </a>
+                    </div>
+                </volist>
+            </div>
+        </div>
+        <div class="pagination"></div>
+    </div>
+    <!--banner end-->
+</eq>
+
+<eq name="item_name" value="teacher_one">
+    <!-- 推荐名师 -->
+    <section>
+        <div class="title_p">
+            <p>推荐名师</p>
+            <span></span>
+        </div>
+        <div class="famous_list">
+            <ul>
+                <volist name="info_data.teacher_one" id="tea" offset="0" length="3">
+                    <li>
+                        <div class="div_box">
+                            <div class="pub_box">
+                                <a href="{:U('classroom/Teacher/view',array('id'=>$tea['id']))}">
+                                    <img class="lazyload" data-original="{:getCover($tea['head_id'],200,200)}" alt="">
+                                    <div class="fl">
+                                        <p class="name">{:t($tea['name'])}</p>
+                                        <p class="school">{$tea.teacher_title|default='普通讲师'}</p>
+                                    </div>
+                                </a>
+                            </div>
+                            <p class="text">{:mStr(t($tea['info']),40)}</p>
+                        </div>
+                    </li>
+                </volist>
+            </ul>
+            <!-- 查看更多 -->
+            <div class="more_box">
+                <a href="{:U('classroom/Teacher/index')}">查看更多</a>
+            </div>
+        </div>
+    </section>
+</eq>
+
+<eq name="item_name" value="school_one">
+    <!-- 入驻机构 -->
+    <section>
+        <div class="title_p">
+            <p>入驻机构</p>
+            <span></span>
+        </div>
+        <ul class="join_team">
+            <volist name="info_data.school_one" id="mhm">
+                <li>
+                    <a href="{$mhm.domain}">
+                        <img class="lazyload" data-original="{:getCover($mhm['cover'],140,140)}" alt="">
+                    </a>
+                </li>
+            </volist>
+        </ul>
+        <!-- 查看更多 -->
+        <div class="more_box">
+            <a href="{:U('school/Index/index')}">查看更多</a>
+        </div>
+    </section>
+</eq>
+
+<!--<eq name="item_name" value="group_one">-->
+    <!--&lt;!&ndash; 热门小组 &ndash;&gt;-->
+    <!--<div class="hot_team">-->
+        <!--<div class="hot_bg">-->
+            <!--<div class="title_p">-->
+                <!--<p>热门小组</p>-->
+                <!--<span></span>-->
+            <!--</div>-->
+            <!--<div class="bd">-->
+                <!--<ul>-->
+                    <!--<volist name="info_data.group_one" id="vo" offset="0" length="4">-->
+                        <!--<li>-->
+                            <!--<div class="pic">-->
+                                <!--<a href="{:U('group/Index/view',array('gid'=>$vo['id']))}">-->
+                                    <!--<img src="{$vo.logo}" />-->
+                                <!--</a>-->
+                            <!--</div>-->
+                            <!--<div class="title">-->
+                                <!--<h5><a href="{:U('group/Index/view',array('gid'=>$vo['id']))}">{:msubstr(t($vo['name']),0,6,'utf-8',true)}</a></h5>-->
+                                <!--<p><span class="member">{$vo.membercount}成员</span><span class="seen">{$vo.threadcount}帖子</span></p>-->
+                            <!--</div>-->
+                        <!--</li>-->
+                    <!--</volist>-->
+                <!--</ul>-->
+                <!--&lt;!&ndash; 查看更多 &ndash;&gt;-->
+                <!--<div class="more_box">-->
+                    <!--<a href="{:U('group/Index/index')}">查看更多</a>-->
+                <!--</div>-->
+            <!--</div>-->
+        <!--</div>-->
+    <!--</div>-->
+<!--</eq>-->
+
+<eq name="item_name" value="topic_one">
+    <!-- 热门资讯 -->
+    <section>
+        <div class="title_p">
+            <p>热门资讯</p>
+            <span></span>
+        </div>
+        <div class="text_list">
+            <ul>
+                <volist name="info_data.topic_one" id="vo">
+                    <li><a href="{:U('news/Topic/view',array('id'=>$vo['id']))}"><span class="time">[{:date('m-d',$vo['dateline'])}]</span><span class="text">{:t($vo['title'])}</span></a></li>
+                </volist>
+            </ul>
+        </div>
+    </section>
+</eq>
+</volist>
+</div>
+
+<include file="__THEME__/public_footer_w3g"/>
+<script type="text/javascript">
+$(document).ready(function(){
+    $(".nav_list ul li:eq(0)").addClass("on");
+});
+$(function(){
+    //banner
+    var mySwiper = new Swiper('.swiper-container',{
+        pagination: '.pagination',
+        loop:true,
+        grabCursor: true,
+        paginationClickable: false,
+        autoplayDisableOnInteraction:false,
+        autoplay :4000,
+    })
+})
+</script>

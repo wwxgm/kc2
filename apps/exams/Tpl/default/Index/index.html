@@ -1,0 +1,28 @@
+<include file="__THEME__/public_header" />
+<link rel="stylesheet" type="text/css" href="__APP__/css/style.css">
+<style>
+    .full-course:hover ul{display:block}
+    .full-course ul{display:none}
+</style>
+        <!--header end-->
+
+        <!-- 习题分类 start -->
+        <div class="screen-outer">
+            <ul class="modular-flow">
+                <if condition="$module">
+                    <volist name="module" id="vo">
+                        <li style="">
+                            <a href="{:U('exams/Index/paper',['c'=>0,'module_id'=>$vo['exams_module_id']])}">
+                                <img src="{:getImageUrlByAttachId($vo['icon'])}">
+                                <h3>{$vo.title}</h3>
+                                <!--<p>{$vo.description}</p>-->
+                                <button>{$vo.btn_text|default='开始练习'}</button>
+                            </a>
+                        </li>
+                    </volist>
+                <else />
+                    当前机构暂无考试版块
+                </if>
+            </ul>
+        </div>
+<include file="__THEME__/public_footer" />

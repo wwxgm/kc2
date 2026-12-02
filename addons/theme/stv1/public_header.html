@@ -1,0 +1,281 @@
+<include file="__THEME__/_header" />
+
+<if condition="$_SESSION['mid'] eq ''">
+    <include file="__THEME__/reg_login" />
+</if>
+
+<div class="win hide"></div>
+
+<div class="top">
+    <div class="header_new2">
+        <div class="top1">
+            <div class="top1img">
+                <a href="/" title="{$site['site_keyword']}"><img src="{$site.logo_head}" width="150"/></a>
+            </div>
+
+            <div class="nav">
+                <ul>
+                    <volist name="site_top_nav" id="vo" key="k" offset="0" length='7'>
+                        <php>if(isset($vo['navi_key'])){</php>
+                        <li <php>if(strtolower(ACTION_NAME) == $vo['navi_key']){echo "class='active'";}</php>>
+                        <php>}else{</php>
+                        <li <php>if(APP_NAME == lcfirst( $vo['app_name'] ) || ( APP_NAME == 'classroom' && MODULE_NAME == ucfirst( $vo['app_name'] ) ) ){echo "class='active'";}</php>>
+                        <php>}</php>
+                        <a href="{$vo['url']}" target="{$vo['target']}">{$vo['navi_name']}</a>
+                        <if condition="$vo.child neq ''">
+                            <span class="course-class">
+                            <volist name="vo.child" id="child" key="k">
+                                <a href="{$child['url']}" target="{$child['target']}">{$child['navi_name']}</a>
+                            </volist>
+                            </span>
+                        </if>
+                        </li>
+                    </volist>
+                </ul>
+            </div>
+        </div>
+
+        <div class="top3">
+            <!--消息提示-->
+            <php>if(ACTION_NAME != 'watch'){</php>
+            <ul class="news-msg" style="display:{$msg_black};">
+                <a class="shanchu-ico" href="javascript:;" onClick="closeMsg(this)">×</a>
+
+                <php>if(!empty($unreadnum) && !empty($mid)){</php>
+                <li>{$unreadnum}条新的私信，&nbsp;<a href="{:U('basic/Message/index')}">查看消息</a></li>
+                <php>}</php>
+
+                <php>if(!empty($systemnum) && !empty($mid)){</php>
+                <li>{$systemnum}条新的系统消息，&nbsp;<a href="{:U('basic/Message/notify')}">查看消息</a></li>
+                <php>}</php>
+
+                <php>if(!empty($commentnum) && !empty($mid)){</php>
+                <li>{$commentnum}条新的评论消息，&nbsp;<a href="{:U('basic/Message/comment')}">查看消息</a></li>
+                <php>}</php>
+            </ul>
+            <php>}</php>
+            <php>if($searchConf['search']) {</php>
+            <div class="search_index">
+                <div class="search_index_val">
+                    <div>
+                        <p>
+                            <php>
+                                switch ($searchConf['search'][0]) {
+                                    case 'school':
+                                        echo '机构';
+                                        break;
+                                    case 'teacher':
+                                        echo '讲师';
+                                        break;
+                                    case 'question':
+                                        echo '试题';
+                                        break;
+                                    case 'exams':
+                                        echo '考试';
+                                        break;
+                                    case 'goods':
+                                        echo '商品';
+                                        break;
+                                    case 'wenda':
+                                        echo '问答';
+                                        break;
+                                    case 'news':
+                                        echo '资讯';
+                                        break;
+                                    default:
+                                        echo '课程';
+                                }
+                            </php>
+                        </p><i></i>
+                    </div>
+                    <span>
+                        <php>if( in_array('course' , $searchConf['search']) ) {</php>
+                            <a href="javascript:void(0)" attr="course">课程</a>
+                        <php>}</php>
+                        
+						<php>if( in_array('question' , $searchConf['search']) ) {</php>
+                            <a href="javascript:void(0)" attr="question">试题</a>
+                        <php>}</php>
+                        
+                        <php>if( !isset($_SERVER['HTTP_X_HOST']) && in_array('school', $searchConf['search']) ) {</php>
+                            <eq name="Think.OPEN_SCHOOL" value="1"><a href="javascript:void(0)" attr="school">机构</a></eq>
+                        <php>}</php>
+
+                        <php>if( in_array('teacher' , $searchConf['search']) ) {</php>
+                            <a href="javascript:void(0)" attr="teacher">讲师</a>
+                        <php>}</php>
+
+                        <php>if( in_array('exams' , $searchConf['search']) ) {</php>
+                            <a href="javascript:void(0)" attr="exams">考试</a>
+                        <php>}</php>
+
+                        <php>if( in_array('goods' , $searchConf['search']) ) {</php>
+                            <a href="javascript:void(0)" attr="goods">商品</a>
+                        <php>}</php>
+
+                        <php>if( in_array('wenda' , $searchConf['search']) ) {</php>
+                            <a href="javascript:void(0)" attr="wenda">问答</a>
+                        <php>}</php>
+
+                        <php>if( in_array('news' , $searchConf['search']) ) {</php>
+                            <a href="javascript:void(0)" attr="news">资讯</a>
+                        <php>}</php>
+                    </span>
+                    <input value="{$searchConf['search'][0]}" id="search_cate" type="hidden" disabled />
+                </div>
+                <p class="bd_right"></p>
+                <input type="text" id="search_combo_input" placeholder="搜索<php>
+                                switch ($searchConf['search'][0]) {
+                                    case 'school':
+                                        echo '机构';
+                                        break;
+                                    case 'teacher':
+                                        echo '讲师';
+                                        break;
+                                    case 'question':
+                                        echo '试题';
+                                        break;
+                                    case 'exams':
+                                        echo '考试';
+                                        break;
+                                    case 'goods':
+                                        echo '商品';
+                                        break;
+                                    case 'wenda':
+                                        echo '问答';
+                                        break;
+                                    case 'news':
+                                        echo '资讯';
+                                        break;
+                                    default:
+                                        echo '课程';
+                                }
+                            </php>">
+                <i class="search_start icon icon-sousuo" id="btn_search_site"></i>
+            </div>
+            <php>}</php>
+            <script>
+            $(function(){
+                $('#btn_search_site').click(function(){
+                    '<php>if(isset($_SERVER["HTTP_X_HOST"])){</php>'
+                    var course_url  = "{:U('school/School/course')}";
+                    var teacher_url = "{:U('school/School/teacher')}";
+                    var link        = "&";
+                    '<php>}else{</php>'
+                    var course_url  = "{:U('course/Video/index')}";
+                    var teacher_url = "{:U('classroom/Teacher/index')}";
+                    var link        = "?";
+                    '<php>}</php>'
+                    var search_cate         = $('#search_cate').val();
+                    var search_combo_input  = $('#search_combo_input').val();
+                    if(search_combo_input  != ''){
+                        if(search_cate == 'course'){
+                            window.open(course_url+link+"search="+search_combo_input);
+                        }else if(search_cate == 'school'){
+                            window.open("{:U('school/Index/index')}"+"?search="+search_combo_input);
+                        }else if(search_cate == 'teacher'){
+                            window.open(teacher_url+link+"search="+search_combo_input);
+                        }else if(search_cate == 'exams'){
+                            window.open("{:U('exams/Index/paper')}"+"&search="+search_combo_input);
+                        }else if(search_cate == 'goods'){
+                            window.open("{:U('mall/Goods/index')}"+"?search="+search_combo_input);
+                        }else if(search_cate == 'wenda'){
+                            window.open("{:U('wenda/Index/index')}"+"?search="+search_combo_input);
+                        }else if(search_cate == 'news'){
+                            window.open("{:U('news/Topic/index')}"+"?search="+search_combo_input);
+                        }else if(search_cate=="question"){
+                        	window.open("q.html?search="+search_combo_input);
+                        }
+                    }
+                });
+
+                $(".search_index_val").hover(function(){
+                  $(".search_index").css("border-radius","4px 4px 4px 0px")
+                },function(){
+                  $(".search_index").css("border-radius","4px 4px 4px 4px")
+                })
+            })
+            function closeMsg(){
+                $(".news-msg").remove();
+            }
+        </script>
+            <div class="nav1">
+                <div class="look_scanning">
+                    <i></i>
+                    <div class="ewm">
+                        <div class="h5">
+                            <div id="nav_h5_qrcode"><img style="display: block;" width="86" height="86" src="{:qrcode_src($site['phone_url'])}" data-bd-imgshare-binded="1"></div>
+                            <p>手机网页端</p>
+                        </div>
+                        <php>if($site['download_url']){</php>
+                            <div class="app">
+                                <div id="nav_app_qrcode"><img src="{:qrcode_src($site['download_url'])}" data-bd-imgshare-binded="1"></div>
+                                <p>APP下载</p>
+                            </div>
+                        <php>}</php>
+                    </div>
+                </div>
+                <ul class="page_header_adiv">
+                    <if condition="$_SESSION['mid']">
+                        <li class="header_top_nav">
+                            <a href="{:U('home/User/setInfo',['tab'=>'info'])}">{:getUserName($_SESSION['mid'])}</a>
+                            <i class="icon-nav-arrow"></i>
+                        </li>
+                        <dl class="login-after-position">
+                            <dd class="login-after-bdbt"><a href="{:U('home/User/index')}">个人中心</a></dd>
+                            <dd class="login-after-bdbt"><a href="{:U('home/Home/order')}">财务中心</a></dd>
+                            <dd class="login-after-bdbt"><a href="{:U('home/User/setInfo',['tab'=>'info'])}">我的设置</a></dd>
+                            <dd class="login-after-bdbt"><a href="{:U('basic/Message/index')}">我的消息</a></dd>
+
+                            <if condition="$is_teacher">
+                                <dd class="login-after-bdbt"><a href="{:U('home/User/teacherVideo',['tab'=>'course'])}">我的授课</a></dd>
+                            </if>
+                            
+                            <if condition="OPEN_SCHOOL and $is_school and $school_info">
+                                <dd class="login-after-bdbt">
+                                    <a href="{$school_info.domain}">我的网校</a>
+                                </dd>
+                                <dd class="login-after-bdbt"><a href="{:U('school/User/index')}">网校设置</a></dd>
+                                <dd class="login-after-bdbt"><a href="{:U('classroom/Mount/index')}">网校课程分销</a></dd>
+                            </if>
+	
+                            <php>if(is_admin($_SESSION['mid']) || is_school($_SESSION['mid']) || CheckPermission('admin_login') ) {</php>
+                                <dd class="login-after-bdbt"><a href="{:U('admin')}"><if condition="OPEN_SCHOOL and $is_school and $school_info">网校</if>后台管理</a></dd>
+                            <php>}</php>
+
+                            <dd class="login-after-bdbt"><a href="javascript:;" onClick="logout()">退出</a></dd>
+                        </dl>
+
+                        <else/>
+                        <li><a href="javascript:;" onclick="reg_login();">登录</a></li>
+                        <li style="line-height: 80px;">丨</li>
+                        <li>
+                            <if condition="$this_mhm_id neq ''">
+                                <a href="{:U('basic/Passport/reg',array('this_mhm_id'=> $this_mhm_id))}">注册</a>
+                                <else/>
+                                <a href="{:U('basic/Passport/reg')}">注册</a>
+                            </if>
+                        </li>
+                    </if>
+                </ul>
+            </div>
+
+			<php>if(OPEN_SCHOOL && !is_school($_SESSION['mid']) && !is_admin($_SESSION['mid']) ){</php>
+                <div class="nav2">
+					<php>if( $_SESSION['mid'] ){</php>
+						<a class="page_header_adiv" href="{:U('school/User/setInfo')}">机构入驻</a>
+					<php>}else{</php>
+						<a class="page_header_adiv" href="{:U('basic/Passport/login')}">机构入驻</a>
+					<php>}</php>
+                </div>
+            <php>}</php>
+        </div>
+    </div>
+</div>
+<script>
+    if($(".ewm").children().length>1){
+        $(".ewm").width(203)
+    }else{
+        $(".ewm").width(93)
+    }
+</script>

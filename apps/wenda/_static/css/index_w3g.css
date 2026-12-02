@@ -1,0 +1,123 @@
+.section{
+    height: 40px;
+    width: 100%;
+    line-height: 40px;
+    text-align: center;
+    color: #202020;
+    border-bottom: 1px solid rgba(198,198,198,1);
+}
+.header2{
+    border-bottom: 10px solid rgba(240,240,242,1);
+    overflow: hidden;
+}
+.header2 .choose{
+    position: relative;
+}
+.header2 .choose a:nth-child(2){
+    position: absolute;
+    top: 0;
+    right: 10px;
+
+}
+.section div{
+    float: left;
+    width: 50%;
+}
+.section div i{
+    color: #CCCCCC;
+}
+.header2 ul li{
+    padding: 0 10px;
+}
+#fenleibox{
+    width: 100%;
+    background-color: rgba(0,0,0,0.5);
+    color: #666;
+    display: none;
+    position: fixed;
+    top: 142px;
+    left: 0;
+    z-index: 10;
+}
+#fenleibox ul{
+    background-color: white;
+}
+#fenleibox ul li a{
+    height: 40px;
+    text-align: center;
+    border: none;
+    line-height: 40px;
+    color: #666;
+    border-bottom: solid 1px #e5e5e5;
+}
+hr{
+    height: 10px;
+    background-color: #EEEEEE;
+    color: #EEEEEE;
+    border: none;
+    outline-color: #EEEEEE;
+}
+.fqalist{
+    padding: 0;
+}
+.fqalist li{
+    border-bottom:1px solid #e5e5e5;
+    padding: 10px 10px 0 10px;
+    margin: 0;
+}
+.fqalist .imgtop>a{
+    float: left;
+    padding-right: 10px;
+}
+.fqalist .imgtop img{
+    height: 60px;
+    width: 60px;
+    -webkit-border-radius: 30px;
+    -moz-border-radius: 30px;
+    border-radius: 30px;
+}
+.fqalist .imgtop div{
+    float: left;
+}
+.fqalist .imgtop div p:nth-child(1){
+    font-size: 16px;
+    color: #5A5A5A;
+    padding-top:  5px;
+}
+.fqalist .imgtop div p:nth-child(2){
+    color: #C0BEBE;
+    padding-top: 5px;
+}
+.fqalist .textcontent{
+    clear: both;
+}
+.fqalist .textcontent p{
+    color: #5B5B5B;
+    padding-bottom: 5px;
+}
+.fqalist .textfooter{
+    border-top: 1px solid #E5E5E5;
+}
+.fqalist .textfooter p span{
+    float: right;
+}
+.fqalist .textfooter p i{
+    font-size: 18px;
+    padding-right: 5px;
+    -webkit-transform: translateY(2px);
+    -moz-transform: translateY(2px);
+    -ms-transform: translateY(2px);
+    -o-transform: translateY(2px);
+    transform: translateY(2px);
+}
+.fqalist .textfooter p{
+    line-height: 24px;
+}
+.textcontent ul li {
+    float: left;
+    width: 25%;
+}
+.textcontent p a{
+    white-space: normal;
+    word-break: break-all;
+}

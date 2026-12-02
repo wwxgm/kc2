@@ -1,0 +1,361 @@
+<include file="__THEME__/public_header"/>
+<link rel="stylesheet" href="__APP__/css/index_two.css">
+<link rel="stylesheet" href="__THEME__/css/slider_banner.css">
+<link rel="stylesheet" href="__THEME__/css/swiper_banner.css">
+<link rel="stylesheet" href="__THEME__/css/slick_banner.css">
+<script src="__THEME__/js/swiper-3.4.2.min.js" charset="utf-8"></script>
+<script src="__THEME__/js/jquery.SuperSlide.2.1.1.js" charset="utf-8"></script>
+
+<!-- 背景图 -->
+<div class="content_box">
+    <div class="bg_img">
+        <!--banner start-->
+        <section>
+            <div class="swiper-container section-banner">
+                <div class="swiper-wrapper">
+                    <volist name="ad_list" id="adlt">
+                        <div class="swiper-slide">
+                            <a href="{$adlt['bannerurl']}" title="{$adlt['banner_title']}">
+                                <img src="{:getCover($adlt['banner'],1920,420)}" alt="{$adlt['banner_title']}" >
+                            </a>
+                        </div>
+                    </volist>
+                </div>
+                <!-- Add Pagination -->
+                <div class="swiper-pagination swiper-pagination-white"></div>
+                <!-- Add Arrows -->
+                <div class="swiper-button-next icon icon-rightarrow"></div>
+                <div class="swiper-button-prev icon icon-leftarrow"></div>
+            </div>
+        </section>
+        <!--banner end-->
+    </div>
+</div>
+
+<volist name="config_index.item" id="item_name">
+    <eq name="item_name" value="hotCourse_two">
+        <div class="content_box">
+            <div class="main">
+                <div class="specific">
+                    <ul>
+                        <volist name="info_data.hotCourse_two" id="vo">
+                            <li>
+                                <div class="div_box">
+                                    
+                                    <a <eq name="vo.type" value="1">href="{:U('course/Video/view',array('id'=>$vo['id']))}"<else/>href="{:U('live/Index/view',array('id'=>$vo['id']))}"</eq>>
+                                    <div class="">
+                                        <img class="lazyload" data-original="{:getCover($vo['cover'] ,270 , 150 )}" alt="">
+                                    </div>
+                                    <div class="introduce">
+                                        <p class="course_name">{$vo.video_title}</p>
+                                        <!--<p class="course_one">{:mStr($vo['video_binfo'],26)}</p>-->
+                                    </div>
+                                    </a>
+                                </div>
+                            </li>
+                        </volist>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </eq>
+
+    <eq name="item_name" value="fineCourse_two">
+        <!-- 精选推荐 -->
+        <div class="content_box">
+        <div class="main">
+        <!--精选推荐  -->
+        <div class="recommend">
+        <div class="recommend_title">
+            <p class="first_p">精选推荐</p>
+            <p class="second_p">每日优选推荐品质课程，让您更好的选择</p>
+            <div class="classify_list">
+                <volist name="info_data.fineCourse_two" id="vo" offset="0" length="4">
+                    <a href="javascript:">{$vo.title}</a>
+                </volist>
+            </div>
+        </div>
+        <div class="classify">
+        <volist name="info_data.fineCourse_two" id="vo" offset="0" length="4">
+            <ul <eq name="key" value="0">style="display:block"</eq>>
+                <volist name="vo.fineCourse_one" id="vf" offset="0" length="6">
+                    <li>
+                        <div class="div_box">
+                            <switch name="vf.type">
+                             <case value="1">
+                                 <img class="lefttopimg" src="__THEME__/images/course.png" alt="" />
+                                 <a href="{:U('course/Video/view',array('id'=>$vf['id']))}">
+                                    <img class="lazyload" data-original="{:getCover($vf['cover'] ,580 , 320 )}" alt="" />
+                                 </a>
+                            </case>
+                             <case value="2">
+                                <img class="lefttopimg" src="{$Think.APPS_URL}/course/_static/icon/living.png" alt="" />
+                                <a href="{:U('live/Index/view',array('id'=>$vf['id']))}">
+                                    <img class="lazyload" data-original="{:getCover($vf['cover'] ,580 , 320 )}" alt="" />
+                                 </a>
+                            </case>
+                             <case value="6">
+                                <img class="lefttopimg" src="{$Think.APPS_URL}/course/_static/icon/classes.png" alt="" />
+                                <a href="{:U('course/Classes/view',array('id'=>$vf['id']))}">
+                                    <img class="lazyload" data-original="{:getCover($vf['cover'] ,580 , 320 )}" alt="" />
+                                 </a>
+                            </case>
+                             </switch>
+                            <div class="pub_box">
+                                <p>{$vf.video_title}</p>
+                                <div class="content_box">
+                                    <span>
+                                        <i class="icon icon-yanjing3"></i>
+                                        <span class="num"><php>if($marketConf['view_switch'] == 1) {</php>{$vf['view_nums_mark']}<php>}else{</php>{$vf['view_nums']}<php>}</php></span>
+                                    </span>
+                                    <span>
+                                        <i class="icon icon-pinglun2"></i>
+                                        <span class="num">{$vf.comment_num}</span>
+                                    </span>
+                                </div>
+                            </div>
+                        </div>
+                    </li>
+                </volist>
+            </ul>
+        </volist>
+        <div class="more_d">
+            <a class="more_a" href="{:U('course/Video/index',array('best'=>1))}">查看更多</a>
+        </div>
+        </div>
+        </div>
+        </div>
+        </div>
+    </eq>
+
+    <eq name="item_name" value="counts_two">
+        <!--分享 start-->
+        <div class="content_box settled">
+            <div class="bg_all">
+                <img src="__APP__/images/bg111.png" alt="">
+            </div>
+            <div class="main">
+                <ul>
+                    <li style="<if condition='OPEN_SCHOOL eq false'>width: 399px;</if>" >
+                        <p>
+                            {$info_data['counts_two']['course_count']} 
+                        </p>
+                        <span>在线课程<span>
+                    </li>
+                    <if condition="OPEN_SCHOOL">
+                    <li>
+                        <p>{$info_data['counts_two']['school_count']}</p>
+                        <span>入驻机构<span></li>
+                    </if>
+                    <li style="<if condition='OPEN_SCHOOL eq false'>width: 399px;</if>" >
+                        <p>{$info_data['counts_two']['teacher_count']}</p>
+                        <span>入驻老师<span></li>
+                    <li class="none_bd" style="<if condition='OPEN_SCHOOL eq false'>width: 399px;</if>" >
+                        <p>
+                            <php>if($marketConf['order_switch'] == 1 || $marketConf['view_switch'] == 1) {</php>{$info_data['counts_two']['user_count_mark']}<php>}else{</php>{$info_data['counts_two']['user_count']}<php>}</php>
+                        </p>
+                        <span>平台用户<span>
+                    </li>
+                </ul>
+            </div>
+        </div>
+        <!--分享 end-->
+    </eq>
+
+    <eq name="item_name" value="live_two">
+        <!--最近直播  -->
+        <div class="content_box">
+            <div class="main">
+                <div class="lately_live">
+                    <p class="first_p">最近直播</p>
+                    <p class="second_p">每日优选推荐品质课程，让您更高的选择</p>
+                    <ul>
+                        <volist name="info_data.live_two" id="vo" offset="0" length="4">
+                            <li>
+                                <div class="div_box">
+                                    <div class="img_box">
+                                        <a href="{:U('live/Index/view',array('id'=>$vo['id']))}">
+                                            <img class="lazyload" data-original="{:getCover($vo['cover'] ,240 , 132 )}" alt="">
+                                        </a>
+                                        <div class="time">
+                                            {:date('Y-m-d',$vo['beginTime'])}~{:date('Y-m-d',$vo['endTime'])}
+                                        </div>
+                                    </div>
+                                    <div class="text_box">
+                                        <a href="{:U('live/Index/view',array('id'=>$vo['id']))}" class="title">{$vo['video_title']}</a>
+                                        <p class="content_box">{:mStr($vo['video_binfo'],50)}</p>
+                                        <p class="students"><php>if($marketConf['order_switch'] == 1) {</php>{$vo['video_order_count_mark']}<php>}else{</php>{$vo['video_order_count']}<php>}</php>人在学</p>
+                                        <p class="teachers">老师:{:mStr(t($vo['teacher_name']),10)}</p>
+                                    </div>
+                                </div>
+                            </li>
+                        </volist>
+                    </ul>
+                    <div class="clear"></div>
+                    <div class="more_d">
+                        <a class="more_a" href="{:U('course/Video/index', array('vtype'=>2))}">查看更多</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </eq>
+
+    <eq name="item_name" value="teacher_two">
+        <div class="content_box">
+            <div class="main">
+                <!--讲师推荐  -->
+                <div class="teacher_recommend">
+                    <p class="first_p">讲师推荐</p>
+                    <p class="second_p">优秀讲师，优质课程</p>
+                    <div class="teacher_list_box">
+                        <ul>
+                            <volist name="info_data.teacher_two" id="vo" offset="0" length="6">
+                                <li>
+                                    <div class="div_box">
+                                        <a href="{:U('classroom/Teacher/view',array('id'=>$vo['id']))}">
+                                            <img class="lazyload" data-original="{:getAttachUrlByAttachId($vo['head_id'])}" alt="">
+                                        </a>
+                                        <p class="name">{:t($vo['name'])}</p>
+                                        <p class="btm"></p>
+                                        <p class="shcool">{$vo.teacher_title|default='普通讲师'}</p>
+                                    </div>
+                                </li>
+                            </volist>
+                        </ul>
+                        <div class="clear"></div>
+                        <div class="more_d">
+                            <a class="more_a" href="{:U('classroom/Teacher/index')}">查看更多</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </eq>
+
+    <eq name="item_name" value="topic_two">
+        <!-- 热门咨询 -->
+        <div class="hot-box">
+          <div class="content_box hot">
+              <div class="main">
+                  <p class="first_p">热门资讯</p>
+                  <p class="second_p">天天热门资讯，让您了解最新动态</p>
+                  <div class="hot_list">
+                      <ul>
+                          <volist name="info_data.topic_two" id="vo" offset="0" length="3">
+                              <li>
+                                  <div class="div_box">
+                                      <a href="{:U('news/Topic/view',array('id'=>$vo['id']))}">
+                                          <img class="lazyload" data-original="{:getCover($vo['image'],370,220)}" alt="">
+                                      </a>
+                                      <div class="content_box">
+                                          <a href="{:U('news/Topic/view',array('id'=>$vo['id']))}" class="title">{:t($vo['title'])}</a>
+                                          <p class="time">{:date('m月d日',$vo['dateline'])}</p>
+                                          <p class="text">{:mStr(t($vo['text']),50)}</p>
+                                      </div>
+                                  </div>
+                              </li>
+                          </volist>
+                      </ul>
+                      <div class="clear"></div>
+                      <div class="more_d">
+                          <a class="more_a" href="{:U('news/Topic/index')}">查看更多</a>
+                      </div>
+                  </div>
+              </div>
+          </div>
+        </div>
+    </eq>
+
+    <!--<eq name="item_name" value="group_two">-->
+        <!--<div class="content_box education">-->
+            <!--<div class="main">-->
+                <!--<p class="first_p">推荐小组</p>-->
+                <!--<p class="second_p">出乎意料，其思妙想</p>-->
+                <!--<div class="education_list">-->
+                    <!--<ul>-->
+                        <!--<volist name="info_data.group_two" id="group">-->
+                            <!--<li>-->
+                                <!--<div class="div_box">-->
+                                    <!--<a class="img_title" href="{:U('group/Index/view',array('gid'=>$group['id']))}">-->
+                                        <!--<img class="lazyload" data-original="{$group.logo}" alt="">-->
+                                    <!--</a>-->
+                                    <!--<a class="content_box" href="javascript:">-->
+                                        <!--<p class="name">{:msubstr(t($group['name']),0,7,'utf-8',true)}</p>-->
+                                        <!--<p class="text">{:msubstr(t($group['intro']),0,25,'utf-8',true)}</p>-->
+                                    <!--</a>-->
+                                <!--</div>-->
+                            <!--</li>-->
+                        <!--</volist>-->
+                    <!--</ul>-->
+                    <!--<div class="clear"></div>-->
+                    <!--<div class="more_d">-->
+                        <!--<a class="more_a" href="{:U('group/Index/index')}">查看更多</a>-->
+                    <!--</div>-->
+                <!--</div>-->
+            <!--</div>-->
+        <!--</div>-->
+    <!--</eq>-->
+
+</volist>
+
+
+
+
+<script type="text/javascript">
+    $(".recommend .classify_list a").click(function(){
+        var index_img= $(this).index();
+        $(".classify ul").eq(index_img).show().siblings("ul").hide();
+    });
+
+    var swiper = new Swiper('.swiper-container', {
+        pagination: '.swiper-pagination',
+        nextButton: '.swiper-button-next',
+        prevButton: '.swiper-button-prev',
+        paginationClickable: true,
+        spaceBetween: 30,
+        centeredSlides: true,
+        autoplay: 2500,
+        autoplayDisableOnInteraction: false,
+        loop : true,
+    });
+
+</script>
+<include file="__THEME__/public_footer"/>
+<!--[if lte IE 9]>
+<style>
+    .swiper-slide{
+        position: absolute;
+        top: 0;
+        opacity: 0;
+    }
+    .swiper-slide:first-child{
+        opacity: 1;
+    }
+    .swiper-container-android .swiper-slide, .swiper-wrapper{
+        height: 416.28px;
+    }
+</style>
+<script>
+    /*首页轮播兼容ie9*/
+    var newimg=0; //0==1 1==2 2==3
+    var length = $(".swiper-slide").length;
+    $(".swiper-button-next").click(function () {
+        newimg++;
+        if(newimg>length-1){
+            newimg=0;
+        }
+        $(".swiper-slide").css("opacity","0");
+        $($(".swiper-slide")[newimg]).css("opacity","1");
+        return false;
+    });
+    $(".swiper-button-prev").click(function(){
+        newimg--;
+        if (newimg<0){
+            newimg=length-1;
+        }
+        $(".swiper-slide").css("opacity","0");
+        $($(".swiper-slide")[newimg]).css("opacity","1");
+        return false;
+    });
+</script>
+<![endif]-->

@@ -1,0 +1,198 @@
+<style type="text/css">
+    .bottom {margin-bottom: 20px;}
+    .list tr {cursor: pointer;}
+    #video_list table td , .list_sec table th{width:25%;}
+    #confirm{
+        background: white;
+        position: absolute;
+        top: 100%;
+        width: 100%;
+        left: 0;
+        text-align: left;
+        padding: 1% 0;
+    }   
+    #confirm .btn_b{
+        margin-left: 9%;
+    }
+    /*.layui-layer-content{height: 300px!important;}*/
+</style>
+ 
+<dl class="pop-area" style="width: 800px;text-align: left;">
+    <!--如果是添加节或修改节才有以下选项-->
+    <div class="div_search_video" >
+        <!--视频搜索-->
+        <dd style="text-align: left;">
+            <!--分类筛选-->
+            <php>$fullcategorypaths = trim($fullcategorypath , ',');</php>
+            {:W('CategoryLevel',array('table'=>'zy_currency_category','id'=>'video_level','default'=>$fullcategorypaths ))}
+            <select id="s_type">
+                <option value="0">不限</option>
+                <option value="1">视频</option>
+                <option value="5">视频链接</option>
+            </select>
+            <input type="text" id="s_title">
+            <input type="button" class="btn_b" onclick="getData(1)" value="搜索"/>
+        </dd>
+
+        <div class="list list_sec">
+            <table width="100%" border="0" cellspacing="0" cellpadding="0">
+                <tbody>
+                <tr>
+                    <th class="line_l">文件名</th>
+                    <th class="line_l">文件类型</th>
+                    <th class="line_l">上传人</th>
+                    <th class="line_l">上传时间</th>
+                </tr>
+                </tbody>
+            </table>
+        </div>
+
+        <div class="list bottom" id="video_list">
+            <table width="100%" border="0" cellspacing="0" cellpadding="0">
+                <tbody></tbody>
+            </table>
+            <div class="Toolbar_inbox">
+                <div id="video_page" class="page right"></div>
+            </div>
+        </div>
+    </div>
+   
+    <div class="clear"></div>
+</dl>
+
+<script type="text/javascript">
+    $(function () {
+        $(".layui-layer-title").before('<div id="confirm"> '+
+    '<input type="hidden" id="cid" value="{$cid}" class="s-txt">'+
+    '<input type="hidden" id="eid" value="{$eid}" class="s-txt">'+
+    '<input type="button" class="btn_b" onclick="addTreeCategory()" value="确定"/>'+
+    '<input type="button" class="btn_w ml10" onclick="ui.box.close()" value="取消"/>'+'</div>')
+
+
+        //点播课件库
+        getData(1);
+        $("#video_page span a").live('click', function () {
+            var rel = $(this).attr("rel");
+            if (rel) {
+                getData(rel);
+            }
+        });
+
+        $('#video_list tr').live('click', function () {
+            var _this = this;
+            var cid = $(_this).attr('data-id');
+            $('#cid').val(cid);
+            $(_this).siblings('tr').removeClass('bg_hover');
+            $(_this).addClass('bg_hover');
+        });
+
+    })
+
+    var curPage = 1; //当前页码
+    var total, pageSize, totalPage; //总记录数，每页显示数，总页数
+
+    //获取数据
+    function getData(page) {
+        var s_type  = $('#s_type option:selected').val();
+        var s_title = $('#s_title').val();
+        var s_cate  = $('input[name="video_levelhidden"]').val();
+        var s_vtype  = 1;
+        $.ajax({
+            type: 'POST',
+            url: "{:U('course/AdminVideo/getVideoList')}",
+            data: {'pageNum': page - 1, s_type: s_type, s_title: s_title,s_cate:s_cate,s_vtype:s_vtype},
+            dataType: 'json',
+            beforeSend: function () {
+                $("#video_list tbody").append("<tr><td>loading...</td></li>");//显示加载动画
+            },
+            success: function (json) {
+                $("#video_list tbody").empty();//清空数据区
+                total = json.total; //总记录数
+                pageSize = json.pageSize; //每页显示条数
+                curPage = page; //当前页
+                totalPage = json.totalPage; //总页数
+                var html = "";
+                var list = json.data;
+                if (list) {
+                    $.each(list, function (index, array) { //遍历json数据列
+                        if(array['id'] == '{$cid}'){
+                            var bg_hover = 'bg_hover';
+                        }
+                        html += "<tr data-id=" + array['id'] + " class='"+bg_hover+"'><td>" + array['title'] + "</td><td>" + array['type'] + "</td><td>" + array['uid'] + "</td><td>" + array['ctime'] + "</td></tr>";
+                    })
+                } else {
+                    html += "<tr><td>没有需要显示的数据</td></tr>";
+                }
+                $("#video_list tbody").append(html);
+            },
+            complete: function () { //生成分页条
+                getPageBar();
+            },
+            error: function () {
+                ui.error("数据加载失败");
+            }
+        });
+    }
+
+    //获取分页条
+    function getPageBar() {
+        //页码大于最大页数
+        if (curPage > totalPage) curPage = totalPage;
+        //页码小于1
+        if (curPage < 1) curPage = 1;
+        pageStr = "<span>共" + total + "条</span><span>" + curPage
+            + "/" + totalPage + "</span>";
+
+        //如果是第一页
+        if (curPage == 1) {
+            pageStr += "<span>首页</span><span>上一页</span>";
+        } else {
+            pageStr += "<span><a href='javascript:void(0)' rel='1'>首页</a></span> <span><a href='javascript:void(0)' rel='" + (curPage - 1) + "'>上一页</a></span>";
+        }
+
+        //如果是最后页
+        if (curPage >= totalPage) {
+            pageStr += "<span>下一页</span><span>尾页</span>";
+        } else {
+            pageStr += "<span><a href='javascript:void(0)' rel='" + (parseInt(curPage) + 1) + "'> 下一页</a></span><span><a href='javascript:void(0)' rel='" + totalPage + "'>尾页</a> </span>";
+        }
+
+        $("#video_page").html(pageStr);
+    }
+
+
+    /**
+     * 添加分类操作
+     * @return void
+     */
+    var addTreeCategory = function () {
+        var id = "{$id}";
+        var cid = $.trim($('#cid').val());//视频id
+
+        // 判断是否输入内容        
+        if (id > 0 && cid === '') {
+            ui.error('请选择视频文件');
+            return false;
+        }
+
+        var data = {
+            id: id,
+            cid: cid,
+        };
+        // 提交添加
+        $.post(U('live/AdminLive/doAddLesson'), data, function (msg) {
+            if (msg.status == 1) {
+                ui.success(msg.data, {
+                    end: function () {
+                        location.href = location.href;
+                    }
+                });
+                ui.box.close();
+            } else {
+                ui.error(msg.data);
+                return false;
+            }
+        }, 'json');
+    };
+
+</script>

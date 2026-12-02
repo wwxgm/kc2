@@ -1,0 +1,343 @@
+<include file="__THEME__/public_header" />
+<link rel="stylesheet" href="__APP__/css/pay.css">
+<div class="content" style="background-color:#f0f0f2">
+    <div class="wrap">
+        <div class="class-order">
+            <div class="class_order_tit">确认订单</div>
+            <div class="class_order_box" style="background:#fff">
+                <div class="info-assd-lirxd">
+                    <div class="info" style="width:75%;">
+                        <div class="tit">商品信息</div>
+                        <a href="{:U('mall/Goods/view',['id'=>$goods_id])}">
+                            <img src="{:getCover($cover_id,160,160)}" width="220" height="130" alt="{:mStr($title,10)}">
+                            <h3>{:mStr($title,30)}</h3>
+                        </a>
+                        <div class="item"><span>{:mStr($info,100)}</span></div>
+                    </div>
+                    <div class="info ddiel-us" style="width:25%;">
+                        <div class="tit">价格</div>
+                        <h3 style="color:#fc6238"><if condition="in_array('credpay',$payConfig['pay'])">{$lastPrice}积分<else/>￥{$lastPrice/$sple_score}</if></h3>
+                    </div>
+                </div>
+                <!--新增功能  -->
+                <dl class="consignee">
+                    <dt>收货人信息</dt>
+                    <dd>
+                        <if condition="$address['location']">
+                            <span class="selected name" data-address_id="{$address.id}"> {$address.name} </span>
+                            <span>{$address.location}&nbsp;&nbsp;{$address.address} </span>
+                            <span class="phone">{$address.phone}</span>
+                            <if condition="$address['is_default'] eq 1"><span class="default">默认地址</span></if>
+                        </if>
+                        <if condition="count($address_list) lt 9"><p id="new_add">新增收货地址</p></if>
+                    </dd>
+                    <if condition="$address_list">
+                        <dd>
+                            <span class="more_add">更多地址<i class="icon-jt"></i></span>
+                        </dd>
+                        <foreach name="address_list" item="l">
+                            <dd class="more_box">
+                                <span class="name" data-address_id="{$l.id}">{$l.name}</span>
+                                <span>{$l.location}&nbsp;&nbsp;{$l.address}</span>
+                                <span class="phone">{$l.phone}</span>
+                            </dd>
+                        </foreach>
+                    </if>
+                </dl>
+                <dl class="class_order_pay">
+                    <dt>支付方式</dt>
+                    <dd>
+                        <!-- <if condition="in_array('alipay',$payConfig['pay'])">
+                            <span class="selected" val="alipay">支付宝支付</span>
+                        </if>
+                        <if condition="in_array('wxpay',$payConfig['pay'])">
+                            <span val="wxpay">微信支付</span>
+                        </if>
+                        <if condition="in_array('credpay',$payConfig['pay'])">
+                            <span val="credpay">积分支付(剩余积分{$credit|default=0})</span>
+                        </if> -->
+                        <volist name="payWay" id="vo" offset="0" length="3">
+                            <span class="<if condition="$vo eq current($payWay)">selected</if>" val="{$vo}">{$key}<if condition="$vo eq credpay">(剩余积分{$credit})</if></span>
+                        </volist>
+                    </dd>
+                    <if condition="in_array('credpay',$payConfig['pay'])"><dd style="margin-top: 10px;">注：人民币与积分的兑换比例为 {$split_score_pro}</dd></if>
+                </dl>
+
+                <div class="class_order_bot">
+                    <div class="custom-box">
+                        <label class="check"><input type="checkbox" id="check_xy" checked >我已阅读并同意<a target="_blank" href="{:U('basic/Single/info',array('id'=>'buy'))}" style="color: #188eee;">《{$site['site_keyword']}购买协议》</a></label>
+                        <form action="{:U('classroom/Pay/buyGoods')}" method="POST" id="buyfrom">
+                            <volist name="payWay" id="vo" offset="0" length="1">
+                                <input type="hidden" value="{$vo}" name="pay" />
+                            </volist>
+                            <input type="hidden" value="{$lastPrice}" name="total" />
+                            <input type="hidden" value="{$count}" name="count" />
+                            <input type="hidden" value="{$goods_id}" name="goods_id" />
+                            <input type="hidden" value="{$address.id}" name="address_id" />
+                            <div class="btn"><a href="javascript:;" onclick="buyOperat(this,{$goods_id});" type="submit">立即支付</a></div>
+                        </form>
+                        <div class="price">
+                            <div class="item">实付金额：<div class="dne-omns-elis" id="pay_money" style="display: inline">￥{$lastPrice/$sple_score}</div></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+<div class="g-modle-add">
+ <div class=" center_right">
+    <div class="center_right_tit">
+        <h5>新增收货地址</h5><i class="icon icon-weibiaoti101"></i>
+    </div>
+    <div class="center_right_con">
+        <form class="addressbox" id="addressbox" method="POST" action="" onsubmit="return false;">
+            <dl>
+                <dt><span>*</span>所在地区：</dt>
+                <dd style="width: 400px;">
+                    <style>
+                        #area{margin-right: 8px;height: 30px;width: auto; border-radius: 4px;border: solid 1px #b6c7d6;line-height: 34px;padding: 0 5px;}
+                    </style>
+                    {:W('CategoryLevel',array('table'=>'area','id'=>'city_ids_'))}
+                </dd>
+            </dl>
+            <dl>
+                <dt><span>*</span>详细地址：</dt>
+                <dd>
+                    <input class="inp01" name="address" id="address" type="text" value="" >
+                </dd>
+            </dl>
+            <dl>
+                <dt><span>*</span>收货人姓名：</dt>
+                <dd>
+                    <input class="inp01" name="name" id="name" type="text" value="" >
+                </dd>
+            </dl>
+            <dl>
+                <dt><span>*</span>手机号码：</dt>
+                <dd>
+                    <input class="inp01" name="phone" id="phone" type="text" value="" >
+                </dd>
+            </dl>
+            <dl>
+                <dd>
+                    <label><input type="checkbox" class="default" >默认收货地址</label>
+                </dd>
+            </dl>
+            <dl class="btn-box">
+                <dd><a href="javascript:;" onclick="saveAddress()" class="btn">保存</a><a href="javascript:;" class="close">取消</a></dd>
+            </dl>
+        </form>
+    </div>
+</div>
+</div>
+<!--itembox end-->
+<script>
+    $(document).ready(function () {
+    $(".phone").text($(".phone").text().substring(0, 3) + "****" + $(".phone").text().substring(7, 11));
+    });
+    $(".more_add").click(function(){
+        if ($(".consignee .more_box").css("display")=="none") {
+            $(this).parent("dd").nextAll("dd").show();
+        } else {
+            $(this).parent("dd").nextAll("dd").hide();
+        }
+
+    })
+
+    //支付方式选择
+    $(document).on('click','.class_order_pay dd span',function(){
+        $('input:hidden[name="pay"]').val($(this).attr('val'));
+        $(this).addClass('selected').siblings().removeClass('selected');
+
+        var pay_type = $(this).attr('val'),
+            money = "{$lastPrice}",
+            multiple = "{$sple_score}",
+            actual_pay = money/multiple;
+
+        //$('input:hidden[name="total"]').val(actual_pay);
+
+        if(pay_type == 'credpay'){
+            $("#pay_money").text("￥"+actual_pay+" ( "+money+"积分 )");
+        }else{
+            $("#pay_money").text("￥"+actual_pay);
+        }
+    });
+
+    //添加地址
+    function saveAddress(){
+        var address = $('#address').val();
+        var name = $('#name').val();
+        var phone = $('#phone').val();
+        var city = $('select#city option:selected').val();
+
+        if(city == 0){
+            ui.error("请先选择地区");
+            return false;
+        }
+        if(!address){
+            ui.error("请输入详细地址");
+            return false;
+        }
+
+        if(!name){
+            ui.error("请输入收货人姓名");
+            return false;
+        }
+        if(!phone){
+            ui.error("请输入联系电话");
+            return false;
+        }
+        if(!PHONE_MATCH.test(phone)){
+            ui.error("请输入正确的联系电话");
+            return false;
+        }
+
+        var data = $('#addressbox').serialize();
+        var is_default = $(".default").is(':checked') ? 1:0;
+        $.post(U('home/User/updateAddress'), data+"&is_default="+is_default , function(data){
+            if(data.status){
+                ui.success(data.info, {
+                    end: function() {
+                        location.reload();
+                    }
+                });
+            }else{
+                ui.error(data.info);
+            }
+        }, 'json');
+    }
+
+    var s = 0;
+    //购买操作
+    var buyOperat = function(sbt,gid){
+        if(MID<=0){
+            $(".buyOperating").hide();
+            $(".mask").hide();
+            ui.error("请先登录");
+            return false;
+        }
+        if(!gid){
+            ui.error('参数错误');
+            return false;
+        }
+
+        var address_id = $('input:hidden[name="address_id"]').val();
+        if(!address_id){
+            ui.error("请选择收货地址");
+            return false;
+        }
+
+        var checkbox = document.getElementById('check_xy');//
+        if(!checkbox.checked){
+            ui.error("购买必须同意《{$site['site_keyword']}购买协议》");
+            return false;
+        }
+
+        var form  = $(sbt).parents('form');
+        var pay   = form.find('input:hidden[name="pay"]').val();
+        if(pay!='alipay'&&pay!='wxpay'&&pay!='credpay'){
+            ui.error('支付方式错误');
+            return false;
+        }
+
+        if(pay == 'wxpay'){
+            $.ajax({
+                url: "{:U('classroom/Pay/buyGoods')}",
+                data:$('#buyfrom').serialize(),
+                async:false,
+                type:'post',
+                success: function(data){
+                    var data = getResponseData(data);
+
+                    clearInterval(s);
+
+                    if(data.status == 1){
+                        $("body").append(data.data.html);
+
+                        $(".hide_box,.shang_box").show();
+
+                        s = setInterval(function(){
+                            $.ajax({
+                                url: "{:U('classroom/Pay/getPayStatus')}",
+                                data:{pay_pass_num:data.data.pay_pass_num},
+                                type:'post',
+                                success: function(res){
+                                    try{
+                                        res = JSON.parse(res);
+                                        if(res.status == 1){
+                                            clearInterval(s);
+                                            $(".hide_box,.shang_box").remove();
+                                            ui.success('购买成功');
+                                            setTimeout(function () {
+                                                window.location.href = res.data;
+                                            }, 2000);
+                                        }
+                                    }catch(e){
+                                        return;
+                                    }
+                                }
+                            });
+                        },1800);
+                        return true;
+                    }else{
+                        ui.error(data.info);
+                        return false;
+                    }
+                },
+                error: function(){
+                    return false
+                }
+
+            });
+        }else {
+            if(pay == 'alipay'){
+                $("#buyfrom").submit();
+            }else{
+                var url = "{:U('mall/Goods/doSaveGoods')}";
+            }
+            $.ajax({
+                type: "POST",
+                url: url,
+                data:$('#buyfrom').serialize(),
+                dataType:"json",
+                success:function(res){
+                    var res = getResponseData(res);
+                    if(res.status == 1){
+                        ui.success(res.message);
+                        setTimeout(function(){
+                            window.location.href = "{:U('mall/Goods/view',['id'=>$goods_id])}";
+                        },'1500');
+                    }else{
+                        ui.error(res.message);
+                        return false;
+                    }
+                }
+            });
+        }
+    }
+
+    function dashangToggle(){
+        $(".hide_box,.shang_box").remove();
+
+        try{
+            clearInterval(s);
+        }catch(e){}
+    }
+
+    $("#new_add").click(function(){
+    $(".g-modle-add").show();
+    })
+    $(".center_right .icon-weibiaoti101").click(function(){
+        $(".g-modle-add").hide();
+    })
+    $(".g-modle-add .close").click(function(){
+        $(".g-modle-add").hide();
+    })
+    $(".consignee dd .name").click(function(){
+        $(this).addClass("selected").parent("dd").siblings("dd").find(".name").removeClass("selected");
+        var id_num=$(this).attr("data-address_id");
+        $('input:hidden[name="address_id"]').val(id_num);
+    })
+</script>
+<include file="__THEME__/public_footer" />

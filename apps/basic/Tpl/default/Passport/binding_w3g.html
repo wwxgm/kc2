@@ -1,0 +1,225 @@
+<include file="__THEME__/_header_w3g" />
+    <style>
+        *{
+            margin: 0;
+            padding: 0;
+        }
+        .btn{
+            display: block;
+            width: 92%;
+            margin: 0 auto;
+            background-color: #00bed4;
+            color: #fff !important;
+            font-size: 16px;
+            text-align: center;
+            margin-top: 20px;
+            border-radius: 4px;
+            line-height: 40px;
+            text-decoration: none;
+        }
+        .login-bd ul li{
+            list-style: none;
+            position: relative;
+            height: 50px;
+            padding: 10px 0 10px 90px;
+            font-size: 14px;
+            line-height: 50px;
+            border-bottom: 1px solid rgba(166,166,166,.3);
+            position: relative;
+        }
+        .login-bd ul li label{
+            position: absolute;
+            left: 20px;
+        }
+        .login-bd ul li input{
+            height: 50px;
+            border: 0;
+            width: 60%;
+            outline: none;
+            padding-left: 20px;
+        }
+        .tpis{
+            font-size: 13px;
+            line-height: 30px;
+            padding-left: 10px;
+            background-color: #fff3e3;
+            height: 30px;
+            border: 1px solid #f9f7f7;
+            color: #ff7f01;
+        }
+        .login-bd ul li a,.login-bd .width97{
+            position: absolute;
+            right: 10px;
+            color: #00bed4;
+            text-decoration: none;
+            top: 13px;
+            z-index: 999;
+        }
+        .login-bd ul li input.codenum{
+            width: 65%;
+        }
+        .login-bd .width97 a{
+            right: 98px;
+        }
+    </style>
+<div class="login-bd" id="phoneReg" style="display: block;">
+    <p class="tpis">您是新用户，请先绑定手机号~</p>
+    <ul>
+        <li><label>电话：</label>
+            <input class="codenum" type="text" id="prphone" placeholder="请输入手机号">
+            <a class="width80" href="javascript:;" onclick="getPhoneVerify()">获取验证码</a>
+            <span class="width97"  style="display:none;" ><a id="dtime" style="display: inline-block"></a>秒后可重新发送</span>
+        </li>
+        <li><label>验证码：</label>
+            <input type="text" id="prverify" placeholder="请输入手机验证码">
+        </li>
+        <li><label>密码：</label>
+            <input type="text" id="prpassword" placeholder="请输入密码">
+        </li>
+        <li><label>确认密码：</label>
+            <input type="text" id="prpassword2" placeholder="确认密码">
+        </li>
+    </ul>
+    <a href="javascript:;" class="btn" type="button" onclick="phoneNext()">确定</a>
+</div>
+<script>
+    var CLICK_PHONE="{:U('basic/Passport/clickPhone')}";
+    var GET_PHONEVERIFY="{:U('basic/Passport/getVerify')}";
+    //异步注册地址
+    var REG_ADDRESS="{:U('basic/Passport/ajaxBind')}";
+
+    $(function(){
+        $("#preloader").hide();
+    });
+
+    /**
+     * 发送手机验证码
+     */
+    function getPhoneVerify(){
+        var phone=$.trim($("#prphone").val());//获取用户手机号
+        var phoneVerify=function(){
+            //获取手机验证码
+            $.ajax({
+                type: "POST",
+                url:GET_PHONEVERIFY,
+                data:"phone="+phone,
+                dataType:"json",
+                success:function(data){
+                    if(data.status=='0'){
+                        ui.error(data.info);
+                        return;
+                    }else{
+                        ui.success(data.info);
+                        $('.width80').css("display","none");
+                        $('.width97').removeAttr("style");
+                        timerc = 60;
+                        dtime();
+                        return;
+                    }
+                }
+            });
+        }
+        //检查手机号格式
+        if(!phone.match( PHONE_MATCH )){
+            ui.error('请填写正确的手机号');
+            return;
+        }else{
+            //验证此手机是否已被注册
+            $.ajax({
+                type: "POST",
+                url:CLICK_PHONE,
+                data:"phone="+phone,
+                dataType:"text",
+                success:function(data){
+                    if(data==0){
+                        ui.error('此手机已被注册，请更换');
+                        return;
+                    }else{
+                        phoneVerify();
+                    }
+
+                }
+            });
+        }
+    }
+
+    var timerc;
+    function dtime(){
+        if(timerc > 1){
+            timerc=timerc-1;
+            $("#dtime").text(timerc);
+            setTimeout("dtime()", 1000); //设置1000毫秒以后执行一次本函数
+        }else{
+            $('.width97').css("display","none");
+            $('.width80').removeAttr("style");
+        }
+    }
+
+    //手机注册下一部
+    function phoneNext(){
+        user      = $.trim($("#prphone").val());//获取用户邮箱地址
+        verify    = $.trim($("#prverify").val());//获取验证码
+        uname     = $.trim($("#uname").val());//获取用户昵称
+        password  = $.trim($("#prpassword").val());//获取密码
+        password2 = $.trim($("#prpassword2").val());//获取密码
+
+        //检查信息是否为空
+        if(user == ""){
+            ui.error('请输入手机号');
+            return;
+        }
+        if(verify == ""){
+            ui.error('请输入验证码');
+            return;
+        }
+        if(password == ""){
+            ui.error('请输入密码');
+            return;
+        }
+        if(password2 == ""){
+            ui.error('请再次输入密码');
+            return;
+        }
+        
+
+        //检查手机号格式
+        if(!user.match( PHONE_MATCH )){
+            ui.error('请填写正确的手机号');
+             return;
+        }
+
+        //检查验证码
+        if( verify.length !=6 ){
+            ui.error('手机验证码长度不正确');
+            return;
+        }
+
+        //检查密码
+        if( password.length<6 || password.length>20 ){
+             ui.error('密码长度为6-20位');
+             return;
+        }
+        if( password != password2 ){
+            ui.error('两次输入密码不一致');
+            return;
+        }
+
+
+        $.ajax({
+            async:false,
+            type: "POST",
+            url:REG_ADDRESS,
+            data:"phone="+user+"&uname="+uname+"&password="+password+"&type=2&verify="+verify,
+            dataType:"json",
+            success:function(data){
+                if( data.status == '0'){
+                    ui.error(data.info);
+                    return;
+                }else{
+                    ui.success("注册成功");
+                    location = data.data;
+                }
+            }
+        });
+    }
+</script>

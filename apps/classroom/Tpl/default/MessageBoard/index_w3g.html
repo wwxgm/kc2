@@ -1,0 +1,132 @@
+<include file="__THEME__/public_header_w3g" />
+<link rel="stylesheet" href="__APP__/css/board_w3g.css">
+<div class="content">
+    <div class="header2">
+        <!-- <a href="" class="icon-back"></a> -->
+        <div>留言板</div>
+    </div>
+    <div>
+        <div class="textarea">
+            <textarea placeholder="写下你想说的话"></textarea>
+        </div>
+        <div>
+            <div class="phoneeal">
+                <input name="phone" placeholder="手机：" type="text">
+                <input name="email" placeholder="邮箱：" type="text">
+            </div>
+            <div class="fuyuan">
+                <label for="gongkai"> <input type="checkbox" name="fayan" id="gongkai">公开</label>
+                <a class="fbbut" href="javascript:;" id="doMessage">发表</a>
+            </div>
+            <div class="lylist">
+                <div class="lytitle">
+                    <p>留言（<span>{$data.count}</span> ）</p>
+                </div>
+                <ul>
+                    <volist name="data.data" id="d">
+                    <li class="listitem">
+                        <a href="javascript:;">
+                            <img src="{$d['avatar']['avatar_middle']}" alt="">
+                        </a>
+                        <div class="text-content">
+                            <div class="list-top">
+                                <p class="titname">{$d.uname}<span class="lou">第{$d.floor}楼</span> <span class="time">{$d.ctime}</span></p>
+                            </div>
+                            <div class="ptext ptext_{$key}">
+                                <span class="textcont textcont_{$key}">{$d.content|mStr=40|parse_html}<!-- <a class="buthuifu" href="javascript:;">回复</a> --></span>
+                                <span class="textcont_full">{$d.content|parse_html}</span>
+                                <a id="zhankai" onclick="zhankai(this)">展开</a>
+                            </div>
+                        </div>
+                    </li>
+                    </volist>
+                </ul>
+            </div>
+        </div>
+    </div>
+</div>
+
+<include file="__THEME__/public_footer_w3g" />
+<script type="text/javascript">
+    if(UID=='0'){
+        reg_login();
+    }
+    $("#gongkai").prop("checked",true);
+
+    for(var i=0;i<$(".ptext").length;i++){
+        $($(".ptext")[i]).children(".textcont_full").hide();
+        var x = Trim($(".textcont_"+i).text());
+        if(x.length>40){
+            $($(".ptext")[i]).children("#zhankai").show()
+        }else{
+            $($(".ptext")[i]).children("#zhankai").hide();
+        }
+    }
+    function zhankai(a) {
+        if($(a).text()=="展开"){
+            $(a).text("收起");
+            $(a).prev().prev().hide()
+            $(a).prev().show();
+        }else{
+            $(a).text("展开");
+            $(a).prev().hide()
+            $(a).prev().prev().show();
+        }
+    }
+
+    function Trim(str) {
+        return str.replace(/(^\s*)|(\s*$)/g, "");
+    }
+
+    var wait = 50;
+    $(function(){
+        $("#doMessage").click(function(){
+            var is_open = $("#gongkai").prop("checked"),
+                content = $("textarea").val(),
+                phone   = $("input[name='phone']").val(),
+                email   = $("input[name='email']").val();
+            is_open = is_open == true?1:0;
+            if(!content){
+                ui.error("请写下留言信息");
+                $("textarea").focus();
+                return false;
+            }
+            if(phone && !phone.match(PHONE_MATCH)){
+                ui.error("手机号格式错误");
+                $("input[name='phone']").focus();
+                return false;
+            }
+            if(email && !email.match(EMAIL_MATCH)){
+                ui.error("邮箱格式错误");
+                $("input[name='email']").focus();
+                return false;
+            }
+            if(wait == 50){
+                doBoard(is_open, content, phone, email);
+                var sd = setInterval(function(){
+                    wait--;
+                    if( wait == 0 ){
+                        clearInterval(sd);
+                        wait = 50;
+                    }
+                }, 100);
+            }else{
+                ui.error('操作过于频繁');
+            }
+        });
+        function doBoard(is_open, content, phone, email){
+            if( wait == 50 ){
+                $.post("{:U('classroom/MessageBoard/doBoard')}", {is_open:is_open, content:content, phone:phone, email:email}, function(res) {
+                    if(res.status == 1) {
+                        ui.success(res.data);
+                        window.location.reload();
+                    } else {
+                        ui.error(res.data);
+                    }
+                    return false;
+                }, 'json');
+            }
+            
+        }
+    });
+</script>

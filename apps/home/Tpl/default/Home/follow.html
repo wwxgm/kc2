@@ -1,0 +1,161 @@
+<include file="__THEME__/public_header" />
+<link rel="stylesheet" href="__APP__/css/index.css">
+<include file="../User/public/_top" />
+<style>
+    .center_right_tit div a{width: 80px;}
+    .detailmeg{width:710px}
+    .otherHead{width: 80px;height: 80px;}
+</style>
+<!--centerbox end-->
+<div class="content cbg">
+    <div class="wrap">
+        <div class="center_right">
+            <div class="center_right_tit">
+                <div class="user-con-title">
+                    <ul>
+                        <li <if condition="$_GET['tab'] eq null">class="on"</if> > <a href="{:U('home/Home/follow')}">关注的讲师</a></li>
+                        <li <if condition="$_GET['tab'] eq 1">class="on"</if> ><a href="{:U('home/Home/follow',['tab'=>1])}">关注的学员</a></li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="center_right_con">
+                <if condition="$data['data'] eq null">
+                    <include file="__THEME__/no_data" />
+                <else/>
+                    <ul class="user-wenda">
+                        <if condition="$_GET['tab'] eq null">
+                            <foreach name="data['data']" item="l" key="k">
+                                <php>if($l['tid'] != 0){</php>
+                                <li  class="li" <php> if($k == 0) echo ""</php>>
+                                <div class="discusslist"> <a target="_blank" title="Sunflower" class="otherHead" href="{:U('classroom/teacher/view',array('id'=>$l['tid']))}"><img width="80" height="80" src="{:getAttachUrlByAttachId($l['head_id'])}"></a>
+                                    <div class="detailmeg">
+                                        <div class="mynote">
+                                            <a target="_blank" href="{:U('classroom/teacher/view',array('id'=>$l['tid']))}">{$l.name}</a>
+                                            <br/>
+                                            <a>{$l.info}</a>
+                                        </div>
+                                        <div class="fbtime">时间：
+                                            <span>{$l.ctime|friendlyDate}</span>
+                                            <div class="Operation-wd">
+                                                <a href="javascript:;" onclick="delFollow('{$l[\'follow_id\']}','teacher')" ><span>取消关注</span></a>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                                </li>
+                                <php>}</php>
+                            </foreach>
+                        <else/>
+                            <foreach name="data['data']" item="l" key="k">
+                                <li  class="li">
+                                    <div class="discusslist"> <a target="_blank" title="Sunflower" class="otherHead" href="{:U('home/UserShow/index',array('uid'=>$l['user']['uid']))}"><img width="80" height="80" src="{$l['user']['avatar_big']}"></a>
+                                        <div class="detailmeg">
+                                            <div class="mynote">
+                                                <a target="_blank" href="{:U('home/UserShow/index',array('uid'=>$l['user']['uid']))}">{$l['user']['uname']}</a>
+                                                <br/>
+                                                <a>
+                                                    <php> if(!empty($l['user']['intro'])): </php>
+                                                        {:mStr($l['user']['intro'], 60);}
+                                                    <php> else: </php>
+                                                        这个人很懒，什么都没有留下~
+                                                    <php> endif; </php>
+                                                </a>
+                                            </div>
+                                            <div class="fbtime">时间：
+                                                <span>{$l.ctime|friendlyDate}</span>
+                                                <div class="Operation-wd">
+                                                    <a href="javascript:;" onclick="setFollow({$l['fid']}, false)" ><span>取消关注</span></a>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </li>
+                            </foreach>
+                        </if>
+                    </ul>
+                    <if condition="$data['data']">
+                        <div class="page">
+                            <div class="pagebox">
+                                {$data['html']}
+                            </div>
+                        </div>
+                    </if>
+                </if>
+            </div>
+        </div>
+
+        <!--左-->
+        <include file="../User/public/_right" />
+    </div>
+</div>
+<script>
+    //分页
+    $(".pagebox a").click(function(e){
+        e = e || window.event;
+        if(e.preventDefault) {
+            e.preventDefault();
+            e.stopPropagation();
+        }else{
+            e.returnValue = false;
+            e.cancelBubble = true;
+        }
+        $(this).removeAttr('href');
+        var type = 'p',
+                value = $(this).attr('p'),
+                replace = {p:value},
+                baseUrl = "{:U('home/Home/follow')}";
+        window.location.href = getRequestUrl(type,value,baseUrl,replace);
+    });
+
+    //删除关注
+    function delFollow(follow_id,table_name){
+        if(table_name == 'school'){
+            t_info = "机构";
+        } else if(table_name == 'teacher'){
+            t_info = "讲师";
+        }
+        ui.confirm('确定要取消关注'+t_info+'吗？', {
+            yes: function () {
+                var id=follow_id;
+                $.post("{:U('home/User/delFollow')}", {id:id}, function(res){
+                    if(res==200){
+                        ui.success('取消关注成功', {
+                            end: function() {
+                                window.location.reload();
+                            }
+                        });
+                        return false;
+                    }else{
+                        ui.error('取消关注失败');
+                        return false;
+                    }
+                });
+            }
+        });
+    }
+
+    function setFollow(uid, follow){
+        action = follow ? 'doFollow' : 'unFollow';
+        ui.confirm('确定要取消关注吗？', {
+            yes: function () {
+                $.post(U('basic/Follow/'+action), {fid:uid}, function(data){
+                    if(data.status){
+                        ui.success('取消关注成功', {
+                            end: function() {
+                                window.location.reload();
+                            }
+                        });
+                        return false;
+                    }else{
+                        ui.error('取消关注失败');
+                        return false;
+                    }
+                }, 'json');
+            }
+        });
+    }
+
+</script>
+<!--footer-->
+<include file="__THEME__/public_footer" />

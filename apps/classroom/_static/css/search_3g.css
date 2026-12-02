@@ -1,0 +1,26 @@
+@charset "utf-8";
+html{background-color: white}
+a{text-decoration:none}
+*{margin: 0;padding: 0;}
+li{list-style:none}
+h5{font-weight:400}
+.search-bodyer{float:left;width:90%;margin:17px 5% 0}
+.goods-eac-box{float:left;width:100%;}
+.eac-per-ens{background-color:rgba(240,241,246,1)}
+.aingstoit{width: 54px;height:36px;line-height:36px;float:left;border-right:1px solid #E6E9EA;position:relative}
+.aingstoit:hover i{transform:rotate(20deg)}
+.aingstoit span{width:100%;display:none;}
+.aingstoit span a{display:block;width:150%;font-size:14px;color:#fff;background-color:rgba(0,0,0,.5);display:block;text-align:center;line-height:26px}
+.aingstoit p{float:left;color:#868A93;font-size:14px;padding:0 8%}
+.aingstoit i{color:#484848;font-size:14px}
+.eac-per-ens input{float:left;width:59%;outline:0;font-size:14px;margin-top:9px;background:0 0;border:0;padding:0 10px;color:#BFBECC;}
+.eac-per-ens{float:left;width:90%;border-radius:20px;position:relative;padding:0 10px;}
+.goods-eac-box button{position:absolute;top:0;right: 15px;color:#888;border:0;outline:0;font-size:16px;line-height:36px;background:0 0;}
+input::-webkit-input-placeholder { /* WebKit browsers */ color: #BFBECC; } 
+input:-moz-placeholder { /* Mozilla Firefox 4 to 18 */ color: #BFBECC;} 
+input::-moz-placeholder { /* Mozilla Firefox 19+ */ color: #BFBECC; } 
+input:-ms-input-placeholder { /* Internet Explorer 10+ */ color: #BFBECC;} 
+.icon-quxiao{color:#BFBFBF;font-size:14px;display:none;position:absolute;top:10px;right:46px;}
+.headlines h5{color:#A0A0A0;font-size:14px;width:100%;float:left;border-bottom:1px solid #F1F1F1;line-height:30px;margin-top:10px}
+.headlines li{float:left;line-height:16px;padding:10px;border-radius:50px;margin-top:10px;background-color:rgba(240,241,246,1);margin-right:13px;}
+.headlines li a{font-size:14px;color:#7C7B7A}

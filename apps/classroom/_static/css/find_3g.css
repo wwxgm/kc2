@@ -1,0 +1,18 @@
+@charset "utf-8";
+.more_list{background-color: #fff;}
+/* .more_list li a .icon-youjiantou{float: right;color: #888;margin-right: 20px;font-size: 18px;} */
+hr{height: 10px;background-color: #f2f0f0;}
+header{display: none;}
+.my_top{color: #333;font-size: 16px;text-align: center;height: 50px;line-height: 50px;background-color:#fff;}
+.more_list{overflow: hidden;}
+.find_bg{background: url(../images/find_bg.png) no-repeat;height: 140px;background-size: cover;text-align: center;color: #fff;}
+.find_bg h2{font-size: 26px;padding-top: 20px;}
+.find_bg h3{font-size: 22px;margin-top: 10px;}
+.more_list{padding-bottom:40px}
+.more_list li{width:100%;height:55px;padding:0;}
+.moreListTitle{font-size:16px;color:rgba(57,57,57,1)}
+.more_list li .min-moreList{width:89.375%;margin:0 auto;display:flex;display:-webkit-flex;justify-content:space-between;align-items:center;height:55px;border-bottom:1px solid #E5E5E5}
+.more_list li .min-moreList i{color:#c8c8c8}
+.more_list li .min-moreList>div:first-child{display:flex;display:-webkit-flex;align-items:center;flex-grow:1}
+.more_list li .min-moreList img{width:20px;height:20px;margin:0;margin-right:4%}
+hr{height:6px;background-color:#f2f0f0}

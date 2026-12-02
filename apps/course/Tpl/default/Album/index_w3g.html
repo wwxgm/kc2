@@ -1,0 +1,296 @@
+<include file="__THEME__/public_header_w3g"/>
+<link rel="stylesheet" href="__APP__/css/index_w3g.css">
+<style>
+    .class_content .classh5_box .huodong{width:70px;height:20px;background:#FF541F;display:inline-block;position:absolute;right:4px;bottom:0;text-align:center;color:#fff;line-height:20px;border-radius: 4px;z-index:2;}
+    .class_content .classh5_box .huodong i{font-size:14px;margin-right:2px;}
+    .body{
+
+        height: 100%;
+        overflow: hidden;
+         }
+</style>
+<div id="selebox" style="display: none;width: 100vw;
+    height: 100vh;
+    position: fixed;
+    z-index: 9;
+
+    background-color: rgba(0,0,0,0.3);"></div>
+<div>
+
+    <div class="nav" style="position: relative;display: block;z-index: 99">
+        <div class="start" id="alertmask">
+            套餐 <span onclick="open_off('open')">筛选 <i class="iconfontNEW">&#xe664;</i></span>
+        </div>
+        <div>
+            <div>分类：</div>
+            <dl>
+                <dd><a class="<php>if(!$selectedCates){</php>on<php>}</php>" href="{:U('course/Album/index')}">全部</a></dd>
+                <volist name="selCate[0]" id="vo">
+                    <dd>
+                        <a class="<eq name='vo.zy_currency_category_id' value='$selectedCates[0]'>on</eq>" href="{:U('course/Album/index',array_merge($default_params,['cid'=>$vo['zy_currency_category_id']]))}">{$vo['title']}</a>
+                    </dd>
+                </volist>
+            </dl>
+            <php>
+                unset($selCate[0]);
+                $level = 0;
+                $cate_params = '';
+            </php>
+            <!--子集分类-->
+            <volist name="selCate" id="subCate">
+                <php>
+                    if(!$subCate){
+                    continue;
+                    }
+                    $cate_params .= ','.$selectedCates[$level];
+                    $level++;
+                </php>
+                <dl>
+                    <dd>
+                        <a class="<php>if(!$selectedCates[$level]){</php>on<php>}</php>" href="{:U('course/Album/index',array_merge($default_params,['cid'=>$cate_params]))}">不限</a>
+                    </dd>
+                    <!--二级-->
+                    <volist name="subCate" id="vo">
+                        <dd>
+                            <a class="<eq name='vo.zy_currency_category_id' value='$selectedCates[$level]'>on</eq>" href="{:U('course/Album/index',array_merge($default_params,['cid'=>$cate_params.','.$vo['zy_currency_category_id']]))}">{$vo['title']}</a>
+                        </dd>
+                    </volist>
+
+                </dl>
+            </volist>
+        </div>
+        <php>if(OPEN_SCHOOL){</php>
+        <div>
+            <div>讲师：</div>
+            <dl>
+                <dd>
+                    <a  class="<if condition="$_GET['tid'] eq ''">on</if>" data-id="0" data-type="tid" href="javascript:;">全部</a>
+                </dd>
+                <volist name="teachers" id="tVo">
+                    <dd>
+                        <a class="<if condition="$tVo['id'] eq $_GET['tid']">on</if>"  data-id="{$tVo['id']}" data-type="tid" href="javascript:;">{$tVo['name']}</a>
+                    </dd>
+                </volist>
+            </dl>
+        </div>
+        <php>}</php>
+        <div class="paixu">
+            <div>排序：</div>
+            <dl>
+                <dd><a class="nav-item <if condition="$_GET['order'] eq 'new' ">on</if>" data-id="new" data-type="order" href="javascript:;">最新</a></dd>
+                        <dd>
+                            <a class="nav-item price_btn <if condition="$_GET['sort'] eq 'price_down'">on</if>" href="javascript:;" data-type="sort" data-id="price_down" >从低到高</a>
+                        </dd>
+                        <dd>
+                            <a class="nav-item price_btn <if condition="$_GET['sort'] eq 'price_up'">on</if>" href="javascript:;" data-type="sort" data-id="price_up" >从高到低</a>
+                        </dd>
+                <dd><a href="">价格区间</a><i class="icon-02"></i></dd>
+            </dl>
+        </div>
+        <div class="moy">
+            <div class="moy_cont">
+                <a href="javascript:;" data-type="lower" class="<if condition="$lower eq '1'">selected</if>" data-id="1">不限</a>
+                <a href="javascript:;" data-type="lower" class="<if condition="$lower eq '1,99'">selected</if>" data-id="1,99">¥1-99</a>
+                <a href="javascript:;" data-type="lower" class="<if condition="$lower eq '100,499'">selected</if>" data-id="100,499">¥100-499</a>
+                <a href="javascript:;" data-type="lower" class="<if condition="$lower eq '500,1000'">selected</if>" data-id="500,1000">¥500-1000</a>
+                <a href="javascript:;" data-type="lower" class="<if condition="$lower eq '1000'">selected</if>" data-id="1000">¥1000以上</a>
+            </div>
+        </div>
+        <div class="off">
+            <php>if($default_params){</php>
+                <span><a href="{:U('course/Album/index')}">清空条件</a></span>
+            <!--<div style="line-height: 32px"><a class="fl screen prevValue" href="{:U('course/Video/index')}">清空条件</a></div>-->
+            <php>}</php>
+
+            <p onclick="open_off()" id="closemask" style="padding: 1px 6px">收起</p>
+        </div>
+    </div>
+    <div class="class_content" style="padding-bottom: 0px;">
+        <div class="classh5_content classh5_purchase">
+            <if condition="$album_list['data']">
+                <volist name="album_list.data" id="vo">
+                    <div class="classh5_box">
+                        <a href="{:U('course/Album/view',array('id'=>$vo['id']))}"> <img class="" style="width: 100%;height: 102.45px" src="{:getCover($vo['cover'],400,220)}" alt="{:mStr($vo['album_title'],20)}"></a>
+                        <p class="classh5_box_p" style="width: auto;display: block">
+                            <span style="display: inline-block;width: 70%"><a style="display: inline;overflow: hidden; white-space: nowrap;text-overflow: ellipsis;" href="{:U('course/Album/view',array('id'=>$vo['id']))}">{:mStr($vo['album_title'],20)}</a></span>
+                            <if condition="$vo['price']">
+                                <span>¥ {$vo['price']}</span>
+                                <else/>
+                                <span>免费</span>
+                            </if>
+                        </p>
+                        <div class="list-box">
+
+<!--                            <img src="__APP__/images/iconlook.png" alt="" id="icon-1">-->
+<!--                            <p id="pren">（<php>if($marketConf['order_switch'] == 1) {</php>{$vo['view_nums_mark']}<php>}else{</php>{$vo['view_nums']}<php>}</php>人浏览）</p>-->
+<!--    -->
+<!--    -->
+<!--                           <img src="__APP__/images/iconperson.png" alt="" id="icon-2">-->
+<!--                           <p class="p2_right"><php>if($marketConf['order_switch'] == 1) {</php>{$vo['order_count_mark']}<php>}else{</php>{$vo['order_count']}<php>}</php>人加入</p>-->
+
+
+                                <img src="__APP__/images/iconlook.png" alt="" style="width: 14px;height: 14px;float: left;margin-top: 3px">
+                                <p style="display: block;float: left;font-size: 12px;margin-left: 0 "><php>if($marketConf['order_switch'] == 1) {</php>{$vo['view_nums_mark']}<php>}else{</php>{$vo['view_nums']}<php>}</php>人浏览</p>
+
+                            <p class="p2_right" style="display: block;margin-left: 0;font-size: 12px"><php>if($marketConf['order_switch'] == 1) {</php>{$vo['order_count_mark']}<php>}else{</php>{$vo['order_count']}<php>}</php>人加入</p>
+                                <img src="__APP__/images/iconperson.png" alt="" style="width: 14px;height: 14px;float: right;margin-top: 3px">
+                        </div>
+                    </div>
+                </volist>
+                <else/>
+                <include file="__THEME__/no_data" />
+            </if>
+        </div>
+    </div>
+
+    <if condition="$album_list['data']">
+    <div class="loadding">
+        <if condition="$album_list['nowPage'] eq $album_list['totalPages']">
+            <div>再拉也没有了</div><else/>正在加载更多。。
+        </if>
+    </div>
+    <a class="backtop"></a>
+    </if>
+
+</div>
+
+<script>
+    $(function () {
+        var p = 1;
+
+        $(window).scroll(function() {
+            var scrollTop = $(this).scrollTop();
+            var scrollHeight = $(document).height();
+            var windowHeight = $(this).height();
+            if (scrollTop + windowHeight == scrollHeight) {
+                if(!p || p >= parseInt("{$album_list['totalPages']}")){
+                    $('.loadding').html('<div>再拉也没有了</div>');
+                    return false;
+                }else{
+                    p = p+1;
+                    ajaxBang();
+                }
+            }
+        });
+        //请求事件
+        function ajaxBang(){
+            $.ajax({
+                type: "GET",
+                url:"{:U('course/Album/index')}",
+                data:"p="+p+"tid={$_GET['tid']}&order={$_GET['order']}&sort={$_GET['sort']}&lower={$_GET['lower']}&cid={$_GET['cid']}",
+                dataType:"json",
+                success:function(data){
+                    $(".classh5_content").append(data.data);
+                    if(!p || p >= data.totalPages){
+                        $('.loadding').html('<div>再拉也没有了</div>')
+                        return false;
+                    }else{
+                        p = data.nowPage;//下一页
+                    }
+                }
+            });
+        }
+    });
+    $('#selebox,#closemask').bind('touchmove',function (e) {
+        e.preventDefault()
+    })
+    function open_off(a) {
+
+        if (a=="open"){
+            $(".nav>div").show();
+            $(".nav>div:nth-child(1)").hide();
+            $('#selebox').css('display','block');
+            $('body').addClass('body')
+
+        }else{
+            $(".nav>div").hide();
+            $(".nav>div:nth-child(1)").show();
+            $('#selebox').css('display','none')
+            $('body').removeClass('body')
+        }
+    }
+
+    //同步请求
+    $(".nav div dl dd a,.nav div .moy_cont a").click(function(){
+        var _this = this;
+        var type = $(_this).data("type"),
+            value = $(_this).data("id"),
+            baseUrl = "{:U('course/Album/index')}",
+            replace = {p:1};
+        if(type == 'lower'){
+            if(!value){
+                var up = $("input[name='lower']").val();
+                var down = $("input[name='toper']").val();
+                if(up.match(/^\d+$/) && down.match(/^\d+$/)){
+                    value = up+','+down;
+                }else{
+                    ui.error("请输入数字");
+                    return false;
+                }
+            }
+        }
+        window.location.href = getRequestUrl(type,value,baseUrl,replace);
+    });
+    function getRequestUrl(field,value,baseUrl,replace_data){
+        //匹配是否有该参数
+        var reg = new RegExp("(^|&)" + field + "=([^&]*)(&|$)", "i");
+        var r = window.location.search.substr(1).match(reg);
+        //已经存在参数
+        var in_params = false;
+        if (r != null){
+            in_params = true;
+        }
+        //获取参数部分
+        var url = window.location.search;
+        var replaceReg = new RegExp(field+'=[^&]+','g');
+        if(value){
+            //合法参数传递方式
+            if(in_params){
+                url = url.replace(replaceReg,field+'='+value);
+            }else{
+                if(url.indexOf("?") != -1){
+                    url += '&'+field+'='+value;
+                }else{
+                    url += '?'+field+'='+value;
+                }
+            }
+        }else{
+            //如果value不存在,移除该参数
+            url = url.replace(replaceReg,'');
+        }
+        url = url.replace(/&{2,}/,'&').replace(/&$/,'');
+        if(typeof(replace_data) == 'object' && $.isEmptyObject(replace_data) == false) {
+            $.each(replace_data, function (i, n) {
+                var replaceReg = new RegExp(i + '=[^&]+', 'g');
+                url = url.replace(replaceReg, i + '=' + n);
+            });
+        }
+        return baseUrl ? baseUrl+url: document.domain + url;
+    }
+
+    for (var i=0;i<$(".p2_right").length;i++){
+        if(parseInt($($(".p2_right")[i]).html())>999){
+            $($(".p2_right")[i]).html("999人学习")
+        }
+    }
+
+
+
+
+</script>
+<script>
+    // var oalert=document.getElementById('alertmask');
+    // var mask=document.getElementById('selebox');
+    // var closemask=document.getElementById('closemask')
+    //
+    // oalert.onclick=function () {
+    //
+    //     mask.style.display = "block";
+    //
+    // }
+    // closemask.onclick=function () {
+    //     mask.style.display = "none";
+    //     document.getElementsByClassName('nav').style.display = "none"
+    // }
+</script>
+<include file="__THEME__/public_footer_w3g"/>

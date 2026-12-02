@@ -1,0 +1,131 @@
+<include file="__THEME__/public_header" />
+<link rel="stylesheet" href="__APP__/css/index.css">
+<link rel="stylesheet" href="__APP__/css/right.css">
+<!---选择地址弹出框-->
+<style>
+    .center-info h3,
+    .center-info p,
+    .top-information li p,
+    .top-information li span {
+        color: #666
+    }
+</style>
+<script>
+    $(document).ready(function () {
+        $('div.user-con-title a:eq({:intval($_GET["tab"])})').click();
+        $("#user-shcool_select").click(function () {
+            $(".user-fixdworap").css("display", "block");
+        });
+    });
+</script>
+<style>
+
+</style>
+
+<include file="../User/public/_top" />
+<!--centerbox end-->
+
+<!--course-->
+<div class="content cbg">
+    <div class="wrap">
+
+        <div class="center_right">
+            <div style="margin-bottom: 50px;">
+                <div class="center_right_tit">
+                    <div class="center_right_tit">
+                        <div class="user-con-title">
+                            <h5>点播</h5>
+                            <a href="{:U('home/Home/course')}">更多></a>
+                        </div>
+                    </div>
+                </div>
+                <div class="center_right_con Manage_all">
+                    <if condition="$video_data['data'] eq null">
+                        <include file="__THEME__/no_data" />
+                        <else />
+                        <ul class="user-imglist">
+                            <foreach name="video_data['data']" item="l">
+                                <li>
+                                    <a href="{:U('course/Video/view',array('id'=>$l['id']))}" class="img">
+                                        <img src="{:getCover($l['cover'] , 266,138)}" class="lazyloading">
+                                    </a>
+                                    <div class="user-title">
+                                        <h3><a
+                                                href="{:U('course/Video/view',array('id'=>$l['id']))}">{$l['video_title']}</a>
+                                        </h3>
+                                        <!--                                 <p><a href="{$l['school_url']}">{$l['school_title']}</a><a href="{:U('classroom/Teacher/view',array('id'=>$l['teacher_id']))}">{$l['teacher_neme']}</a></p> -->
+
+                                        <!-- <if condition="$l['mz_price']['price'] eq 0">
+                                                        <strong style="color: #56b02a;">免费</strong>
+                                                        <else/>
+                                                        <strong>¥{$l['mz_price']['price']}</strong>
+                                                    </if> -->
+
+                                        <span class="spancont">
+                                            <php>if($marketConf['order_switch'] == 1) {</php>
+                                            {$l['video_order_count_mark']}<php>}else{</php>{$l['video_order_count']}
+                                            <php>}</php>人在学 <span class="spanright">{$l['time_limit']}</span>
+                                        </span>
+
+                                    </div>
+                                </li>
+                            </foreach>
+                    </if>
+                    </ul>
+                </div>
+            </div>
+
+            <!--live-->
+            <div>
+                <div class="center_right_tit">
+                    <div class="center_right_tit">
+                        <div class="user-con-title">
+                            <h5>直播</h5>
+                            <a href="{:U('home/Home/live')}">更多></a>
+                        </div>
+                    </div>
+                </div>
+                <div class="center_right_con Manage_all">
+                    <ul class="user-imglist">
+                        <if condition="$live_data['data'] eq null">
+                            <include file="__THEME__/no_data" />
+                            <else />
+                            <foreach name="live_data['data']" item="l">
+                                <li>
+                                    <a href="{:U('live/Index/view',array('id'=>$l['id']))}" class="img">
+                                        <img src="{:getCover($l['cover'] , 266,138)}" class="lazyloading">
+                                    </a>
+                                    <div class="user-title">
+                                        <h3><a
+                                                href="{:U('live/Index/view',array('id'=>$l['id']))}">{$l['video_title']}</a>
+                                        </h3>
+                                        <!-- <p><a href="{$l['school_url']}">{$l['school_title']}</a><a href="{:U('classroom/Teacher/view',array('id'=>$l['teacher_id']))}">{$l['teacher_neme']}</a></p> -->
+
+                                        <!-- <if condition="$l['mz_price']['price'] eq 0">
+                                                        <strong style="color: #56b02a;">免费</strong>
+                                                        <else/>
+                                                        <strong>¥{$l['mz_price']['price']}</strong>
+                                                    </if> -->
+
+                                        <span class="spancont">
+                                            <php>if($marketConf['order_switch'] == 1) {</php>
+                                            {$l['video_order_count_mark']}<php>}else{</php>{$l['video_order_count']}
+                                            <php>}</php>人在学 <span class="spanright">{$l['time_limit']}</span>
+                                        </span>
+
+                                    </div>
+                                </li>
+                            </foreach>
+                        </if>
+                    </ul>
+                </div>
+            </div>
+        </div>
+
+        <include file="../User/public/_right" />
+    </div>
+</div>
+
+
+
+<include file="__THEME__/public_footer" />

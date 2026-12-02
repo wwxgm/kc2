@@ -1,0 +1,123 @@
+<if condition="$type eq 1"><!--课程为视频-->
+    <if condition="$video_type eq 4"><!--存储在cc-->
+        <div class="learn-box" id="vplayer" style="z-index: 455;width: 700px;height: 500px;" >
+            <iframe id="cciframe_{$videokey}" src="https://p.bokecc.com/playhtml.bo?vid={$videokey}&siteid={$ccvideo_config['cc_userid']}&autoStart=true&playertype=1" frameborder="0" height="100%" width="100%"></iframe>
+        </div>
+    <elseif condition="$video_type eq 7" />
+        <div style="z-index: 455;width: 700px;height: 500px;" id='plv_{$vid}'></div>
+        <!--<div style="z-index: 455;width: 700px;height: 500px;" id='plv_{$vid}'>
+            <iframe src="http://v.polyv.net/uc/video/iframeview?vid={$vid}&playerwidth=100" frameborder=0 allowfullscreen height="100%" width="100%"></iframe>
+        </div>-->
+        <script>
+            var token = '<?php echo $token; ?>';
+            var vid = '<?php echo $vid; ?>';
+            var player = polyvObject('#plv_'+vid).videoPlayer({
+                'width':'700',
+                'height':'500',
+                'vid' : vid,
+                'forceH5':true ,
+                'playsafe': token
+                //取值参考文档：http://dev.polyv.net/?p=7377
+            });
+        </script>
+    <else/>
+        <!--七牛或者本地-->
+        <link href="__THEME__/js/videojs/video-js.css" rel="stylesheet" type="text/css" />
+        <script src="__THEME__/js/videojs/video.min.js"></script>
+        <div style="z-index: 455;width: 700px;height: 500px;">
+            <style>
+                .layui-layer-page{opacity: 0;}
+            </style>
+            <php>if($is_hls == 1){</php>
+                <script type="text/javascript" src="__THEME__/js/videojs/videojs-contrib-hls.min.js"></script>
+                <video playsinline id="my-video" controls="controls" autoplay="autoplay" preload="auto" class="video-js vjs-big-play-centered">
+                    <source src="{$video_address}" type="application/x-mpegURL">
+                </video>
+            <php>}else{</php>
+                <video playsinline id="my-video" controls="controls" autoplay="autoplay" preload="auto" class="video-js vjs-big-play-centered" style="z-index: 455;width: 700px;height: 500px;">
+                    <source src="{$video_address}" type="video/mp4" />
+                </video>
+            <php>}</php>
+        </div>
+        <script src="__THEME__/js/videojs/zh-CN.js"></script>
+        <script type="text/javascript">
+            var myPlayer   = videojs('my-video',{
+                loop:false,
+                controlBar: {
+                    LiveDisplay: false,
+                    playbackRateMenuButton:{
+                        playbackRates:[0.5,1,1.5,2,2.5]
+                    }
+                },
+                volumeMenuButton: {
+                    inline: false,
+                    vertical: true//设置音量bar为竖直
+               }
+            });
+            myPlayer.play();
+            setTimeout(function(){
+                $(".layui-layer-page").css("opacity","1")
+            },100)
+        </script>
+    </if>
+<elseif condition="$type eq 2"/><!--课程为音频-->
+    <if condition="$video_type eq 4"><!--存储在cc-->
+        <div class="learn-box" id="vplayer" style="z-index: 455;width: 700px;height: 500px;" >
+            <iframe id="cciframe_{$videokey}" src="https://p.bokecc.com/playhtml.bo?vid={$videokey}&siteid={$ccvideo_config['cc_userid']}&autoStart=true&playertype=1&mediatype=2" frameborder="0" height="100%" width="100%"></iframe>
+        </div>
+    <else/>
+        <audio src="{$video_address}" controls="controls" autoplay></audio>
+    </if>
+<elseif condition="$type eq 3"/><!--课程为文本-->
+    <div id="tplayer" class="learn-box" style="overflow-y: auto;background: #FFF;width: 700px;height: 500px;">{$video_address}</div>
+<elseif condition="$type eq 4"/><!--课程为文档-->
+    <php>if($baidudoc == 1){</php>
+        <style>.layui-layer-content{overflow: hidden!important;}</style>
+        <div id="dplayer" class="learn-box">
+            <iframe src="__THEME__/../baidudoc.html?docId={$doc_token.docId}&token={$doc_token.token}&host={$doc_token.host}" width="700" height="500" allowfullscreen="true" style="border: none;"></iframe>
+        </div>
+    <php>}else{</php>
+        <div id="dplayer" class="learn-box" > <iframe src="__THEME__/js/pdfjs/web/viewer.html?file={$video_address}" width="700" height="500" allowfullscreen="true"></iframe> </div>
+    <php>}</php>
+<elseif condition="$type eq 5"/><!--课程为视频链接-->
+    <link href="__THEME__/js/videojs/video-js.css" rel="stylesheet" type="text/css" />
+    <script src="__THEME__/js/videojs/video.min.js"></script>
+    <div style="z-index: 455;width: 700px;height: 500px;">
+    <style>
+        .layui-layer-page{
+            opacity: 0;
+        }
+    </style>
+    <php>if($is_hls == 1){</php>
+        <script type="text/javascript" src="__THEME__/js/videojs/videojs-contrib-hls.min.js"></script>
+        <video playsinline id="my-video" controls="controls" autoplay="autoplay" preload="auto" class="video-js vjs-big-play-centered">
+            <source src="{$video_address}" type="application/x-mpegURL">
+        </video>
+    <php>}else{</php>
+        <video playsinline id="my-video" controls="controls" autoplay="autoplay" preload="auto" class="video-js vjs-big-play-centered" style="z-index: 455;width: 700px;height: 500px;">
+            <source src="{$video_address}" type="video/mp4" />
+        </video>
+    <php>}</php>
+    </div>
+    <script src="__THEME__/js/videojs/zh-CN.js"></script>
+    <script type="text/javascript">
+        var myPlayer   = videojs('my-video',{
+            loop:false,
+            controlBar: {
+                LiveDisplay: false,
+                playbackRateMenuButton:{
+                    playbackRates:[0.5,1,1.5,2,2.5]
+                }
+            },
+            volumeMenuButton: {
+                inline: false,
+                vertical: true//设置音量bar为竖直
+           }
+        });
+        myPlayer.play();
+        setTimeout(function(){
+            $(".layui-layer-page").css("opacity","1")
+        },100)
+    </script>
+
+</if>

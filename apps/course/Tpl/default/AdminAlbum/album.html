@@ -1,0 +1,58 @@
+<dd id="unique_list">
+    <div id="albumlist" class="admin-kcidfixed" style="display: table-cell"></div>
+</dd>
+<style type="text/css">
+    .course_checkbox{
+        width:170px;float:left;overflow:hidden; white-space: nowrap;text-overflow:ellipsis; 
+    }
+</style>
+<script>
+    // 获取对应机构的关联课程
+    $(function(){
+        //获取指定机构课程
+        var mhm_id = $.trim($("#form_mhm_id").val());
+        if(!mhm_id){
+            var mhm_id = "{$school_id}";
+        }
+        getVideoList(mhm_id, 1);
+        $("#form_mhm_id").change(function(){
+            mhm_id = $(this).val();
+            getVideoList(mhm_id, 1);
+        });
+
+        // console.log($("#unique_list").html());
+        // 切换分类清空课程
+        $("#dl_myAdminLevelhidden dd,#dl_album_category dd").on('change', '.mzLevel', function(){
+            $("#albumlist").empty().append('<div class="course_checkbox"><a href="javascript:void(0);" class="btn_a" onclick="admin.chooseMoreCourse('+mhm_id+');"><span>选择课程</span></a></div>');
+        });
+    });
+
+    function getVideoList(id, p){
+        var html = '';
+        var vids = "{$videos}";
+        $("#albumlist").html('');
+        $.ajax({
+            type: 'POST',
+            url: "{:U('course/AdminAlbum/getVideoList')}",
+            data: {ids: vids, mhm_id: id, p: p},
+            dataType: "json",
+            cache: false,
+            success: function (data) {
+                if(typeof data != 'object'){
+                    var data = eval('('+data+')');
+                }
+                // console.log(data);
+                if(data){
+                    $.each(data,function(i,n){
+                        html += '<div class="course_checkbox"><input type="checkbox" name="video[]" value="'+ n.id+'" checked />'+ n.video_title + '</div>';
+                    });
+                    html += '<div class="course_checkbox"><a href="javascript:void(0);" class="btn_a" onclick="admin.chooseMoreCourse('+id+');"><span>更多课程</span></a></div>';
+                }else{
+                    html += '<div class="course_checkbox"><a href="javascript:void(0);" class="btn_a" onclick="admin.chooseMoreCourse('+id+');"><span>选择课程</span></a></div>';
+                }
+                $("#albumlist").append(html);
+                $("#unique_list").prev('dd').remove();
+            }
+        });
+    }
+</script>

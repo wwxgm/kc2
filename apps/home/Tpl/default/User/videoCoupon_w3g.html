@@ -1,0 +1,95 @@
+<include file="__THEME__/public_header_w3g"/>
+    <div class="header2">
+    	<a href="{:U('home/User/index')}" class="icon-back"></a>
+    	<div>我的卡券</div>
+    </div>
+    <div class="body">
+        <ul class="cardlistnav">
+            <li class="on"><a href="{:U('home/User/videoCoupon')}">优惠券</a></li>
+            <li><a href="{:U('home/User/discount')}">打折</a></li>
+            <li><a href="{:U('home/User/vipCard')}">会员</a></li>
+            <li><a href="{:U('home/User/rechargeCard')}">充值卡</a></li>
+            <li><a href="{:U('home/User/courseCard')}">课程卡</a></li>
+        </ul>
+        <ul class="card3list">
+            <!--新的   li .divBox p-->
+            <if condition="$data">
+                <volist name="data" id="vo">
+                    <li <php>if($vo['past'] || $vo['status'] > 0){</php>class="stamp03"<php>}else{</php>class="stamp02"<php>}</php>>
+                        <div class="divBox">
+                            <php>if($vo['past']){</php>
+                                <img src="__THEME__/images/guoqui.png" alt="" />
+                                <p class="Use Usegthere">已过期</p>
+                                <style>
+                                    .divBox .divBoxTltle>span:nth-child(3),.divBox .divBoxDay, .divBox .divBoxlimit,.divBox .divBoxDay, .divBox .divBoxlimit{color: white;}
+                                </style>
+                            <php>}else{</php>
+                                <img src="__THEME__/images/bg_coupon.png" alt="" />
+                                <switch name="vo.status">
+                                    <case value="0">
+                                        <if condition="OPEN_SCHOOL">
+                                            <p class="Use"> <a href="{:U('course/Video/index',array('mhm_id'=>$vo['sid']))}">立即使用</a> </p>
+                                            <else/>
+                                            <p class="Use"><a href="{:U('course/Video/index')}">立即使用</a></p>
+                                        </if>
+                                    </case>
+                                    <default/>
+                                    <p class="Use Usegthere">已使用</p>
+                                </switch>
+                            <php>}</php>
+                            <p class="divBoxTltle"><span>¥</span><span class="num">{$vo.price}</span><span>优惠券</span></p>
+                            <p class="divBoxDay">满<span>{$vo.maxprice}</span>元可用 <span>{$clt['exp_date']}</span>天内有效</p>
+                            <p class="divBoxlimit">仅限<span>{$vo.school_title}</span>机构内的课程使用</P>
+                            <p class="divBoxBot">{$vo.stime} - {$vo.etime}</p>
+                        </div>
+                    </li>
+                </volist>
+             <else/>
+                <include file="__THEME__/no_data_w3g" />
+            </if>
+
+            <!--<if condition="$data">
+                <volist name="data" id="vo">
+                    <li <php>if($vo['past'] || $vo['status'] > 0){</php>class="stamp03"<php>}else{</php>class="stamp02"<php>}</php>>
+                    <div class="left">
+                        <div class="top">
+                            <h3><em>¥</em>{$vo.price}<span>满{$vo.maxprice}元可用</span></h3>
+                        </div>
+                        <p>卡券编号&nbsp;:&nbsp;{$vo.code}</p>
+                        <if condition="OPEN_SCHOOL">
+                            <p>仅限&nbsp;<span style="color: red;">{$vo.school_title}</span>&nbsp;下的课程使用</p>
+                        </if>
+                        <p>有效期&nbsp;:&nbsp;{$vo.stime} - {$vo.etime}</p>
+                    </div>
+                    <div class="right">
+                        <php>if($vo['past']){</php>
+                            <a href="javascript:;">已<br>过<br>期</a>
+                        <php>}else{</php>
+                            <switch name="vo.status">
+                                <case value="0">
+                                    <if condition="OPEN_SCHOOL">
+                                        <a href="{:U('course/Video/index',array('mhm_id'=>$vo['sid']))}">立<br>即<br>使<br>用</a>
+                                        <else/>
+                                        <a href="{:U('course/Video/index')}">立<br>即<br>使<br>用</a>
+                                    </if>
+                                </case>
+                                <default/>
+                                <a href="javascript:;" >已<br>使<br>用</a>
+                            </switch>
+                        <php>}</php>
+                    </div>
+                    </li>
+                </volist>
+                <else/>
+                <include file="__THEME__/no_data_w3g" />
+            </if>-->
+        </ul>
+    </div>
+
+<script>
+    $(function() {
+        $(".header").hide();
+    });
+</script>
+
+<include file="__THEME__/public_footer_w3g"/>

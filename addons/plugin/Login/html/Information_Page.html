@@ -1,0 +1,285 @@
+<include file="__THEME__/_header" />
+<link rel="stylesheet" type="text/css" href="__THEME__/css/reg_login.css?v={$site.sys_version}">
+<style type="text/css">
+	.min-height{min-height: 830px;}
+	.tab-menu ul{height:46px;line-height:46px;border-left:none 0;}
+	.tab-menu ul li{padding:0 20px ;font-size:14px; }
+	.tab-menu ul li{float:left;margin:0;}
+	.tab-menu ul li a:link{display:block;float:left;text-align:center;}
+	.tab-menu ul li a:hover{text-decoration:none;}
+	.tab-menu .ico-more{border-color: #535353 transparent transparent;}
+	.tab-menu .line-b{background:#00BED4;position:absolute;width:58px;height:2px;left:0;bottom:0;padding:0 20px;}
+	.tab-menu ul .current{border-bottom: 2px solid #00BED4}
+	.tab-menu ul .current a{ background:#fff;color:#00BED4;}
+	@media screen and (max-width: 415px) {
+	 body{overflow-x: hidden;}
+	 .worap-login{width: 100%;padding: 0;margin: 0;float: none;}
+    .login-qqheader{width: 100%;padding: 0;margin: 30px 0 0 0 ;float: none;}
+	.login-qqheader p{line-height: 30px;color: #333333;font-size: 16px;height: auto;}
+	.tab-menu ul{text-align: center;}
+	.tab-menu ul li{float: none;display: inline-block;}
+	.login-Cipher{float: none;width: 100%;padding: 0;}
+	.login-Cipher-ul{width: 100%;padding: 0}
+	.login-Cipher-ul label{padding: 0;margin-right: 10px;width: 60px;padding: 0;text-align: right;}
+	.regsiter-width{width: 70%;}
+	.login-Cipher .regsiter-xy-submit{margin: 0 auto;display: block;width: 80%;float: none;}
+	#sex{float: none;}
+	.Notes{left: 37%;}
+}
+</style>
+	<div class="worap-login back min-height">
+		<div class="login-qqheader">
+	    	<img src="{$user.userface}">
+	   		<p>您好，{$user.uname}！完善信息后即可用{$typeName}账号登录。</p>
+	    </div>
+	    <div class="tab-menu line-b-animate clearfix" style=" margin-bottom:30px;">
+            <ul>
+              <!--<li class="" data-tab="0"><span><a href="javascript:;" >注册新帐号</a></span></li>-->
+              <li class="current" data-tab="1"><span><a href="javascript:;" >绑定已有帐号</a></span></li>
+            </ul>
+        </div>
+		<div  class="login-Cipher">
+		    <ul class="login-Cipher-ul">
+		    	<input type="hidden" id="type" name="other_type" value="{$type}" >
+		        <input id="oauth_token" type="hidden" name="oauth_token" value="{$oauth_token}" >
+		        <input id="oauth_token_secret" type="hidden" name="oauth_token_secret" value="{$oauth_token_secret}" >
+		        <input id="other_uid" type="hidden" name="other_uid" value="{$user.id}" >
+		        <input id="other_face" type="hidden" name="other_face" value="{$user.userface}" >
+		 		<input type="hidden" id="other_signature" name="other_signature" value="{$user.signature}" >
+			    <li>
+			        <label class="f9">昵&nbsp;&nbsp;称: </label>
+			        <input class="regsiter-width" id="uname1" type="text" placeholder="2-6个中文字符内" value="{$user.uname}" maxlength="6">
+			    </li>
+			    <li>
+			        <label class="label f9">手机号码:</label>
+			        <input class="width130" id="Mobile" type="text" placeholder="请输入常用的手机号码">
+			        <a class="width80" href="javascript:;" onclick="getpartyVerify()">获取验证码</a>
+			        <span class="width97"  style="display:none" ><a id="dtime"></a>重新发送</span>
+			    </li>
+				<li>
+			        <label class="label f9">验&nbsp;证&nbsp;码: </label>
+			        <input class="regsiter-width" id="reg_captcha"  type="text" placeholder="请输入验证码">
+			    </li>
+			    <!-- <li>
+			        <label class="label f9">常用邮箱: </label>
+			        <input class="regsiter-width" id="email" type="text" placeholder="请输入您经常使用的邮箱">
+			    </li> -->
+			    <li>
+			        <label class="label f9">密码设置: </label>
+			        <input class="regsiter-width" id="password" type="password" maxlength="20" placeholder="请设置密码，6-20个字符">
+			    </li>
+			    <li>
+			        <label class="label f9">确认密码: </label>
+			        <input class="regsiter-width" id="repassword" type="password" maxlength="20" placeholder="确认密码">
+			    </li>
+			    <li>
+			        <label class="label">性别</label>
+			        <label class="label"><input id="sex" name="sex" type="radio" value="1" checked="checked" class="">&nbsp;&nbsp;男</label>
+			        <label class="label"><input id="sex" name="sex" type="radio" value="2">&nbsp;&nbsp;女</label>
+			    </li>
+		    </ul>
+		    <input name="" class="regsiter-xy-submit" onclick="party(this)" type="button" value="确 定"/>
+		</div>
+		<div  class="login-Cipher" style="display: none;">
+		    <ul class="login-Cipher-ul">
+		    	<input type="hidden" id="type" name="other_type" value="{$type}" >
+		        <input id="oauth_token" type="hidden" name="oauth_token" value="{$oauth_token}" >
+		        <input id="oauth_token_secret" type="hidden" name="oauth_token_secret" value="{$oauth_token_secret}" >
+		        <input id="other_uid" type="hidden" name="other_uid" value="{$user.id}" >
+		        <input id="other_face" type="hidden" name="other_face" value="{$user.userface}" >
+		 		<input type="hidden" id="other_signature" name="other_signature" value="{$user.signature}" >
+			    <li>
+			        <label class="label f9">用户名: </label>
+			        <input class="regsiter-width" name="bind_uname" type="text" placeholder="请输入在本站的邮箱/手机号/用户名">
+			    </li>
+			    <li>
+			        <label class="label f9">密　码: </label>
+			        <input class="regsiter-width" name="bind_password" type="password" maxlength="20" placeholder="请输入登录密码">
+			    </li>
+		    </ul>
+		    <input name="" class="regsiter-xy-submit" id="bindAccount" type="button" value="绑 定"/>
+		</div>
+	</div>
+</body>
+</html>
+<script>
+//第三方集成注册
+function party(cate){
+	var type=$.trim($("#type").val());//获取第三方类型
+	var oauth_token=$.trim($("#oauth_token").val());
+	var oauth_token_secret=$.trim($("#oauth_token_secret").val());
+	var other_uid=$.trim($("#other_uid").val());
+	var other_face=$.trim($("#other_face").val());
+	var other_signature=$.trim($("#other_signature").val());
+	var phone=$.trim($("#Mobile").val());//获取用户手机号
+	var pverify=$.trim($("#reg_captcha").val());//获取验证码
+	var uname=$.trim($("#uname1").val());//获取昵称
+	// var email=$.trim($("#email").val());//获取邮箱
+	var pwd=$.trim($("#password").val());//获取新密码
+	var pwds=$.trim($("#repassword").val());//获确认密码
+	var sex=$('input[name="sex"]:checked').val();//获取性别
+
+	if( !phone.match( {:Model\\ValidateModel::get('phone')} )){
+		ui.error("手机格式不正确");
+		return;
+	}
+	if(pverify.length!=6){
+		ui.error("验证码长度不正确");
+		return;
+	}
+	
+	if(pwd.length<6 || pwd.length>20){
+		ui.error("新密码长度不正确");
+		return;
+	}
+	if(pwds!=pwd){
+		ui.error("两次密码输入不一致");
+		return;
+	}
+	$(cate).attr("disabled","disabled");
+	$(cate).val("提交中....");
+	//设置用户
+	 $.ajax({
+		 type: "POST",
+		 url:"{:U('basic/Register/doOtherStep1')}",
+		 data:{
+		 	other_type:type,
+		 	oauth_token:oauth_token,
+		 	oauth_token_secret:oauth_token_secret,
+		 	other_uid:other_uid,
+		 	other_face:other_face,
+		 	uname:uname,
+		 	password:pwd,
+		 	repassword:pwds,
+		 	sex:sex,
+		 	Mobile:phone,
+		 	reg_captcha:pverify,
+		 	avatar:1
+		 },
+		 	// email:email,
+		dataType:"json",
+		success:function(data){
+			if(data.status=='0'){
+				$(cate).removeAttr('disabled');
+				$(cate).val("确定");
+			    ui.error(data.info)
+			    return;
+			}else{
+			    ui.success(data.info)
+			    window.location.href="<php> echo $_SESSION['return_uri'] ? $_SESSION['return_uri'] : $GLOBALS['ts']['site']['home_url']; </php>";
+			 }
+		}
+	});
+}
+
+function getpartyVerify(){
+	var phone=$.trim($("#Mobile").val());//获取用户手机号
+	var phoneVerify=function(){
+		//获取手机验证码
+		  $.ajax({
+		        type: "POST",
+		        url:"{:U('basic/Passport/getVerify')}",
+		        data:"phone="+phone,
+		        dataType:"json",
+		        success:function(data){
+		        	if(data.status=='0'){
+		        		ui.error(data.info)
+		       		 	return;
+		        	}else{
+		        		ui.success(data.info)
+		        		$('.width80').css("display","none");
+		        		$('.width97').removeAttr("style");
+		        		timerc=60;
+		        		dtime();
+		       		 	return;
+		        	}
+		        }
+		    });
+		}
+
+	//检查手机号格式
+	if(!phone.match( {:Model\\ValidateModel::get('phone')} )){
+		 ui.error('请填写正确的手机号!')
+		 return;
+	}else{
+		//验证此手机是否已被注册
+	    $.ajax({
+	        type: "POST",
+	        url:"{:U('basic/Passport/clickPhone')}",
+	        data:"phone="+phone,
+	        dataType:"text",
+	        success:function(data){
+	            if(data==0){
+	            	 ui.error('此手机已被注册，请更换!')
+	            	 return;
+	            }else{
+	            	phoneVerify();
+	            }
+
+	        }
+	    });
+}
+}
+$(function(){
+	$(".tab-menu ul li").click(function(){
+		var data_tab = $(this).data("tab");
+		$(this).addClass("current").siblings("li").removeClass("current");
+		$(".login-Cipher").eq(data_tab).show().siblings(".login-Cipher").hide();
+	});
+	$(".tab-menu ul li").click()
+
+	// 监听点击绑定
+	$("#bindAccount").click(function(){
+		var bind_uname    = $("input[name='bind_uname']").val();
+		var bind_password = $("input[name='bind_password']").val();
+		if ( !bind_uname ){
+	        ui.error('请输入用户名');
+	        return false;
+	    }
+
+	    if ( !bind_password ){
+	        ui.error('请输入密码');
+	        return false;
+	    }
+
+		var _this = $(this);
+		_this.attr("disabled","disabled");
+		_this.val("提交中....");
+		var type=$.trim($("#type").val());//获取第三方类型
+		var oauth_token=$.trim($("#oauth_token").val());
+		var oauth_token_secret=$.trim($("#oauth_token_secret").val());
+		var other_uid=$.trim($("#other_uid").val());
+		var other_face=$.trim($("#other_face").val());
+		var openid = "{$user.openid|default=''}";
+		//设置用户
+		 $.ajax({
+			 type: "POST",
+			 url:"{:U('basic/Register/doOtherStep1')}",
+			 data:{
+			 	other_type:type,
+			 	oauth_token:oauth_token,
+			 	oauth_token_secret:oauth_token_secret,
+			 	other_uid:other_uid,
+			 	other_face:other_face,
+			 	bind_uname:$("input[name='bind_uname']").val(),
+			 	bind_password:$("input[name='bind_password']").val(),
+			 	is_bind:1,
+			 	avatar:1,
+			 	openid:openid
+			 },
+			 dataType:"json",
+			 success:function(data){
+				 if(data.status=='0'){
+					_this.removeAttr('disabled');
+					_this.val("确定");
+					ui.error(data.info)
+					return;
+				 }else{
+					ui.success(data.info)
+                     window.location.href="<php> echo $_SESSION['return_uri'] ? $_SESSION['return_uri'] : $GLOBALS['ts']['site']['home_url']; </php>";
+				 }
+			}
+		});
+	});
+});
+</script>

@@ -1,0 +1,71 @@
+<php>if($isAdmin != '1'){</php>
+<include file="public_header_w3g" />
+<php>}else {</php>
+<body>
+<meta http-equiv="Content-Type" content="text/html; charset=utf-8">
+<link href="{:APPS_URL}/admin/_static/css/admin.css" rel="stylesheet" type="text/css">
+<script src="__THEME__/js/jquery-1.8.3.min.js"></script>
+<php>}</php>
+<style>a{color: #666 !important;}.Prompt{margin: 170px 20px;width: auto;}</style>
+<script>
+/**
+ * 全局变量
+ */
+var SITE_URL  = '<php> echo SITE_URL;</php>';
+var UPLOAD_URL= '<php> echo UPLOAD_URL;</php>';
+var THEME_URL = '__THEME__';
+var APPNAME   = '<php> echo APP_NAME;</php>';
+var MID		  = '<php> echo $mid;</php>';
+var UID		  = '<php> echo $uid;</php>';
+var initNums  =  '<php> echo $initNums;</php>';
+var SYS_VERSION = '<php> echo $site["sys_version"];</php>'
+// Js语言变量
+var LANG = new Array();
+
+function Jump(){
+  window.location.href = '{$jumpUrl}';
+}
+
+document.onload = setTimeout("Jump()" , {$waitSecond}* 1000);
+</script>
+<style media="screen">
+.Prompt-inner img{display: inline-block;float: left;margin-right: 18px;width: 25px;padding: 0px;}
+.Prompt-inner .box-ver{font-size: 19px;width: 70%;padding: 3% 10%; margin: 0 auto;line-height: 25px;box-shadow: 0 2px 5px 1px rgba(0,0,0,.1);border: 1px solid #ccc;}
+</style>
+<script type="text/javascript" src="{$notifyLang}"></script>
+
+<link href="{$publicCss}" rel="stylesheet" type="text/css">
+<base target="_self" />
+<eq name="status" value="1">
+  <div class="Prompt">
+  	<div class="Prompt-inner">
+      <div class="box-ver"><img src="__THEME__/images/seccess.png" alt="">{$message}</div>
+  </div>
+  </div>
+</eq>
+<eq name="status" value="0">
+  <div class="Prompt">
+  	<div class="Prompt-inner">
+       <div class="box-ver"><img src="__THEME__/images/fail.png" alt="">{$message}</div>
+    </div>
+    </div>
+</eq>
+<php>if($isAdmin != '1'){</php>
+    <include file="public_footer_w3g" />
+<php>}else {</php>
+    </body>
+</html>
+<php>}</php>
+<style type="text/css">.header{float: none;!important;}</style>
+<script>
+//底部置底
+var head_height = $("#body-bg").css("padding-top");
+var footer_height = $(".footer-wrap").height();
+var footer_margin_top = $(".footer-wrap").css("margin-top");
+var content_height = $(".Prompt").height();
+var window_height = $(window).height();
+var min_height = Number(window_height)-parseInt(head_height)-Number(footer_height)-parseInt(footer_margin_top)-1;
+if(content_height < min_height){
+  $(".Prompt").css("min-height",min_height);
+}
+</script>

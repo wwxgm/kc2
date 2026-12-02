@@ -1,0 +1,69 @@
+
+<div class="floor-center">
+    <!-- 精选课程 -->
+    <div class="floor-couse">
+        <div class="floor-title">
+            <span class="text">精选课程</span>
+            <a href="{:U('course/Video/index', ['cateId'=>$top_id, 'best'=>1])}" class="more">更多<i class="eduline-v4 v4-iconfont-more"></i></a>
+        </div>
+        <div class="floor-list">
+            <volist name="data.bestcourse" id="bestcourse">
+                <a href="{$bestcourse.url}" class="item">
+                    <div class="pic">
+                        <img src="{:getCover($bestcourse['cover'], 200, 115)}" alt="">
+                    </div>
+                    <div class="title">{$bestcourse.video_title}</div>
+                    <div class="info">
+                        <div class="price">¥{$bestcourse['mz_price']['price']}</div>
+                        <div class="number">{$bestcourse['video_order_count']}人在学</div>
+                    </div>
+                </a>
+            </volist>
+        </div>
+    </div>
+    <!-- 活动课程 -->
+    <div class="floor-activity">
+        <div class="floor-title">
+            <span class="text">热门活动</span>
+        </div>
+        <div class="floor-mine">
+            <volist name="data.eventcourse" id="event">
+                <a href="{$event.url}" class="item">
+                    <img src="{:getCover($event['cover'], 200, 115)}" alt="">
+                </a>
+            </volist>
+        </div>
+    </div>
+</div>
+<div class="floor-right">
+    <!-- 班级课程 -->
+    <div class="floor-news">
+        <div class="floor-title">
+            <span class="text">班级课程</span>
+            <a href="{:U('course/Video/index', ['vtype'=>6, 'best'=>1, 'cateId'=>$top_id])}" class="more">更多<i class="eduline-v4 v4-iconfont-more"></i></a>
+        </div>
+        <div class="floor-article point">
+            <volist name="data.classes" id="classes">
+                <div class="item">
+                    <span class="icon"></span>
+                    <a href="{:U('course/Classes/view', ['id'=>$classes['id']])}" class="text">{$classes['video_title']}</a>
+                </div>
+            </volist>
+        </div>
+    </div>
+    <!-- 套餐课程 -->
+    <div class="floor-news">
+        <div class="floor-title">
+            <span class="text">套餐课程</span>
+            <a href="{:U('course/Album/index', ['vtype'=>6, 'best'=>1, 'cateId'=>$top_id])}" class="more">更多<i class="eduline-v4 v4-iconfont-more"></i></a>
+        </div>
+        <div class="floor-article number">
+            <volist name="data.album" id="album">
+                <div class="item">
+                    <span class="icon">{$key+1}</span>
+                    <a href="{:U('course/Album/view', ['id'=>$album['id']])}" class="text">{$album['album_title']}</a>
+                </div>
+            </volist>
+        </div>
+    </div>
+</div>

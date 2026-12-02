@@ -1,0 +1,59 @@
+<include file="__THEME__/public_header" />
+<link rel="stylesheet" href="__APP__/css/teacher_view.css">
+<!--top-->
+<include file="./top" />
+
+<div class="main">
+    <div class="card-main ">
+        <ul class="classlist clearfix">
+            <if condition="$video_live_data['data']">
+            <volist name="video_live_data['data']" id="vld">
+                <li>
+                    <div class="pic">
+                        <if condition="$vld['type'] eq 2">
+                            <a href="{:U('live/Index/view',array('id'=>$vld['id']))}">
+                                <img src="{:getCover($vld['cover'],275,160)}" alt="" data-bd-imgshare-binded="1">
+                            </a>
+                                <else/>
+                            <a href="{:U('course/Video/view',array('id'=>$vld['id']))}">
+                                <img src="{:getCover($vld['cover'],275,160)}" alt="" data-bd-imgshare-binded="1">
+                            </a>
+                        </if>
+                    </div>
+                    <h3>
+                        <if condition="$vld['type'] eq 2">
+                            <a href="{:U('live/Index/view',array('id'=>$vld['id']))}">{$vld['video_title']|mStr=12}</a>
+                                <else/>
+                            <a href="{:U('course/Video/view',array('id'=>$vld['id']))}">{$vld['video_title']|mStr=12}</a>
+                        </if>
+                    </h3>
+                    <div class="info">
+                        <div class="fr"><php>if($marketConf['order_switch'] == 1) {</php>{$vld['video_order_count_mark']}<php>}else{</php>{$vld['video_order_count']}<php>}</php>人在学习</div>
+                        <div class="price">
+                            <if condition="$vld['price'] eq 0">
+                                <span style="color: #56b02a;">免费</span>
+                            <else/>
+                                <span  class="del">￥{$vld['price']}</span>
+                            </if>
+                        </div>
+                    </div>
+                </li>
+            </volist>
+            <else/>
+                <div class="no-data">
+                    <img src="__THEME__/images/no-data.png" alt="">
+                </div>
+            </if>
+        </ul>
+    </div>
+</div>
+
+<if condition="$video_live_data['html']">
+<div class="page">
+    <div class="pagebox">
+        {$video_live_data['html']}
+    </div>
+</div>
+</if>
+
+<include file="__THEME__/public_footer" />

@@ -1,0 +1,7 @@
+<div class="navbar">
+    <div class="tab-item <php>if((MODULE_NAME=="Message" && ACTION_NAME=="index") || ACTION_NAME=="detail"){echo "is-selected";}</php>" onclick="window.location.href='{:U('basic/Message/index')}'">私信</div>
+    <div class="tab-item <php>if(MODULE_NAME=="Message" && ACTION_NAME=="comment"){echo "is-selected";}</php>"
+        onclick="window.location.href='{:U('basic/Message/comment')}'">评论</div>
+    <div class="tab-item <php>if(MODULE_NAME=="Message" && ACTION_NAME=="notify" || ACTION_NAME=="liveNotify"){echo "is-selected";}</php>"
+        onclick="window.location.href='{:U('basic/Message/notify')}'">通知</div>
+</div>

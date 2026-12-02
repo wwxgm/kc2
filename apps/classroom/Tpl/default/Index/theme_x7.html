@@ -1,0 +1,827 @@
+<include file="__THEME__/public_header" />
+<link rel="stylesheet" type="text/css" href="__APP__/css/index_x7.css">
+<link rel="stylesheet" type="text/css" href="__THEME__/css/slick_banner.css">
+<link rel="stylesheet" type="text/css" href="__THEME__/css/swiper_banner.css">
+<link rel="stylesheet" type="text/css" href="__THEME__/css/slider_banner.css">
+<!-- <link rel="stylesheet" href="idangerous.swiper.css"> -->
+<script src="__THEME__/js/swiper.min.js"></script>
+<!-- <script src="__THEME__/js/idangerous.swiper.min.js"></script> -->
+<script src="__THEME__/js/countUp.min.js"></script>
+<script src="__THEME__/js/index_x7.js"></script>
+<script src="__THEME__/js/slick.js"></script>
+<script type="text/javascript" src="__THEME__/js/jquery.SuperSlide.2.1.1.js"></script>
+<style>
+    .search_index_val{z-index: 10;}
+    .body01 .body01-content .huodong{width:70px;height:20px;background:#FF541F;display:inline-block;position:absolute;right:4px;bottom:0;text-align:center;color:#fff;line-height:20px;border-radius: 4px;}
+    .body01 .body01-content .huodong i{font-size:14px;margin-right:2px;}
+    .body01 .content .single-item .slick-slide img{height: 340px;}
+</style>
+<script>
+    $(function () {
+        $(".direction a").on("click", function () {
+            $("#search_cate").val($(this).attr("attr"));
+            var search_cate = $("search_cate").val();
+        });
+        $('#btn_search_site').click(function () {
+            var search_cate = $('#search_cate').val();
+            var search_combo_input = $('#search_combo_input').val();
+            if (search_combo_input != '') {
+                if (search_cate == 'video') {
+                    window.open("{:U('course/Video/index')}" + "?search=" + search_combo_input);
+                } else if (search_cate == 'school') {
+                    window.open("{:U('school/Index/index')}" + "?search=" + search_combo_input);
+                } else if (search_cate == 'teacher') {
+                    window.open("{:U('classroom/Teacher/index')}" + "?search=" + search_combo_input);
+                }
+            }
+        });
+        $('.search_hot a').click(function () {
+            var cateId = $(this).attr('attr');
+            var search_cate = $('#search_cate').val();
+            if (search_cate == 'video') {
+                window.open("{:U('course/Video/index')}" + "?search=" + cateId);
+            } else if (search_cate == 'school') {
+                window.open("{:U('school/Index/index')}" + "&search=" + cateId);
+            } else if (search_cate == 'teacher') {
+                window.open("{:U('classroom/Teacheswiperr/index')}" + "?search=" + cateId);
+            }
+        });
+        $(window).scroll(function () {
+            var _lazydata = [];
+            $.each($(".lazyload"), function () {
+                lazydata = {
+                    obj: $(this),
+                    url: $(this).attr("data-original"),
+                };
+                _lazydata.push(lazydata)
+            });
+            $.each(_lazydata, function (i, data) {
+                if (data.obj.offset().top - $(document).scrollTop() < $(window).height()) {
+                   
+                    data.obj.attr("src", data.url)
+                }
+            })
+        })
+    })
+</script>
+<!--banner start-->
+<section style="position: relative;">
+    <div class="swiper-container1 section-banner">
+        <div class="swiper-wrapper">
+            <volist name="ad_list" id="adlt">
+                <div class="swiper-slide">
+                    <a href="{$adlt['bannerurl']}" title="{$adlt['banner_title']}">
+                        <img src="{:getCover($adlt['banner'],1920,420)}" alt="{$adlt['banner_title']}">
+                    </a>
+                </div>
+            </volist>
+        </div>
+        <!-- Add Pagination -->
+        <div class="swiper-pagination swiper-pagination-white"></div>
+        <!-- Add Arrows -->
+        <div class="swiper-button-next icon icon-rightarrow"></div>
+        <div class="swiper-button-prev icon icon-leftarrow"></div>
+    </div>
+
+    <php>if(!$_SESSION['mid']){</php>
+    <div class="loginboxcont">
+        <div id="bannerLogin">
+            <div class="headimg">
+                <img src="__THEME__/images/noavatar/big.jpg" alt="">
+            </div>
+            <a class="bannerbut butlogin" href="javascript:;" onclick="reg_login();">登录</a>
+
+            <if condition="$this_mhm_id neq ''">
+                <a class="bannerbut butreg" href="{:U('basic/Passport/reg',array('this_mhm_id'=> $this_mhm_id))}">注册</a>
+                <else />
+                <a class="bannerbut butreg" href="{:U('basic/Passport/reg')}">注册</a>
+            </if>
+            <div class="banlogtext">
+                交互式微课堂
+                <br>
+                只为专注在线教育
+            </div>
+        </div>
+    </div>
+    <php>}</php>
+</section>
+<!--banner end-->
+
+<!-- 首页模块 -->
+<volist name="config_index.item" id="item_name">
+    <eq name="item_name" value="billboard_new">
+        <!--APP下载、创建小组、入驻机构-->
+        <div class="body01" style="margin:0 auto">
+            <ul class="my-server">
+                <li>
+                    <a href="{$site['download_url']}">
+                        <i class="icon icon-app"></i>
+                        <span>
+                            <h3>APP下载</h3>
+                            <small>海量课程随身携带</small>
+                        </span>
+                    </a>
+                </li>
+                <li>
+                    <a <if condition="$_SESSION['mid'] eq ''">
+                        href="javascript:;" onClick="reg_login();"
+                        <else /> href="{:U('home/User/authTeacher')}" target="_blank"
+                        </if> >
+                        <i class="icon icon-laoshi"></i>
+                        <span>
+                            <h3>认证讲师</h3>
+                            <small>寻找更多志同道合的人</small>
+                        </span>
+                    </a>
+                </li>
+                <php>if(OPEN_SCHOOL){</php>
+                <li class="border-none">
+
+                    <a <if condition="$_SESSION['mid'] eq ''">
+                        href="javascript:;" onClick="reg_login();"
+                        <else />
+                        href="{:U('school/User/setInfo')}" target="_blank"
+                        </if> >
+                        <i class="icon icon-jigou1"></i>
+                        <span>
+                            <h3>入驻机构</h3>
+                            <small>打造专属的在线课堂</small>
+                        </span>
+                    </a>
+                </li>
+                <php>}else{</php>
+                <li class="border-none">
+                    <a <if condition="$_SESSION['mid'] eq ''">
+                        href="javascript:;" onClick="reg_login();"
+                        <else />
+                        href="{:U('classroom/Vip/index')}" target="_blank"
+                        </if> >
+                        <i class="icon icon-jigou1"></i>
+                        <span>
+                            <h3>开通会员</h3>
+                            <small>免费学习海量课程</small>
+                        </span>
+                    </a>
+                </li>
+                <php>}</php>
+            </ul>
+
+            <!--热门资讯-->
+            <!-- <div class="hot-news">
+                    <h4>热门资讯：</h4>
+                    <ul>
+                        <volist name="topic" id="tpc">
+                            <li><i class="icon icon-dian"></i><a href="{:U('news/Topic/view',array('id'=>$tpc['id']))}">{$tpc['title']|msubstr=0,18,'utf-8',true}</a></li>
+                        </volist>
+                    </ul>
+                </div>-->
+        </div>
+    </eq>
+
+    <eq name="item_name" value="live_new">
+        <!--直播预告 start-->
+        <if condition="$live_list and count($live_list)">
+        <div class="body01 Trailer">
+            <h1>直播预告 <a href="{:U('course/Video/index', array('vtype'=>2))}" class="look-all">更多 <i class="icon icon-youjiantou2"></i></a></h1>
+            <div id="swpcontent">
+                <div id="swiprlefr" class="swiper-container2">
+                    <div class="swiper-wrapper">
+                        <volist name="live_list" id="le" offset="0" length='4'>
+                            <volist name="le" id="vo" offset="0" length='4'>
+                                <div class="swiper-slide">
+                                    <img class="lazyload" data-original="{:getCover($vo['cover'] ,580 , 320 )}" alt="{:getCover($vo['cover'] ,580 , 320 )}">
+                                    <div class="swpitem">
+                                        <div class="swpitemtitle">{$vo['video_title']}</div>
+                                        <php>if($vo['startTime'] > 0){</php>
+                                        <div class="swpitemtime datatime" data-startTime="{$vo['startTime']}">距离开播：
+                                            <span></span></div>
+                                        <php>}else{</php>
+                                        <div class="swpitemtime">直播中 <img src="__APP__/images/gif_live.gif" alt=""></div>
+                                        <php>}</php>
+                                        <!-- 立即购买 or 开始学习-->
+                                        <a href="{:U('live/Index/view',array('id'=>$vo['id']))}">开始学习</a>
+                                    </div>
+                                </div>
+                            </volist>
+                        </volist>
+                    </div>
+                </div>
+                <div id="swiprright">
+                    <ul class="preview-nav-ul">
+                        <volist name="live_list" id="le" offset="0" length='4'>
+                            <volist name="le" id="vo" offset="0" length='4'>
+                                <li class="preview-list" data-index="0">
+                                    <div class="preview-list-time">
+                                        <php>if($vo['startTime'] > 0){</php>
+                                        <div class="day">{:date('m.d',$vo['startDate'])}</div>
+                                        <div class="time">{:date('H:i',$vo['startDate'])}</div>
+                                        <php>}else{</php>
+                                        <div class="time onetime">直播中 <img src="__APP__/images/gif_live.gif" alt=""></div>
+                                       
+                                        <php>}</php>
+                                    </div>
+                                    <div class="preview-list-cont">
+                                        <div class="preview-list-title">{$vo['video_title']}</div>
+                                        <div class="preview-list-position">{$vo.teacher_name} ·
+                                            <php>if($marketConf['order_switch'] == 1) {</php>{$vo['video_order_count_mark']}<php>}else{</php>{$vo.order_count|default="0"}<php>}</php>人在学</div>
+                                    </div>
+                                </li>
+                            </volist>
+                        </volist>
+                    </ul>
+                </div>
+            </div>
+        </div>
+        </if>
+    </eq>
+
+    <eq name="item_name" value="category">
+        <!--课程分类 start-->
+        <div class="body01">
+            <h1>课程分类<a href="{:U('course/Video/index')}" class="look-all">更多 <i class="icon icon-youjiantou2"></i></a></h1>
+            <div class="fenlei-content">
+                <ul>
+                    <volist name="re_cate" id="vo" offset="0" length='12'>
+                        <li class="fenlei-list">
+                            <a href="{:U('course/Video/index',array('cateId'=>$vo['full_cate']))}">
+                                <img class="lazyload" data-original="{:getCover($vo['middle_ids'],100,100)}" alt="{$vo.title}">
+                                <p>{:mStr($vo['title'],11)}</p>
+                            </a>
+                        </li>
+                    </volist>
+                </ul>
+            </div>
+        </div>
+    <!--精选课程 end-->
+    </eq>
+
+    <eq name="item_name" value="bestCourse_new">
+        <!--精选课程 start-->
+        <div class="body01">
+            <h1>精选课程 <a href="{:U('course/Video/index',array('best'=>1))}" class="look-all">更多 <i class="icon icon-youjiantou2"></i></a></h1>
+            <div class="body01-content">
+                <ul>
+                    <volist name="bestVideo" id="vo" offset="0" length='8'>
+                        <li >
+                            <switch name="vo.type">
+                             <case value="1">
+                                 <img class="lefttopimg" src="__THEME__/images/course.png" alt="" />
+                                 <div style="position: relative;">
+                                    <div class="imgitembox">
+                                        <a href="{:U('course/Video/view',array('id'=>$vo['id']))}">开始学习</a>
+                                    </div>
+                                 <a href="{:U('course/Video/view',array('id'=>$vo['id']))}">
+                                    <img class="lazyload" data-original="{:getCover($vo['cover'] ,580 , 320 )}" alt="" />
+                                 </a>
+                                 </div>
+                                 <div class="title">
+                                    <h5>
+                                        <a href="{:U('course/Video/view',array('id'=>$vo['id']))}">{$vo.video_title}</a>
+                                    </h5>
+                            </case>
+                             <case value="2">
+                                <img class="lefttopimg" src="{$Think.APPS_URL}/course/_static/icon/living.png" alt="" />
+                                <div style="position: relative;">
+                                <div class="imgitembox">
+                                    <a href="{:U('live/Index/view',array('id'=>$vo['id']))}">开始学习</a>
+                                </div>
+                                <a href="{:U('live/Index/view',array('id'=>$vo['id']))}">
+                                    <img class="lazyload" data-original="{:getCover($vo['cover'] ,580 , 320 )}" alt="" />
+                                 </a>
+                                 </div>
+                                 <div class="title">
+                                    <h5>
+                                        <a href="{:U('live/Index/view',array('id'=>$vo['id']))}">{$vo.video_title}</a>
+                                    </h5>
+                            </case>
+                             <case value="6">
+                                <img class="lefttopimg" src="{$Think.APPS_URL}/course/_static/icon/classes.png" alt="" />
+                                <div style="position: relative;">
+                                <div class="imgitembox">
+                                    <a href="{:U('course/Classes/view',array('id'=>$vo['id']))}">开始学习</a>
+                                </div>
+                                <a href="{:U('course/Classes/view',array('id'=>$vo['id']))}">
+                                    <img class="lazyload" data-original="{:getCover($vo['cover'] ,580 , 320 )}" alt="" />
+                                 </a>
+                                 </div>
+                                 <div class="title">
+                                    <h5>
+                                        <a href="{:U('course/Classes/view',array('id'=>$vo['id']))}">{$vo.video_title}</a>
+                                    </h5>
+                            </case>
+                             </switch>
+                                <span><strong>
+                                        <if condition="$vo['t_price'] eq 0"><span style="color: #55bc61">免费</span>
+                                            <else /> ￥{$vo['t_price']}</if>
+                                    </strong><small>
+                                        <php>if($marketConf['order_switch'] == 1) {</php>{$vo['video_order_count_mark']}<php>}else{</php>{$vo['video_order_count']}<php>}</php>人在学
+                                    </small></span>
+                            </div>
+                        </li>
+                    </volist>
+                </ul>
+            </div>
+        </div>
+        <!--精选课程 end-->
+    </eq>
+
+    <eq name="item_name" value="newCourse_new">
+        <!--最新课程 start-->
+        <div class="body01 minwidth">
+            <h1 class="titleh1">最新课程 <a href="{:U('course/Video/index',array('orderBy'=>'new'))}" class="look-all">更多 <i
+                        class="icon icon-youjiantou2"></i></a></h1>
+            <div class="newCurriculum">
+                <div class="newCurrTitle">
+                    <span class="newCurrTitle-tit">热榜</span>
+                    <a href="{:U('course/Video/index',array('orderBy'=>'scoredesc'))}">更多 <i class="icon icon-youjiantou2"></i></a>
+                </div>
+                <div class="newCurrCont">
+                    <div class="newCurrContlist">
+                        <volist name="rankVideo" id="rank">
+                            <switch name="rank.type">
+                             <case value="1">
+                                 <a href="{:U('course/Video/view',array('id'=>$rank['id']))}">
+                            </case>
+                             <case value="2">
+                                <a href="{:U('live/Index/view',array('id'=>$rank['id']))}">
+                            </case>
+                             <case value="6">
+                                <a href="{:U('course/Classes/view',array('id'=>$rank['id']))}">
+                            </case>
+                             </switch>
+                                <p class="num">0{$key+1}</p>
+                                <p class="newtit">{$rank.video_title}</p>
+                                <p class="newimg">
+                                    <img class="lazyload" data-original="{:getCover($rank['cover'] ,580 , 320 )}" alt="">
+                                </p>
+                            </a>
+                        </volist>
+                    </div>
+                </div>
+            </div>
+            <div class="body01-content">
+                <ul>
+                    <volist name="video" id="vo" offset="0" length='6'>
+                        <li>
+                            <switch name="vo.type">
+                             <case value="1">
+                                 <img class="lefttopimg" src="__THEME__/images/course.png" alt="" />
+                                 <div style="position: relative;">
+                                    <div class="imgitembox">
+                                        <a href="{:U('course/Video/view',array('id'=>$vo['id']))}">开始学习</a>
+                                    </div>
+                                 <a href="{:U('course/Video/view',array('id'=>$vo['id']))}">
+                                    <img class="lazyload" data-original="{:getCover($vo['cover'] ,580 , 320 )}" alt="" />
+                                 </a>
+                                 </div>
+                                 <div class="title">
+                                    <h5>
+                                        <a href="{:U('course/Video/view',array('id'=>$vo['id']))}">{$vo.video_title}</a>
+                                    </h5>
+                            </case>
+                             <case value="2">
+                                <img class="lefttopimg" src="{$Think.APPS_URL}/course/_static/icon/living.png" alt="" />
+                                <div style="position: relative;">
+                                <div class="imgitembox">
+                                    <a href="{:U('live/Index/view',array('id'=>$vo['id']))}">开始学习</a>
+                                </div>
+                                <a href="{:U('live/Index/view',array('id'=>$vo['id']))}">
+                                    <img class="lazyload" data-original="{:getCover($vo['cover'] ,580 , 320 )}" alt="" />
+                                 </a>
+                                 </div>
+                                 <div class="title">
+                                    <h5>
+                                        <a href="{:U('live/Index/view',array('id'=>$vo['id']))}">{$vo.video_title}</a>
+                                    </h5>
+                            </case>
+                             <case value="6">
+                                <img class="lefttopimg" src="{$Think.APPS_URL}/course/_static/icon/classes.png" alt="" />
+                                <div style="position: relative;">
+                                <div class="imgitembox">
+                                    <a href="{:U('course/Classes/view',array('id'=>$vo['id']))}">开始学习</a>
+                                </div>
+                                <a href="{:U('course/Classes/view',array('id'=>$vo['id']))}">
+                                    <img class="lazyload" data-original="{:getCover($vo['cover'] ,580 , 320 )}" alt="" />
+                                 </a>
+                                 </div>
+                                 <div class="title">
+                                    <h5>
+                                        <a href="{:U('course/Classes/view',array('id'=>$vo['id']))}">{$vo.video_title}</a>
+                                    </h5>
+                            </case>
+                             </switch>
+                                <span><strong>
+                                        <if condition="$vo['t_price'] eq 0"><span style="color: #56b02a;">免费</span>
+                                            <else /> ￥{$vo['t_price']}</if>
+                                    </strong><small>
+                                        <php>if($marketConf['order_switch'] == 1) {</php>{$vo['video_order_count_mark']}<php>}else{</php>{$vo['video_order_count']}<php>}</php>人在学
+                                    </small></span>
+                            </div>
+                        </li>
+                    </volist>
+                </ul>
+            </div>
+        </div>
+        <!--最新课程 end-->
+    </eq>
+
+    <eq name="item_name" value="counts_new">
+        <!--分享 start-->
+        <div class="body01 backgr">
+            <div class="share-date">
+                <ul>
+                    <li class="co1 jumbo" style="<if condition='OPEN_SCHOOL eq false'>width: 380px;text-align: center;</if>">
+                        <strong style="<if condition='OPEN_SCHOOL eq false'>float:none;</if>">{$count.course_count}</strong>
+                        <small>/个</small>
+                        <p>在线课程</p>
+                    </li>
+                    <if condition="OPEN_SCHOOL">
+                        <li class="co2 jumbo">
+                            <strong>{$count.school_count}</strong>
+                            <small>/个</small>
+                            <p>入驻机构</p>
+                        </li>
+                    </if>
+                    <li class="co3 jumbo" style="<if condition='OPEN_SCHOOL eq false'>width: 380px;text-align: center;</if>">
+                        <strong style="<if condition='OPEN_SCHOOL eq false'>float:none;</if>">{$count.teacher_count}</strong>
+                        <small>/个</small>
+                        <p>入驻老师</p>
+                    </li>
+                    <li class="co4 jumbo" style="<if condition='OPEN_SCHOOL eq false'>width: 380px;text-align: center;</if>">
+                        <strong style="<if condition='OPEN_SCHOOL eq false'>float:none;</if>">
+                            <php>if($marketConf['order_switch'] == 1 || $marketConf['view_switch'] == 1) {</php>{$count.user_count_mark}<php>}else{</php>{$count.user_count}<php>}</php>
+                        </strong>
+                        <small>/个</small>
+                        <p>平台用户</p>
+                    </li>
+                </ul>
+            </div>
+        </div>
+        <!--分享 end-->
+    </eq>
+
+    <eq name="item_name" value="ad_banner">
+        <!--中部广告 start-->
+        <volist name="ad_mid_list" id="vo">
+            <div class="body01 jubu-banner">
+                <a href="{$vo['bannerurl']}" title="{$vo['banner_title']}">
+                    <img class="lazyload" data-original="{:getCover($vo['banner'],1920,400)}" alt="{$vo['banner_title']}">
+                </a>
+            </div>
+        </volist>
+        <!--中部广告 end-->
+    </eq>
+
+    <eq name="item_name" value="teacher_new">
+        <!--讲师团队 start-->
+        <div class="body01">
+            <h1>讲师团队 <a href="{:U('classroom/Teacher/index')}" class="look-all">更多 <i class="icon icon-youjiantou2"></i></a></h1>
+            <div class="contjiangshi">
+                <div class="swiper-container3 ">
+                    <div class="swiper-wrapper slik-jiangshi">
+                        <volist name="teacher" id="tea">
+                            <div class="swiper-slide">
+                                <a class="jiangshi-item" href="{:U('classroom/Teacher/view',array('id'=>$tea['id']))}">
+                                    <div class="headimg">
+                                        <img class="lazyload" data-original="{:getAttachUrlByAttachId($tea['head_id'])}" alt="">
+                                    </div>
+                                    <p class="jiangshiName">{:t($tea['name'])}</p>
+                                    <p class="jiangshiPosition">{$tea.teacher_title|default='普通讲师'}</p>
+                                    <p class="jiangshiP">{:mStr(t($tea['info']),80)}</p>
+                                </a>
+                            </div>
+                        </volist>
+                    </div>
+                </div>
+
+                <div class="swiper-jiangshi-prev" data-type="false"><i class="icon icon-zuojiantou2"></i></div>
+                <div class="swiper-jiangshi-next" data-type="true"><i class="icon icon-youjiantou2"></i></div>
+            </div>
+        </div>
+        <!--讲师团队 end-->
+    </eq>
+
+    <if condition="OPEN_SCHOOL">
+        <eq name="item_name" value="school_new">
+            <!--入驻机构 strat-->
+            <div class="body01">
+                <h1>入驻机构 <a href="{:U('school/Index/index')}" class="look-all">更多 <i class="icon icon-youjiantou2"></i></a></h1>
+                <div class="settled-shcool">
+                    <ul>
+                        <volist name="school" id="mhm" offset="0" length='10'>
+                            <li>
+                                <a href="{$mhm.domain}">
+                                    <img class="lazyload" data-original="{:getCover($mhm['cover'],200,200)}">
+                                    <p>{:t($mhm['title'])}</p>
+                                </a>
+                            </li>
+                        </volist>
+                    </ul>
+                </div>
+            </div>
+            <!--入驻机构 end-->
+        </eq>
+    </if>
+
+<!--<eq name="item_name" value="group">-->
+<!--&lt;!&ndash;推荐小组 strat&ndash;&gt;-->
+<!--<div class="body01">-->
+<!--<h1>推荐小组</h1>-->
+<!--<div class="group-news">-->
+<!--<ul>-->
+<!--<volist name="group" id="group">-->
+<!--<li>-->
+<!--<a href="{:U('group/Index/view',array('gid'=>$group['id']))}">-->
+<!--<span>-->
+<!--<img class="lazyload" data-original="{$group.logo}">-->
+<!--</span>-->
+<!--<div class="group-content">-->
+<!--<h4>{:msubstr(t($group['name']),0,7,'utf-8',true)}</h4>-->
+<!--<p>{:msubstr(t($group['intro']),0,40,'utf-8',true)}</p>-->
+<!--<h5><small>{$group.membercount}个成员</small><i>●</i><small>{$group.threadcount}条帖子</small></h5>-->
+<!--</div>-->
+<!--</a>-->
+<!--</li>-->
+<!--</volist>-->
+<!--</ul>-->
+<!--</div>-->
+<!--&lt;!&ndash;查看更多&ndash;&gt;-->
+<!--<div class="all-buy">-->
+<!--<a href="{:U('group/Index/index')}" class="look-all">查看更多</a>-->
+<!--</div>-->
+<!--</div>-->
+<!--&lt;!&ndash;推荐小组 end&ndash;&gt;-->
+<!--</eq>-->
+
+    <eq name="item_name" value="hotTopic_new">
+        <!--热门资讯 start-->
+        <div class="body01">
+            <h1>热门资讯 <a href="{:U('news/Topic/index')}" class="look-all">更多 <i class="icon icon-youjiantou2"></i></a></h1>
+            <div class="information-new">
+                <div class="information-banner">
+                    <div class="content">
+                        <div class="slider single-item">
+                            <volist name="topic" id="pic" offset="0" length="4">
+                                <div style="height: 342px">
+                                    <a href="{:U('news/Topic/view',array('id'=>$pic['id']))}"><img
+                                            class="lazyload" data-original="{:getCover($pic['image'],570,342)}"></a>
+                                    <span>
+                                        <p>{:t($pic['title'])}</p>
+                                    </span>
+                                </div>
+                            </volist>
+                        </div>
+                        <!--[if lte IE 9]>
+                            <button type="button" class="slick-prev" data-type="false" style="display: block;">Previous</button>
+                            <button type="button" class="slick-next" data-type="true" style="display: block;">Next</button>
+                            <![endif]-->
+                    </div>
+                </div>
+                <div class="information-imgtxt">
+                    <ul>
+                        <volist name="topic" id="pic" offset="4" length="3">
+                            <li>
+                                <a href="{:U('news/Topic/view',array('id'=>$pic['id']))}">
+                                    <span>
+                                        <img class="lazyload" data-original="{:getCover($pic['image'],170,102)}">
+                                    </span>
+                                    <div class="information-content">
+                                        <h3>{:t($pic['title'])}</h3>
+                                        <p>{:mStr(t($pic['text']),50)}</p>
+                                        <h5>
+                                            <small>{:date('m-d H:i',$pic['dateline'])}</small>
+                                            <i>|</i>
+                                            <small>{$pic.readcount}次浏览</small>
+                                        </h5>
+                                    </div>
+                                </a>
+                            </li>
+                        </volist>
+                    </ul>
+                </div>
+            </div>
+        </div>
+        <!--热门资讯 end-->
+    </eq>
+</volist>
+<!--[if !IE]>-->
+<script>
+    var mySwiper2 = new Swiper('.swiper-container2', {
+        autoplay: false, //可选选项，自动滑动
+        pagination: false,
+    })
+    var mySwiper = new Swiper('.swiper-container3', {
+        autoplay: 5000, //可选选项，自动滑动
+        nextButton: '.swiper-jiangshi-next',
+        prevButton: '.swiper-jiangshi-prev',
+        slidesPerView: 4,
+        spaceBetween: 30,
+        slidesPerGroup: 4,
+
+    })
+    /*banner*/
+    var swiper1 = new Swiper('.swiper-container1', {
+        autoplay: 4000,
+        speed: 800,
+        pagination: '.swiper-pagination',
+        paginationClickable: true,
+        nextButton: '.swiper-button-next',
+        prevButton: '.swiper-button-prev',
+        spaceBetween: 30,
+        effect: 'fade',
+        autoplayDisableOnInteraction: false,
+        simulateTouch: false,
+        preventClicks: false,
+        keyboardControl: true,
+        loop: true
+    });
+</script>
+<!--<![endif]-->
+<script>
+    /*热门资讯*/
+    var zixun = $('.single-item').slick({
+        dots: true,
+        infinite: true,
+        speed: 300,
+        slidesToShow: 1,
+        slidesToScroll: 1,
+        arrows: true,
+        autoplay: true,
+    });
+    window.onload = function () {
+        var transformleft = [];
+        $(".swiper-container2 .swiper-slide").each(function (i, item) {
+            transformleft.push(0 - 620 * i + "px")
+        })
+
+        // 直播预告
+        function timeStamp(second_time) {
+            if (second_time < 0) {
+                return "正在直播"
+            }
+            var time = parseInt(second_time) + "秒";
+            if (parseInt(second_time) > 60) {
+
+                var second = parseInt(second_time) % 60;
+                var min = parseInt(second_time / 60);
+                time = min + "分" + second + "秒";
+
+                if (min > 60) {
+                    min = parseInt(second_time / 60) % 60;
+                    var hour = parseInt(parseInt(second_time / 60) / 60);
+                    time = hour + "时" + min + "分" + second + "秒";
+
+                    if (hour > 24) {
+                        hour = parseInt(parseInt(second_time / 60) / 60) % 24;
+                        var day = parseInt(parseInt(parseInt(second_time / 60) / 60) / 24);
+                        time = "距离开播：<span>" + day + "</span>" + "天" + "<span>" + hour + "</span>" +
+                            "时" +
+                            "<span>" + min + "</span>" + "分" + "<span>" + second + "</span>" + "秒";
+                    }
+                }
+
+
+            }
+
+            return time;
+        };
+
+        var datatime = [];
+        if ($(".datatime").length > 0) {
+            $(".datatime").each(function (i, item) {
+                datatime.push({
+                    time: $(item).attr("data-startTime"),
+                    item: $(item)
+                })
+            })
+        }
+
+        function settimedata() {
+            $.each(datatime, function (i, t) {
+                t.time = t.time - 1
+                t.item.html(timeStamp(t.time))
+            })
+        }
+        setInterval(function () {
+            settimedata()
+        }, 1000)
+
+        // 直播预告 轮播
+
+
+        $(".preview-list").each(function (i, item) {
+            $(this).attr("data-index", i)
+        });
+        $(".preview-list:first-child").addClass("preview-list-active");
+        $('.preview-list').click(function () {
+            $('.preview-list').removeClass('preview-list-active');
+            $(this).addClass('preview-list-active');
+            var index = $(this).data("index");
+            if (window.mySwiper2) {
+                window.mySwiper2.slideTo(index, 1000, false);
+            } else {
+
+                $(".swiper-container2 .swiper-wrapper").css("width", "calc(100% * " + transformleft.length +
+                    ")")
+                $(".swiper-container2 .swiper-wrapper").css("left", transformleft[index])
+            }
+
+        });
+        //讲师团队
+        $(".newCurrContlist a").eq(0).addClass("active")
+        $(".newCurrContlist a").mousemove(function () {
+            $(".newCurrContlist a .newimg").hide();
+            $(this).children(".newimg").show()
+            $(".newCurrContlist a").removeClass("active")
+            $(this).addClass("active")
+        })
+        
+    }
+</script>
+<include file="__THEME__/public_footer" />
+<!--[if lte IE 9]>
+<style>
+    .share-date ul{overflow: hidden;}
+    .share-date li{float: left;width: 25%;}
+    share-date ul li strong{max-width:260px;overflow: hidden;white-space:nowrap;text-overflow:ellipsis}
+    .swiper-slide{position:absolute;top:0;opacity:0}
+    .swiper-slide:first-child{opacity:1}
+    .swiper-container-android .swiper-slide,.swiper-wrapper{height: 416px;}
+    .slideTxtBox{overflow:hidden}
+    .slideTxtBox .icon-youjiantou{position:absolute;top:0;right:0}
+    .slideTxtBox .icon-zuojiantou{position:absolute;top:0;left:0;z-index:10}
+    .slideTxtBox .bd ul{padding:0 40px;float:left;}
+    .slideTxtBox .icon:hover{cursor:pointer}
+    .slideTxtBox .bd{position:relative;left:0;-webkit-transition:all .2s linear;-moz-transition:all .2s linear;-ms-transition:all .2s linear;-o-transition:all .2s linear;transition:all .2s linear}
+    .slideTxtBox .hd ul li:first-child em{color:#00bed4}
+    .single-item{position:relative;min-height:364px}
+    .content{position: relative}
+    .single-item div{width:570px;}
+    .single-item div img{width:100%;min-height:364px}
+    .single-item div span{width:100%;position:absolute;bottom:0;left:0;line-height:50px;font-size:20px;background:-webkit-linear-gradient(transparent,rgba(51,51,51,.8));background:-o-linear-gradient(transparent,rgba(51,51,51,.8));background:-moz-linear-gradient(transparent,rgba(51,51,51,.8));background:linear-gradient(transparent,rgba(51,51,51,.8))}
+    .single-item div span p{color:#fff;width:430px;margin-left:16px;white-space:nowrap;-ms-text-overflow:ellipsis;text-overflow:ellipsis;overflow:hidden;font-weight:700}
+   .swiper-container2 .swiper-wrapper{position: relative;left: 0;}
+   .swiper-container2 .swiper-wrapper .swiper-slide{float: left;width: 620px;opacity: 1;}
+   .contjiangshi .swiper-container3 .swiper-wrapper .swiper-slide{width: 277.5px!important;margin-right: 30px;float: left;position: static;}
+   .contjiangshi .swiper-container3 .swiper-wrapper .swiper-slide a{overflow: visible;height: 280px;}
+   .swiper-wrapper .swiper-slide {opacity: 1;}
+   .contjiangshi .swiper-container3 .swiper-wrapper{width: 1230px;position: relative;}
+    .information-new .slick-slide {position: static}
+    .contjiangshi .swiper-container3 .swiper-wrapper .swiper-slide a img{min-height: auto;}
+    
+</style>
+<script >
+     $(".swiper-container1 .swiper-wrapper").height( $(".swiper-container1 img").height())
+    window.onresize=function(){  
+          $(".swiper-container1 .swiper-wrapper").height( $(".swiper-container1 img").height())
+       
+    }
+    /*首页轮播兼容ie9*/
+    var newimg=0; //0==1 1==2 2==3
+    var length = $(".swiper-container1 .swiper-slide").length;
+    $(".swiper-container1 .swiper-button-next").click(function () {
+        newimg++;
+        if(newimg>length-1){
+            newimg=0;
+        }
+        $(".swiper-container1  .swiper-slide").css("opacity","0");
+        $($(".swiper-container1  .swiper-slide")[newimg]).css("opacity","1");
+        return false;
+    });
+    $(".swiper-container1 .swiper-button-prev").click(function(){
+        newimg--;
+        if (newimg<0){
+            newimg=length-1;
+        }
+        $(".swiper-container1 .swiper-slide").css("opacity","0");
+        $($(".swiper-container1  .swiper-slide")[newimg]).css("opacity","1");
+        return false;
+    });
+    
+    // 资讯轮播
+    $(".slick-next , .slick-prev").click(function(){
+        if($(this).data("type")==false){
+            zixun.slickPrev()
+        }else{
+            zixun.slickNext()
+        }
+    })
+    // 讲师轮播
+     var jsdada = $('.slik-jiangshi').slick({
+        dots: false,
+        infinite: true,
+        speed: 300,
+        slidesToShow: 4,
+        slidesToScroll: 4,
+        arrows: true,
+        autoplay: false,
+    });
+    $(".swiper-jiangshi-prev , .swiper-jiangshi-next").click(function(){
+        if($(this).data("type")==false){
+            jsdada.slickPrev()            
+        }else{
+            jsdada.slickNext()
+        }
+    })
+</script >
+<![endif]-->

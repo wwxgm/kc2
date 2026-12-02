@@ -1,0 +1,40 @@
+<include file="__THEME__/public_header_w3g"/>
+<script type="text/javascript" src="__THEME__/js/module.js"></script>
+<script type="text/javascript" src="__THEME__/js/core.js"></script>
+<style media="screen">
+    .content-card{width:100%;}
+    #content-box{height: 100%;overflow: hidden}
+    #content-box .bac-img{margin-top: -4px;position: relative}
+    #content-box .content-cent{width: 68%;height: 80%;position: absolute;top: 16%;left: 15%;background-image: url('__APP__/images/centerbox.png')
+    ;background-size: 100%,350px}
+    #content-box .content-cent .content-tit{font-size: 12px;pxont-family:SourceHanSerifSC-Bold;font-weight:bold;color:rgba(49,49,49,1);
+        margin:20px 10% 0 10%;}
+    #content-box .content-cent .content-tittwo{font-size: 12px;pxont-family:SourceHanSerifSC-Bold;font-weight:bold;color:rgba(49,49,49,1);
+        margin-top: 0px;margin-left: 15%}
+    #content-box .content-cent .content-cent-bac{width: 74%;height: 36%;margin-top: 5%;margin-left:16%;position: relative}
+    #content-box .content-cent .content-cent-bactwo{position: absolute;top: 21%;left: 26%;width: 54%;height: 28%}
+    #content-box .content-cent .start{text-align: center;margin-top: 6%}
+</style>
+
+<div class="content-card">
+    <div class="content" id="content-box">
+        <img class="bac-img" src="__APP__/images/bac-max.png" alt="" class="back-max">
+        <div class="content-cent">
+            <p class="content-tit">我正在{:t($site['site_name'])}学习，快来和我一起学习吧！</p>
+            <img src="__APP__/images/twokuang.png" class="content-cent-bac" alt="">
+            <img src="{:qrcode_src($invite_url)}" class="content-cent-bactwo" height="200"/>
+            <p class="start">长按识别二维码，开始学习</p>
+
+        </div>
+    </div>
+<include file="__THEME__/public_footer_w3g"/>
+
+<script>
+    $(window).load(function () {
+        var is_hide = "{$invite_hide}";
+        if(is_hide == 1){
+            $('.users').attr('style','display:none !important');
+            $(".nav_list").hide();
+        }
+    });
+</script>

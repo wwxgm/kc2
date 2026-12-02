@@ -1,0 +1,219 @@
+<style type="text/css">
+.tit_tab{border-bottom: none;}
+.tit_tab li a.on{border-bottom:none;color: #FFF;display: inline-block;background: #3b5999;}
+.tit_tab li a{padding: 0px 10px;}
+.lineD{
+    float: left;
+    border: none;
+    /*margin-left: -72px;*/
+}
+
+</style>
+<div class="form2" id='search_form' style="display: block;margin-left: -74px">
+<form name="statis" method="POST" action="{:U('admin/Home/goodsCount')}">
+<div class="form2">
+	<dl class="lineD" id="dl_phone">
+		<dt style="margin-top: 10px">快速选择时间 : </dt>
+		<dd>
+        <div class="tit_tab">
+	        <select name="quick_time" style="border-radius: 7px;border: 1px solid #7A5AE8;outline:none">
+                <volist name="button" id="btn">
+                <option value="{$key|urlencode}">{$btn}</option>
+                </volist>
+            </select>
+	    </div>
+		
+	    </dd>
+	</dl>
+	<dl>
+		<dt style="margin-top: 10px;margin-left: -58px">选择时间段 : </dt>
+		<dd style="margin-top: 6px">
+	    <input type="text" style="width:120px;height:12px;line-height:12px;border-radius: 7px;border: 1px solid #7A5AE8;outline:none;
+margin-left: -58px" readonly="readonly" onfocus="core.rcalendar(this,'full');" value="{$_GET.start_ctime}" id="start_ctime" class="s-txt" name="start_ctime">
+        -
+        <input type="text" style="width:120px;height:12px;line-height:12px;border-radius: 7px;border: 1px solid #7A5AE8;outline:none" readonly="readonly" onfocus="core.rcalendar(this,'full');" value="{$_GET.end_ctime}" id="end_ctime" class="s-txt" name="end_ctime">
+<!--        <p>选择时间段后,以此时间为筛选时间</p>-->
+		</dd>
+	</dl>
+    <div class="page_btm"  style="float: left;margin-top: -50px;margin-left: 402px;border: none" >
+        <input type="submit" class="btn_b" value="开始统计" id='form_submit' style="height: 30px;background: #7A5AE8;"/>
+    </div>
+</div>
+</form>
+</div>
+<!--<div class="Toolbar_inbox">-->
+<!--	<a onclick="admin.fold('search_form')" class="btn_a"><span>统计过滤</span></a>-->
+<!--</div>-->
+<!-- START LIST -->
+<!-- 总量统计 -->
+<div class="calculate">
+    <div class="calculate-left">总量统计</div>
+    <div class="calculate-list">
+        <volist name="total" id="vo">
+        <neq name="vo.title" value="">
+        <div class="calculate-multi">
+            <span class="mu-name">{$vo.title}:</span>
+            <span class="mu-price">{$vo.count}个</span>
+        </div>
+        <else />
+        <div class="calculate-radio">{$vo.count}个</div>
+        </neq>
+        </volist>
+    </div>
+</div>
+<div id="{$name}_chart" style="width: {$width};height:{$height};">
+</div>
+<if condition="$config['show'] eq 1">
+    <div style="width: 100%;"><h2 style="width: 60px; margin: 20px auto;">详情表</h2></div>
+    <div>
+        <!-- <if condition="$data.totalPages gt 300">
+            第<input type="text" name="stratPage" style="width:20px;">页 
+            - <input type="text" name="endPage"   style="width:20px;">页
+        </if> -->
+        <a href="javascript:;" -title="300页以内" id="export">导出详情</a>
+    </div>
+    <div class="list" id='list'>
+        <table width="100%" border="0" cellspacing="0" cellpadding="0">
+            <tr>
+                <th>日期</th>
+                <th>已支付</th>
+                <th>未支付</th>
+                <!-- <th>已取消</th> -->
+            </tr>
+            <volist name="data" id='vo'>
+                <tr>
+                    <td>{$key}</td>
+                    <td <if condition="$vo.success neq 0"> style="color:green;font-weight:900;" <else/> style="color:red;" </if> >{$vo.success}</td>
+                    <td <if condition="$vo.wait neq 0"> style="color:green;font-weight:900;" <else/> style="color:red;" </if> >{$vo.wait}</td>
+                    <!-- <td <if condition="$vo.cancel neq 0"> style="color:green;font-weight:900;" <else/> style="color:red;" </if> >{$vo.cancel}</td> -->
+                </tr>
+            </volist>
+            <!-- <div class="page"><div class="pagebox">{$data.html}</div></div> -->
+        </table>
+        <!-- <div class="page"><div class="pagebox">{$data.html}</div></div> -->
+    </div>
+    <!-- <style type="text/css">
+        .page { margin-bottom: 20px; }
+    </style> -->
+</if>
+<script  type="text/javascript" src="__THEME__/js/echarts/echarts.min.js"></script>
+<script type="text/javascript">
+$(function(){
+    var time = '{:date("Y-m-d")}';
+    // 折线
+    var {$name}Echarts = echarts.init(document.getElementById('{$name}_chart'));
+    Echarts = echarts.init(document.getElementById('{$name}_chart'));
+    // 指定图表的配置项和数据
+    var option = {
+        title: {
+            text: '{$title}'
+        },
+        legend: {
+            data: ['已支付', '未支付'] // '已取消'
+        },
+        xAxis: {
+            type: 'category',
+            boundaryGap: false,
+            data: JSON.parse('{:json_encode($xAxis)}')
+        },
+        yAxis: {
+            type: 'value',
+            minInterval: 1,
+            axisLabel: {
+                formatter: '{value}个'
+            }
+        },
+        series: [{
+            type: 'line',
+            markPoint: {
+                symbolSize: 40,
+                data: [{
+                    type: 'max',
+                    name: '最高销量'
+                }, {
+                    type: 'min',
+                    name: '最低销量'
+                }]
+            },
+            smooth: true,
+            name: '已支付',
+            stack: '已支付',
+            data: JSON.parse('{:json_encode($yAxis["success"])}'),
+        }, {
+            type: 'line',
+            markPoint: {
+                symbolSize: 40,
+                data: [{
+                    type: 'max',
+                    name: '最高销量'
+                }, {
+                    type: 'min',
+                    name: '最低销量'
+                }]
+            },
+            smooth: true,
+            name: '未支付',
+            stack: '未支付',
+            data: JSON.parse('{:json_encode($yAxis["wait"])}'),
+        }
+
+        // , {
+        //     type: 'line',
+        //     markPoint: {
+        //         symbolSize: 40,
+        //         data: [{
+        //             type: 'max',
+        //             name: '最高销量'
+        //         }, {
+        //             type: 'min',
+        //             name: '最低销量'
+        //         }]
+        //     },
+        //     smooth: true,
+        //     name: '已取消',
+        //     stack: '已取消',
+        //     data: JSON.parse('{:json_encode($yAxis["cancel"])}'),
+        // }
+        ],
+        tooltip: {
+            trigger: 'axis',
+            axisPointer: {
+                type: 'line', //shadow
+                lineStyle: {
+                    width: 2,
+                    type: 'dashed',
+                    color: '#66D7FF'
+                }
+            }
+        },
+        toolbox: {
+            feature: {
+                // dataZoom:{show:true},
+                mark: {
+                    show: true
+                },
+                magicType: {
+                    type: ['line', 'bar']
+                },
+                restore: {},
+                saveAsImage: {
+                    name: time + '商城订单量统计'
+                },
+            }
+        },
+        grid: {
+            show: true,
+            containLabel: false
+        },
+        color:['#5458c9','#1d96e8',  '#d4237a','#2aa515', '#e0620d','#11c0b6',  '#594d9c', '#f4ba2a']
+    };
+    // 使用刚指定的配置项和数据显示图表。
+    {$name}Echarts.setOption(option);
+
+    //数据导出
+    $("#export").on('click', function(){
+        window.location.href = "{:U('admin/Home/export', array('tpl'=>'goodsCount'))}";
+    });
+
+});
+</script>

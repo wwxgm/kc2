@@ -1,0 +1,10 @@
+<if condition="$is_pc">
+    <a {$tab==0 ?' class="on"':''} href="{:U('home/User/account')}">我的余额</a>
+    <a {$tab==6 ?' class="on"':''} href="{:U('home/User/account', array('tab'=>6))}">余额流水</a>
+    <!--<a {$tab==5 ?' class="on"':''} href="{:U('home/User/account', array('tab'=>5))}">余额充值记录</a>-->
+    <!--<a {$tab==2 ?' class="on"':''} href="{:U('home/User/account', array('tab'=>2))}">余额支付记录</a>-->
+    <!--<a {$tab==3 ?' class="on"':''} href="{:U('home/User/account', array('tab'=>3))}">提现记录</a>-->
+    <else/>
+    <li {$tab==0 ?' class="on"':''}> <a  href="{:U('home/User/account')}">我的余额</a></li>
+    <li {$tab==6 ?' class="on"':''}> <a  href="{:U('home/User/account', array('tab'=>6))}">余额流水</a></li>
+</if>

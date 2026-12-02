@@ -1,0 +1,176 @@
+<include file="__THEME__/public_header"/>
+<link rel="stylesheet" href="__APP__/css/index.css">
+<!--header end-->
+<include file="../User/public/_top"/>
+<style>
+    .content-card {margin-top: 0;}
+    .center_right_con .comment_list {padding: 0 25px 25px;}
+    .comment_list li {padding-top: 10px;}
+    .detailmeg {float: left;width: 100%;}
+</style>
+<!--centerbox end-->
+<div class="content cbg">
+    <div class="wrap">
+        <div class="center_right">
+
+            <div class="center_right_tit">
+                <ul>
+                    <li <if condition="$_GET['tab'] eq null">class="on"</if>>
+                        <a href="{:U('home/Home/wenti')}">我的提问</a>
+                    </li>
+                    <li <if condition="$_GET['tab'] eq 1">class="on"</if>>
+                        <a href="{:U('home/Home/wenti',['tab'=>1])}">我的回复</a>
+                    </li>
+                </ul>
+            </div>
+
+            <div class="center_right_con">
+                <if condition="$_GET['tab'] eq null">
+                    <div class="content-card">
+                        <if condition="$wenti_data['data'] eq null">
+                            <include file="__THEME__/no_data"/>
+                            <else/>
+                            <ul class="comment_list">
+                                <foreach name="wenti_data['data']" item="l" key='k'>
+                                    <li>
+                                        <!--<div class="pic"> <a target="_blank" title="{:getUserName($l['uid'])}" href="{:U('home/UserShow/index',array('uid'=>$l['uid']))}"  ><img width="60" height="60" src="{:getUserFace($l['uid'],'m')}"></a></div>-->
+                                        <php>if($l['type']==1){</php>
+                                            <div class="text">
+                                                <a target="_blank" href="{:U('course/Video/view',array('id'=>$l['oid']))}"> {:mStr($l['qst_description'],150)} </a>
+                                            </div>
+                                            <a title="{:getUserName($l['uid'])}" href="{:U('course/Video/view',array('id'=>$l['oid']))}" target="_blank">源自：{$l.course_title}</a>
+                                        <php>}elseif($l['type'] == 6){</php>
+                                            <div class="text">
+                                                <a target="_blank" href="{:U('course/Classes/view',array('id'=>$l['oid']))}"> {:mStr($l['qst_description'],150)} </a>
+                                            </div>
+                                            <a title="{:getUserName($l['uid'])}" href="{:U('course/Classes/view',array('id'=>$l['oid']))}" target="_blank">源自：{$l.course_title}</a>
+                                        <php>}else{</php>
+
+                                        <div class="text">
+                                            <a target="_blank" href="{:U('course/Album/view',array('id'=>$l['oid']))}">{($l['qst_description'],1150)} </a>
+                                        </div>
+                                        <div class="pic">
+                                            <a title="{:getUserName($l['uid'])}" href="{:U('home/UserShow/index',array('uid'=>$l['uid']))}">{:getUserName($l['uid'])}</a>
+                                            源自:<a title="{:getUserName($l['uid'])}" href="{:U('course/Album/view',array('id'=>$l['oid']))}" target="_blank">{$l.course_title}</a>
+                                        </div>
+                                        <php>}</php>
+                                        <div class="info" style="margin-top:12px">
+                                            <a href="javascript:;">
+                                                <span class="icon icon-zan"></span>{$l.qst_help_count}</a>
+                                            <a href="javascript:;"><span class="icon-pl"></span>{$l.qcount}</a>
+                                            时间：{$l.ctime|friendlyDate}
+                                        </div>
+                                    </li>
+                                </foreach>
+                            </if>
+                        </ul>
+                        <if condition="$wenti_data['data']">
+                            <div class="page">
+                                <div class="pagebox">
+                                    {$wenti_data['html']}
+                                </div>
+                            </div>
+                        </if>
+                    </div>
+                    <else/>
+                    <div class="content-card">
+                        <if condition="$huif_data['data'] eq null">
+                            <include file="__THEME__/no_data"/>
+                            <else/>
+                            <ul class="comment_list">
+                                <foreach name="huif_data['data']" item="l" key='k'>
+                                    <li class="li">
+                                        <!--<div class="pic"> <a target="_blank" title="{:getUserName($l['wenti']['uid'])}" href="{:U('home/UserShow/index',array('uid'=>$l['wenti']['uid']))}"><img width="60" height="60" src="{:getUserFace($l['wenti']['uid'],'m')}"></a></div>-->
+                                        <div class="detailmeg">
+                                            <!--<div class="firendreply"> <a  title="{:getUserName($l['uid'])}" class="firendHead" ><img src="{:getUserFace($l['uid'],'s')}"></a>-->
+                                            <div class="lzreply"><span>我的回复:</span> <em>{:mStr($l['qst_description'],150)}</em>
+                                            </div>
+                                            <div class="report" style="margin-bottom: 2px;">
+                                                <php>if($l['type']==1){</php>
+                                                <a title="{:getUserName($l['uid'])}" href="{:U('course/Video/view',array('id'=>$l['oid']))}" target="_blank">源自：{$l.course_title}>>{:mStr($l['wenti']['qst_description'],120)} </a>
+                                                <php>}else if($l['type']==6){</php>
+                                                <a title="{:getUserName($l['uid'])}" href="{:U('course/Classes/view',array('id'=>$l['oid']))}" target="_blank">源自：{$l.course_title}>>{:mStr($l['wenti']['qst_description'],120)} </a>
+                                                <php>}else{</php>
+                                                <a title="{:getUserName($l['uid'])}" href="{:U('course/Video/view',array('id'=>$l['oid']))}" target="_blank">源自：{$l.course_title}>>{:mStr($l['wenti']['qst_description'],120)} </a>
+                                                <php>}</php>
+                                            </div>
+                                        </div>
+                                        <div class="info">
+                                            <a href="javascript:;">
+                                                <span class="icon icon-zan"></span>{$l.wenti.qst_help_count}
+                                            </a>
+                                            <a href="javascript:;">
+                                                <span class="icon-pl"></span>
+                                                {$l.wenti.qcount}</a>时间：{$l.ctime|friendlyDate}
+                                        </div>
+                                    </li>
+                                </foreach>
+                            </if>
+                        </ul>
+                        <if condition="$huif_data['data']">
+                            <div class="page">
+                                <div class="pagebox">
+                                    {$huif_data['html']}
+                                </div>
+                            </div>
+                        </if>
+                    </div>
+                </if>
+            </div>
+
+        </div>
+
+        <!--right-->
+        <include file="../User/public/_right"/>
+    </div>
+</div>
+
+<script>
+    //分页
+    $(".pagebox a").click(function (e) {
+        e = e || window.event;
+        if (e.preventDefault) {
+            e.preventDefault();
+            e.stopPropagation();
+        } else {
+            e.returnValue = false;
+            e.cancelBubble = true;
+        }
+        $(this).removeAttr('href');
+        var type = 'p',
+            value = $(this).attr('p'),
+            replace = {p: value},
+            baseUrl = "{:U('home/Home/wenti')}";
+        window.location.href = getRequestUrl(type, value, baseUrl, replace);
+    });
+
+    //删除问答
+    function delWenda(id) {
+        var id = id;
+
+        $.post("{:U('wenda/Index/delWenda')}", {id: id}, function (res) {
+            if (res == 200) {
+                location.reload();
+            } else {
+                ui.error('删除失败请重试!')
+            }
+        });
+    }
+
+
+    //删除问答评价
+    function delWendacomment(id) {
+        var id = id;
+
+        $.post("{:U('wenda/Index/delWendacomment')}", {id: id}, function (res) {
+            if (res == 200) {
+                location.reload();
+            } else {
+                ui.error('删除失败请重试!');
+                return false;
+            }
+        });
+    }
+</script>
+<!--footer-->
+<include file="__THEME__/public_footer"/>

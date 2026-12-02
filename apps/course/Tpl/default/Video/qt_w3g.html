@@ -1,0 +1,325 @@
+<include file="__THEME__/public_header_w3g" />
+<link rel="stylesheet" href="__APP__/css/course_3g.css">
+<style>
+	.icon-01{background-image:url(__THEME__/icon/icon.png);width:8px;height:12px;background-position:-220px -219px}
+	.icon-02{margin-left:5px;background-image:url(__THEME__/icon/icon.png);width:12px;height:7px;background-position:-469px -172px}
+	.selectdiv div .clickoffon{
+		cursor: pointer;
+    overflow: hidden;
+	}
+	.classlist .huodong{width:70px;height:20px;background:#FF541F;display:inline-block;position:absolute;right:4px;bottom:0;text-align:center;color:#fff;line-height:20px;border-radius: 4px;z-index:2;}
+  .classlist .huodong i{font-size:14px;margin-right:2px;}
+</style>
+<!--选择价格区间弹框-->
+
+<div class="selebox"></div>
+<div class="cover"></div>
+<div class="min-height-wrap">
+	<div class="maskbox"></div>
+	<div class="body">
+		<div class="selectdiv">
+			<div>
+				<dl>
+					<dt>题型：<span class="<php>if(!isset($default_params['cateId'])||!$default_params['cateId']){</php>on<php>}</php>"><a href="{:U('course/Video/qt',array_merge($default_params,['cateId'=>'']))}">不限</a></span></dt>
+					<volist name="categ" id="vo">
+						<dt class="<php>if($default_params['cateId']==$vo['exams_question_type_id'])echo 'on'</php>">
+							<a href="{:U('course/Video/qt',array_merge($default_params,['cateId'=>$vo['exams_question_type_id']]))}">{$vo['question_type_title']}</a>
+						</dt>
+					</volist>
+				</dl>
+				
+				<dl>
+					<dt>板块：<span class="<php>if(!isset($default_params['emId'])||!$default_params['emId']){</php>on<php>}</php>"><a href="{:U('course/Video/qt',array_merge($default_params,['emId'=>'']))}">不限</a></span></dt>
+					<volist name="exams_module" id="vo" key="k">
+						<dt class="<php>if($default_params['emId']==$k)echo 'on'</php>">
+							<a href="{:U('course/Video/qt',array_merge($default_params,['emId'=>$k]))}">{$vo}</a>
+						</dt>
+					</volist>
+				</dl>
+				
+				<dl>
+					<dt>分类：<span class="<php>if(!isset($default_params['esId'])||!$default_params['esId']){</php>on<php>}</php>"><a href="{:U('course/Video/qt',array_merge($default_params,['esId'=>'']))}">不限</a></span></dt>
+					<volist name="exams_subject" id="vo">
+						<dt class="<php>if($default_params['esId']==$vo['exams_subject_id'])echo 'on'</php>">
+							<a href="{:U('course/Video/qt',array_merge($default_params,['esId'=>$vo['exams_subject_id']]))}">{$vo['title']}</a>
+						</dt>
+					</volist>
+				</dl>
+				<dd style="padding:10px 0;"><input type="text" placeholder="请输入关键词" autocomplete="off" value="{$default_params['search']}" class="keyword"><button type="button" class="keysub">确定</button></dd>
+			</div>
+			
+			
+
+			<div class="jiujiunone">
+				<php>if($default_params){</php>
+				<div style="line-height: 32px"><a class="fl screen prevValue" href="{:U('course/Video/qt')}">清空条件</a></div>
+				<php>}</php>
+				<span class="jiujiunone_span posabs_span">试题</span>
+				<div onclick="clickoffon(document.getElementsByClassName('clickoffon')[0])" class="iconfontNEW jiujiunone_span">&#xe664;</div>
+				<div class="clickoffon" onclick="clickoffon(this)">筛选</div>
+			</div>
+
+		</div>
+		<div class="card-main ">
+      	
+	      	<ul class="fqalist">
+	      		<php>if($list['data']){</php>
+	        	<volist name="list.data" id="vo" key="k">
+	        		<li>
+	        			
+	        			<div class="title"><span style="color:#00BED4">题目：</span>{$vo.content}</div>
+	        			<php>if($vo['answer_options']){</php><div class="option">
+	        				<volist name="vo.answer_options" id="ivo" key="ik">
+	        					<p style="text-indent:20px">
+	        						{$key}：{$ivo}
+	        					</p><br>
+	        				</volist>
+	        			</div><php>}</php>
+	        			
+	        			<php>if($vo['answer_true_option']){</php><div>
+	        				<span style="color:#00BED4">正确答案：</span><volist name="vo.answer_true_option" id="ivo" key="ik">
+	        					<p style="display:inline-block;margin-left:10px">
+	        						{$ivo}
+	        					</p>
+	        				</volist>
+	        			</div><php>}</php>
+	        			
+	        			<div class="analyze"><span style="color:#f60">试题解析：</span>{$vo.analyze}</div>
+	        			
+	        		</li>
+	        	</volist>
+	        	<php>}else{</php>
+					<include file="__THEME__/no_data_w3g" />
+				<php>}</php>
+			</ul>
+	      	
+	      	
+	      </div>
+	</div>
+
+	<php>if($list['data']){</php>
+	<div class="loadding">
+		<if condition="$list['nowPage'] eq $list['totalPages']">
+			<div>再拉也没有了</div>
+			<else />正在加载更多。。
+		</if>
+	</div>
+	<a class="backtop"></a>
+	<php>}</php>
+
+</div>
+<style>
+	.option p{
+		display: inline-block;
+	}
+	.title p ,.analyze p{
+		display: inline-block;
+	}.fqalist>li {
+	    font-size: 14px;
+	    line-height: 25px;
+	    background: #fff;
+	    margin-bottom: 20px;
+	    border-radius: 4px;
+	    padding: 10px;
+	}
+	.class_left {
+		float: none;
+	}
+	.selectdiv div:first-child dl{
+		margin-left: 0;
+	}
+	.selectdiv div:first-child dl dt:first-child{
+		padding-right: 10px;
+    	width: 75px;
+	}
+	.selectdiv div dl {
+	    padding: 0;
+	    margin: 0;
+	    max-width: 100%;
+	}
+	.selectdiv div dl dt:first-child a {
+	    display: inline;
+	}.keysub{display: inline-block;
+		display: inline-block;
+	    height: 38px;
+	    line-height: 38px;
+	    padding: 0 18px;
+	    background-color: #FFB800;
+	    color: #fff;
+	    white-space: nowrap;
+	    text-align: center;
+	    font-size: 14px;
+	    border: none;
+	    border-radius: 2px;
+	    cursor: pointer;
+		height: 32px;
+	    line-height: 32px;
+	    padding: 0 10px;
+	    font-size: 12px;
+	    margin-left: 10px;
+	    
+	}
+	.keyword{display: inline-block;
+		height: 30px;
+	    line-height: 1.3;
+	    line-height: 30px\9;
+	    border-width: 1px;
+	    border-style: solid;
+	    background-color: #fff;
+	    border-radius: 2px;border-color: #e6e6e6;
+	    padding:0 5px;
+	    color:#999;
+	}
+</style>
+<script>
+	function clickoffon(a) {
+		var _this = $(a)
+		if (_this.html() == "收起") {
+			_this.html("筛选");
+			$(".prevValue").css("display", "none")
+			$(".clickoffon").css("background", "none");
+			$(".clickoffon").css("color", "#979797");
+			$(".clickoffon").css("marginRight", "0");
+			$(".jiujiunone_span").css("display", "inline");
+			$(".selectdiv>div").css("display", "none");
+			$(".jiujiunone").css("display", "block");
+			$(".selebox").hide()
+			$("body").css("overflow-y","auto")
+
+		} else {
+			_this.html("收起");
+			$(".prevValue").css("display", "block");
+			$(".clickoffon").css("backgroundColor", "#00BED4");
+			$(".clickoffon").css("color", "white");
+			$(".clickoffon").css("marginRight", "2%");
+			$(".jiujiunone_span").css("display", "none");
+			$(".selectdiv>div").css("display", "block");
+			$(".max_wid_pad_box").hide()
+			$(".selebox").show()
+			 $("body").css("overflow-y","hidden")
+			$(".jiujiunone").css("display", "block");
+
+		}
+	}
+	$(function () {
+		setsearchUrl = window.location.search;
+
+		function removeByValue(arr, val) {
+			for (var i = 0; i < arr.length; i++) {
+				if (arr[i] == val) {
+					arr.splice(i, 1);
+					break;
+				}
+			}
+		}
+		$(".hd").click(function () {
+			if ($(".maskbox").css("display") == "none") {
+				$(".maskbox").css({
+					"display": "block"
+				});
+			} else {
+				$(".maskbox").css({
+					"display": "none"
+				});
+			}
+		});
+		var p = 2;
+		var sign=false;
+		var nohasign=<php>echo $list['nowPage'] >= $list['totalPages']?1:0</php>;
+		
+		$(window).scroll(function () {
+			if(nohasign)return;
+			var scrollTop = $(this).scrollTop();
+			var scrollHeight = $(document).height();
+			var windowHeight = $(this).height();
+			if (scrollHeight - (scrollTop + windowHeight) < 60) {
+				if (!p || p >= parseInt("{$list_data['totalPages']}")) {
+					$('.loadding').html('<div>再拉也没有了</div>');
+					return false;
+				} else {
+					
+					if(!sign){
+						sign=true;
+						ajaxBang();					
+					}
+				}
+			}
+		});
+		//请求事件
+		/*if ($("body").height() < $(window).height()) {
+			ajaxBang()
+		}*/
+
+		function ajaxBang() {
+			$.ajax({
+				type: "GET",
+				url: "{:U('course/Video/qt')}",
+				data: "p=" + p +
+					"&cateId={$_GET['cateId']}&emId={$_GET['emId']}&esId={$_GET['esId']}&search={$_GET['search']}",
+				dataType: "json",
+				success: function (data) {
+					$(".fqalist").append(data.data)
+					if (!p || p >= data.totalPages) {
+						$('.loadding').html('<div>再拉也没有了</div>')
+						return false;
+					} else {
+						p = data.nowPage+1; //下一页
+					}
+					sign=false;
+				}
+			});
+		}
+	});
+
+	function replaceParamVal(paramName,replaceWith) {
+		var oUrl = this.location.href.toString();
+		var re=eval('/('+ paramName+'=)([^&]*)/gi');
+		var nUrl = oUrl.replace(re,paramName+'='+replaceWith);
+		this.location = nUrl;
+	　　window.location.href=nUrl
+	}
+
+
+	$("input[name='toper'],input[name='lower'").blur(function(){
+		if($("input[name='toper']").val()==""||$("input[name='lower']").val()==""){
+			return;
+		}
+		var up = $("input[name='lower']").val();
+		var down = $("input[name='toper']").val();
+		if(up.match(/^\d+$/) && down.match(/^\d+$/)){
+			value = up+','+down;
+		}else{
+			ui.error("请输入数字");	
+			return false;
+		}
+		if (window.location.href.indexOf("lower") == -1){
+			window.location.href=window.location.href+"?lower="+up+","+down;
+		}else{
+			replaceParamVal("lower",up+","+down)
+		}
+    });
+	if ($(".clickoffon").html() == "收起") {
+
+	} else {
+		$(".prevValue").css("display", "none")
+	}
+</script>
+<script type="text/javascript">
+	$(document).ready(function () {
+		$(".nav_list ul li:eq(1)").addClass("on");
+	});
+	$(".max_wid_padding").on("click", function () {
+		if ($(".max_wid_pad_box").css("display") == "none") {
+			$(".max_wid_pad_box").css("display", "flex")
+		} else {
+			$(".max_wid_pad_box").css("display", "none")
+		}
+	})
+	$('.keysub').click(function(){
+	  	var key=$('.keyword').val();
+	  	<php>unset($default_params['search'])</php>
+	  	var paramSign=<php>echo count($default_params)</php>;
+	  	window.location.href = '{:U('course/Video/qt',array_merge($default_params))}'+(paramSign<=0?('?search='+key):('&search='+key));
+	  });
+</script>
+<include file="__THEME__/public_footer_w3g" />

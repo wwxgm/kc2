@@ -1,0 +1,49 @@
+<style>
+    .center_left dl{padding-bottom: 0px;}
+    .center_left{float:left;width:290px;}
+    .center_left .top ul{margin-bottom:30px;height:100px;background-color:#fff;border-radius: 4px;}
+    .center_left .top li{float:left;width:71.5px;height:44px;border-right:solid 1px #dddede;text-align:center;margin-top:28px;}
+    .center_left .top li:last-child{border-color:#fff;}
+    .center_left .top li p{color:#00BED4;font-size:16px;}
+    .center_left .top li span{color:#333;font-size:14px;}
+    .center_left .bot{background-color:#fff;float: left;border-radius: 4px;width:100%;}
+    .center_left .bot .tit{padding:10px 5%;border-bottom:solid 1px #e7e6e5;color:#656565;font-size:16px;float: left;width: 90%;}
+    .center_left .bot .tit a{color:#00BED4;font-size:14px;}
+    .center_left .bot .tit a:hover{text-decoration:underline;}
+    .center_left .sign{margin-bottom:10px;text-align:center;padding-bottom: 16px;}
+    .center_left .sign .txt{color:#888;font-size:12px;line-height:30px;}
+    .center_left .sign .txt span{color: #00BED4;display: block;font-size: 72px;line-height: 80px;}
+    .center_left .sign p{margin-bottom:10px;color:#999;font-size:14px;line-height:26px;}
+    .center_left .sign a{display:inline-block;width:240px;height:40px;border-radius:3px;background-color:#00BED4;color:#fff;text-align:center;font-size:16px;line-height:40px;cursor: pointer;}
+    .center_left .dl_tit{padding:0 10px;height:60px;background-color:#fff;color:#333;font-size:16px;line-height:60px;}
+    .center_left dl{padding-bottom:100px;background-color:#fff;}
+    .center_left dt{height:46px;font-size:14px;line-height:46px;}
+    .center_left dt a{color:#888;margin-left: 15px;}
+    .center_left dd a{margin-left: 30px;}
+    .center_left dd li{border-left: 3px solid transparent}
+    .center_left dt.on a{background-color:#00BED4;color:#fff;}
+    .center_left li{line-height:36px;}
+    .center_left_tit ul{overflow: hidden;margin: 0 15px;border-bottom: 1px solid #eee;}
+    .center_left .on{border-left: 3px solid #00BED4;}
+    .center_left dl a{display:block;}
+    .center_left li a{color:#333;font-size: 14px;}
+    .center_left dt.active{background-color:#00BED4;color:#fff;}
+</style>
+<div class="center_left">
+    <dl>
+        <dt><a href="javascript:;" onclick="magbtn(this)">财务中心</a></dt>
+        <dd>
+            <ul>
+                <li  id ="orderlist" <php>if(ACTION_NAME=="order"){echo "class='on'";}</php>><a href="{:U('home/Home/order')}">我的订单</a></li>
+                <li <php>if(ACTION_NAME=="videoCoupon"|ACTION_NAME=="discount"|ACTION_NAME=="vipCard"|ACTION_NAME=="rechargeCard"|ACTION_NAME=="exchangeCard"|ACTION_NAME=="courseCard"){echo "class='on'";}</php> ><a href="{:U('home/User/videoCoupon')}">我的卡券</a></li>
+                <li <php>if(ACTION_NAME=="account"){echo "class='on'";}</php> ><a href="{:U('home/User/account')}">我的余额</a></li>
+                <li <php>if(ACTION_NAME=="spilt"){echo "class='on'";}</php> ><a href="{:U('home/User/spilt')}">我的收入</a></li>
+                <li <php>if(ACTION_NAME=="credit"){echo "class='on'";}</php> ><a href="{:U('home/User/credit')}">我的积分</a></li>
+                <li <php>if(ACTION_NAME=="recharge"){echo "class='on'";}</php> ><a href="{:U('home/User/recharge')}">会员充值</a></li>
+                <li <php>if(ACTION_NAME=="alipay"){echo "class='on'";}</php> ><a href="{:U('home/User/alipay')}">我的支付宝</a></li>
+                <li <php>if(ACTION_NAME=="card"){echo "class='on'";}</php> ><a href="{:U('home/User/card')}">我的银行卡</a></li>
+                <li <php>if(ACTION_NAME=="member"){echo "class='on'";}</php> ><a href="{:U('home/User/member')}">我的推荐</a></li>
+            </ul>
+        </dd>
+    </dl>
+</div>

@@ -1,0 +1,193 @@
+<include file="__THEME__/admin_header" />
+
+	<div id="container" class="so_main">
+		<php>if(!empty($pageTab)):</php>
+
+		<div class="tit_tab">
+			<ul>
+				<php> !$_REQUEST['tabHash'] && $_REQUEST['tabHash'] =  $pageTab[0]['tabHash'];</php>
+				<volist name='pageTab' id='t'>
+					<li><a href="{$t.url}&tabHash={$t.tabHash}" <php> if($t['tabHash'] == $_REQUEST['tabHash']){ echo 'class="on"';}</php>>{$t.title}</a></li>
+				</volist>
+			</ul>
+		</div>
+		<php>endif;</php>
+		<form method="POST" action="{:U('course/AdminCourseOrder/doCourseOrder')}" id="detail_form" name="detail_form">
+            <input type="hidden" name="video_ids" id="video_ids" value="{$id}" >
+            <input type="hidden" name="course_type" id="course_type" value="{$type}" >
+            <input type="hidden" name="this_school" id="this_school" value="{$this_school}" >
+
+            <div class="form2">
+				<dl class="lineD" id="dl_video_title">
+					<dt><font color="red"> * </font>课程名称：</dt>
+					<dd><span style="color: #e41a1ade;">{$video_title}</span>
+					</dd>
+				</dl>
+
+                <dl class="lineD" id="dl_use">
+                    <dt><font color="red"> * </font>选择模式：</dt>
+                    <dd>
+                        <label><input type="radio" name="pattern" value="1" <if condition="$pattern eq 1"> checked="checked"</if> >单用户 </label>
+                        <if condition="$is_agent eq 0">
+                        <label><input type="radio" name="pattern" value="2" <if condition="$pattern eq 2"> checked="checked"</if> >用户组 </label>
+                        </if>
+                        <label><input type="radio" name="pattern" value="3" <if condition="$pattern eq 3"> checked="checked"</if> >批量导入 </label>
+                        <br>
+                    </dd>
+                </dl>
+
+                <dl class="lineD" id="dl_user">
+                    <dt><font color="red"> * </font>添加用户：</dt>
+                    <dd id="searchUser">
+                        <if condition="$type eq 4">
+                            {:W("SearchUser", array("uids"=>"", "name"=>uids,"follow"=>0, "max"=>1,"noself"=>0,'mhm_id'=>$this_school))}<br/>
+                            <p style="width: 310px;">请搜索添加套餐课程的用户</p>
+                        <else/>
+                            {:W("SearchUser", array("uids"=>"", "name"=>uids,"follow"=>0, "max"=>100,"noself"=>0,'mhm_id'=>$this_school))}<br/>
+                            <p style="width: 310px;">可选择单个用户，最多支持选择100个用户</p>
+                        </if>
+                    </dd>
+                </dl>
+
+                <dl class="lineD" id="dl_user_group" style="display: none">
+                    <dt><font color="red"> * </font>添加用户组：</dt>
+                    <dd>
+                        <select name="user_group" class="s-select member_select">
+                            <option value="0">请选择用户组</option>
+                            <volist name="user_group" id="vo">
+                                <option value="{$vo['user_group_id']}" <php>if($vo['user_group_id'] == $user_group_id){</php>selected="selected"<php>}</php> >{$vo['user_group_name']}</option>
+                            </volist>
+                        </select>
+                    </dd>
+                </dl>
+
+                <dl class="lineD" id="dl_file" style="display: none">
+                    <dt>批量导入用户：</dt>
+                    <dd>
+                        <div>
+                            <style>.weibo-file-list{width: 310px;}.weibo-file-list .ico-close{padding: 5px 10px;line-height: 30px;font-size: 14px;color: #9e9e9e;display: inline-block;cursor: pointer;}</style>
+                            <div style="height:40px;">
+                                <input type="file" name="file" inputname="file" onchange="core.plugInit('uploadFile',this,'','file');" urlquery="" limit="1" event-node="uploadinput">
+                            </div>
+                        </div>                        
+                        <p>导入模板,<a target="_blank" href="/addons/excel/export_giveuser.xls">点击下载</a></p>
+                    </dd>
+                </dl>
+
+				<div class="page_btm">
+					<input type="submit" class="btn_b" value="保存" id="form_submit">
+				</div>
+			</div>
+		</form>
+	</div>
+
+    <script type="text/javascript">
+
+        $('#form_submit').click(function(){
+            var form  = $('#detail_form'),
+                video_ids   = form.find('input:hidden[name="video_ids"]').val(),
+                uids = form.find('input:hidden[name="uids"]').val(),
+                file_ids = form.find('input:hidden[name="file_ids"]').val();
+
+            if(video_ids == '' || !video_ids){
+                ui.error('请选择课程');
+                return false;
+            }
+            if($("input[name='pattern']:checked").val() == 1){
+                if(uids == '' || !uids){
+                    ui.error('请选择用户');
+                    return false;
+                }
+            }else if($("input[name='pattern']:checked").val() == 2){
+                var user_group_id = $('.member_select option:selected').val();
+                if(user_group_id == 0 || !user_group_id){
+                    ui.error('请选择用户组');
+                    return false;
+                }
+            }else if($("input[name='pattern']:checked").val() == 3){
+                if(file_ids == '' || !file_ids){
+                    ui.error('请上传导入附件');
+                    return false;
+                }
+            }
+
+
+            $.post("{:U('course/AdminCourseOrder/doCourseOrder')}",$('#detail_form').serialize(),function(data){
+                if(data.status == 1){
+                    ui.success(data.info);
+                    //window.location.href = "{:U('course/AdminCourseOrder/index_',['type'=>$type])}";
+                    window.location.href = "{:U('course/AdminCourseOrder/'.$act,['id'=>$_GET['id']])}";
+                } else {
+                    ui.error(data.info);
+                    return false;
+                }
+            },'json');
+            return false;
+        });
+        $(":radio").click(function(){
+            if($("input[name='pattern']:checked").val() == 1){
+                $('#dl_user').show();
+                $('#dl_user_group').hide();
+                $('#dl_file').hide();
+            }else if($("input[name='pattern']:checked").val() == 2){
+                $('#dl_user').hide();
+                $('#dl_user_group').show();
+                $('#dl_file').hide();
+            }else if($("input[name='pattern']:checked").val() == 3){
+                $('#dl_file').show();
+                $('#dl_user').hide();
+                $('#dl_user_group').hide();
+            }
+        });
+
+        $("#keyup").keyup(function(){
+            var sval= $.trim($("#keyup").val());
+            if(sval==""){
+                return;
+            }
+
+            $.ajax({
+                type: 'POST',
+                url:"{:U('course/AdminCourseOrder/seachCourse')}",
+                data:{key:sval},
+                dataType:"json",
+                cache: false,
+                success: function(data){
+                    $(".admin-kcid").css("display","block");
+                    $(".admin-kcid").html("");
+                    $(".admin-kcid").append(data);
+                },
+                error: function(xhr, ajaxOptions, thrownError){
+                    ui.error("未知错误!");
+                }
+            });
+        })
+
+        var video_ids = '';
+        //选中课程事件
+        var selectTplan=function(cate,id){
+            if($("#video_ids").val() != ''){
+                ui.error("已选择课程");
+                return;
+            }
+            if(video_ids.indexOf(id.toString())>=0){
+                ui.error("已选择此课程，请勿重复选择!");
+                return;
+            }
+            video_ids = video_ids+id.toString()+",";
+            $("#video_ids").val(video_ids);
+            //追加html
+            $(".admin-kcidfixed").append("<a href=\"javascript:;\" style='color: rgba(208, 16, 16, 0.78);' onclick=\"removeCourse(this,"+id+")\">"+$(cate).text()+"&nbsp;×</a>");
+            $(".admin-kcid").css("display","none");
+        }
+
+        //删除选中套餐
+        var removeCourse = function(cate,id){
+            var gid = id+",";
+            video_ids= video_ids.replace(gid,"");
+            $("#video_ids").val(video_ids);
+            $(cate).remove();
+        }
+
+	</script>
+<include file="__THEME__/admin_footer" />

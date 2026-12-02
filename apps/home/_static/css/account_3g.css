@@ -1,0 +1,28 @@
+.centerbox { padding: 0; background-color: transparent;}
+.centerbox .teacher_bd{background-color: transparent;}
+/* 新的 */
+.center-type-hd{padding-top:0;border-bottom:1px solid #E5E5E5;margin-bottom:18px;padding-bottom:13px}
+.teacher_bd .center-type-hd{margin-bottom:0}
+.center-type-hd a{padding:0;border:0;font-size:16px;color:#1E2133}
+.centerbox .pay_dl label img{width:30px;height:30px;vertical-align:middle;margin-top:6px;}
+#oline_pay_div dd label{float:none;margin:0;padding:0;line-height:initial;width:30%;font-size:14px;padding:10px 5px;box-sizing:border-box;margin:0 1.3%;margin-bottom:11px;display:flex;display:-webkit-flex;align-items:center}
+.pay_dl dd label i.i-give{font-size:12px;position:static;display:inline;line-height:inherit;font-style:italic}
+.pay_dl .btn_je_box{display:flex;display:-webkit-flex;flex-wrap:wrap}
+.pay_dl dd input#custom_money{line-height:inherit;width:100%;height:100%;margin:0;padding:0;border:none;font-size:15px}
+.nav_list{display: none;}
+.foot_menu_fix{position:fixed;bottom:0;left:0;display:flex;display:-webkit-flex;justify-content:space-between}
+.foot_menu_fix .pay_btn,.foot_menu_fix .pay_dl{display:flex;display:-webkit-flex;margin:0;padding:0;width:50%;height:57px;border:0;border-radius:0;background-color:#F4F4F4;justify-content:center;align-items:center;justify-content:center;align-items:center;flex-grow:1}
+.foot_menu_fix .pay_btn{background-color:#2B92F9}
+#select_pay{border-bottom: 1px solid #dcdcdc}
+#select_pay label:last-child{border: 0px;}
+#select_pay label:nth-child(2){border-bottom: 1px solid #dcdcdc !important;} 
+.pay_dl dd label[val=alipay]{
+	padding: 0 0;
+    margin: 0 5%!important;
+}
+
+.pay_dl dd label[val=wxpay]{
+    padding: 0 0;
+    margin: 0 5%!important;
+    border: 0!important;
+}

@@ -1,0 +1,98 @@
+<include file="__THEME__/public_header_w3g"/>
+<div class="body">
+    <div id="slideBox" class="slideBox">
+        <div class="bd">
+            <ul>
+                <volist name="ad_list" id="vo" offset="0" length="5">
+                    <li>
+                        <a target="_blank" href="{$vo.bannerurl}">
+                            <img src="{:getCover($vo['banner'],640,320)}" title="{$vo.banner_title}" alt="{$vo.banner_title}" class="lazyloading"/>
+                        </a>
+                    </li>
+                </volist>
+            </ul>
+        </div>
+        <div class="hd">
+            <ul></ul>
+        </div>
+    </div>
+    <script type="text/javascript">
+        TouchSlide({
+            slideCell:"#slideBox",
+            titCell:".hd ul", //开启自动分页 autoPage:true ，此时设置 titCell 为导航元素包裹层
+            mainCell:".bd ul",
+            effect:"leftLoop",
+            autoPage:true,//自动分页
+            autoPlay:true //自动播放
+        });
+    </script>
+    <div class="itembox">
+        <div class="itemboxtit">
+            <span>精彩直播推荐</span>
+        </div>
+        <div class="itemboxcon">
+            <ul class="list02">
+                <volist name="perfect" id="pft" offset="0" length="4">
+                    <li><a href="{:U('live/Index/view',array('id'=>$pft['id']))}">
+                        <img src="{:getCover($pft['cover'],580 , 320)}" alt="{$pft['video_title']}">
+                        <h3>{$pft['video_title']}</h3>
+                        <if condition="$pft['mz_price']['price'] eq 0 ">
+                            <p class="free">免费</p>
+                            <else/>
+                            <p class="price">¥{$pft['mz_price']['price']}</p>
+                        </if>
+                    <php> if($pft['video_section_ing'] == "未开始") {  </php>
+                            <i class="c1">未开始</i>   <php> } else if($pft['video_section_ing'] == "已结束") {</php>
+                            <i class="c2">已结束</i> <php>} else if($pft['video_section_ing'] == "直播中") {</php>
+                            <i class="c3">直播中</i> <php> }</php>
+                    </a></li>
+                </volist>
+            </ul>
+        </div>
+    </div>
+
+    <volist name="cateData" id="cates">
+        <if condition="$cates['live_cate_data']">
+            <div class="itembox">
+                <div class="itemboxtit">
+                    <a class="fr" href="{:U('course/Video/index',array('cateId'=>$cates['zy_currency_category_id'],'vtype' =>'2'))}">更多 ></a>
+                    <span>{$cates['title']}</span>
+                </div>
+                <div class="itemboxcon">
+                    <ul class="livepagelist">
+                        <volist name="cates.live_cate_data" id="cate">
+                            <li><a href="{:U('live/Index/view',array('id'=>$cate['id']))}">
+                                <img src="{:getCover($cate['cover'],580 , 320)}" alt="">
+                                <div class="top">
+                                    <h3>{$cate['video_title']}</h3>
+                                    <p>{$cate['mhm_name']}<span>|</span>{$cate['video_str_tag']}</p>
+                                </div>
+                                <div class="bot">
+                                    <p>{:mStr($cate['video_binfo'],38)}</p>
+                                    <div class="info">
+                                        <div class="score">
+                                            <if condition="$cate.video_score  GT 0 "> <i class="icon-star"></i>
+                                                <else /><i class="icon-star_no"></i></if>
+                                            <if condition="$cate.video_score  GT 20 ">  <i class="icon-star"></i>
+                                                <else /><i class="icon-star_no"></i></if>
+                                            <if condition="$cate.video_score  GT 40 ">  <i class="icon-star"></i>
+                                                <else /><i class="icon-star_no"></i></if>
+                                            <if condition="$cate.video_score  GT 60 ">  <i class="icon-star"></i>
+                                                <else /><i class="icon-star_no"></i></if>
+                                            <if condition="$cate.video_score  GT 80 ">  <i class="icon-star"></i>
+                                                <else /><i class="icon-star_no"></i></if>
+                                        </div>
+                                        <div class="fl">({$cate['reviewCount']}人)</div>
+                                        <div class="fl"><span>|</span>购买人数：{$cate['video_order_count']}</div>
+                                    </div>
+                                </div></a>
+                            </li>
+                        </volist>
+                    </ul>
+                </div>
+            </div>
+        </if>
+    </volist>
+</div>
+
+<include file="__THEME__/public_footer_w3g"/>

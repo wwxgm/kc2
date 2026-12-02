@@ -1,0 +1,22 @@
+<if condition="$album_list['data']">
+    <volist name="album_list.data" id="vo">
+        <div class="classh5_box">
+            <a href="{:U('course/Album/view',array('id'=>$vo['id']))}"> <img class="" style="width: 100%;height: 102.45px" src="{:getCover($vo['cover'],400,220)}" alt="{:mStr($vo['album_title'],20)}"></a>
+            <p class="classh5_box_p" style="width: auto;display: block">
+                <span style="display: inline-block;width: 70%"><a style="display: inline;overflow: hidden; white-space: nowrap;text-overflow: ellipsis;" href="{:U('course/Album/view',array('id'=>$vo['id']))}">{:mStr($vo['album_title'],20)}</a></span>
+
+                <if condition="$vo['price']">
+                    <span>¥ {$vo['price']}</span>
+                    <else/>
+                    <span>免费</span>
+                </if>
+            </p>
+            <div class="list-box">
+                <img src="__APP__/images/iconlook.png" alt="" style="width: 14px;height: 14px;float: left;margin-top: 3px">
+                <p  style="display: block;margin-left: 0;float: left;font-size: 12px"><php>if($marketConf['order_switch'] == 1) {</php>{$vo['view_nums_mark']}<php>}else{</php>{$vo['view_nums']}<php>}</php>人浏览</p>
+                <p class="p2_right" style="display: block;margin-left: 0;font-size: 12px"><php>if($marketConf['order_switch'] == 1) {</php>{$vo['order_count_mark']}<php>}else{</php>{$vo['order_count']}<php>}</php>人在学习</p>
+                <img src="__APP__/images/iconperson.png" alt="" style="width: 14px;height: 14px;float: right;margin-top: 3px">
+            </div>
+        </div>
+    </volist>
+</if>

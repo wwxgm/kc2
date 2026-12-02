@@ -1,0 +1,65 @@
+<include file="__THEME__/public_header" />
+<link rel="stylesheet" href="__APP__/css/index.css">
+<div class="content">
+    <div class="wrap">
+        <!--左-->
+        <include file="left" />
+        <!--中 -->
+        <div class="jgpage_right fl">
+           <!--  <div class="user-con-title"> <h5>全部评论</h5></div> -->
+            <!--后台私信-->
+                <if condition="$data['data'] eq null">
+                    <include file="__THEME__/no_data" />
+                <else/>
+                <ul class="user-wenda">
+                <foreach name="data.data" item="l">
+                <li class="li">
+                    <div class="discusslist"> <a target="_blank" title="{:getUserName($l['uid'])}" class="otherHead" href="{:U('home/UserShow/index',array('uid'=>$l['uid']))}"><img width="40" height="40" src="{:getUserFace($l['uid'])}"></a>
+                        <div class="detailmeg">
+                            <div class="report">
+                                <div class="mynote"><a title="{:getUserName($l['uid'])}" href="{:U('home/UserShow/index',array('uid'=>$l['uid']))}">{:getUserName($l['uid'])}:</a></div>
+                                <p class="mynote"><a target="_blank" href="{$l.url}">{$l.to_comment}</a> </p>
+                            </div>
+                            <!--原文-->
+                            <p class="user-pltxt"><a href="{$l.url}" class="f9"><span class="f3">{$l.app_name}</span>{$l.info}</a></p>
+
+                            <div class="fbtime">时间：<span>{$l['ctime']|friendlyDate}</span>
+                                <php>if($l['is_read']==0){</php> <img src="__THEME__/images/icon_new.gif" />   <php>}</php>
+                                <span class="fr">
+                        <a href="{$l.url}" class=" font12 f228">查看</a>&nbsp;&nbsp;&nbsp;&nbsp;<a href="javascript:;" onclick="delMessage(this,'{$l.id}');" class=" font12 f228">删除</a></span></div>
+                        </div>
+                    </div>
+                </li>
+                </foreach>
+                </if>
+            </ul>
+
+            <!--分页-->
+            <div class="sabrosus">{$data.html}</div>
+        </div>
+
+    </div>
+</div>
+<script>
+    function delMessage(obj,id) {
+        ui.confirm('确定要删除本条信息？', {
+            yes: function () {
+                $.ajax({
+                    type: "POST",
+                    url:"{:U('basic/Message/delComsg')}",
+                    data:"id="+id,
+                    dataType:"text",
+                    success:function(data){
+                        if(data==200){
+                            ui.success('删除成功！')
+                            location.reload();
+                        }else{
+                            ui.error('删除失败请重试!')
+                        }
+                    }
+                });
+            }
+        });
+    }
+</script>
+<include file="__THEME__/public_footer" />

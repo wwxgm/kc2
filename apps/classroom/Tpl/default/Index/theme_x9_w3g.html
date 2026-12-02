@@ -1,0 +1,168 @@
+<include file="__THEME__/public_header_w3g" />
+<link rel="stylesheet" href="__APP__/css/index_x9_3g.css">
+<link rel="stylesheet" href="__APP__/css/base_3g.css">
+<link href="https://cdn.bootcss.com/Swiper/4.5.0/css/swiper.min.css" rel="stylesheet">
+<script src="https://cdn.bootcss.com/Swiper/4.5.0/js/swiper.min.js"></script>
+<div class="min-height-wrap">
+    <!--banner start-->
+    <div class="device">
+        <div class="swiper-container">
+            <div class="swiper-wrapper">
+                <volist name="ad_list" id="adlt">
+                    <div class="swiper-slide">
+                        <a href="{$adlt['bannerurl']}" title="{$adlt['banner_title']}">
+                            <img src="{:getCover($adlt['banner'],720,300)}" alt="{$adlt['banner_title']}">
+                        </a>
+                    </div>
+                </volist>
+            </div>
+        </div>
+    </div>
+
+    <div class="content">
+        <!-- 意向课程 -->
+        <div class="list favorite">
+            <if condition="$cookie_favorite">
+                <div class="list-head">
+                    <div class="text">{$title}</div>
+                    <div class="more modify"><i class="eduline-v4 v4-iconfont-web-icon-"></i> 修改意向课程</div>
+                </div>
+                <div class="list-wrap">
+                    <volist name="data" id="vo">
+                        <a href="{$vo.url}" class="list-item">
+                            <div class="list-pic">
+                                <img src="{:getCover($vo['cover'], 180, 100)}" alt="">
+                            </div>
+                            <div class="list-name">{$vo['video_title']}</div>
+                            <div class="list-desc">
+                                <div class="price">￥{$vo['mz_price']['price']}</div>
+                                <div class="num">{$vo['video_order_count']}人参与</div>
+                            </div>
+                        </a>
+                    </volist>
+                </div>
+            </if>
+        </div>
+        <!-- 分类课程 -->
+        <volist name="unique_cate" id="cate">
+            <div class="list">
+                <div class="list-head">
+                    <div class="text">{$cate['title']}</div>
+                    <a href="{:U('course/Video/index', ['cateId'=>$cate['id']])}"><div class="more more-icon">更多<i class="eduline-v4 v4-iconfont-more"></i></div></a>
+                </div>
+                <div class="list-wrap">
+                    <volist name="cate.sellwell" id="sellwell">
+                        <a href="{$sellwell.url}" class="list-item">
+                            <div class="list-pic">
+                                <img src="{:getCover($sellwell['cover'], 200, 115)}" alt="">
+                            </div>
+                            <div class="list-name">{$sellwell.video_title}</div>
+                            <div class="list-desc">
+                                <div class="price">￥{$sellwell['mz_price']['price']}</div>
+                                <div class="num">{$sellwell['video_order_count']}人参与</div>
+                            </div>
+                        </a>
+                    </volist>
+                </div>
+            </div>
+        </volist>
+        <!-- 精品课程 -->
+        <div class="good">
+            <div class="good-title">
+                <span class="text">精品课程</span>
+            </div>
+            <div class="good-wrap">
+                <volist name="bestcourse" id="vo">
+                    <a href="{$vo['url']}" class="good-item">
+                        <div class="good-pic">
+                            <img src="{:getCover($vo['cover'], 200, 115)}" alt="">
+                        </div>
+                        <div class="good-name">{$vo['video_title']}</div>
+                        <div class="good-desc">
+                            <div class="price">￥{$vo['mz_price']['price']}</div>
+                            <div class="num">{$vo['video_order_count']}人参与</div>
+                        </div>
+                    </a>
+                </volist>
+            </div>
+        </div>
+        <!-- 底线 -->
+        <div class="bottomLine">
+            <span class="text">我是有底线的</span>
+        </div>
+    </div>
+</div>
+
+<!-- 意向考试弹窗 -->
+<div class="intent" style="display: none;">
+    <div class="intent-bg"></div>
+    <div class="intent-wrap">
+        <div class="intent-close eduline-v4 v4-iconfont-guanbi"></div>
+        <div class="intent-head">
+            <span>请选择你的课程意向</span>
+            <em>可选择1个意向</em>
+        </div>
+        <div class="intent-list">
+            <volist name="unique_cate" id="cate_one">
+                <div class="intent-item">
+                    <div class="intent-title">{$cate_one['title']}</div>
+                    <div class="intent-info">
+                        <volist name="cate_one.third_cate" id="cate_two">
+                            <span data-id="{$cate_two['id']}">{$cate_two['title']}</span>
+                        </volist>
+                    </div>
+                </div>
+            </volist>
+        </div>
+        <div class="intent-btn">选好了</div>
+    </div>
+</div>
+
+
+<include file="__THEME__/public_footer_w3g" />
+<script type="text/javascript">
+    //首页轮播 banner
+    var bannerswiper = new Swiper('.device .swiper-container', {
+        loop: true,
+        autoplay: true,
+    });
+
+    // 处理意向选择
+    $(".intent .intent-close").click(function () {
+        $(".intent").hide();
+    });
+
+    $(".list .modify").click(function () {
+        $(".intent").show();
+    });
+
+    $(".intent .intent-info span").click(function () {
+        $(".intent .intent-info span").removeClass("active");
+        $(this).addClass("active");
+        $(".intent .intent-btn").addClass("active");
+    });
+
+    // 
+    $(function () {
+        var cookie_favorite = parseInt("{$cookie_favorite}");
+        if (!cookie_favorite) {
+            $(".intent").show();
+        }
+    });
+
+    $(".intent .intent-btn").click(function () {
+        if ($(".intent .intent-info span").hasClass("active")) {
+            var id = $(".intent .intent-info .active").data("id");
+            $.ajax({
+                type: "POST",
+                url: "{:U('classroom/Index/getFavoriteData')}",
+                data: "id=" + id,
+                dataType: "json",
+                success: function (data) {
+                    $(".favorite").html(data.data);
+                }
+            });
+            $(".intent").hide();
+        }
+    });
+</script>

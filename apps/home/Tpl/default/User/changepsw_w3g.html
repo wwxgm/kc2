@@ -1,0 +1,83 @@
+<include file="__THEME__/public_header_w3g" />
+
+<style>
+    .resPassWordTit{height:50px;text-align:center;line-height:50px;border:0;position:relative}
+    .header2{border:0}
+    .header2 .icon-back{height:50px;line-height:50px;top:0;left:0;background-position:-485px -184px}
+    .tabspaw{width:100%;height:10px;background-color:#F3F3F3;border:none;outline:0;box-shadow:none}
+    #infobox input::placeholder{color:red;font-size:15px;color:rgba(139,136,136,1)}
+    #infobox input{width:88.09523809523809%;margin:0 auto;line-height:68px;}
+    .centerdl_txt{width:88.09523809523809%;margin:0 auto;}
+    .body dl dd{height:68px}
+    .body dl dd.border{border-bottom:1px solid #E5E5E5}
+    #edit-password{position:absolute;right:22px;top:50%;transform:translateY(-50%);z-index:10}
+    .centerdl_txt{padding-top:17px;color:#B2B2B2}
+
+</style>
+<!--header-->
+<!--container-->
+<div class="content">
+    <div class="header2">
+        <a href="{:U('home/User/index')}" class="icon-back"></a>
+        <div class="resPassWordTit">修改密码 <a class="centerbtn" id="edit-password" onclick = "changepawd()" >完成</a></div>
+        
+    </div>
+    <hr class="tabspaw">
+    <div class="body">  
+            <form class="infobox"   id="infobox">   
+                <dl>
+                    <dd class="border"><input class="inp01" type="password" id="oldpassword" placeholder="输入旧密码" rel="请输入原密码" name="oldpassword"></dd>
+                    <dd class="border"><input class="inp01" type="password" id="newpassword" placeholder="输入新密码" rel="请输入确认密码" name="password"></dd>
+                    <dd class="border"><input class="inp01" type="password" id="renewpassword" placeholder="再次输入新密码" rel="请输入确认密码" name="repassword"></dd>
+                    <dd><p class="centerdl_txt">6-15位密码、数字、字符、字母、区分大小写</p></dd>
+                </dl>
+                
+                
+            </form>
+
+    </div>
+
+</div>
+
+<script>
+   function changepawd()
+   {
+
+       var pwddata = $('#infobox').serialize();
+
+       var oldpassword    = $("#oldpassword").val();
+       var newpassword    =  $('#newpassword').val();
+       var renewpassword    =  $('#renewpassword').val();
+
+        if(!oldpassword){
+            ui.error('请输入原密码');
+            return false;
+        }
+        if(newpassword.length < 6 ||newpassword.length > 15){
+            ui.error('新密码为6-15个字符');
+
+            return false;
+        }
+        // if(/^\d+$/.test(newpassword)){
+        //     ui.error('密码不能为纯数字');
+        //     return false;
+        // }
+        if(newpassword != renewpassword){
+            ui.error('密码输入不一致');
+            return false;
+        }
+        $.post(U('basic/Account/doModifyPassword'), pwddata, function(data){
+            if(data.status){
+                ui.success(data.info);
+                setTimeout(function(){
+                   window.location.href = "{:U('classroom/Index/index')}";
+               },'2000');
+            }else{
+                ui.error(data.info);
+                return;
+            }
+        }, 'json');
+    }
+    </script>
+
+<include file="__THEME__/public_footer_w3g" />

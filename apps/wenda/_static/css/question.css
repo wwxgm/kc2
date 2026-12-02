@@ -1,0 +1,36 @@
+@charset "utf-8";
+.wenda{width:1200px; height:auto;margin: 0 auto;padding:20px 0 0 0;overflow: hidden;}
+.sucesspage{ width:860px; margin-bottom:50px;float:left; background:#ffffff;}
+.sucesspage h2{height:60px;border-bottom:1px solid #b4bbbf; line-height:60px; font-size:18px; color:#1f2426; padding:0 0 0 20px;position: relative}
+.inputques{padding:40px 0 0 35px;overflow: hidden; width:860px;}
+.quesdetail{clear:both;overflow:hidden;}
+.ques-label{display:inline-block; width:49px; text-align:left; color:#7e878c; font-size:12px; line-height:38px; float:left;}
+.quesdetail a{height:38px;  margin:0 5px 10px 0; padding:0 20px; border:1px solid #eeeeee; display:inline-block; line-height:38px; text-align:center; }
+.quesdetail a.onactive{border:1px solid #00BED4; color:#00BED4;}
+.quesdetail input{font-family:"Microsoft YaHei";padding:12px 13px; vertical-align:middle;border:1px solid #eeeeee; font-size:14px; color:#333;overflow:hidden;background-color: white}
+.quesdetail .placeholder{color:#b4bbbf;}
+/* 问答 (发问题) */
+.wenda .inputques .u_t1_t1{margin-bottom:8px;}
+.wenda .inputques .jgformitem input{padding:0 4px;width:410px;height:38px;border:solid 1px #b6c7d6;border-radius:3px;line-height:38px;}
+.wenda .inputques .u_hot_tag li{margin:25px 0;}
+.wenda .inputques .u_hot_tag li b span{cursor: pointer;}
+.wenda .inputques .quesdetail textarea{padding:10px;width:750px;height:100px;border:solid 1px #b6c7d6;border-radius:4px;}
+.wenda .inputques .form-tt input{margin-right:10px;padding:0 4px;width:100px;height:38px;border:solid 1px #b6c7d6;border-radius:3px;line-height:38px;}
+.wenda .inputques .form-tt .verifyimg{position:absolute;}
+.wenda .inputques .publishbtn-worap{margin-top:50px;}
+.quesdetail textarea{padding:5px;border:1px solid #eee;width: 700px;height: 100px;}
+.image-list>li{margin: 20px 0 20px 0px;overflow: hidden;}
+.image-list>li>.pic{display: block;height: auto;margin: 0px;padding: 0px;line-height: 0;float: left;}
+.image-list>li>.name{float: left;margin: 30px 0 0 16px}
+.image-list{overflow: hidden;margin-left: 47px;}
+.publishbtn-worap{ width:100%; text-align:center}
+.publishbtn{display: inline-block;width: 160px;height: 46px;background: #00BED4;color: #fff;text-align: center;font-size: 14px;line-height: 46px; margin:0 auto 0 auto;border-radius: 3px;}
+.publishbtn:hover{color:#ffffff !important}
+.bbs-slide{width:260px;}
+.bbs-sendques{background:#fff;padding:25px 10px 20px 10px;}
+.inputques{padding:40px 0 0 35px;overflow: hidden; width:860px;padding-bottom: 30px;}
+.bbs-slide{padding-bottom:0;}
+.bbs-slide h1{background:url(../image/bbs.png) no-repeat 5px 0px;color:#f2bc00; font-size:16px; line-height:24px; word-wrap:break-word; padding:0 35px 0 55px;}
+.bbs-slide dl{margin-top:32px;padding:0 10px; font-size:12px; color:#7e878c; line-height:24px;word-wrap:break-word;}
+body{background-color: #f0f0f2}
+

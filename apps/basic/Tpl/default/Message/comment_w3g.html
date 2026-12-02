@@ -1,0 +1,80 @@
+<include file="__THEME__/public_header_w3g" />
+<script src="__THEMEW3G__/js/flexible.js"></script>
+<link rel="stylesheet" href="__APP__/css/index_w3g.css">
+<div class="bar-nav">
+    <a href="{:U('home/User/index')}" class="bar-btn eduline-v4 v4-iconfont-houtui"></a>
+    <div class="bar-title">我的消息</div>
+</div>
+<div class="page">
+    <!--tab-->
+    <include file="left_w3g" />
+
+    <if condition="$data['data'] eq null">
+        <include file="__THEME__/no_data" />
+        <else />
+        <div class="comment">
+            <foreach name="data.data" item="l">
+                <div class="comment-item" onclick="window.open('{:U('home/UserShow/index',array('uid'=>$l['uid']))}')">
+                    <div class="comment-head">
+                        <div class="pic">
+                            <img class="lazyload" src="{:getUserFace($l['uid'])}" alt="">
+                        </div>
+                        <div class="info">
+                            <div class="name">{:getUserName($l['uid'])}</div>
+                            <div class="time">{$l['ctime']|friendlyDate}</div>
+                        </div>
+                    </div>
+                    <div class="comment-txt">{$l.to_comment}</div>
+                    <div class="comment-reply">
+                        <div class="pic">
+                            <img class="lazyload" src="" alt="">
+                        </div>
+                        <div class="desc">
+                            <div class="name">@{$l.app_name}</div>
+                            <div class="txt">{$l.info}</div>
+                        </div>
+                    </div>
+                </div>
+            </foreach>
+        </div>
+    </if>
+</div>
+<include file="__THEME__/public_footer_w3g" />
+<script type="text/javascript">
+$(function(){
+    var is_loading = false,p = 1;
+    $(window).scroll(function(){
+        if(is_loading === true){
+            return false;
+        }
+        var scrollTop = $(this).scrollTop();
+        var scrollHeight = $(document).height();
+        var windowHeight = $(this).height();
+        
+        if(scrollHeight - (scrollTop + windowHeight) < 60){
+            is_loading = true;
+            if(!p || p >= parseInt("{$data['totalPages']}")){
+                return false;
+            }else{
+                p = p+1;
+                $.ajax({
+                    type: "GET",
+                    url:"{:U('basic/Message/comment')}",
+                    data:{
+                        p:p
+                    },
+                    dataType:"json",
+                    success:function(res){
+                        is_loading = false;
+                        if(res.status == 1){
+                            $(".comment").append(res.data.html);
+                            return true;
+                        }
+
+                    }
+                });
+            }
+        }
+    });
+});
+</script>

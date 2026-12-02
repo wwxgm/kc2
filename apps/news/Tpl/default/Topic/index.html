@@ -1,0 +1,83 @@
+<include file="__THEME__/public_header" />
+<link rel="stylesheet" href="__APP__/css/new.css">
+<!--content start-->
+<div class="content">
+    <div class="wrap">
+        <div class="classmain">
+            <div class="search-box">
+                <dl class="card-body">
+                    <dd class="clearfix">
+                        <ul class="select-list" style="width: 780px;">
+                            <li class="<if condition="$_GET['cate'] eq ''">selected</if>"><a href="{:U('news/Topic/index')}"  id="cate0">全部</a></li>
+                            <volist name="cate" id="vo">
+                                <li class="<if condition="$_GET['cate'] eq $vo['zy_topic_category_id']">selected</if>">
+                                <a href="{:U('news/Topic/index',['search'=>$search, 'cate'=>$vo['zy_topic_category_id']])}" >{:t($vo['title'])}</a>
+                                </li>
+                            </volist>
+                        </ul>
+                    </dd>
+                </dl>
+            </div>
+
+            <div class="classmain_con">
+                <ul class="new-list">
+                    <php>if($topic_data['data']){</php>
+                    <volist name="topic_data.data" id="vo">
+                        <li>
+                            <div class="pic">
+                                <a href="{:U('news/Topic/view',array('id'=>$vo['id']))}">
+                                    <img class="lazyload" data-original="{:getCover($vo['image'],250,150)}" class="lazyloading">
+                                </a>
+                            </div>
+                            <h3><a href="{:U('news/Topic/view',array('id'=>$vo['id']))}">{$vo.title|mStr=###,'21'}</a></h3>
+                            <p>{$vo.text|t|mStr=###,'85'}</p>
+                            <dl class="info">
+                                <dd class="fr">{$vo.readcount}浏览</dd>
+                                <dd class="fl">{$vo.dateline|friendlyDate}</dd>
+                            </dl>
+                        </li>
+                    </volist>
+                    <php>}else{</php>
+                        <include file="__THEME__/no_data" />
+                    <php>}</php>
+                </ul>
+                <div class="page">
+                    <div class="pagebox">
+                        {$topic_data['html']}
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="classside">
+            <div class="classsideitem">
+                <h3 class="classsidetit"><em></em>推荐资讯</h3>
+                <div class="classsidecon">
+                    <ul class="dotlist">
+                        {:W('Topicread',array('limit'=>5, 'mhm_id'=>$mhm_id))}
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+<script>
+    setTimeout(function () {
+        $(window).scrollTop(0);
+        $(window).scrollTop(1)
+    },300);
+    $('.goto').click(function () {
+        if($('#goto_page').val()){
+            if('{$_GET["cate"]}' != 0 && $('#goto_page').val() != 0 ){
+                window.location.href = "{:U('news/Topic/index',['cate'=>$_GET['cate']])}&p="+$('#goto_page').val();
+            }else if($('#goto_page').val()){
+                window.location.href = "{:U('news/Topic/index')}?p="+$('#goto_page').val();
+            }else{
+                return false;
+            }
+        }else{
+            return false;
+        }
+    });
+</script>
+<include file="__THEME__/public_footer" />

@@ -1,0 +1,447 @@
+<html xmlns="http://www.w3.org/1999/xhtml">
+
+<head>
+    <link href="__APP__/css/admin_header.css" rel="stylesheet" type="text/css">
+    <link href="__APP__/icon/iconfont.css" rel="stylesheet" type="text/css">
+    <meta http-equiv="Content-Type" content="text/html; charset=UTF-8" />
+    <title>{$site.site_name} - {$site.site_slogan}</title>
+    <link rel="shortcut icon" href="{:getImageUrlByAttachId($site['site_ico'])}" type="image/x-icon">
+    <script type="text/javascript" src="__THEME__/js/jquery-1.8.3.min.js"></script>
+
+    <script type="text/javascript">
+        var SITE_URL = '<php> echo SITE_URL;</php>';
+        var APPNAME = '<php> echo APP_NAME;</php>';
+        /* 按下F5时仅刷新iframe页面 */
+
+        document.onkeydown = function (e) {
+            e = window.event || e;
+            var key = e.keyCode;
+            if ((e.ctrlKey && key == 82) || key == 116) {
+                parent.MainIframe.location.reload();
+                if (document.all) {
+                    e.keyCode = 0;
+                    e.returnValue = false;
+                } else {
+                    e.cancelBubble = true;
+                    e.preventDefault();
+                }
+            }
+        }
+        function nof5() {
+            return true;
+            // if (window.frames && window.frames[0]) {
+            //     window.frames[0].focus();
+            //     for (var i_tem = 0; i_tem < window.frames.length; i_tem++) {
+            //         if (document.all) {
+            //             window.frames[i_tem].document.onkeydown = new Function("var e=window.frames[" + i_tem + "].event; if(e.keyCode==116){parent.MainIframe.location.reload();e.keyCode = 0;e.returnValue = false;};");
+            //         } else {
+            //             window.frames[i_tem].onkeypress = new Function("e", "if(e.keyCode==116){parent.MainIframe.location.reload();e.cancelBubble = true;e.preventDefault();}");
+            //         }
+            //     } //END for()
+            // } //END if()
+        }
+        //模拟ts U函数 需要预先定义JS全局变量 SITE_URL 和 APPNAME
+        var U = function (url, params) {
+            var website = SITE_URL + '/index.php';
+            url = url.split('/');
+            if (url[0] == '' || url[0] == '@') url[0] = APPNAME;
+            if (!url[1]) url[1] = 'Index';
+            if (!url[2]) url[2] = 'index';
+            website = website + '?app=' + url[0] + '&mod=' + url[1] + '&act=' + url[2];
+            if (params) {
+                params = params.join('&');
+                website = website + '&' + params;
+            }
+            return website;
+        };
+
+        function refresh() {
+            parent.MainIframe.location.reload();
+        }
+    </script>
+
+    <!--主题色配置-->
+    <php>if($theme_color == 'blue'){</php>
+    <style>
+        .header,
+        .header .logo,
+        .MenuList ul,
+        .MenuList li,
+        .submenu li,
+        #FrameTitle {
+            background-color: #0058af;
+        }
+
+        .treemenu .actuator {
+            background-color: #2a68c9;
+        }
+
+        .header .main_nav a,
+        .submenu li a {
+            color: #E6E6E6;
+        }
+
+        .center-logo {
+            width: 34px;
+            height: 30px;
+            display: inline-block;
+            margin: 0px 6px 2px 0px;
+            vertical-align: middle;
+        }
+
+        .header .logo img {
+            vertical-align: unset;
+            margin-right: 0px;
+            margin-top: 5px;
+        }
+
+        /* 头部右侧右侧 */
+        .header .nav_sub {
+            right: 40px;
+            top: 15px;
+            line-height: normal;
+            font-size: 13px;
+            height: 40px;
+            cursor: pointer;
+        }
+
+        .header .nav_sub a {
+            color: #393939;
+            display: block;
+            width: 100%;
+            padding: 6px 0px 6px 20px;
+            box-sizing: border-box;
+        }
+
+        .header .nav_sub a:hover {
+            background: #F5F3F8;
+        }
+
+        .header .nav_sub .nav-sub-content {
+            position: absolute;
+            display: none;
+            top: 32px;
+        }
+
+        .header .nav_sub:hover .nav-sub-content {
+            display: block;
+            text-align: left;
+            width: 100px;
+            background: #fff;
+            box-shadow: 0 4px 12px 4px rgba(0, 0, 0, 0.1);
+            -o-box-shadow: 0 4px 12px 4px rgba(0, 0, 0, 0.1);
+            -ms-box-shadow: 0 4px 12px 4px rgba(0, 0, 0, 0.1);
+            -moz-box-shadow: 0 4px 12px 4px rgba(0, 0, 0, 0.1);
+            -webkit-box-shadow: 0 4px 12px 4px rgba(0, 0, 0, 0.1);
+            border: 2px solid #eee;
+        }
+
+        /* 左侧菜单样式 */
+        .header .logo {
+            width: 179px;
+        }
+
+        .LeftMenu {
+            width: 179px;
+        }
+
+        .submenu li a {
+            padding-left: 54px;
+        }
+    </style>
+    <php>}elseif($theme_color == 'black'){</php>
+    <style>
+        /* 以前的黑色主题 */
+        /* .header , .header .logo ,.MenuList ul, .MenuList li ,.submenu li ,#FrameTitle{background-color:#323944;}
+    .treemenu .actuator{background-color: #3f4856;}
+    .header .main_nav a , .submenu li a{color:#c8cee0;}
+    .header .logo a .icon{color: #3676b3;} */
+
+        /* 白色主题公共样式 */
+
+        .header .logo {
+            background: linear-gradient(90deg, rgba(93, 74, 203, 1) 0%, rgba(138, 99, 248, 1) 100%);
+            width: 180px;
+        }
+
+        .LeftMenu {
+            width: 179px;
+        }
+
+        .header {
+            background: #fff;
+        }
+
+        .MenuList ul,
+        .MenuList li,
+        .submenu li,
+        #FrameTitle {
+            background: #fff;
+        }
+
+        .treemenu .actuator {
+            background: #fff;
+        }
+
+        a.actuator:link,
+        a.actuator:visited,
+        a.actuator:active {
+            color: #393939;
+        }
+
+        .header .main_nav {
+            padding-left: 30px;
+        }
+
+        .header .main_nav a,
+        .submenu li a {
+            color: #393939
+        }
+
+        .treemenu a:hover {
+            color: #393939;
+        }
+
+        .header .main_nav a:hover {
+            color: #382E7D
+        }
+
+        .header .main_nav a {
+            line-height: 44px;
+        }
+
+        .header .nav_sub {
+            color: #393939;
+        }
+
+        .header .main_nav a.on {
+            color: #382E7D;
+            border-bottom: 2px solid #382E7D;
+        }
+
+        .submenuB {
+            background: #F5F3F8;
+            color: #393939 !important;
+        }
+
+        .submenu li a {
+            padding-left: 54px;
+        }
+
+        /* 头部右侧 */
+
+        .header .nav_sub {
+            right: 40px;
+            top: 15px;
+            line-height: normal;
+            font-size: 13px;
+            height: 40px;
+            cursor: pointer;
+        }
+
+        .header .nav_sub a {
+            color: #393939;
+            display: block;
+            width: 100%;
+            padding: 6px 0px 6px 20px;
+            box-sizing: border-box;
+        }
+
+        .header .nav_sub a:hover {
+            background: #F5F3F8;
+        }
+
+        .header .nav_sub .nav-sub-content {
+            position: absolute;
+            display: none;
+            top: 32px;
+        }
+
+        .header .nav_sub:hover .nav-sub-content {
+            display: block;
+            text-align: left;
+            width: 100px;
+            background: #fff;
+            box-shadow: 0 4px 12px 4px rgba(0, 0, 0, 0.1);
+            -o-box-shadow: 0 4px 12px 4px rgba(0, 0, 0, 0.1);
+            -ms-box-shadow: 0 4px 12px 4px rgba(0, 0, 0, 0.1);
+            -moz-box-shadow: 0 4px 12px 4px rgba(0, 0, 0, 0.1);
+            -webkit-box-shadow: 0 4px 12px 4px rgba(0, 0, 0, 0.1);
+            border: 2px solid #eee;
+        }
+
+        /* 头部log */
+        .center-logo {
+            width: 34px;
+            height: 30px;
+            display: inline-block;
+            margin: 0px 6px 2px 0px;
+            vertical-align: middle;
+        }
+
+        .header .logo img {
+            vertical-align: unset;
+            margin-right: 0px;
+            margin-top: 5px;
+        }
+
+        /* 按钮 */
+    </style>
+    <php>}</php>
+</head>
+<style>
+
+</style>
+
+<body style="margin:0; padding:0;" onLoad="nof5()">
+
+    <table width="100%" height="100%" border="0" cellpadding="0" cellspacing="0">
+        <tr>
+            <td colspan="3">
+                <div class="header">
+                    <!-- 头部 begin -->
+                    <div class="logo">
+                        <a href="{:U('admin/Index/index')}"><span class="center-logo"><img
+                                    src="__APP__/images/mgcenter.png" alt=""></span></i>管理中心</a>
+                    </div>
+                    <div class="nav_sub">
+                        {$user.uname}&nbsp; <i class="icon icon-xiala show-login"></i>
+                        <div class="nav-sub-content">
+                            <a target="_blank" href="/">返回前台</a><a href="javascript:void(0);"
+                                onClick="refresh();">刷新</a> <a href="{:U('admin/Public/logout')}">退出</a>
+                        </div>
+                        <div id="TopTime"></div>
+                    </div>
+                    <div class="main_nav">
+                        <volist name="channel" id="vo">
+                            <a id="channel_{$key}" <eq name="key" value="index">class="on"</eq>
+                                href="javascript:void(0)" onclick="switchChannel('{$key}');" hidefocus="true" <php>
+                                    if(strlen($vo)>9): </php>style="outline:none; margin:0 9px 0 9px;"<php> else: </php>
+                                style="outline:none;"<php> endif; </php>>{$vo}</a>
+                        </volist>
+                    </div>
+                </div>
+            </td>
+        </tr>
+        <tr>
+            <td width="234px" height="100%" valign="top" id="FrameTitle">
+                <div class="LeftMenu">
+                    <!--<div class="g-icon">
+                  <img src="__APP__/images/jin.png" alt="">
+              </div>-->
+                    <php>
+                        $iterator = 1;
+                        $home_url = '';
+                    </php>
+                    <!-- 第一级菜单，即大频道 -->
+                    <php>foreach($menu as $menu_1_name => $menu_2) {</php>
+                    <ul class="MenuList" id="root_{$menu_1_name}" <neq name="menu_1_name" value="index">
+                        style="display:none;"</neq>>
+                        <!-- 第二级菜单 -->
+                        <php>foreach($menu_2 as $menu_2_name => $menu_3) {</php>
+                        <li class="treemenu">
+                            <a id="root_{$iterator}" class="actuator" href="javascript:void(0)"
+                                onClick="switch_root_menu('{$iterator}');" hidefocus="true" style="outline:none;"><i
+                                    class="icon icon-sanjiaoxing-right"></i><span class="text">{$menu_2_name}</span></a>
+                            <ul id="tree_{$iterator}" class="submenu">
+                                <php>++ $iterator;</php>
+                                <!-- 第三级菜单 -->
+                                <php>foreach($menu_3 as $menu_3_name => $menu_3_url) {</php>
+                                <php>$home_url = empty($home_url) ? $menu_3_url : $home_url;</php>
+                                <li><a id="menu_{$iterator}" href="javascript:void(0)"
+                                        onClick="switch_sub_menu('{$iterator}', '{$menu_3_url}');" class="submenuA"
+                                        hidefocus="true" style="outline:none;">{$menu_3_name}</a></li>
+                                <php>++ $iterator;</php>
+                                <php>}</php>
+                            </ul>
+                        </li>
+                        <php>}</php>
+                    </ul>
+                    <php>}</php>
+                </div>
+            </td>
+
+            <td style="width: 100%;">
+                <iframe style="background-color: #eeeeee;" onload="nof5()" id="MainIframe" name="MainIframe"
+                    scrolling="yes" width="100%" height="100%" frameborder="0" noresize> </iframe>
+            </td>
+        </tr>
+    </table>
+
+</body>
+
+</html>
+<script type="text/javascript">
+    var current_channel = null;
+    var current_menu_root = null;
+    var current_menu_sub = null;
+    var viewed_channel = new Array();
+    $(function () {
+        $(".g-icon img").click(function () {
+            if ($("#FrameTitle").css("width") == "160px") {
+                $("#FrameTitle").css({
+                    "width": "50px"
+                });
+                $(".treemenu .text").hide();
+                $(".submenu li a").addClass("on").css("padding-left", "0px");
+                $(this).attr("src", "__APP__/images/chu.png");
+                $(".MenuList a i").css("margin-left", "17px")
+            } else {
+                $("#FrameTitle").css({
+                    "width": "160px"
+                });
+                $(".treemenu .text").show();
+                $(".submenu li a").removeClass("on").css("padding-left", "60px");
+                $(this).attr("src", "__APP__/images/jin.png");
+                $(".MenuList a i").css("margin-left", "40px")
+            }
+        });
+        if ($('.main_nav a:first').attr('id') != 'channel_index') {
+            switchChannel($('.main_nav a:first').attr('id').substring(8));
+        } else {
+            switchChannel('index');
+        }
+    });
+    //切换频道（即头部的tab）
+    function switchChannel(channel) {
+        //if(current_channel == channel) return false;
+        $('.main_nav').find('a').removeClass('on');
+        $('#channel_' + current_channel).removeClass('on');
+        $('#channel_' + channel).addClass('on');
+        $('#root_' + current_channel).css('display', 'none');
+        $('#root_' + channel).css('display', 'block');
+        var tmp_menulist = $('#root_' + channel).find('a');
+        tmp_menulist.each(function (i, n) {
+            // 防止重复点击ROOT菜单
+            if (i == 0 && $.inArray($(n).attr('id'), viewed_channel) == -1) {
+                $(n).click();
+                viewed_channel.push($(n).attr('id'));
+            }
+            if (i == 1) {
+                $(n).click();
+            }
+        });
+        current_channel = channel;
+    }
+
+    function switch_root_menu(root) {
+        root = $('#tree_' + root);
+        if (root.css('display') == 'block') {
+            root.css('display', 'none');
+            root.siblings("a").find("i").addClass("icon-sanjiaoxing-right").removeClass("icon-sanjiaoxing-down");
+        } else {
+            root.css('display', 'block').parent(".treemenu").siblings(".treemenu").find(".submenu").css("display", "none")
+            root.siblings("a").find("i").addClass("icon-sanjiaoxing-down").removeClass("icon-sanjiaoxing-right").parents(".treemenu").siblings(".treemenu").find("i").removeClass("icon-sanjiaoxing-down").addClass("icon-sanjiaoxing-right");
+        }
+    }
+
+    function switch_sub_menu(sub, url) {
+        if (current_menu_sub) {
+
+            $('#menu_' + current_menu_sub).addClass('submenuA').removeClass("submenuB");
+        }
+        $('#menu_' + sub).addClass('submenuB').removeClass("submenuA");
+        current_menu_sub = sub;
+        parent.MainIframe.location = url;
+    }
+</script>

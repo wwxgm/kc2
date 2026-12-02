@@ -1,0 +1,228 @@
+<include file="__THEME__/public_header_w3g" />
+
+<div class="wrap" style="width:100%;">
+
+    <if condition="!$video_address">
+    	<div class="marquee_conent" id="marquee_conent" style="position: relative; width: max-content; height: 1rem; color: red; z-index: 102;font-size: 1rem;opacity: 0">{$marquee.content}</div>
+    	<if condition="$live_type eq 7">
+    		<video controls="controls" autoplay="autoplay" class="playback_box">
+    			<source src="{$playback_url}" type="video/mp4" />
+    		</video>
+    	<else/>
+    		<iframe name="videoBox" id="video" src="{$playback_url}" width="100%"  height="800" frameborder="0" scrolling="no" allowfullscreen="true" allowtransparency="true"></iframe>
+    	</if>
+    <else/>
+        <div class="video_box video_player_box">
+            <php>if($video_type == 1){</php>
+                <if condition="$video_upload_room eq 4">
+                    <div class="marquee_conent" id="marquee_conent" style="position: relative; width: max-content; height: 1rem; color: red; z-index: 11112;font-size: 1rem;opacity: 0">{$marquee.content}</div>
+                    <div class="learn-box" id="vplayer" style="z-index: 455" >
+                        <script src="https://p.bokecc.com/player?vid={$videokey}&siteid={$ccvideo_config['cc_userid']}&autoStart=true&width=100%&height=400px&playertype=1" type="text/javascript"></script>
+                    </div>
+                    <script type="text/javascript">
+                        function on_CCH5player_ready(obj) {
+                            $(function(){
+                                var timer       = 0;                            // 定时器
+                                var speed       = parseInt("{$marquee.times}"); // 出现间隔时间
+                                var show_time   = parseInt("{$marquee.show}");  // 显示时长
+                                var win_width   = $('video').width();           // 获取并计算初始宽度
+                                var win_height  = $('video').height();          // 获取并计算初始高度
+                                var _left       = 0;                            // 跑马灯位置左距
+                                var _top        = 0;                            // 跑马灯位置高度
+                                var mar_wid     = 0;                            // 跑马灯宽带
+                                var mar_het     = 0;                            // 跑马灯高度
+                                var per_time    = show_time + speed;
+
+                                // 监听窗口大小变动
+                                $(window).resize(function(){
+                                    <?php if ($live_room_info["type"] == 7){ ?>
+                                    if($('.playback_box').height()){
+                                        win_width = $('.playback_box').width();
+                                        win_height = $('.playback_box').height();
+                                    }else{
+                                        win_width   = window.innerWidth;
+                                        win_height  = window.innerHeight;
+                                    }
+                                    <?php }else{ ?>
+                                    if($('#video').height()){
+                                        win_width = $('#video').width();
+                                        win_height = $('#video').height();
+                                    }else{
+                                        win_width   = window.innerWidth;
+                                        win_height  = window.innerHeight;
+                                    }
+                                    <?php } ?>
+                                });
+                                //随机位置
+                                function randomLocation(){
+                                    mar_wid = parseInt($('#marquee_conent').css('width'));
+                                    mar_het = parseInt($('#marquee_conent').css('height'));
+                                    _top    = parseInt(Math.random()*(win_height-mar_het),10);
+                                    _left   = parseInt(Math.random()*(win_width-mar_wid),10);
+                                }
+                                //隐藏跑马灯
+                                function close(){
+                                    $('.marquee_conent').css('opacity', 0);
+                                }
+
+                                setInterval(marquee, per_time);
+                                function marquee(){
+                                    randomLocation();
+                                    $(".marquee_conent").css( { left : _left, top : _top, opacity : 1 } );
+                                    // 关闭跑马灯
+                                    setTimeout(close, show_time);     
+                                }
+                            });
+                        }
+                    </script>
+                <else/>
+                    <link href="__THEMEW3G__/js/videojs/video-js.css" rel="stylesheet" type="text/css" />
+                    <script src="__THEMEW3G__/js/videojs/video.min.js"></script>
+
+                    <div class="marquee_conent" id="marquee_conent" style="position: relative; width: max-content; height: 1rem; color: red; z-index: 102;font-size: 1rem;opacity: 0"></div>
+                    <div id="vplayer" class="learn-box" style="height:210px;">
+                        <!--视频存储在其他服务器-->
+                      <php>if($is_hls == 1){</php>
+                        <script type="text/javascript" src="__THEMEW3G__/js/videojs/videojs-contrib-hls.min.js"></script>
+                        <video id="my-video" class="video-js vjs-big-play-centered" controls="" x5-playsinline="" playsinline="" webkit-playsinline="" poster="" x-webkit-airplay="allow" preload="auto" x5-video-player-type="h5" x5-video-orientation="landscape|portrait">
+                            <source src="{$video_address}" type="application/x-mpegURL">
+                        </video>
+                      <php>}else{</php>
+                        <video id="my-video" class="video-js vjs-big-play-centered" src="{$video_address}" width="100%" height="100%" controls="" x5-playsinline="" playsinline="" webkit-playsinline="" poster="" x-webkit-airplay="allow" preload="auto" x5-video-player-type="h5" x5-video-orientation="landscape|portrait"></video>
+                      <php>}</php>
+                    </div>
+                    <script src="__THEME__/js/videojs/zh-CN.js"></script>
+                    <script type="text/javascript">
+                        var myPlayer   = videojs('my-video',{
+                            loop:false,
+                            language:'zh-CN',
+                            controlBar: {
+                                LiveDisplay: false,
+                                playbackRateMenuButton:{
+                                    playbackRates:[0.5,1.0,1.5,2.0,2.5]
+                                }
+                            }
+                        },function(){
+                            var content = "{$marquee.content}";
+                            $("#marquee_conent").text(content);
+                        });
+                        myPlayer.play();
+                    </script>
+                </if>
+                <php>}else if($video_type == 5){</php>
+                <div id="vplayer" class="learn-box" style="height:210px;">
+                    <if condition="$is_hls eq 1">
+                        <video id="my-video" class="video-js vjs-big-play-centered" controls="" x5-playsinline="" playsinline="" webkit-playsinline="" poster="" x-webkit-airplay="allow" preload="auto" x5-video-player-type="h5">
+                            <source src="{$video_address}" type="application/x-mpegURL">
+                        </video>
+                        <script type="text/javascript" src="__THEMEW3G__/js/videojs/video.min.js"></script>
+                        <link rel="stylesheet" type="text/css" href="__THEMEW3G__/js/videojs/video-js.css">
+                        <script type="text/javascript" src="__THEMEW3G__/js/videojs/videojs-contrib-hls.min.js"></script>
+                    <else/>
+                        <video id="my-video" class="vjs-big-play-centered" src="{$video_address}" width="100%" height="100%" controls="" x5-playsinline="" playsinline="" webkit-playsinline="" poster="" x-webkit-airplay="allow" preload="auto" x5-video-player-type="h5"></video>
+                    </if>
+                </div>
+                <script type="text/javascript">
+                    $(function(){
+                        var time = 0;
+                        var is_hls = "{$is_hls}";
+                        var storage = window.localStorage;
+                        var learntime = 0,player_seek_time = 0,setLearntime = null;
+                        
+                        if(is_hls == 1){
+                            var myPlayer   = videojs('my-video',{
+                                loop:false,
+                                controlBar: {
+                                    LiveDisplay: false,
+                                    playbackRateMenuButton:{
+                                        playbackRates:[0.5,1.0,1.5,2.0,2.5]
+                                    }
+                                }
+                            });
+                            //添加视频准备完成后的回调函数
+                            myPlayer.on('loadedmetadata', function() {
+                                myPlayer.play();                      //自动播放
+                            });
+                        }else{
+                            var myPlayer = document.getElementById('my-video');
+                            //添加视频准备完成后的回调函数
+                            myPlayer.addEventListener('loadedmetadata', function() {
+                                myPlayer.play();                      //自动播放
+                            });
+                        }
+
+                    });
+                </script>
+            <php>}</php>
+        </div>
+
+    </if>
+</div>
+<script src="//view.csslcloud.net/js/_fix_.js"></script>
+<!--footer-->
+<script src="__THEMEW3G__/js/script.js"></script>
+{$site.site_analytics_code|base64_decode}
+</body>
+</html>
+
+<if condition="$marquee['is_open'] and $video_upload_room neq 4">
+    <script>
+        $(function () {
+            var timer       = 0;                            // 定时器
+            var speed       = parseInt("{$marquee.times}"); // 出现间隔时间
+            var show_time   = parseInt("{$marquee.show}");  // 显示时长
+            <?php if ($live_room_info["type"] == 7){ ?>
+            var win_width   = $('.playback_box').width();   // 获取并计算初始宽度
+            var win_height  = $('.playback_box').height();  // 获取并计算初始高度  
+            <?php }else{ ?>
+            var win_width   = $('#video').width();   	// 获取并计算初始宽度
+            var win_height  = $('#video').height();   	// 获取并计算初始高度
+            <?php } ?>
+            var _left       = 0;                            // 跑马灯位置左距
+            var _top        = 0;                            // 跑马灯位置高度
+            var mar_wid     = 0;                            // 跑马灯宽带
+            var mar_het     = 0;                            // 跑马灯高度
+            var per_time    = show_time + speed;
+
+            // 监听窗口大小变动
+            $(window).resize(function(){
+            	<?php if ($live_room_info["type"] == 7){ ?>
+                if($('.playback_box').height()){
+                    win_width = $('.playback_box').width();
+                    win_height = $('.playback_box').height();
+                }else{
+                    win_width   = window.innerWidth;
+                    win_height  = window.innerHeight;
+                }
+                <?php }else{ ?>
+                if($('#video').height()){
+                    win_width = $('#video').width();
+                    win_height = $('#video').height();
+                }else{
+                    win_width   = window.innerWidth;
+                    win_height  = window.innerHeight;
+                }
+                <?php } ?>
+            });
+            //随机位置
+            function randomLocation(){
+                mar_wid = parseInt($('#marquee_conent').css('width'));
+                mar_het = parseInt($('#marquee_conent').css('height'));
+                _top    = parseInt(Math.random()*(win_height-mar_het),10);
+                _left   = parseInt(Math.random()*(win_width-mar_wid),10);
+            }
+            //隐藏跑马灯
+            function close(){
+                $('.marquee_conent').css('opacity', 0);
+            }
+
+            setInterval(marquee, per_time);
+            function marquee(){
+                randomLocation();
+                $(".marquee_conent").css( { left : _left, top : _top, opacity : 1 } );
+                // 关闭跑马灯
+                setTimeout(close, show_time);     
+            }
+        });  
+    </script>
+</if>

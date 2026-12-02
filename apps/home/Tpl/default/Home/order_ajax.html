@@ -1,0 +1,261 @@
+
+<style media="screen">
+    label{border-left: 3px solid #00BED4;padding-left: 10px;margin-bottom: 10px;}
+    #width_150{width: 400px!important;}
+    .adrtable #charge_video{background: #f5f5f5;font-size: 14px;width: 80px;height: 28px;line-height: 28px;text-align: center;display: block;border-radius: 0px;cursor: pointer;border: 1px solid #ddd; }
+    .adrtable #charge_video:hover{border: 1px solid #00BED4;color: #fff;background: #00BED4; }
+    .g-btns{font-size: 14px;width: 80px;height: 28px;line-height: 28px;text-align: center;display: block;border-radius: 0px;cursor: pointer;}
+</style>
+<if condition="$data neq ''">
+
+    <table class="adrtable line" width="100%" border="0">
+        <colgroup width="17%;"></colgroup>
+        <colgroup width="20%;"></colgroup>
+        <colgroup width="13%;"></colgroup>
+        <colgroup width="12%;"></colgroup>
+        <colgroup width="12%;"></colgroup>
+        <colgroup width="12%;"></colgroup>
+        <colgroup width="14%;"></colgroup>
+
+        <foreach name="data" item="l" key="k">
+            <tbody>
+            <tr>
+                <th colspan="7">
+                    <label>
+                        <!--<input  type="checkbox">-->
+                        <b>{$l.ctime|date="Y-m-d H:i:s",###}</b>
+                        <span>订单号：{$l.id}</span>
+                        <span>{$l.uname}</span>
+                        <if condition="$check_type eq 'zy_video' OR $check_type eq 'zy_live'">
+                            有效期至：<span style="color: #00a251"><if condition="$l['time_limit']">
+                                {$l.time_limit|date="Y-m-d H:i:s",###}
+                                <else/>
+                                永久有效
+                            </if></span>
+                        </if>
+                        <if condition="$l['discount_type']">
+                            <span style="color: red;">{$l['discount_type']}</span>
+                        </if>
+                        <if condition="$l['order_album_status']">
+                            <span style="color: red;">通过套餐购买</span>
+                        </if>
+                    </label>
+                </th>
+            </tr>
+            <tr>
+
+                <php>if($type == 'live') {</php><td> <a href="{:U('live/index/view',array('id'=>$l['live_id']))}" class="img"><img src="{:getCover($l['cover'] , 266,138)}" class="lazyloading" ></a></td><php>}</php>
+
+                <php>if($type == 'course') {</php><td> <a href="{:U('course/Video/view',array('id'=>$l['video_id']))}" class="img"><img src="{:getCover($l['cover'] , 266,138)}" class="lazyloading" ></a></td><php>}</php>
+
+                <php>if($type == 'classes') {</php><td> <a href="{:U('course/Classes/view',array('id'=>$l['classes_id']))}" class="img"><img src="{:getCover($l['cover'] , 266,138)}" class="lazyloading" ></a></td><php>}</php>
+
+                <php>if($type == 'album') {</php><td> <a href="{:U('course/Album/view',array('id'=>$l['album_id']))}" class="img"><img src="{:getCover($l['cover'] , 266,138)}" class="lazyloading" ></a></td><php>}</php>
+
+                <php>if($type == 'teacher') {</php><td> <a href="{:U('course/LineClass/view',array('id'=>$l['video_id']))}"><img src="{:getCover($l['cover'],266,138)}" alt=""></a></td><php>}</php>
+
+                <php>if($type == 'exams') {</php><td> <a></a></td><php>}</php>
+
+                <td>
+                    <if condition="$l['video_name']">
+                        <a title="{$l.video_name}">{$l.video_name|mStr=8}</a>
+                    </if>
+                    <if condition="$l['course_hour_title']">
+                        <a title="{$l.course_hour_title}">课时：{$l.course_hour_title|mStr=5}</a>
+                    </if>
+                </td>
+
+                <!--<php>if($l['video_title']) {</php> <td><a>{$l.video_title}</a></td><php>}  else {</php> <td> </td><php>}</php>-->
+                <!--<php>if($l['price']) {</php> <td>¥{$l.old_price}</td><php>}</php>-->
+                <td>¥{$l.old_price}</td>
+                <php>if($l['connums']) {</php> <td>x{$l.connums}</td><php>}  else {</php> <td>x1</td><php>}</php>
+
+                <!--<php>if($check_type == 'zy_video'  ||  $check_type == 'zy_live') {</php> <td>¥{$l['mz_price']['price']}</td>  <php>}  else {</php><td>¥{$l.price}</td><php>}</php>-->
+                <td>¥{$l.price}</td>
+                <td style="padding: 10px 17px;">
+                    <php>if($l['pay_status'] == 1) {</php>未支付<php>}</php>
+                    <php>if($l['pay_status'] == 2) {</php>已取消<php>}</php>
+                    <php>if($l['pay_status'] == 3) {</php>已支付<php>}</php>
+                    <php>if($l['pay_status'] == 4) {</php>申请退款<php>}</php>
+                    <php>if($l['pay_status'] == 5) {</php>退款成功<php>}</php>
+                    <php>if($l['pay_status'] == 6) {</php>申请退款未通过<php>}</php>
+                    <php>if($l['pay_status'] == 7) {</php>已失效<php>}</php>
+                    <php>if($l['pay_status'] == 8) {</php>会员特权<php>}</php>
+                    <php>if($l['pay_status'] == 9) {</php>
+                        <php>if($l['asb_info']['faild'] == 1) {</php>拼团失败<php>}else{</php>拼团中<php>}</php>
+                    <php>}</php>
+                </td>
+
+                <td style="padding: 10px 0px; ">
+                    <if condition="$check_type">
+                        <if condition="$l['pay_status'] eq 1">
+                            <form <if condition="$type eq 'exams'">action="{:U('exams/Index/pay',['vst'=>$l['order']])}"<else/>action="{:U('course/PayVideo/index',['vst'=>$l['order']])}" </if> method="POST" class="pay_form">
+                                <if condition="$l['asb_id'] eq 0 OR ($l['asb_id'] and $l['is_now_asb'])">
+                                    <a href="javascript:;" id="charge_video" class="g-btns" data-id="{$l.coupon_id}">继续支付</a>
+                                </if>
+                                <input type="hidden" name="vid" value="{$l.course_id}" />
+                                <input type="hidden" name="check_type" value="{$check_type}" />
+                                <input type="hidden" name="type" value="ConPay" />
+                                <input type="hidden" name="money" value="{$l['price']}" />
+                            </form>
+                            <a href="javascript:;" id ="{$l.id}" class="g-btns" onclick ="delCancel(this.id)">取消订单</a>
+                        </if>
+
+                        <if condition="$l['pay_status'] eq 2">
+                            <form <if condition="$type eq 'exams'">action="{:U('exams/Index/pay',['vst'=>$l['pay_url']])}"<else/>action="{:U('course/PayVideo/index',['vst'=>$l['pay_url'], 'asb'=>$l['asb_params']])}" </if> method="POST" class="pay_form">
+                                <a href="javascript:;" id ="{$l.id}" class="g-btns" onclick ="delOrder(this.id)">删除订单</a>
+                                <input type="hidden" value="{$l.course_id}" name="vid" />
+                                <input type="hidden" value="{$check_type}" name="check_type" />
+                                <input type="hidden" value="{$l['price']}" name="money" />
+                                <a href="javascript:;" class="g-btns" id="charge_video2">重新购买</a>
+                            </form>
+                        </if>
+
+                        <if condition="$l['pay_status'] eq 3">
+                            <if condition="$l['price'] gt 0 AND $refund_switch eq 1 AND $l['refund_ptime_over'] eq 0">
+                                <a href="javascript:;" id ="{$l.id}" class="g-btns" onclick ="applyForRefund(this.id)">申请退款</a>
+                            </if>
+                            <a href="javascript:;" id ="{$l.id}" class="g-btns" onclick ="delOrder(this.id)">删除订单</a>
+                        </if>
+                        <if condition="$l['pay_status'] eq 4">
+                            <a href="javascript:;">退款审核中。。</a><br>
+                            <a href="javascript:;" id ="{$l.id}" class="g-btns" onclick ="withdraw(this.id)">取消申请</a>
+                        </if>
+                        <if condition="$l['pay_status'] eq 5">
+                            <a href="javascript:;" id ="{$l.id}" class="g-btns" onclick ="delOrder(this.id)">删除订单</a>
+                        </if>
+                        <if condition="$l['pay_status'] eq 6">
+                            <a href="javascript:;" id ="{$l.id}" onclick = checkResigInfo(this.id,"{$check_type}")>查看驳回原因</a><br>
+                            <if condition="$refund_switch eq 1">
+                                <a href="javascript:;" id ="{$l.id}" onclick ="applyForRefund(this.id)">重新申请退款</a>
+                            </if>
+                        </if>
+                        <if condition="$l['pay_status'] eq 8">
+                            <a href="javascript:;" id ="{$l.id}" class="g-btns" onclick ="delOrder(this.id)">删除订单</a>
+                        </if>
+                    </if>
+                </td>
+            </tr>
+            </tbody>
+        </foreach>
+
+    </table>
+    <else/>
+    <include file="__THEME__/no_data" />
+</if>
+
+<script type="text/javascript">
+    //购买操作
+    $('#charge_video,#charge_video2').click(function () {
+        if(MID<=0){
+            reg_login();
+            return false;
+        }
+        var form = $(this).parents('form');
+        var vid = form.find('input:hidden[name="vid"]').val();
+        var vtype = form.find('input:hidden[name="check_type"]').val();
+
+        if(!vid || !vtype){
+            ui.error("参数错误");
+            return false;
+        }
+
+        var money = form.find('input:hidden[name="money"]').val();
+
+        if(money <= 0){
+            ui.error("此课程不需要您购买");
+            return false;
+        }
+
+        $.post(U("course/PayVideo/checkPay"),form.serialize(),function(data){
+            if(data.status == 1){
+                window.location.href = form.attr('action');
+            } else if(data.status == 9){
+                ui.error(data.info);
+                return false;
+                window.location.reload();
+            } else {
+                ui.error(data.info);
+                return false;
+            }
+        },'json');
+        return false;
+    });
+
+    function checkResigInfo(id,type) {
+        if(MID<=0){
+            reg_login();
+            return false;
+        }
+
+        if(!id){
+            ui.error("参数错误");
+            return false;
+        }
+        $.post("{:U('home/Home/getrejectinfo')}", {id:id,type:type}, function (e) {
+
+            if(e.status == 1){
+                layer.alert('',{
+                    title:'驳回原因',
+                    icon: 0,
+                    content: '驳回原因'+e.info
+                });
+            }else{
+                ui.error(e.info);
+                return false;
+            }
+        }, 'json');
+    }
+
+    function operatOrder(obj,order_id,type){
+        ordertype = $('#ordertype').val();
+        if(!order_id || !type){
+            ui.error("参数错误");
+            return false;
+        }
+        if(type == 'cancel' ){
+            $info = '取消付款';
+        }
+        if(type == 'del' ){
+            $info = '删除订单';
+        }
+        if(type == 'refund' ){
+            $info = '申请退款';
+        }
+
+        ui.confirm("确定要"+$info+"该订单吗？", {
+            yes: function () {
+                $.post(U('home/Home/operatOrder'),{order_id:order_id,type:type,ordertype:ordertype},function(msg){
+                    if(msg.status==0){
+                        ui.error(msg.info);
+                        return false;
+                    }else{
+                        ui.success(msg.info, {
+                            end: function() {
+                                window.location.href = window.location.href;
+                            }
+                        });
+                        return false;
+                    }
+                },'json');
+            }
+        });
+    }
+    $(document).on('click','[name="slt-list"] .btn-default',function(){
+        $(this).parent().addClass('focus');
+        $(this).parent().find('.dropdown-menu').css('display','block');
+        return false;
+    });
+
+    $(document).on('click','[name="slt-list"] .dropdown-menu li',function(){
+        var val = $(this).attr('data-value');
+        $(this).addClass('active').siblings().removeClass('active');
+        $(this).parent().siblings('.btn-default').find('.txt').text(val);
+        $(this).parent().css('display','none');
+        $(this).parent().parent().removeClass('focus');
+        return false;
+    });
+</script>
+<style>
+    .message_rejectinfo_box {display: none;width: 400px;height: 200px;z-index: 9999;position: fixed;top: 45%;left: 50%;margin-top: -140px;margin-left: -230px;border: 1px solid #cccccc;background: #fff;}
+</style>

@@ -1,0 +1,564 @@
+
+<include file="__THEME__/public_header" />
+
+<script type="text/javascript" src="__THEME__/js/jquery.form.js?v={$site.sys_version}"></script>
+
+<link rel="stylesheet" href="__APP__/css/setinfo.css">
+<!---选择地址弹出框-->
+<script>
+    $(document).ready(function(){
+        $('div.user-con-title a:eq({:intval($_GET["tab"])})').click();
+        $("#user-shcool_select").click(function(){
+            $(".user-fixdworap").css("display","block");
+        });
+    });
+</script>
+<style>
+    .center_right_tit div .on{color:#00BED4}
+    .box-ver{float:right;margin-right:70px}
+    .user-con-title a{float:left;width:auto}
+    .center_left{float:left;overflow:hidden;border-radius:4px}
+    .center_right{float:right}
+    .txt_bar_a{padding:0 20px 0 0}
+    .new_style{width:392px}
+</style>
+<div class="content">
+    <div class="wrap">
+        <include file="../User/public/_left_setting" />
+        <div class="center_right">
+            <div class="center_right_tit">
+                <div class="user-con-title">
+                    <a <if condition="$_GET['tab'] eq 'info'"> class="on"</if> href="{:U('home/User/setInfo',['tab'=>'info'])}" >基本信息</a>
+                    <a <if condition="$_GET['tab'] eq 'head_portrait'"> class="on"</if> href="{:U('home/User/setInfo',['tab'=>'head_portrait'])}">头像设置</a>
+                    <a <if condition="$_GET['tab'] eq 'password'"> class="on"</if> href="{:U('home/User/setInfo',['tab'=>'password'])}">修改密码</a>
+                    <a <if condition="$_GET['tab'] eq 'account_bind'"> class="on"</if> href="{:U('home/User/setInfo',['tab'=>'account_bind'])}">帐号绑定</a>
+                </div>
+            </div>
+
+            <if condition="$_GET['tab'] eq 'info'">
+                <!--基本资料-->
+                <div class="center_right_con Manage_all" id="basic_sets" style="display:block">
+                    <form class="infobox">
+                        <!-- start modify phone -->
+                        <php>if($user['phone']):</php>
+                        <dl class="modify_phone" style="display:none">
+                            <dt><span>*</span>原手机号：</dt>
+                            <dd>
+                                <php>$phone = substr($user['phone'],0,3).'****'.substr( $user['phone'] , 7);</php>
+                                <strong>{$phone}</strong><a href="javascript:;" type="code" step="1" class="fr" style="font-size: 12px;margin-right:300px;">获取验证码</a>
+                                <p class="warn">手机号用于密码找回和重要信息接收</p>
+                            </dd>
+                        </dl>
+                        <dl class="modify_phone" style="display:none">
+                            <dt><span>*</span>验证码：</dt>
+                            <dd>
+                                <input type="text" value="" class="inp01" style="width: 200px;height: 30px;" />
+                                <a href="javascript:;" class="fr" type="submit" step="1" style="font-size: 12px;margin-right:300px;">提交</a>
+                            </dd>
+                        </dl>
+                        <php>endif;</php>
+
+                        <!-- 新号码 -->
+                        <dl class="modify_phone" style="display:none;width:700px">
+                            <dt><span>*</span>新手机号：</dt>
+                            <dd>
+                                <input type="text" value="" class="inp01" style="width: 200px;height: 30px;" />
+                                <a href="javascript:;" type="code" step="2" class="fr" style="font-size: 12px;">获取验证码</a>
+                                <p class="warn">手机号用于密码找回和重要信息接收</p>
+                            </dd>
+                        </dl>
+                        <dl class="modify_phone" style="display:none;width:700px">
+                            <dt><span>*</span>验证码：</dt>
+                            <dd>
+                                <input type="text" value="" class="inp01" style="width: 200px;height: 30px;" />
+                                <a href="javascript:;" class="fr" type="submit" step="2" style="font-size: 12px;">提交</a>
+                            </dd>
+                        </dl>
+                        <!-- end modify phone -->
+
+                        <!--基本信息-->
+                        <dl>
+                            <dt><span>*</span>登录账号：</dt>
+                            <dd>
+                                {$user.login}
+                            </dd>
+                        </dl>
+                        <dl>
+                            <dt><span>*</span>昵称：</dt>
+                            <dd>
+                                <input name="uname" class="inp01"type="text" placeholder="请输入昵称" value="{:strpos($user['uname'],'@')?'':$user['uname']}">
+                            </dd>
+                        </dl>
+                        <dl>
+                            <dt><span>*</span>手机号码：</dt>
+                            <dd class="new_style">
+                                <php>;$phone = $user['phone']?substr($user['phone'],0,3).'****'.substr( $user['phone'] , 7):'未设置'</php>
+                                <a id="modify_phone" href="javascript:;" class="fr">{$user['phone']?'修改':'设置'}</a>
+                                {$phone}
+                                <p><em class="user-stop"></em>用于密码找回和重要信息接收</p>
+                            </dd>
+                        </dl>
+                        <dl class="modify_email">
+                            <dt><span>*</span>常用邮箱：</dt>
+                            <dd class="new_style">
+                                <div id="modify_pe_show">
+                                    <a class="fr" href="javascript:;" type="edit" style="margin-top: 2px;">修改</a>
+                                    <span class="user_email">{$user.email}</span>
+                                    <a style="color:#188eee; margin-left:20px;" href="javascript:;" {$user['mail_activate']?'':'type="activate"'}>{$user['mail_activate']?'已验证':'验证邮箱'}</a>
+                                </div>
+                                <div id="modify_pe_edit" style="display:none">
+                                    <input type="text" value="{$user.email}" old="{$user.email}" class="inp01" style="width: 200px;height: 30px;" />
+                                    <a href="javascript:;" class="fr" type="save" style="margin-top: 2px;">保存</a>
+                                </div>
+                                <p style=" display:none"><em class="user-stop"></em><span class="note">用于密码找回和重要信息接收</span></p>
+                            </dd>
+                        </dl>
+                        <dl>
+                            <dt><span>*</span>性别：</dt>
+                            <dd>
+                                <label><input type="radio" name="sex" value="1" value="男" {$user['sex']==1?'checked':''} id="RadioGroup1_0">男</label>
+                                <label><input type="radio" name="sex" value="2" value="女" {$user['sex']==2?'checked':''} id="RadioGroup1_1">女</label>
+                            </dd>
+                        </dl>
+                        <dl>
+                            <dt><span>*</span>地区：</dt>
+                            <dd style="width: 480px;">
+                                <style>
+                                    select{margin-right: 19px !important;height: 38px;width: 121px;border-radius: 4px;border: solid 1px #b6c7d6;line-height: 34px;padding: 4px;}
+                                </style>
+                                <php>$area = $user['province'].','.$user['city'].','.$user['area'];</php>
+                                {:W('CategoryLevel',array('table'=>'area','id'=>'city_ids_','default'=>rtrim($area,',')))}
+                            </dd>
+                        </dl>
+                        <dl>
+                            <dt>职业：</dt>
+                            <dd>
+                                <input class="inp01" name="profession" type="text" placeholder="" value="{$user['profession']}">
+                            </dd>
+                        </dl>
+                        <dl>
+                            <dt>姓名：</dt>
+                            <dd>
+                                <input class="inp01" name="name" type="text" placeholder="" value="{$user['name']}">
+                            </dd>
+                        </dl>
+                        <dl>
+                            <dt>公司：</dt>
+                            <dd>
+                                <input class="inp01" name="comp" type="text" placeholder="" value="{$user['comp']}">
+                            </dd>
+                        </dl>
+                        <dl>
+                            <dt>职务：</dt>
+                            <dd>
+                                <input class="inp01" name="job" type="text" placeholder="" value="{$user['job']}">
+                            </dd>
+                        </dl>
+                        <dl>
+                            <dt>身份证号：</dt>
+                            <dd>
+                                <input class="inp01" name="idcard" type="text" placeholder="" value="{$user['idcard']}">
+                            </dd>
+                        </dl>
+                        <dl>
+                            <dt>个人简介：</dt>
+                            <dd>
+                                <textarea class="tex01 textlength"   maxlength="200" name="intro" onKeyup=checklenth(this)   onKeyDown=checklenth(this)>{$user.intro}</textarea>
+                            </dd>
+                            <div class="form-hint" ><strong  id="strconunt" ></strong></div>
+                        </dl>
+                        <dl>
+                            <dd><a href="javascript:;" class="btn"type="submit" onclick="setUserInfo(this)" style="height: 40px;line-height: 40px;">保 存</a>
+                            </dd>
+                        </dl>
+                    </form>
+                </div>
+            </if>
+
+            <if condition="$_GET['tab'] eq 'head_portrait'">
+                <!--头像设置-->
+                <div class="center_right_con Manage_all">
+                    <div style="width: 540px;margin: 20px auto;">
+                        {:W('Avatar',array('avatar'=>$user,'defaultImg'=>$user['avatar_big'],'theme'=>'zyAvatar'))}
+                    </div>
+                </div>
+            </if>
+
+            <if condition="$_GET['tab'] eq 'password'">
+                <!-- 修改密码 -->
+                <div class="center_right_con Manage_all">
+                    <form class="infobox">
+                        <dl>
+                            <dt><span>*</span>旧密码：</dt>
+                            <dd>
+                                <input class="inp01" type="password" id="head_search" rel="请输入原密码" name="oldpassword">
+                            </dd>
+                        </dl>
+                        <dl>
+                            <dt><span>*</span>新密码：</dt>
+                            <dd>
+                                <input class="inp01" type="password" id="head_search" rel="请输入新密码" name="password">
+                            </dd>
+                        </dl>
+                        <dl>
+                            <dt><span>*</span>确认密码：</dt>
+                            <dd>
+                                <input class="inp01" type="password" id="head_search" rel="请输入确认密码" name="repassword">
+                            </dd>
+                        </dl>
+                        <dl>
+                            <dd>
+                                <a href="javascript:;" class="btn" id="edit-password" type="submit" style="height: 40px;line-height: 40px;">保存</button></a>
+                            </dd>
+                        </dl>
+                    </form>
+                </div>
+            </if>
+
+            <if condition="$_GET['tab'] eq 'account_bind'">
+                <!-- 账号绑定 -->
+                <div class="center_right_con Manage_all">
+                    <div class="mt30">
+                        <ul class="txt_bar_a">
+                            <?php if(isset($bindType['qzone'])):$rs = $bindData[$bindType['qzone']];?>
+                            <li>
+                                <div class="txt_bar_div">
+                                    <span class="txt_bar_span2"></span>腾讯QQ
+                                    <?php if($rs['isBind']):?>
+                                    <a class="fr color_blue ml30" href="javascript:;" onclick="unbind('{$rs.name}','{$rs.type}','{$rs.addon}','{$rs.unbind_hook}');">解除绑定</a>
+                                    <?php else:?>
+                                    <a class="Share sel_w fr mt4" target="_blank" href="{:Eduline\\Addons::createAddonShow($rs['addon'],$rs['bind_hook'],array('type'=>$rs['type'],'do'=>'bind'))}">点击绑定</a>
+                                    <?php endif;?>
+                                </div>
+                                <div class="Introduction">
+                                    <p class="ml85 fb lh30">绑定QQ后，你可以：</p>
+                                    <p class="ml85 lh30">快速找到已加入{$site['site_keyword']}的好友，和他们一起学习</p>
+                                    <p class="ml85 lh30">邀请好友加入{$site['site_keyword']}，和你一起学习</p>
+                                </div>
+                            </li>
+                            <?php endif;?>
+
+                            <?php if(isset($bindType['weixin'])):$rs = $bindData[$bindType['weixin']];?>
+                            <li>
+                                <div class="txt_bar_div">
+                                    <span class="txt_bar_span4"></span>腾讯微信
+                                    <?php if($rs['isBind']):?>
+                                    <a class="fr color_blue ml30" href="javascript:;" onclick="unbind('{$rs.name}','{$rs.type}','{$rs.addon}','{$rs.unbind_hook}');">解除绑定</a>
+                                    <?php else:?>
+                                    <a class="Share sel_w fr mt4" target="_blank" href="{:Eduline\\Addons::createAddonShow($rs['addon'],$rs['bind_hook'],array('type'=>$rs['type'],'do'=>'bind'))}">点击绑定</a>
+                                    <?php endif;?>
+                                </div>
+                                <div class="Introduction">
+                                    <p class="ml85 fb lh30">绑定微信后，你可以：</p>
+                                    <p class="ml85 lh30">快速找到已加入{$site['site_keyword']}的好友，和他们一起学习</p>
+                                    <p class="ml85 lh30">邀请好友加入{$site['site_keyword']}，和你一起学习</p>
+                                </div>
+                            </li>
+                            <?php endif;?>
+
+                            <?php if(isset($bindType['sina'])):$rs = $bindData[$bindType['sina']];?>
+                            <li>
+                                <div class="txt_bar_div">
+                                    <span class="txt_bar_span1"></span>新浪微博
+                                    <?php if($rs['isBind']):?>
+                                    <a class="fr color_blue ml30" href="javascript:;" onclick="unbind('{$rs.name}','{$rs.type}','{$rs.addon}','{$rs.unbind_hook}');">解除绑定</a>
+                                    <?php else:?>
+                                    <a class="Share sel_w fr mt4" target="_blank" href="{:Eduline\\Addons::createAddonShow($rs['addon'],$rs['bind_hook'],array('type'=>$rs['type'],'do'=>'bind'))}">点击绑定</a>
+                                    <?php endif;?>
+                                </div>
+                                <div class="mt10 Introduction">
+                                    <p class="ml85 fb lh30">绑定新浪微博后，你可以：</p>
+                                    <p class="ml85 lh30">快速找到已加入{$site['site_keyword']}的好友，和他们一起学习 </p>
+                                    <p class="ml85 lh30">邀请好友加入{$site['site_keyword']}，和你一起学习</p>
+                                </div>
+                            </li>
+                            <?php endif;?>
+                        </ul>
+                    </div>
+                </div>
+            </if>
+
+        </div>
+    </div>
+</div>
+<script src="__THEME__/js/gjwjs/jquery.mzcategory.js" type="text/javascript"></script>
+<script type="text/javascript">
+    $('#modify_phone').click(function(){
+        $(this).parents('.Manage_all form').children().hide();
+        $('#basic_sets .modify_phone').hide().slice(0,2).show();
+    });
+
+    function setUserInfo(a){
+        if(!MID){
+            reg_login();
+        }
+        var form = $(a).parents('form');
+        var city_ids_hidden = form.find('input[name="city_ids_hidden"]').val();
+        var uname    = form.find('input[name=uname]');
+        if(!$.trim(uname.val())){
+            ui.error('昵称必须要填写');
+            uname.focus(); return false;
+        }
+        if(!/^[\u4E00-\u9FA5\w]{1,}$/.test(uname.val())){
+            ui.error('昵称仅支持中英文、数字、下划线');
+            uname.focus(); return false;
+        }
+        if(!city_ids_hidden || city_ids_hidden == ''){
+            ui.error('请先选择地区');
+            return false;
+        }
+        $.post(U('home/User/saveUser'), form.serialize(), function(data){
+            if(data.status){
+                ui.success("基本信息更改成功", {
+                    end: function() {
+                        window.location.reload();
+                    }
+                });
+            }else{
+                ui.error(data.info);
+            }
+        }, 'json');
+    }
+
+    $('#basic_sets .modify_phone a').click(function(){
+        var _this = $(this);
+        if(_this.data('locked')) return;
+        _this.data('locked', true);
+
+        var type  = _this.attr('type');
+        var step  = _this.attr('step');
+        var span  = _this.next();
+        var input = _this.prev();
+        input.val($.trim(input.val()));
+        if(type == 'code'){
+            _this.text('正在发送');
+            if(_this.attr('step') == 2){
+                if(!input.val()){
+                    span.removeClass().addClass('err').text('请先输入手机号');
+                    input.focus(); _this.data('locked', false); return ;
+                }
+                var post = {phone:input.val()}
+            }else{
+                post = {}
+            }
+            $.post(U('home/User/sendCode'),post, function(data){
+                if(data == 'ok'){
+                    span.removeClass().addClass('ok').text('短信验证码已发送至您的手机，请输入后继续');
+                    var time = 90;
+                    var _codesetInterval = setInterval(function(){
+                        if(time <= 0){
+                            _this.text('获取验证码').data('locked', false);
+                            clearInterval(_codesetInterval);
+                        }else{
+                            _this.text('重新获取( '+time+' )');
+                            time--;
+                        }
+                    }, 1000);
+                }else{
+                    span.removeClass().addClass('err').text(data);
+                    _this.text('获取验证码').data('locked', false);
+                }
+            });
+        }else if(type == 'submit'){
+            span.removeClass().text('')
+            if(!input.val()){
+                ui.error("请输入验证码");
+                input.focus();_this.data('locked', false);return;
+            }
+            var post = {code:input.val()};
+            if(_this.attr('step') == 2){
+                var input0 = _this.parents('.modify_phone').prev().find('input:first');
+                if(!input0.val()){
+                    input0.next().next().removeClass()
+                        .addClass('err').text('请先输入手机号');
+                    _this.data('locked', false);
+                    input0.focus(); return ;
+                }
+                post.phone = input0.val();
+            }
+            $.post(U('home/User/checkCode'),post,function(data){
+                if(data == 'ok'){
+                    if(typeof post.phone == 'undefined'){
+                        var box = $('#basic_sets .modify_phone').hide();
+                        box.slice(0,2).hide(); box.slice(2,4).show();
+                    }else{
+                        span.addClass('ok').text('手机号已经成功更改');
+                        setTimeout('window.location.reload()', 2000);
+                    }
+                }else{
+                    span.addClass('err').text(data);
+                    _this.data('locked', false);
+                }
+            });
+        }
+    });
+    $('.modify_email a').click(function(){
+        var _this = $(this);
+        var type  = _this.attr('type');
+        if(type  == 'edit'){
+            $('#modify_pe_show').hide();
+            $('#modify_pe_edit').show();
+//            _this.hide();
+            _this.siblings('p').find('span').text('用于密码找回和重要信息接收');
+        }else if(type == 'save'){
+            var input = _this.prev();
+            input.val($.trim(input.val()));
+            if(!input.val()||input.val().toLowerCase()
+                ==input.attr('old').toLowerCase()){
+                $('#modify_pe_show').show();
+                _this.parent().hide().prev().show();
+                input.val(input.attr('old'));
+            }else if(!/^([a-zA-Z0-9]+[_|\_|\.]?)*[a-zA-Z0-9]+@([a-zA-Z0-9]+[_|\_|\.]?)*[a-zA-Z0-9]+\.[a-zA-Z]{2,3}$/.test(input.val())){
+                ui.error('请输入正确的电子邮箱地址！');
+                return false;
+            }else{
+                $.post(U('home/User/setEmail'),{email:input.val()},function(data){
+                    if(data == 'ok'){
+                        ui.success("Email已经成功更改", {
+                            end: function() {
+                                $('.user_email').html(input.val());
+                                input.val(input.val()).attr('old', input.val());
+                                _this.parent().hide().prev().show();
+                                $('#modify_pe_show').show();
+                                //                        $('#modify_pe_show').find('a').text('验证邮箱').attr('type', 'activate').data('locked', false);
+                                $('#modify_pe_show span').text(input.val());
+                                $('#set_user_login').text(input.val());
+                                _this.parent().siblings('p').find('span').text('用于密码找回和重要信息接收');
+                            }
+                        });
+                        return false;
+                    }else{
+                        ui.error(data);
+                    }
+                });
+            }
+        }else if(type == 'activate'){
+            var _this = $(this);
+            if(_this.data('locked')){
+                return ;
+            }
+            _this.text('正在发送').data('locked', true);
+            $.post(U('home/User/sendEmailActivate'),function(data){
+                var span = _this.parent().siblings('p').find('span');
+                if(data == 'ok'){
+                    ui.success('邮件已经发送成功！', {
+                        end: function() {
+                            _this.text('发送成功');
+                            span.removeClass().addClass('ok').text('激活邮件已发送，请登录邮箱点击链接进行验证');
+                        }
+                    });
+                    return false;
+                }else{
+                    ui.error(data);
+                    _this.text('重新发送').data('locked', false);
+                    span.removeClass().addClass('err').text(data);
+                }
+            });
+        }
+    });
+</script>
+
+<script>
+
+    $(".showSchoolList").on('click',"li",function(){
+        var title = $(this).html();
+        $("#school").val(title);
+        $(".showSchoolList").html('');
+        $(".showSchoolList").hide();
+    });
+</script>
+<script type="text/javascript">
+    $('#edit-password').click(function(e){
+        var form = $(this).parents('form');
+        inputs = form.find('input:password');
+        if(!inputs.eq(0).val()){
+            ui.error('原密码必须输入');
+            inputs.eq(0).focus();
+            return false;
+        }
+        if(inputs.eq(1).val().length < 6 || inputs.eq(1).val().length > 15){
+            ui.error('新密码为6-15个字符');
+            inputs.eq(1).focus();
+            return false;
+        }
+        if(/^\d+$/.test(inputs.eq(1).val())){
+            ui.error('密码不能为纯数字');
+            inputs.eq(1).focus();
+            return false;
+        }
+        if(inputs.eq(1).val() != inputs.eq(2).val()){
+            ui.error('密码输入不一致');
+            inputs.eq(2).focus();
+            return false;
+        }
+        $.post(U('basic/Account/doModifyPassword'), form.serialize(), function(data){
+            if(data.status){
+                form.find('input:password').val('');
+                ui.success(data.info)
+            }else{
+                ui.error(data.info);
+            }
+        }, 'json');
+        return false;
+    });
+
+    var changeText = function(value){
+        $.post(U('home/User/getVerifyCategory'),{value:value},function(data){
+            $('#user_verified_category_id').html(data);
+        });
+    };
+</script>
+<script src="__THEME__/js/module.form.js"></script>
+<script>
+    //取消新浪帐号绑定
+    function unbind(name,type,addon,hooks){
+        ui.confirm('确认要取消绑定'+name+'？', {
+            yes: function () {
+                $.post( U('basic/Widget/addonsRequest'),{addon:addon,hook:hooks,type:type},function(txt){
+                    if(txt){
+                        window.location = '{:U(APP_NAME."/".MODULE_NAME."/".ACTION_NAME, array("tab"=>'account_bind'))}';
+                    }
+                });
+            }
+        });
+    }
+    function setSync(sync,type){
+        if(sync=='unsync'){
+            ui.confirm('确认要取消同步么？', {
+                yes: function () {
+                    $.post( U('public/Widget/addonsRequest'),{addon:'Login',hook:'login_unbind_publish_weibo',type:type},function(txt){
+                        if(txt){
+                            window.location = '{:U(APP_NAME."/".MODULE_NAME."/".ACTION_NAME, array("tab"=>'account_bind'))}';
+                        }
+                    });
+                }
+            });
+            return false;
+        }else{
+            $.post( U('public/Widget/addonsRequest'),{addon:'Login',hook:'login_ajax_bind_publish_weibo',type:type},function(txt){
+                if(txt){
+                    window.location = '{:U(APP_NAME."/".MODULE_NAME."/".ACTION_NAME, array("tab"=>'account_bind'))}';
+                }
+            });
+        }
+    }
+
+
+    //检查字数输入
+    function checklenth() {
+        var len =$('.textlength').val().length;
+        var wordNumObj = $('.form-hint');
+
+        if(len==0){
+            wordNumObj.css('color','').html('你还可以输入<strong id="strconunt">'+ (200-len) + '</strong>字');
+
+        }else if( len > 200 ){
+            wordNumObj.css('color','red').html('已超出<strong id="strconunt">'+ (len-200) +'</strong>字');
+
+        }else if( len <= 200 ){
+            wordNumObj.css('color','').html('你还可以输入<strong id="strconunt">'+ (200-len) + '</strong>字');
+
+        }
+    };
+</script>
+<include file="__THEME__/public_footer" />

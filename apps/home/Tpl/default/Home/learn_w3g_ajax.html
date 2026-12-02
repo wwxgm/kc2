@@ -1,0 +1,17 @@
+<volist name="learn_data['data']" id="lnd" key="k">
+    <if condition="$lnd['notShow'] neq 1"><div class="workLearning-top">{:date('Y-m-d', $lnd['ctime'])}</div></if>
+    <div class="workLearning-item">
+        <a href="{:U('course/Video/view',array('id'=>$lnd['vid']))}" class="workLearning-pic">
+            <img src="{:getCover($lnd['video_cover'],266,138);}" alt="">
+        </a>
+        <div class="workLearning-mide">
+            <a href="{:U('course/Video/view',array('id'=>$lnd['vid']))}" class="workLearning-name" target="_blank">{$lnd.video_title}</a>
+            <div class="workLearning-info">
+                <a href="">{$lnd.video_chapter_title}</a>
+                <a href="">{$lnd.video_section_title}</a>
+            </div>
+            <div class="workLearning-time"><i class="eduline-v4 v4-iconfont-shijian"></i> 学习至{$lnd.time}</div>
+            <a class="iconfontNEW workLearning-del" onclick="delLearn({$lnd['id']})" href="javascript:;">&#xe62c;</a>
+        </div>
+    </div>
+</volist>

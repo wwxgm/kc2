@@ -1,0 +1,71 @@
+<div class="choose-user left">
+    <neq name='videoList' value=''>
+        <ul rel="videoList" class="video-list">
+        <volist name='videoList' id='vo'>
+            <li>
+          <eq name='editable' value="1">
+            <a onclick="core.searchVideo.removeVideo({$vo.id},this)" href="javascript:;" class="ico-close right"></a>
+          </eq>
+            <a href="javascript:;" title="{$vo.title}">{$vo.title}</a>
+            </li>
+        </volist>
+        </ul>
+    </neq>
+    <input style="display:none" name="avoidSubmitByReturn">
+    <input type="hidden" rel="ids" id="search_ids" name="{$name}" value="{$ids|implode=',', ###}" >
+    <eq name='editable' value="1">
+        <input event-node="search_video" event-args="name={$name}&id={$ids|implode=',', ###}&defaultValue={$defaultValue}" value="{$defaultValue}" type="text" onfocus="this.className='s-txt-focus'" onblur="this.className='s-txt'" class="s-txt" name="" autocomplete="off" <php>if(count($videoList) == $max && $max>0){</php> style='display:none' <php>}</php> >
+        <script type="text/javascript">
+            M.addEventFns({
+                search_video:{
+                    load:function(){
+                        var obj  = $(this);
+
+                        var typestr = $("input[name='video_type']:checked").attr('node-type');
+                        var type    = $("input[name='video_type']:checked").val();
+                        var mhm_id  = $("input[name='mhm_id']").val();
+
+                        if("undefined" == typeof(core.searchVideo)){
+                            core.plugFunc('searchVideo',function(){
+                                core.searchVideo.init(obj, type, '<php>echo $max;</php>', '', typestr, mhm_id);
+                                core.searchVideo._stopVideo();
+                            });
+                        }
+                    },
+                    click:function(){
+                        var args = M.getEventArgs(this);
+                		if(this.value == args.defaultValue){
+                            this.value = ''
+                        };
+                        var obj = $(this);
+
+                        var typestr = $("input[name='video_type']:checked").attr('node-type');
+                        var type    = $("input[name='video_type']:checked").val();
+                        var mhm_id  = $("input[name='mhm_id']").val();
+
+                        core.searchVideo.init(obj, type, '<php>echo $max;</php>', '', typestr, mhm_id);
+                	},
+                    blur: function() {
+                        var args = M.getEventArgs(this);
+                        if(this.value == '' || this.value ==args.defaultValue) {
+                            this.value = args.defaultValue;
+                            core.searchVideo.inputReset();
+                        }
+                    },
+                    focus: function() {
+                        var args    = M.getEventArgs(this);
+                        var obj     = $(this);
+
+                        var typestr = $("input[name='video_type']:checked").attr('node-type');
+                        var type    = $("input[name='video_type']:checked").val();
+                        var mhm_id  = $("input[name='mhm_id']").val();
+
+                        if(!mhm_id) mhm_id = 1;
+                        if(this.value == args.defaultValue) this.value = '';
+                        core.searchVideo.init(obj, type, '<php>echo $max;</php>', '', typestr, mhm_id);
+                    }
+                }
+        });
+        </script>
+    </eq>
+</div>

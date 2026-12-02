@@ -1,0 +1,330 @@
+.page {
+	padding: 0 .4rem;
+}
+
+.border-line {
+	position: relative;
+}
+
+.border-line::after {
+	content: "";
+	width: calc(100% + .8rem);
+	height: .16rem;
+	background: rgba(242, 242, 242, 1);
+	position: absolute;
+	left: -.4rem;
+	bottom: -.08rem;
+}
+
+/* 登录信息 */
+.status {
+	padding: .6133rem 0;
+}
+
+.status .login-status {
+	text-align: center;
+}
+
+.status .login-status .pic {
+	margin: 0 auto .16rem;
+	width: 1.6rem;
+	height: 0;
+	padding-top: 1.6rem;
+	overflow: hidden;
+	position: relative;
+	border-radius: 50%;
+	box-shadow: 0px .0266rem .1066rem 0px rgba(189, 189, 189, 0.5);
+
+}
+
+.status .login-status .pic img {
+	width: 100%;
+	height: 100%;
+	position: absolute;
+	left: 0;
+	top: 0;
+}
+
+.status .login-status .name {
+	font-size: .4266rem;
+	color: rgba(51, 51, 51, 1);
+	line-height: .6rem;
+}
+
+.status .login-status .desc {
+	margin-top: .0266rem;
+	font-size: .32rem;
+	color: rgba(181, 181, 181, 1);
+	line-height: .44rem;
+}
+
+.status .login-status .btn {
+	margin-top: .3rem;
+	display: -webkit-box;
+	display: -webkit-flex;
+	display: flex;
+	-webkit-box-pack: justify;
+	-webkit-justify-content: center;
+	justify-content: center;
+}
+
+.status .login-status .btn a {
+	margin: 0 .2rem;
+	width: 2.1333rem;
+	height: .6666rem;
+	font-size: .3266rem;
+	color: rgba(255, 255, 255, 1);
+	line-height: .6666rem;
+	text-align: center;
+	background: rgba(234, 194, 120, 1);
+	border-radius: .3333rem;
+}
+
+/* 会员类型 */
+.member-type {
+	display: -webkit-box;
+	display: -webkit-flex;
+	display: flex;
+	-webkit-flex-wrap: wrap;
+	flex-wrap: wrap;
+	padding-bottom: .5rem;
+}
+
+.member-type .types-item {
+	padding-top: .8rem;
+	padding-bottom: .32rem;
+	margin-top: 1rem;
+	margin-right: .64rem;
+	width: 2.64rem;
+	background: rgba(255, 255, 255, 1);
+	box-shadow: 0px 0px .1333rem 0px rgba(189, 189, 189, 0.5);
+	border-radius: .08rem;
+	position: relative;
+	text-align: center;
+}
+
+.member-type .types-item:nth-child(3n) {
+	margin-right: 0;
+}
+
+.member-type .types-item .pic {
+	width: 1.3333rem;
+	height: 0;
+	padding-top: 1.3333rem;
+	border-radius: 50%;
+	overflow: hidden;
+	transform: translate(-50%, -50%);
+	position: absolute;
+	top: 0;
+	left: 50%;
+}
+
+.member-type .types-item .pic img {
+	width: 100%;
+	height: 100%;
+	position: absolute;
+	left: 0;
+	top: 0;
+}
+
+.member-type .types-item .level {
+	margin-bottom: .1rem;
+	font-size: .4rem;
+	color: rgba(51, 51, 51, 1);
+}
+
+.member-type .types-item .price {
+	font-size: .3733rem;
+	color: rgba(215, 162, 106, 1);
+}
+
+/* 会员特权 */
+.member-title {
+	padding-left: .64rem;
+	font-size: .5066rem;
+	color: rgba(215, 162, 106, 1);
+	position: relative;
+}
+
+.member-title::before {
+	content: "";
+	width: .5066rem;
+	height: .5066rem;
+	background-image: url(../images/vip.png);
+	background-repeat: no-repeat;
+	background-size: 100% 100%;
+	position: absolute;
+	left: 0;
+	top: 50%;
+	transform: translateY(-50%);
+}
+
+.member-priv {
+	margin-top: .44rem;
+	padding-bottom: .6666rem;
+}
+
+.member-priv .no-data {
+	color: rgba(136, 136, 136, 1);
+	font-size: .32rem;
+	text-align: center;
+	padding: .4rem 0;
+}
+
+.member-priv .priv-tabs {
+	margin-top: .2666rem;
+	display: -webkit-box;
+	display: -webkit-flex;
+	display: flex;
+	-webkit-box-pack: justify;
+	-webkit-justify-content: space-between;
+	justify-content: space-between;
+}
+
+.member-priv .priv-tabs .item {
+	font-size: .4rem;
+	color: rgba(51, 51, 51, 1);
+}
+
+.member-priv .priv-tabs .item.active {
+	color: rgba(215, 162, 106, 1);
+}
+
+.member-priv .priv-list {
+	display: none;
+	-webkit-flex-wrap: wrap;
+	flex-wrap: wrap;
+}
+
+.member-priv .priv-list.active {
+	display: -webkit-box;
+	display: -webkit-flex;
+	display: flex;
+}
+
+.member-priv .priv-list .item {
+	width: calc(50% - .2rem);
+	margin-right: .4rem;
+	margin-top: .4rem;
+}
+
+.member-priv .priv-list .item:nth-child(2n) {
+	margin-right: 0;
+}
+
+.member-priv .priv-list .pic {
+	display: block;
+	height: 0;
+	padding-top: 2.44rem;
+	position: relative;
+	border-radius: .05333rem;
+	overflow: hidden;
+}
+
+.member-priv .priv-list .pic img {
+	width: 100%;
+	height: 100%;
+	position: absolute;
+	left: 0;
+	top: 0;
+}
+
+.member-priv .priv-list .name {
+	margin-top: .1333rem;
+	display: block;
+	font-size: .3733rem;
+	color: rgba(51, 51, 51, 1);
+	overflow: hidden;
+	text-overflow: ellipsis;
+	white-space: nowrap;
+}
+
+.member-priv .priv-list .grid {
+	margin-top: .1333rem;
+	display: -webkit-box;
+	display: -webkit-flex;
+	display: flex;
+	-webkit-box-pack: justify;
+	-webkit-justify-content: space-between;
+	justify-content: space-between;
+}
+
+.member-priv .priv-list .line {
+	font-size: .32rem;
+	color: rgba(136, 136, 136, 1);
+}
+
+.member-priv .priv-list .price {
+	font-size: .3733rem;
+	color: rgba(215, 162, 106, 1);
+}
+
+.member-priv .priv-list .free {
+	font-size: .3733rem;
+	color: rgba(0, 189, 33, 1);
+}
+
+.member-priv .priv-more {
+	display: block;
+	margin: .4rem auto 0;
+	color: rgba(181, 181, 181, 1);
+	font-size: .3466rem;
+	width: 2.1333rem;
+	height: .6666rem;
+	text-align: center;
+	line-height: .6666rem;
+	border-radius: .3333rem;
+	border: 1px solid rgba(181, 181, 181, 1);
+}
+
+
+/* 最新会员 */
+.member-latest {
+	margin-top: .4rem;
+}
+
+.latest-grid {
+	display: -webkit-box;
+	display: -webkit-flex;
+	display: flex;
+	-webkit-flex-wrap: wrap;
+	flex-wrap: wrap;
+}
+
+.member-latest .latest-item {
+	width: calc(25% - .15rem);
+	margin-right: .2rem;
+	margin-top: .4rem;
+}
+
+.member-latest .latest-item:nth-child(4n) {
+	margin-right: 0;
+}
+
+.member-latest .latest-item .pic {
+	margin: 0 auto;
+	width: 1.3333rem;
+	height: 0;
+	padding-top: 1.3333rem;
+	border-radius: 50%;
+	overflow: hidden;
+	box-shadow: 0px 0.0266rem 0.1066rem 0px rgba(189, 189, 189, 0.5);
+}
+
+.member-latest .latest-item .pic img {
+	width: 100%;
+	height: 100%;
+	position: absolute;
+	left: 0;
+	top: 0;
+}
+
+.member-latest .latest-item .name {
+	margin-top: .25rem;
+	font-size: .3733rem;
+	color: rgba(51, 51, 51, 1);
+	text-align: center;
+	overflow: hidden;
+	text-overflow: ellipsis;
+	white-space: nowrap;
+}

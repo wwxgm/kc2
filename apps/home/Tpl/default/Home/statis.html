@@ -1,0 +1,191 @@
+<include file="__THEME__/public_header" />
+<link rel="stylesheet" href="__APP__/css/index.css">
+<!--header end-->
+<include file="../User/public/_top" />
+<!--centerbox end-->
+<style>
+    .statis-box ul{padding: 0 10px;line-height: 20px;text-align: center;height: 20px;margin-top: 5px}
+    .statis-box ul li{width: 6%;float: left;font-size: 16px;padding: 5px 10px;}
+    .statis-box ul li a{color: #000}
+    .active{border-bottom: 5px solid #00BED4;color: #fff}
+    .current{background: #00BED4;color: #fff;}
+    .statis-paging .right a{width: 25px;height: 25px;display: inline-block;line-height: 25px;text-align: center;border-radius: 4px;font-size: 14px;margin: 0 2px;}
+    .statis-paging .right {text-align: right}
+    .statis-paging .right .next,.statis-paging .right .pre{width: 70px;background: #e2e8f4;color: #000;height: 28px;line-height: 28px;}
+    .statis-paging .right .next:hover{background: #00BED4;color: #fff;}
+    .statis-paging .right .pre:hover{background: #00BED4;color: #fff;}
+    .statis-paging .right span{font-size: 14px;}
+    .statis-table tr td{text-align: center}
+</style>
+
+<div class="content cbg">
+    <div class="wrap">
+        <div class="statis-header">
+            <div class="statis-header-item yellow">课程数量</div>
+            <div class="statis-header-item skyblue">报名用户</div>
+            <div class="statis-header-item violet">付费用户</div>
+            <div class="statis-header-item wathet">销售额</div>
+            <div class="statis-header-item lakeblue">分成总额</div>
+        </div>
+        <div class="statis-time statis-time-flex">
+            <form action="" class="statis-time-flex">
+                <div class="statis-time-input">
+                    <input type="text" value="2019-08-21" autocomplete="off" id="timeStart" />
+                </div>
+                <div class="statis-time-line"></div>
+                <div class="statis-time-input">
+                    <input type="text" value="2019-08-22" autocomplete="off" id="timeEnd" />
+                </div>
+                <input class="statis-time-submit" type="submit" value="确定" />
+            </form>
+        </div>
+        <!--课程数量-->
+        <div class="statis-box">
+            <div class="statis-title">表格标题</div>
+            <ul>
+                <li <if condition="($_GET['t'] eq 1) || ($_GET['t'] eq '')">class="active"</if>><a href="{:U('home/Home/statis',array('t'=>1))}">点播课程</a></li>
+                <li <if condition="$_GET['t'] eq 2">class="active"</if>><a href="{:U('home/Home/statis',array('t'=>2))}">直播课程</a></li>
+                <li <if condition="$_GET['t'] eq 3">class="active"</if>><a href="{:U('home/Home/statis',array('t'=>3))}">线下课程</a></li>
+            </ul>
+            <div class="statis-table">
+                <table>
+                    <tr>
+                        <th>序号</th>
+                        <th>课程名称</th>
+                        <th>销售价格</th>
+                        <th>学习人数</th>
+                        <th>下架时间</th>
+                    </tr>
+                    <if condition="(($_GET['t'] eq 1) || ($_GET['t'] eq ''))">
+                        <volist name="video.data" id="vk">
+                            <tr>
+                                <td>{$vk.id}</td>
+                                <td>{$vk.video_title}</td>
+                                <td>{$vk.t_price}</td>
+                                <td>{$vk.video_order_count}</td>
+                                <td>{$vk.uctime|date='Y-m-d',###}</td>
+                            </tr>
+                        </volist>
+                    <elseif condition="$_GET['t'] eq 2" />
+                        <volist name="live.data" id="lk">
+                            <tr>
+                                <td>{$lk.id}</td>
+                                <td>{$lk.video_title}</td>
+                                <td>{$lk.t_price}</td>
+                                <td>{$lk.video_order_count}</td>
+                                <td>{$lk.uctime|date='Y-m-d',###}</td>
+                            </tr>
+                        </volist>
+                    <elseif condition="$_GET['t'] eq 3" />
+                        <volist name="under_course.data" id="uk">
+                            <tr>
+                                <td>{$uk.course_id}</td>
+                                <td>{$uk.course_name}</td>
+                                <td>{$uk.course_price}</td>
+                                <td>{$uk.course_order_count}</td>
+                                <td>{$uk.uctime|date='Y-m-d',###}</td>
+                            </tr>
+                        </volist>
+                    </if>
+                </table>
+                <!--分页-->
+                <div class="statis-paging">
+                    <div class="right">
+                        <?php
+                            if(($_GET['t'] == 1) || ($_GET['t'] == '')){
+                                echo $video['html']."<span>共".$video['count']."条记录</span> |<span>共".$video['totalPages']."页</span>";
+                            }else if($_GET['t'] == 2){
+                                echo $live['html']."<span>共".$live['count']."条记录</span> |<span>共".$live['totalPages']."页</span>";
+                            }else if($_GET['t'] == 3){
+                                echo $under_course['html']."<span>共".$under_course['count']."条记录</span> |<span>共".$under_course['totalPages']."页</span>";
+                            }
+                        ?>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <!--报名用户-->
+        <div class="statis-box">
+            <div class="statis-title">表格标题</div>
+            <ul>
+                <li><a href="">点播课程</a></li>
+                <li><a href="">直播课程</a></li>
+                <li><a href="">线下课程</a></li>
+            </ul>
+            <div class="statis-table" style="margin-top: 0">
+                <table>
+                    <tr>
+                        <th>序号</th>
+                        <th>第二列</th>
+                        <th>第三列</th>
+                        <th>第四列</th>
+                        <th>第五列标题</th>
+                    </tr>
+                    <tr>
+                        <td>1</td>
+                        <td>内容展示</td>
+                        <td>内容展示</td>
+                        <td>内容展示</td>
+                        <td>一共暂时五列</td>
+                    </tr>
+                    <tr>
+                        <td>1</td>
+                        <td>内容展示</td>
+                        <td>内容展示</td>
+                        <td>内容展示</td>
+                        <td>一共暂时五列</td>
+                    </tr>
+                    <tr>
+                        <td>1</td>
+                        <td>内容展示</td>
+                        <td>内容展示</td>
+                        <td>内容展示</td>
+                        <td>一共暂时五列</td>
+                    </tr>
+                    <tr>
+                        <td>1</td>
+                        <td>内容展示</td>
+                        <td>内容展示</td>
+                        <td>内容展示</td>
+                        <td>一共暂时五列</td>
+                    </tr>
+                    <tr>
+                        <td>1</td>
+                        <td>内容展示</td>
+                        <td>内容展示</td>
+                        <td>内容展示</td>
+                        <td>一共暂时五列</td>
+                    </tr>
+                    <tr>
+                        <td>1</td>
+                        <td>内容展示</td>
+                        <td>内容展示</td>
+                        <td>内容展示</td>
+                        <td>一共暂时五列</td>
+                    </tr>
+                </table>
+
+                <div class="statis-paging">
+                    <div class="statis-paging-nav">
+                        <a href="" class="active">1</a>
+                        <a href="">2</a>
+                        <a href="">3</a>
+                        <a href="">4</a>
+                    </div>
+                    <div class="statis-paging-exe">显示1-12条记录，共43条记录，共4页</div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+<include file="__THEME__/public_footer" />
+<script src="__APP__/js/laydate/laydate.js"></script>
+<script>
+    // 筛选时间
+    laydate.render({
+        elem: '#timeStart'
+    });
+    laydate.render({
+        elem: '#timeEnd'
+    });
+</script>

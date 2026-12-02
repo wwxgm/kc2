@@ -1,0 +1,212 @@
+<include file="__THEME__/public_header" />
+<link rel="stylesheet" href="__APP__/css/right.css">
+<style type="text/css">
+.center_left{float:left;overflow:hidden;border-radius:4px}
+.center_right{float:right}
+.center_right_tit div .on{color:#00BED4}
+.user-con-title a{float:left;width:auto}
+.box_block ul{width: 100%;height: auto;overflow: hidden;}
+.box_block{padding: 20px 0 20px 40px;width: 100%}
+.back_list{width: 240px;height: 150px;border-radius: 10px;background: #fafafa;border: 1px solid #dcdcdc;float: left;margin-right: 30px;margin-bottom: 30px;}
+.back_list .back_name{margin: 10px 0px 16px 0px;font-size: 14px;color: #333;margin-left: 20px;font-weight: bold;}
+.back_list .back_people{margin: 16px 0 16px 0;font-size: 16px;color: #333;margin-left: 20px;}
+.back_list .back_num{margin-left: 20px;font-size: 16px;color: #333;}
+.back_list .del_band{border-top: 1px dashed #dcdcdc;text-align: right;height: 30px;line-height: 30px;}
+.back_list .del_band a{color: #888;font-size: 12px;margin-right: 10px;}
+</style>
+<!--centerbox end-->
+<div class="content cbg">
+    <div class="wrap">
+        <include file="../User/public/_left" />
+
+        <div class="center_right">
+            <div class="center_right_tit">
+                <div class="user-con-title">
+                    <h5>绑定银行卡</h5>
+                </div>
+            </div>
+
+            <div class="center_right_con Manage_all" style="display:block;">
+                <if condition="$_GET['edit'] eq 'yes'">
+                    <div class="user-Release">
+                        <form method="post" action="{:U('home/User/card')}" class="infobox">
+                            <dl>
+                                <dt><span>*</span>开户姓名：</dt>
+                                <dd>
+                                    <input type="text" class="inp01" rel="开户姓名" id= "cardname"  name="accountmaster" value="{$data['accountmaster']}" style="color:#666">
+                                    <p >请填写与您提供的银行账户持卡人姓名开户姓名。</p>
+                                </dd>
+                            </dl>
+                            <dl>
+                                <dt><span>*</span>银行帐号：</dt>
+                                <dd>
+                                    <input type="text" id ="bankcard" class="inp01" rel="银行帐号" name="account" value="{$data['account']}">
+                                    <p >请填写与您提供的银行账户持卡人姓名一致的储蓄卡帐号。</p>
+                                </dd>
+                            </dl>
+                            <dl>
+                                <dt><span>*</span>手 机：</dt>
+                                <dd>
+                                    <input type="text" class="inp01" id="head_search" rel="手机" name="tel_num" value="{$data['tel_num']}" style="color:#666">
+                                    <p >请填写你的手机号码</p>
+                                </dd>
+                            </dl>
+                            <dl>
+                                <dt><span>*</span>开户银行：</dt>
+                                <dd>
+                                    <select class="inputcheckbox select" name="accounttype" style="width:392px ;padding-left:10px;">
+                                        <option value="">-选择银行-</option>
+                                        <?php foreach($banks as $bank):?>
+                                        <option <?php echo $data['accounttype']==$bank?' selected="selected"':''?> value="{$bank}">{$bank}</option>
+                                        <?php endforeach;?>
+                                    </select>
+                                </dd>
+                            </dl>
+                            <dl>
+                                <dt><span>*</span>开户地区：</dt>
+                                <dd style="width: 400px;">
+                                    <style>
+                                        #area{margin-right: 15px;height: 40px;width: 118px; border-radius: 4px;border: solid 1px #b6c7d6;line-height: 34px;padding: 0;}
+                                    </style>
+                                    {:W('CategoryLevel',array('table'=>'area','id'=>'city_ids_'))}
+                                </dd>
+                            </dl>
+                            <dl>
+                                <dt><span>*</span>开户分行地址：</dt>
+                                <dd>
+                                    <textarea class="tex01" id="bankarea"  name="bankofdeposit">{$data['bankofdeposit']}</textarea>
+                                    <p >详细的分行地址/开户行，如不清楚，请咨询银行客服。</p>
+                                </dd>
+                            </dl>
+                            
+                            <dl>
+                                <dd>
+                                    <a href="javascript:;" class="btn" type="button"  style="height: 40px;line-height: 40px;"onclick="saveCard(this)">提 交</a>
+                                </dd>
+                            </dl>
+                        </form>
+
+                        <style type="text/css">
+                            .user-set-sz .label{ width:110px}
+                            .user-set-sz li p{ left:115px}
+                            .user-set-sz{ padding-left:130px}
+                            .user-set-sz .user-submit{ width:332px;}
+                        </style>
+                    </div>
+
+                    <else/>
+
+                    <if condition="$isEditCard">
+                        <div class="cent_r_box pb40 clearfix">
+                            <div class="box_block">
+                                <ul>
+                                <volist name="card_data" id="data">
+                                  <li class="back_list">
+                                    <div class="back_name"><?php echo $data['accounttype']?></div>
+                                    <div class="back_num"><?php echo $data['account']?></div>
+                                    <div class="back_people"><?php echo $data['accountmaster']?></div>
+                                    <div class="del_band"><a href="javascript:;" onclick="doBond(this,{$data['id']})">解除绑定</a></div>
+                                  </li>
+                                </volist>
+                                </ul>
+                                <!-- <?php echo $data['tel_num']?> -->
+                                        <!--{:U('home/User/card', array('edit'=>'yes'))}-->
+                                        <div class="back_card">
+                                          <span class="creat_card">添加银行卡</span>
+                                          <a href="{:U('home/User/card', array('edit'=>'yes'))}"><span class="icon icon-jia"><span/></a>
+                                      </div>
+
+                            </div>
+
+                            </div>
+                        <else/>
+                        <ul>
+                          <li class="creat_card bumt">
+                            <div class="back_card">
+                              <span class="creat_card">添加银行卡</span>
+                            <a href="{:U('home/User/card', array('edit'=>'yes'))}"><span class="icon icon-jia"><span/></a>
+                          </div>
+                          </li>
+                        </ul>
+
+                    </if>
+                </if>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script type="text/javascript">
+
+    function saveCard(o){
+        if(!$('#cardname').val()){
+            ui.error('请输入开户姓名');
+            $('#cardname').focus(); return false;
+        }
+        if(!/^\d{16,19}$/.test($('#bankcard').val())){
+            ui.error("请正确的银行帐号");
+            $('#bankcard').focus(); return false;
+        }
+        if(!PHONE_MATCH.test($('#head_search').val())){
+            ui.error("请输入正确的手机");
+            $('#head_search').focus(); return false;
+        }
+
+        var form = $(o).parents('form');
+        var val = form.find('select:first').children(':selected').val();
+        if(!$.trim(val)){
+            ui.error("请选择开户银行");
+            form.find('select:first').focus();
+            return false;
+        }
+        var province = form.find('select#province').children(':selected').val();
+        var city = form.find('select#city').children(':selected').val();
+        if(province<=0||city<=0){
+            ui.error('请选择开户地区');
+            return false;
+        }
+
+        var itxts = form.find('input:text');
+        if(!$('#bankarea').val()) {
+            ui.error('请输入详细开户行');
+            $('#bankarea').focus();
+            return false;
+        }
+        
+        $.post("{:U('home/User/card')}", form.serialize(), function(data){
+            if(data.status){
+                ui.success(data.info, {
+                    end: function() {
+                        window.location = "{:U('home/User/card')}";
+                    }
+                });
+            }else{
+                ui.error(data.info);
+            }
+        }, 'json');
+    }
+
+    function doBond(obj,id){
+        if(id == '' || !id){
+            ui.error("请选择要解绑的银行卡");return false;
+        }
+
+        ui.confirm('确定解绑该银行卡？', {
+            yes: function () {
+                $.post("{:U('home/User/doBondUncard')}", {id:id}, function(data){
+                    if(data.status){
+                        ui.success(data.info, {
+                            end: function() {
+                                window.location = "{:U('home/User/card')}";
+                            }
+                        });
+                    }else{
+                        ui.error(data.info);
+                    }
+                }, 'json');
+            }
+        });
+    }
+</script>
+
+<include file="__THEME__/public_footer" />

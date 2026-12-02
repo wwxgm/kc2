@@ -1,0 +1,29 @@
+#wuliutanbox{position:fixed;top:0;left:0;z-index:10000;display:none;width:100%;height:500px;background-color:#0AAAF0;background-color:rgba(0,0,0,.4)}
+#wuliutanbox .wlck_div{position:absolute;top:50%;left:50%;margin:0 auto;padding-bottom:30px;width:95%;-webkit-border-radius:5px;-moz-border-radius:5px;border-radius:5px;background-color:#fff;-webkit-transform:translate(-50%,-50%);-moz-transform:translate(-50%,-50%);-o-transform:translate(-50%,-50%);transform:translate(-50%,-50%);-ms-transform:translate(-50%,-50%)}
+#wuliutanbox .wlck_view{overflow-y:auto;max-height:300px}
+#wuliutanbox .wlck_div>p:nth-child(1){padding:3% 0;width:100%;border-bottom:1px solid #dcdcdc;text-align:center}
+#wuliutanbox .wlck_div>p{padding:2% 0 2% 5%}
+#wuliutanbox .wlck_view li{position:relative;margin-left:5%;padding-left:3%;border-left:1px solid #dcdcdc}
+#wuliutanbox .wlck_view li i{position:absolute;top:0;left:-9px;color:#dcdcdc}
+#wuliutanbox .wlck_view li:nth-child(1) i{color:#ee5347}
+.icon-guanbi{position:absolute;top:7px;right:11px;font-size:14px}
+.comment_list .new_discusslist{clear:both;margin:0;padding:0;background-color:#fff}
+.comment_list .new_discusslist>div{padding:1% 5%;border-bottom:1px solid rgba(191,191,191,.3);margin: 0}
+.commentbox .comment_list{padding:0}
+.new_discusslist_top img{float:left;margin:0;width:18%}
+.comment_list .new_discusslist .new_discusslist_top{padding:4% 5%}
+.new_discusslist_top,.new_discusslist_top div{overflow:hidden}
+.new_discusslist_top div:nth-child(3){margin:5% 0 0 0}
+.new_discusslist_top div p:nth-child(1){float:left;padding-left:5%;color:#282727}
+.new_discusslist_top div p:nth-child(2){float:right;color:#282727}
+.new_discusslist_top div:nth-child(2) p:nth-child(2){color:red}
+.new_discusslist_section i{float:left;width:40px;height:40px;text-align:center;font-size:200%;line-height:40px}
+.new_discusslist_section p{color:#393939;line-height:20px;padding-left: 40px;}
+.new_discusslist_section p:nth-child(3){color:#868686}
+.comment_list .new_discusslist .new_discusslist_bottom{margin-bottom:0;color:#868686}
+.new_discusslist_bottom p{border:none;line-height:20px}
+.commentbox{background:0 0}
+body{background-color:#EFEFEF}
+.new_discusslist{position:relative}
+.lookwuliu{position:absolute;right:2%;bottom:3%;padding:0 3px;border:1px solid #000}
+.new_discusslist_top div .meymoe{float:right}

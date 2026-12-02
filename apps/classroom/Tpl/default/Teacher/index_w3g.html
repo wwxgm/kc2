@@ -1,0 +1,266 @@
+<include file="__THEME__/public_header_w3g"/>
+<link rel="stylesheet" href="__APP__/css/teacher_index_3g.css">
+<style>
+  .maskbox{position:fixed;left:0;top:100px;width:100%;height:100%;z-index:99;display:none}
+  .one-nav-layer{width:100%;overflow:hidden;background-color:white;padding-bottom:20px;overflow-y:auto;height:246px;position:relative}
+  .one-nav-layer ul{float:left;width:33%;line-height:40px}
+  .one-nav-layer ul li{float:none;margin:0;width:100%;height:auto}
+  .one-nav-layer ul li a{padding-left:10px}
+  .one-nav-layer ul li [type=chick]{color:#00bed4;border-bottom:1px solid #00bed4}
+  .one-nav-layer [type=button]{border-radius:4px;padding:5px 15px;color:#fff;position:absolute;right:20px;bottom:10px;background-color:#00BED4;border:1px solid transparent}
+</style>
+<div class="cover"></div>
+<div class="min-height-wrap">
+  <div class="maskbox"></div>
+  <div class="body">
+    <ul class="selectul">
+
+      <li class="r02 border_sx" name="list_dl">
+        <div class="hd"><php>if($cateId){</php>{$title}<php>}else{</php>全部<php>}</php><i></i></div>
+        <div class="bd">
+          <dl>
+            <div class="one-nav-layer">
+              <php>
+                function createHtml($createFromData = [],$cid = null){
+                  foreach ($createFromData as $key => $value) {
+                    if (is_array($value) && $value) {
+                      $attr  = [];
+                      $isone = false;
+                      foreach ($value as $k => $v) {
+                        if ($isone === false) {
+                          echo '<ul class="three-selectul selectul-' . $v['pid'] . '">';
+                          echo '<li data-pid="' . $v['pid'] . '" data-cid="0"><a href="javascript:void(0)">不限</a></li>';
+                          $isone = true;
+                        }
+                        echo '<li data-pid="' . $v['pid'] . '" data-cid="' . $v['id'] . '"><a href="javascript:void(0)">' . $v['title'] . '</a></li>';
+                        if ($v['child']) {
+                          $attr[] = $v['child'];
+                        }
+                      }
+                      echo '</ul>';
+                      if ($attr) {
+                        createHtml($attr);
+                      }
+                    }
+                  }
+                }
+                createHtml([$cateData],0);
+              </php>
+              <div type="button" id="search_by_cid">确定</div>
+            </div>
+          </dl>
+        </div>
+      </li>
+      <li class="r03" name="list_dl">
+        <div class="hd">筛选<i></i></div>
+        <div class="bd">
+          <dl>
+            <dt>课程类型</dt>
+            <dd name="group-list">
+              <a href="javascript:;" class="screen <eq name="course_type" value="">checked</eq>" data-type="course_type" data-value="0" >不限<span class="icon-ck"></span></a>
+              <a href="javascript:;" class="screen <eq name="course_type" value="1">checked</eq>" data-type="course_type" data-value="1" >点播<span class="icon-ck"></span></a>
+              <a href="javascript:;" class="screen <eq name="course_type" value="2">checked</eq>" data-type="course_type" data-value="2" >直播<span class="icon-ck"></span></a>
+            </dd>
+          </dl>
+        </div>
+      </li>
+      <li class="r01" name="list_dl">
+        <div class="hd"><switch name="sort_type"><case value="1">最热</case><case value="2">最新</case><default/>综合排序</switch><i></i></div>
+        <div class="bd">
+          <dl>
+            <dd <eq name='sort_type' value=''> class="active"</eq>><a href="javascript:;" class="screen" data-type="sort_type" data-value="">综合排序</a></dd>
+            <dd <eq name="sort_type" value="1">class="active"</eq>><a href="javascript:;" class="screen" data-type="sort_type" data-value="1">最热</a></dd>
+            <dd <eq name="sort_type" value="2">class="active"</eq>><a href="javascript:;" class="screen" data-type="sort_type" data-value="2">最新</a></dd>
+          </dl>
+        </div>
+      </li>
+    </ul>
+    <section class="bg_box">
+      <ul class="teacherlist clearfix" >
+        <php>if($listData){</php>
+        <volist name="listData" id="vo">
+          <li>
+            <a href="{:U('classroom/Teacher/view',array('id'=>$vo['id']))}" class="name">
+              <img src="{:getCover($vo['head_id'],200,200)}" alt="{$vo.name}">
+              <div class="tit">
+                <h3>{:mStr(t($vo['name']),15)}</h3>
+                <span>{:mStr(t($vo['school']),10)}</span>
+              </div>
+              <!-- <div class="dis">{:mStr($vo['info'],35)}</div> -->
+            </a>
+          </li>
+        </volist>
+        <php>}else{</php>
+        <include file="__THEME__/no_data_w3g" />
+        <php>}</php>
+      </ul>
+    </section>
+  </div>
+  <php>if($listData){</php>
+  <div class="loadding">
+    <if condition="$data['nowPage'] eq $data['totalPages']">
+      <div>再拉也没有了。。</div><else/>正在加载更多。。
+    </if>
+  </div>
+  <a class="backtop"></a>
+  <php>}</php>
+</div>
+<script>
+  $(function(){
+    $(".hd").click(function(){
+      if($(".maskbox").css("display")=="none") {
+        $(".maskbox").css({"display": "block"});
+      }else{
+        $(".maskbox").css({"display": "none"});
+      }
+      $(".one-nav-layer .three-selectul").first().show().siblings('ul').hide();
+    });
+    /*确定点击*/
+    (function () {
+      $(".bd").on("click",".one-nav-layer ul li a",function () {
+        $(this).parent().parent().children().children().attr("type","");
+        $(this).attr("type","chick");
+      });
+
+      $(".bd").on("click",".one-nav-layer [type=button]",function(){
+        var typedata=[];
+        for (var i=0;i<$("[type=chick]").length;i++){
+          typedata[i]=$($("[type=chick]")[i]).attr("uid")
+        }
+        /*typedata 为uid 分类识别凭证*/
+        /* 请求处理程序..*/
+      });
+    })();
+
+    // 选择专业
+    $(".three-selectul li").click(function(){
+      // 当前选中
+      $(this).addClass("on").siblings("li").removeClass("on");
+      var id = $(this).data('cid');
+      // 锁定当前点击的列表
+      $(this).parents(".three-selectul").addClass("locked");
+      $(this).parents(".three-selectul").nextAll(".three-selectul").removeClass("locked");
+      $(this).siblings().each(function(){
+        var cid = $(this).data('cid');
+        if(cid == 0){
+          return false;
+        }
+        $(".selectul-"+cid).removeClass("locked");
+        $(".selectul-"+cid).find("li").first().addClass("on").siblings().removeClass("on");
+      });
+      $(this).parents(".three-selectul").siblings(".three-selectul").not($(".locked")).hide();
+      $(".selectul-"+id).show();
+    });
+
+    //分类筛选
+    var cateId = "",
+        sort_type = "{$sort_type}";
+    $("#search_by_cid").click(function(){
+      //获取选中分类
+      cateId = $(".three-selectul.locked").last().find(".on").data("cid");
+      if(cateId == 0){
+        cateId = $(".three-selectul.locked").last().prev().find(".on").data("cid");
+      }
+      //获取排序规则
+      var sort = $(".active a.screen").data("value");
+      if(sort){
+        sort_type = sort;
+      }
+      var course_type = $("dd[name='group-list'] .checked").data('value');
+      if(typeof(course_type) != 'undefined'){
+        var url = U("classroom/Teacher/index",['cateId='+cateId,'sort_type='+sort_type,'course_type='+course_type]);
+      }else{
+        var url = U("classroom/Teacher/index",['cateId='+cateId,'sort_type='+sort_type]);
+      }
+      window.location.href = url;
+    });
+
+    //同步请求
+    $(".screen").click(function(){
+      var _this = this;
+      var type  = $(_this).data("type"),
+          value = $(_this).data("value"),
+          baseUrl = "{:U('classroom/Teacher/index')}";
+      window.location.href = getRequestUrl(type,value,baseUrl);
+    });
+    function getRequestUrl(field,value,baseUrl){
+      if(field){
+        //匹配是否有该参数
+        var reg = new RegExp("(^|&)" + field + "=([^&]*)(&|$)", "i");
+        var r = window.location.search.substr(1).match(reg);
+        //已经存在参数
+        var in_params = false;
+        if (r != null){
+          in_params = true;
+        }
+        //获取参数部分
+        var url = window.location.search;
+        var replaceReg = new RegExp(field+'=[^&]+','g');
+        if(value){
+          //合法参数传递方式
+          if(in_params){
+            url = url.replace(replaceReg,field+'='+value);
+          }else{
+            if(url.indexOf("?") != -1){
+              url += '&'+field+'='+value;
+            }else{
+              url += '?'+field+'='+value;
+            }
+          }
+        }else{
+          //如果value不存在,移除该参数
+          url = url.replace(replaceReg,'');
+        }
+      }
+      url = url.replace(/&{2,}/,'&').replace(/&$/,'');
+      setsearchUrl = url;
+      return baseUrl ? baseUrl+url: document.domain + url;
+    }
+    // 设置本地缓存，并清空
+    var storage = window.localStorage; storage.clear();
+    var p = 1;
+    storage.setItem('now_page',p);  // 设置初始参数
+    $(window).scroll(function(){
+      //已经滚动到上面的页面高度
+      var scrollTop = Math.ceil($(this).scrollTop());
+      //页面高度
+      var scrollHeight = $(document).height();
+      //浏览器窗口高度
+      var windowHeight = $(this).height();
+      //此处是滚动条到底部时候触发的事件，在这里写要加载的数据，或者是拉动滚动条的操作
+      if (scrollHeight == scrollTop + windowHeight) {
+        var totalPages = parseInt("{$data['totalPages']}"),     // 数据总页数
+            now_page   = parseInt(storage.getItem('now_page')); // 缓存的查询数据的页，避免重复加载
+        if( (now_page>p || now_page==1) && p<totalPages ){      // 缓存的页数与当前页
+          storage.setItem('now_page', p);                       // 缓存是当前页，用于getItem时不重复
+          p = p + 1;                                            // 加页查询
+          ajaxBang();
+        }
+      }
+    });
+    //请求事件
+    function ajaxBang(){
+      $.ajax({
+        type: "GET",
+        url : "{:U('classroom/Teacher/getTeacherList')}",
+        data: "p="+p+"&sort_type={$_GET['sort_type']}&cateId={$_GET['cateId']}&course_type={$_GET['course_type']}&mhm_id={$_GET['mhm_id']}",
+        dataType:"json",
+        success:function(data){
+          appendHtml(data);
+        }
+      });
+    }
+    //追加html
+    function appendHtml(data){
+      $(".teacherlist").append(data.data);
+      if(!p || p >= data.totalPages){
+        $('.loadding').html('<div>再拉也没有了。。</div>');
+        return false;
+      }else{
+        p = data.nowPage;//下一页
+        storage.setItem('now_page', p+1); // 缓存成功后的下一页，保证此时缓存数据不与触底是p相同
+      }
+    }
+  });
+</script>
+<include file="__THEME__/public_footer_w3g"/>

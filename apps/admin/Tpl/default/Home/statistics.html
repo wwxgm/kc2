@@ -1,0 +1,183 @@
+<include file="__THEME__/admin_header"/>
+<style>
+    /*用户信息表样式*/
+    .list .user-info th,.list .count-info th{text-align: center;height:80px;width:15%;color:#ffffff;font-size:18px;border-radius:6px;}
+    .list .user-info th p,.list .count-info th p{color:#ffffff;margin-top:5px;}
+    .list .user-info th:last-child{background: #ffffff}
+    .list .user-info th:nth-child(1){background:rgba(146,103,255,1);border-radius:30px 0 0 30px;height:63px;width:470px}
+    .list .user-info th:nth-child(2){height:64px;width:511px;background:rgba(124,72,254,1);border-radius:0;}
+    .list .user-info th:nth-child(3){background:rgba(146,103,255,1);border-radius:0 30px 30px 0;height:63px;width:470px}
+    .list .user-info th:nth-child(4){background:linear-gradient(90deg,rgba(66,201,136,1) 0%,rgba(91,218,121,1) 100%);}
+    .list .user-info th:nth-child(5){background:linear-gradient(90deg,rgba(76,140,236,1) 0%,rgba(43,184,245,1) 100%)}
+
+    .list .count-info th:nth-child(1){background: linear-gradient(90deg,rgba(76,140,236,1) 0%,rgba(43,184,245,1) 100%);}
+    .list .count-info th:nth-child(2){background: linear-gradient(90deg,rgba(66,201,136,1) 0%,rgba(91,218,121,1) 100%);}
+    .list .count-info th:nth-child(3){background: linear-gradient(90deg,rgba(76,140,236,1) 0%,rgba(43,184,245,1) 100%);}
+    .list .count-info th:nth-child(4){background: linear-gradient(90deg,rgba(66,201,136,1) 0%,rgba(91,218,121,1) 100%);}
+    .list .count-info th:nth-child(5){background: linear-gradient(90deg,rgba(76,140,236,1) 0%,rgba(43,184,245,1) 100%);}
+    /* 访问信息表样式 */
+    .list .visit-info tr th,td{width:25%;text-align: center;}
+    .list .visit-info tr td{border: none;}
+    .list .visit-info tr th,td:first-child{width:5%;}
+    .list .visit-info tr:first-child th{background:#7D5CEB;color:#ffffff}
+    /*
+    .list .visit-info tr:nth-child(3) td{background:#E5E3E9;}
+    .list .visit-info tr:nth-child(3) td:first-child{border-top-left-radius: 8px;border-bottom-left-radius: 8px}
+    .list .visit-info tr:nth-child(3) td:last-child{border-top-right-radius: 8px;border-bottom-right-radius: 8px}
+    */
+    .list .visit-info tr:first-child th:first-child{border-top-left-radius: 8px;border-bottom-left-radius: 8px}
+    .list .visit-info tr:first-child th:last-child{border-top-right-radius: 8px;border-bottom-right-radius: 8px}
+    /* 服务器信息样式 */
+    .list .fuwuqi-info tr th,td{width:15%;text-align: center;}
+    .list .fuwuqi-info tr td{border: none;}
+    .list .fuwuqi-info tr th,td:first-child{width:5%;}
+    .list .fuwuqi-info tr:first-child th{background:#F44B4A;color:#ffffff}
+    .list .fuwuqi-info tr:first-child th:first-child{border-top-left-radius: 8px;border-bottom-left-radius: 8px}
+    .list .fuwuqi-info tr:first-child th:last-child{border-top-right-radius: 8px;border-bottom-right-radius: 8px}
+</style>
+<div id="container" class="so_main">
+    <!--<div class="page_tit">欢迎使用Eduline-互联网在线教育系统</div>-->
+    <div class="form2">
+
+        <h3 onclick="admin.fold('app_1');">用户信息</h3>
+        <div id='app_1' class="list">
+            <table class="user-info" width="100%" cellspacing="30" cellpadding="0" border="0">
+                <tr>
+                    <th>
+                        总注册用户
+                        <p>{$userInfo.totalUser|default=0}</p>
+                    </th>
+                    <th rowspan="2" class="line_l">
+                        近一月活跃用户
+                        <p>{$userInfo.activeUser|default=0}</p>
+                    </th>
+                    <!-- <th class="line_l">
+                        昨日最大在线量
+                        <p>{$userInfo.yesterdayUser|default=0}</p>
+                    </th> -->
+                    <th class="line_l">
+                        当前在线用户数
+                        <p>{$userInfo.onlineUser|default=0}</p>
+                    </th>
+                    <!-- <th class="line_l">
+                        一周最大在线用户数
+                        <p>{$userInfo.weekAvg|default=0}</p>
+                    </th> -->
+                </tr>
+            </table>
+            <table class="count-info" width="100%" cellspacing="30" cellpadding="0" border="0">
+                <tr>
+                    <th>
+                        点播课订单
+                        <p>{$counts.video_order_count|default=0}</p>
+                    </th>
+                    <th rowspan="2" class="line_l">
+                        直播课订单
+                        <p>{$counts.live_order_count|default=0}</p>
+                    </th>
+                    <th class="line_l">
+                        套餐课订单
+                        <p>{$counts.album_order_count|default=0}</p>
+                    </th>
+                    <th class="line_l">
+                        线下课订单
+                        <p>{$counts.lineclass_order_count|default=0}</p>
+                    </th>
+                    <php>if(OPEN_SCHOOL){</php>
+                    <th class="line_l">
+                        商品订单
+                        <p>{$counts.goods_order_count|default=0}</p>
+                    </th>
+                    <php>}</php>
+                </tr>
+            </table>
+            <table class="count-info" width="100%" cellspacing="30" cellpadding="0" border="0">
+                <tr>
+                    <th>
+                        点播课销售额
+                        <p>¥{$counts.video_order_price|number_format=###,2}</p>
+                    </th>
+                    <th rowspan="2" class="line_l">
+                        直播课销售额
+                        <p>¥{$counts.live_order_price|number_format=###,2}</p>
+                    </th>
+                    <th class="line_l">
+                        套餐课销售额
+                        <p>¥{$counts.album_order_price|number_format=###,2}</p>
+                    </th>
+                    <th class="line_l">
+                        线下课销售额
+                        <p>¥{$counts.lineclass_order_price|number_format=###,2}</p>
+                    </th>
+                    <php>if(OPEN_SCHOOL){</php>
+                    <th class="line_l">
+                        商品销售额
+                        <p>¥{$counts.goods_order_price|number_format=###,2}</p>
+                    </th>
+                    <php>}</php>
+                </tr>
+            </table>
+        </div>
+        <h3 onclick="admin.fold('app_2');">访问信息</h3>
+        <div id='app_2' class="list">
+            <table class="visit-info" width="100%" cellspacing="0" cellpadding="0" border="0">
+                <tr>
+                    <th>时间</th>
+                    <th class="line_l">浏览量</th>
+                    <th class="line_l">独立访客量</th>
+                    <th class="line_l">人均浏览次数</th>
+                </tr>
+                <tr>
+                    <td>今日</td>
+                    <td>{$visitCount.today.pv|default=0}</td>
+                    <td>{$visitCount.today.pu|default=0}</td>
+                    <td>{:round($visitCount['today']['pv']/$visitCount['today']['pu'],2)}</td>
+                </tr>
+                <tr>
+                    <td>昨日</td>
+                    <td>{$visitCount.yesterday.pv|default=0}</td>
+                    <td>{$visitCount.yesterday.pu|default=0}</td>
+                    <td>{:round($visitCount['yesterday']['pv']/$visitCount['yesterday']['pu'],2)}</td>
+                </tr>
+                <tr>
+                    <td>一周平均</td>
+                    <td>{$visitCount.weekAvg.pv|default=0}</td>
+                    <td>{$visitCount.weekAvg.pu|default=0}</td>
+                    <td>{:round($visitCount['weekAvg']['pv']/$visitCount['weekAvg']['pu'],2)}</td>
+                </tr>
+            </table>
+        </div>
+        <php>$id = 3;</php>
+        <volist name="statistics" id="channel">
+            <php>$index = $id++;</php>
+            <h3 onclick="admin.fold('app_{$index}');">{$key}</h3>
+            <div id="app_{$index}" class="list">
+                <table class="fuwuqi-info" width="100%" cellspacing="0" cellpadding="0" border="0">
+                        <tr>
+                            <volist name="channel" id="vo">
+                                    <th>{$key}</th>
+                            </volist>
+                        </tr>
+                        <tr>
+                            <volist name="channel" id="vo">
+                                        <td>{$vo}</td>
+                            </volist>
+                        </tr>
+                </table>
+                <!-- <volist name="channel" id="vo">
+                    <dl>
+                        <dt><strong>{$key}：</strong></dt>
+                        <dd>{$vo}</dd>
+                    </dl>
+                </volist> -->
+            </div>
+        </volist>
+    </div>
+</div>
+<include file="__THEME__/admin_footer"/>
+<script>
+    var postURL = "{:U('admin/Update/step01_checkVersionByAjax')}";
+    $.post(postURL, {isCheck: 1}, function (res) {
+        if (res == 1)  $('#updateInfo').show();
+    });
+</script>

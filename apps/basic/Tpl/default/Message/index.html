@@ -1,0 +1,154 @@
+<include file="__THEME__/public_header" />
+<link rel="stylesheet" href="__APP__/css/index.css">
+
+<script>
+    var $CONFIG = new Object();
+    $CONFIG['location'] = 'msglist';
+</script>
+<div class="content">
+    <div class="wrap">
+        <!--左-->
+        <include file="left" />
+
+        <div class="jgpage_right">
+            <div class="jgpage_right_con">
+                <ul class="message_list">
+                    <if condition="$data">
+                    <foreach name="data" item="vo">
+                        <li class="message">
+                            <a target="_blank" title="{$vo['and_user_info']['uname']}"  href="{$vo['and_user_info']['space_url']}">
+                                <img class="userFance" src="{$vo['and_user_info']['avatar_middle']}">
+                            </a>
+                            <div class="name" style="margin-top: 0;">
+                                <a href="{:U('basic/Message/index',array('and_uid'=>$vo['and_user_info']['uid']))}" title="查看与{$vo['and_user_info']['uname']}的所有会话"><span style="font-size: 16px;font-weight: 600;">{$vo['and_user_info']['uname']}</span></a><br/>
+                            </div>
+                            <div class="text info">
+                                <a class="fr" href="javascript:void(0);" onclick="delAllMessage(this,'{$vo[\'list_id\']}');"><i class="icon-sc"></i>删除</a>
+                                <p class="ptext">
+                                    {$vo['last_message']['user_from_info']['uname']}：
+                                    <span class="ptext_text">{$vo.last_message.content|mStr=50|parse_html}</span>
+                                    <span>{$vo.last_message.content|parse_html}</span>
+                                    <a id="zhankai" onclick="zhankai(this)">展开</a>
+                                </p>
+                            </div>
+                            <p><a href="{:U('basic/Message/detail', array('id'=>$vo['list_id'],'type'=>$vo['type']))}" class="fr">回复</a>
+                                {$vo.list_ctime|friendlyDate}</p>
+                        </li>
+                    </foreach>
+                    </ul>
+                        <else/>
+                        <include file="__THEME__/no_data" />
+                    </if>
+                <div class="sabrosus">{$html}</div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script src="js/jquery.min.js"></script>
+<script src="js/jquery.SuperSlide.2.1.1.js"></script>
+<script src="js/script.js"></script>
+
+<script type="text/javascript">
+    for(var i=0;i<$(".ptext").length;i++){
+        var x = Trim($($(".ptext")[i]).children(".ptext_text").text());
+        if(x.length>50){
+            $($(".ptext")[i]).children("#zhankai").show()
+        }
+    }
+    function zhankai(a) {
+        if($(a).text()=="展开"){
+            $(a).text("收起");
+            $(a).prev().prev().hide()
+            $(a).prev().show();
+        }else{
+            $(a).text("展开");
+            $(a).prev().hide()
+            $(a).prev().prev().show();
+        }
+    }
+
+    function Trim(str) {
+        return str.replace(/(^\s*)|(\s*$)/g, "");
+    }
+
+
+    function checkon(o){
+        if( o.checked == true ){
+            $(o).parents('li').addClass('bg_on') ;
+        }else{
+            $(o).parents('li').removeClass('bg_on') ;
+        }
+    }
+
+    function checkAll(o){
+        if( !o || o.checked == true ) {
+            $('input[type="checkbox"]').attr('checked','true');
+            $('ul[overstyle="on"]').addClass("bg_on");
+        }else if ( o.checked == false ) {
+            $('input[type="checkbox"]').removeAttr('checked');
+            $('ul[overstyle="on"]').removeClass("bg_on");
+        }
+    }
+
+    //获取已选择用户的ID数组
+    function getChecked() {
+        var ids = new Array();
+        $.each($('ul input:checked'), function(i, n){
+            ids.push( $(n).val() );
+        });
+        return ids;
+    }
+
+    function setIsRead() {
+        var ids = getChecked();
+        if (ids == '') ui.error('请选择私信');
+
+        $.post("{:U('basic/Message/doSetIsRead')}", {ids:ids.toString()}, function(res){
+            if (res == '1') {
+                ui.success('保存成功');
+
+                for(i = 0; i < ids.length; i++) {
+                    $('#message_' + ids[i] + ' span.message_new').remove();
+                }
+            }else {
+                ui.error('{:'保存失败'}');
+            }
+        });
+    }
+
+    function delAllMessage(obj,ids) {
+        ui.confirm('确定要删除该对话所有记录吗？', {
+            yes: function () {
+                ids = ids ? ids : getChecked();
+                ids = ids.toString();
+                if (ids == '') return false;
+
+                $.post("{:U('basic/Message/doDelete')}", {ids: ids}, function (res) {
+                    if (res == 1) {
+                        ids = ids.split(',');
+                        for (i = 0; i < ids.length; i++) {
+                            $('#message_' + ids[i]).remove();
+                        }
+                        var $message_list_count = $('#message_list_count');
+                        var message_list_count = parseInt($message_list_count.html());
+                        $message_list_count.html(message_list_count - ids.length);
+                        location.reload();
+                    } else {
+                        ui.error("删除失败");
+                    }
+                });
+            }
+        });
+    }
+
+    $(document).ready(function() {
+        $(".private-lists dl").hover(function() {
+            $(this).addClass("current");
+        }, function() {
+            $(this).removeClass("current");
+        });
+    });
+</script>
+<script src="__THEME__/js/message/module.message.js"></script>
+<include file="__THEME__/public_footer" />

@@ -1,0 +1,141 @@
+<include file="__THEME__/public_header" />
+<link rel="stylesheet" href="__APP__/css/index.css">
+<include file="../User/public/_top" />
+<style>
+    .user-imglist li{height: 192px;}
+    .center_right_tit div a{width:auto;float: left;}
+</style>
+<div class="content cbg">
+    <div class="wrap">
+        <div class="center_right">
+            <div class="center_right_tit">
+                <div class="user-con-title">
+                    <a href="{:U('home/Home/teacher_course',['ordertype'=>1])}" <if condition="$_GET['ordertype'] neq 2">class="on"</if>>未完成的约课</a>
+                    <a href="{:U('home/Home/teacher_course',['ordertype'=>2])}" <if condition="$_GET['ordertype'] eq 2">class="on"</if>>已完成的约课</a>
+                </div>
+            </div>
+            <input type = "hidden"  id = "clickstatus"  value = "done"/>
+
+            <!--约课详情-->
+            <div class="center_right_con Manage_all" style="display: block">
+                <!--图片列表-->
+                <if condition="$data['data']">
+                    <ul class="user-imglist">
+                        <foreach name="data['data']" item="l">
+                            <li>
+                                <div class="position-rt">
+                                    <div class="user-imglistbt">
+                                        课程名称：<a href="{:U('classroom/LineClass/view',array('id'=>$l['video_id']))}">{:mStr($l['course_name'], 10)}</a><br/>
+                                        学生名称: {$l.student_name}&nbsp;&nbsp;性别：<if condition="$l.user_info.sex eq 1">男<else/>女</if><br/>
+                                        联系方式：<font color="#2388c0">
+                                        <if condition="$l['phone']">
+                                                {$l.phone}
+                                                <elseif condition="$l['email']"/>
+                                                {$l.email}
+                                            <else/>
+                                              暂无联系方式
+                                            </if>
+                                        </font><br/>
+                                        授课方式：线下授课<br/>
+                                        授课地点：{:mStr($l['address'],10)}<br/>
+                                        订单状态：{$l.pay_status}<br/>
+                                        订单时间：{:date("Y-m-d H:i",$l['ctime'])}<br/>
+                                    </div>
+                                </div>
+                                <if condition="$l['learn_status'] == 1">
+                                    <a href="javascript:;"  class="finish" onclick="saveFinished('{$l.id}',2)" style="margin: 0 5px 5px 5px;display: block;">确定完成</a>
+                                    <else/>
+                                    <if condition="$l['learn_status'] != 2">
+                                        <a href="javascript:;"  class="finish" style="margin: 0 5px 5px 5px;color: #fff;">待学生确认</a>
+                                    </if>
+                                </if>
+                            </li>
+                        </foreach>
+                    </ul>
+                    <div class="page">
+                        <div class="pagebox">
+                            {$data['html']}
+                        </div>
+                    </div>
+                <else/>
+                    <include file="__THEME__/no_data" />
+                </if>
+            </div>
+        </div>
+
+        <!--左-->
+        <include file="../User/public/_right" />
+    </div>
+</div>
+
+<script>
+    var btnclick="getTeachercourselist";
+    var fdata;
+    var magstatus;
+    var mid = "{$mid}";
+
+    //分页
+    $(".pagebox a").click(function(e){
+        e = e || window.event;
+        if(e.preventDefault) {
+            e.preventDefault();
+            e.stopPropagation();
+        }else{
+            e.returnValue = false;
+            e.cancelBubble = true;
+        }
+        $(this).removeAttr('href');
+        var type = 'p',
+                value = $(this).attr('p'),
+                replace = {p:value},
+                baseUrl = "{:U('home/Home/teacher_course')}";
+        window.location.href = getRequestUrl(type,value,baseUrl,replace);
+    });
+
+
+    /**
+     * 删除课程方法
+     * @param id
+     */
+    function delcourse(cate,id){
+        var id=id;
+        url="{:U('home/Home/delCourse')}";
+        fdata="id="+id;
+        $.ajax({
+            type: "POST",
+            url:url,
+            data:fdata,
+            dataType:"json",
+            success:function(data){
+               if(data.status==1){
+                   $(cate).parent().parent().parent().fadeOut();
+               }
+            }
+        });
+    }
+
+    /**
+     * 完成约课方法
+     * @param id
+     */
+    function saveFinished(id,type){
+        url="{:U('home/Home/saveFinished')}";
+        fdata={id:id,type:type};
+        $.ajax({
+            type: "POST",
+            url:url,
+            data:fdata,
+            dataType:"json",
+            success:function(data){
+                if(data.status==1){
+                    ui.success(data.info);
+                    window.location.reload();
+                }else{
+                    ui.error(data.info);
+                    return;
+                }
+            }
+        });
+    }
+</script>
+<include file="__THEME__/public_footer" />

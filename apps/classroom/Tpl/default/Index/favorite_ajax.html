@@ -1,0 +1,23 @@
+<div class="list-head">
+    <div class="text">{$title}</div>
+    <div class="more modify"><i class="eduline-v4 v4-iconfont-web-icon-"></i>修改意向</div>
+</div>
+<div class="list-wrap">
+    <volist name="data" id="vo">
+        <a href="" class="list-item">
+            <div class="list-pic">
+                <img src="{:getCover($vo['cover'], 180, 100)}" alt="">
+            </div>
+            <div class="list-name">{$vo['video_title']}</div>
+            <div class="list-desc">
+                <div class="price">￥{$vo['t_price']}</div>
+                <div class="num">{$vo['video_order_count']}人参与</div>
+            </div>
+        </a>
+    </volist>
+</div>
+<script type="text/javascript">
+    $(".modify").on('click', function () {
+        $(".intent").show();
+    });
+</script>

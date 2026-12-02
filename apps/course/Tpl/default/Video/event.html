@@ -1,0 +1,186 @@
+<!-- 存在活动价格 根据方式渲染 -->
+<switch name="course_event.event_type">
+  <case value="1">
+    <!-- 限时打折 -->
+    <div class="activityDiv threeD" style="clear:both;">
+      <div class="activityLeft">
+        <i style="transform: rotateY(180deg);display: inline-block;font-size: 30px;" class="icon icon-dazhe"></i>
+        <span>{$course_event.event_type_info.text}</span>
+        <span class="Discount">{$course_event.discount}折</span>
+        <span style="font-size: 22px;margin-left: 8px;margin-right: 8px;">￥{$data['mz_price']['eprice']}</span>
+        <span style="text-decoration: line-through;">¥{$data['mz_price']['selPrice']}</span>
+      </div>
+      <div class="activityRight">
+        <i class="icon icon-naozhong"></i>
+        <if condition="$course_event['timespan'] eq -1">
+          <span>长期活动</span>
+        <else />
+          <span class="white">活动<if condition="$course_event['is_start'] eq 1">结束<else/>开始</if>:</span>
+        <span id="mytimer" data-timespan="{$course_event.timespan}">{:secondsToHour($course_event['timespan'],true)}</span>
+        </if>
+      </div>
+    </div>
+  </case>
+
+  <case value="2">
+    <div class="activityDiv threeD" style="clear:both;">
+      <div class="activityLeft">
+        <i class="pxtorem icon icon-huo1"></i>
+        <span>{$course_event.event_type_info.text}</span>
+      </div>
+      <switch name="course_event.event_type_info.type_code">
+        <case value="3">
+          <!-- 限量 -->
+          <div class="activityRight">
+            <span class="white">限量抢购({$course_event.rest_count}/{$course_event.total_count})</span>
+            <span class="ProgressBar">
+              <i style="width:{$course_event.progress}%;min-width:25px;">{$course_event.progress}%</i>
+            </span>
+          </div>
+        </case>
+        <default />
+          <!-- 限时 秒杀 抢购-->
+          <if condition="$course_event['is_start'] eq 1">
+          <div class="activityCenter">
+            <i class="icon icon-ren2"></i>
+            <php>if($course_event['total_count']){</php>
+            <span>({$course_event.rest_count}/{$course_event.total_count})人已参与</span>
+            <php>}else{</php>
+            <span>{$course_event.rest_count}人已参与</span>
+            <php>}</php>
+          </div>
+          </if>
+          <div class="activityRight">
+            <i class="icon icon-naozhong"></i>
+             
+            <if condition="$course_event['timespan'] eq -1">
+            <span>长期活动</span>
+            <else />
+            <span class="white">活动<if condition="$course_event['is_start'] eq 1">结束<else/>开始</if>:</span>
+            <span id="mytimer" data-timespan="{$course_event.timespan}">{:secondsToHour($course_event['timespan'],true)}</span>
+            </if>
+          </div>
+      </switch>
+    </div>
+  </case>
+
+  <case value="3">
+    <!-- 拼团条 -->
+    <if condition="$course_event['user_asb']['complete'] eq 0 and $course_event['user_asb']['is_refund'] eq 0 and $data['is_buy'] eq false and !$course_event['event_end']">
+      <div class="activityDiv threeD" style="clear:both;">
+        <if condition="$course_event.user_asb neq '' and $course_event['user_asb']['faild'] eq 0 and $course_event['user_asb']['is_refund'] eq 0">
+          <div class="activityLeft">
+            <!-- <i style="transform: rotateY(180deg);display: inline-block;font-size: 30px;" class="icon icon-dazhe"></i> -->
+            <span style="font-size: 18px;margin-left: 8px;">{$course_event.user_asb.joc}</span>
+          </div>
+          <div class="activityRight">
+            <span class="white">拼团进度({$course_event.user_asb.join_count}/{$course_event.user_asb.total_count})</span>
+            <span class="ProgressBar">
+                <i style="width:{$course_event.user_asb.progress};min-width:25px;">{$course_event.user_asb.progress}</i>
+            </span>
+
+            <span>结束时间 <i class="asbTime" data-timespan="{$course_event['user_asb']['timespan']}">{:secondsToHour($course_event['user_asb']['timespan'],true)}</i></span>
+          </div>
+        <else />
+          <div class="activityLeft">
+            <!-- <i style="transform: rotateY(180deg);display: inline-block;font-size: 30px;" class="icon icon-dazhe"></i> -->
+            <span style="font-size: 22px;margin-left: 8px;margin-right: 8px;">￥{$course_event['event_price']}</span>
+            <span style="text-decoration: line-through;">¥{$data['mz_price']['selPrice']}</span>
+          </div>
+          <div class="activityRight">
+            <if condition="$course_event['user_asb']['faild']">
+              <span>拼团失败，退款中。。。</span>
+            <else />
+              <i class="icon icon-naozhong"></i>
+              <if condition="$course_event['timespan'] eq -1">
+              <span>长期活动</span>
+              <else />
+              <span class="white">活动<if condition="$course_event['is_start'] eq 1">结束<else/>开始</if>:</span>
+              <span id="mytimer" data-timespan="{$course_event.timespan}">{:secondsToHour($course_event['timespan'],true)}</span>
+              </if>
+            </if>
+          </div>
+        </if>
+      </div>
+    </if>
+      <!-- 拼团详情 -->
+      <div id="transparent"></div>
+      <dl class="continue-balance">
+          <a class="assemble-Cancel" href="javascript:;" onclick="removeAssemble()">×</a>
+          <dt class="userinfo">
+            <p class="info-title">拼团详情</p>
+          </dt>
+          <dd class="userlist">
+            <if condition="$course_event['asb']">
+              <volist name="course_event.asb" id="vo" offset="0" length="4">
+                <div class="assemble-base-info">
+                  <img src="{$vo['avatar']}" alt="">
+                  <div><span>还差 <i>{$vo.rest_count}</i> 人成团 </span><span>结束时间 <i class="asbTime" data-timespan="{$vo['timespan']}">{:secondsToHour($vo['timespan'],true)}</i> </span></div>
+                  <span class="price">￥{$vo.oprice}</span>
+                  <a class="buy charge_video3" href="javascript:void(0);" data-asb="2" data-user="{$vo['epo']}">去拼团</a>
+                </div>
+              </volist>
+            <else/>
+              暂无数据，请先开团。
+            </if>
+
+          <script type="text/javascript">
+              // 倒计时
+              $(".asbTime").each(function(){
+                  //计算剩余的毫秒数
+                  var asbLeftTime = parseInt($(this).data("timespan"));
+                  var that        = $(this);
+                  var a           = setInterval(function(){
+                    var days    = checkTimer(parseInt(asbLeftTime/60/60/24, 10));
+                    var hours   = checkTimer(parseInt(asbLeftTime/60/60%24, 10));
+                    var minutes = checkTimer(parseInt(asbLeftTime/60%60, 10));
+                    var seconds = checkTimer(parseInt(asbLeftTime%60, 10));
+                      
+                    if(days === "00"){
+                        that.html(hours+"时"+minutes+"分"+seconds+"秒");
+                    }else{
+                        that.html(days+"天"+hours+"时"+minutes+"分"+seconds+"秒");
+                    }
+                    asbLeftTime-=1;
+                    if(asbLeftTime<0){
+                        clearInterval(a);
+                        that.html("已结束");
+                        // window.location.reload();
+                    }
+                  },1000);
+                  function checkTimer(i) { //将0-9的数字前面加上0，例1变为01
+                    if (i < 10) {
+                        i = "0" + i;
+                    }
+                    return i;
+                  }
+              });
+                  
+          </script>
+          </dd>
+      </dl>
+  </case>
+
+  <case value="4">
+    <!-- 砍价 -->
+    <php>if(!$free_btn) {</php>
+      <div class="activityDiv threeD" style="clear:both;">
+        <div class="activityLeft">
+          <i style="transform: rotateY(180deg);display: inline-block;font-size: 30px;" class="icon icon-dazhe"></i>
+          <span style="font-size: 16px;margin-left: 8px;margin-right: 8px;">邀请好友，最高可砍价￥{$data['mz_price']['selPrice'] - $data['mz_price']['eprice']}元</span>
+        </div>
+        <div class="activityRight">
+          <i class="icon icon-naozhong"></i>
+          <if condition="$course_event['timespan'] eq -1">
+            <span>长期活动</span>
+          <else />
+            <span class="white">活动<if condition="$course_event['is_start'] eq 1">结束<else/>开始</if>:</span>
+          <span id="mytimer" data-timespan="{$course_event.timespan}">{:secondsToHour($course_event['timespan'],true)}</span>
+          </if>
+        </div>
+      </div>
+    <php>}</php>
+  </case>
+
+</switch>
+<script type="text/javascript" src="__THEME__/js/event.js"></script>

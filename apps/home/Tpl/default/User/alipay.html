@@ -1,0 +1,131 @@
+<include file="__THEME__/public_header" />
+<link rel="stylesheet" href="__APP__/css/right.css">
+<style type="text/css">
+.center_left{float:left;overflow:hidden;border-radius:4px}
+.center_right{float:right}
+.center_right_tit div .on{color:#00BED4}
+.user-con-title a{float:left;width:auto}
+.Manage_all{height:288px}
+.no_blind{font-size: 18px;text-align: center;margin-top: 100px;}
+</style>
+<!--centerbox end-->
+<div class="content cbg">
+    <div class="wrap">
+        <include file="../User/public/_left" />
+
+        <div class="center_right">
+            <div class="center_right_tit">
+                <div class="user-con-title">
+                    <h5><if condition="$alipay_info">我的<else/>绑定</if>支付宝</h5>
+                </div>
+            </div>
+
+            <div class="center_right_con Manage_all " style="display:block;">
+
+
+                    <div class="user-Release aplay_go">
+                        <if condition="$_GET['tag'] eq 1">
+
+                            <form method="post" action="{:U('home/User/saveAlipay')}" class="infobox">
+                                <dl>
+                                    <dt><span>*</span>真实姓名：</dt>
+                                    <dd>
+                                        <input type="text" class="inp01" id="real_name" rel="手机" name="real_name" placeholder="{$alipay_info['accountmaster']}" style="color:#666">
+                                        <p >该账户在支付宝登记的实名，最长支持100个英文/50个汉字。</p>
+                                    </dd>
+                                </dl>
+                                <dl>
+                                    <dt><span>*</span>账户：</dt>
+                                    <dd>
+                                        <input type="text" class="inp01" rel="账户" id= "alipay_account"  name="alipay_account" placeholder="{$alipay_info['account']}" style="color:#666">
+                                        <p >支付宝登录号，仅支持邮箱和手机号格式。</p>
+                                    </dd>
+                                </dl>
+                                <dl>
+                                    <dd>
+                                        <a href="javascript:;" class="btn" type="button"  style="height: 40px;line-height: 40px;"onclick="saveAlipay(this)">提 交</a>
+                                    </dd>
+                                </dl>
+                            </form>
+
+                            <style type="text/css">
+                                .user-set-sz .label{ width:110px}
+                                .user-set-sz li p{ left:115px}
+                                .user-set-sz{ padding-left:130px}
+                                .user-set-sz .user-submit{ width:332px;}
+                            </style>
+
+                            <script type="text/javascript">
+                                function saveAlipay(o){
+                                    var form = $(o).parents('form');
+
+                                    if(!$('#real_name').val()){
+                                        ui.error("请输入真实姓名");
+                                        $('#real_name').focus();
+                                        return false;
+                                    }
+                                    if(!$('#alipay_account').val()){
+                                        ui.error("请输入支付宝账号");
+                                        $('#alipay_account').focus();
+                                        return false;
+                                    }
+                                    
+                                    $.post("{:U('home/User/saveAlipay')}", form.serialize(), function(data){
+                                        if(data.status){
+                                            ui.success(data.info, {
+                                                end: function() {
+                                                    window.location = "{:U('home/User/alipay')}";
+                                                }
+                                            });
+                                        }else{
+                                            ui.error(data.info);
+                                        }
+                                    }, 'json');
+                                }
+                            </script>
+                            <else/>
+                            <if condition="$alipay_info">
+                                <div class="cent_r_box pb40">
+                                    <span>支付宝账号</span>
+                                    <div class="aplay_info">
+                                  <span class="aplay_num">  {$alipay_info['account']}</span>
+                                    <i class="icon icon-gou"></i>
+                                  </div>
+                                    <a class="replace" href="{:U('home/User/alipay',['tag'=>1])}">
+                                        <i class="icon icon-qiehuanxiaoqu"></i> 换个账号
+                                    </a>
+                                    <a class="del_bond" href="javascript:;" id="delBond">解除绑定</a><br>
+                                </div>
+
+                                <script>
+                                    $('#delBond').click(function(){
+                                        ui.confirm('确定解绑？', {
+                                            yes: function () {
+                                                $.post("{:U('home/User/doBondAlipay')}", [], function(data){
+                                                    if(data.status){
+                                                        ui.success(data.info, {
+                                                            end: function() {
+                                                                window.location = "{:U('home/User/alipay')}";
+                                                            }
+                                                        });
+                                                    }else{
+                                                        ui.error(data.info);
+                                                    }
+                                                }, 'json');
+                                            }
+                                        });
+                                    });
+                                </script>
+                                <else/>
+                                <div class="no_blind">
+                                您还未绑定支付宝账号，<a href="{:U('home/User/alipay',['tag'=>1])}">去绑定 >></a>
+                              </div>
+                            </if>
+                        </if>
+                    </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<include file="__THEME__/public_footer" />

@@ -1,0 +1,281 @@
+<include file="__THEME__/public_header" />
+<link rel="stylesheet" href="__APP__/css/right.css">
+<style type="text/css">
+    .center_left{border-radius: 4px;overflow:hidden;float: left;}
+    .center_right{float: right}
+    .center_right_tit div .on{color:#00BED4;}
+    .user-con-title a{width:auto;float: left;}
+    .foni_rea_lik input[type=radio]{display:none;}
+    .zfbox:nth-child(1){margin-bottom: 15px;}
+</style>
+<!--centerbox end-->
+<div class="content cbg" >
+    <div class="wrap">
+        <include file="../../User/public/_left" />
+        <div class="center_right">
+            <div class="center_right_tit">
+                <div class="user-con-title">
+                    <include file="_tab" />
+                </div>
+            </div>
+
+            <div class="center_right_con Manage_all"  style="padding: 0 25px;">
+                <p class="txt_r ft24 pb20">积分：
+                    <em class="green_txt ft30 mlr22">{:unLast0($userLearnc['score'])}</em>
+                    <!--<a class="green_txt ft14 ml20" href="{:U('home/User/recharge')}" style="margin-right: 20px;">去充值</a>或者-->
+                    <a class="green_txt ft14 ml20" href="{:U('mall/Goods/index')}" style="float: right">去兑换</a>
+                </p>
+                <div class="oline_pay_div">
+                    <span class="selected_title">充积分：</span>
+                    <div class="withdrawals_box">
+                        <input value="0" type="text" name="exchange_score" id="exchange_score" onkeyup="formatMoneyWith6digts(this);" />
+                    </div>
+                    <p class="have-price"><span id="lan_txt_ols">需花费¥0</span></p>
+                    <span class="selected_title">充值方式：</span>
+                    <php>$firstPayWay = current($payWay);</php>
+                    <div class="jifencz foni_rea_lik">
+                        <if condition="in_array('alipay',$payConfig['pay'])">
+                            <label class="zfbox zfb_zf"><img src="__APP__/images/zfb.png" alt=""><input type="radio" name="re_type" value="alipay" <if condition="$firstPayWay eq alipay">checked="checked"</if> />支付宝支付<em <if condition="$firstPayWay eq alipay">class="ch_z" </if>></em></label>
+                        </if>
+                        <if condition="in_array('wxpay',$payConfig['pay'])">
+                            <label class="zfbox wx_zf"><img src="__APP__/images/weixin.png" alt=""><input type="radio" name="re_type" value="wxpay" <if condition="$firstPayWay eq wxpay">checked="checked"</if> />微信支付<em <if condition="$firstPayWay eq wxpay">class="ch_z" </if>></em></label>
+                        </if>
+                        <if condition="in_array('lcnpay',$payConfig['pay'])">
+                            <label class="zfbox yue_zf">
+                                <img src="__APP__/images/yue.png" alt="">
+                                <input type="radio" name="re_type" value="lcnpay" <if condition="$firstPayWay eq lcnpay">checked="checked"</if> />余额<i>（可用余额¥{$account['learn']}）</i><em <if condition="$firstPayWay eq lcnpay">class="ch_z" </if>></em>
+                            </label>
+                        </if>
+                        <label class="zfbox sr_zf">
+                            <img src="__APP__/images/shouru.png" alt="">
+                            <input type="radio" name="re_type" value="spipay" <if condition="$firstPayWay eq ''">checked="checked"</if> />收入<i>（可用收入¥{$account['split']}）</i><em <if condition="$firstPayWay eq ''">class="ch_z" </if>></em>
+                        </label>
+                    </div>
+                    <b>注：余额&收入与积分的兑换比例为 {$split_score_pro}</b>
+                    <!--
+                        <div class="clearfix zfb_zxzf h55">
+                                <a class="zfb mr15" href="javascript:;" val="alipay"><em class="ch_z"></em></a>
+                                <a class="wxzf mr15" href="javascript:;" val="wxpay"><em></em></a>
+                                <a class="zxzf mr15" href="javascript:;" val="unionpay">银联支付<em></em></a>
+                                <a class="czkzf mr15" href="javascript:;" val="cardpay">充值卡支付<em></em></a>
+                        </div>
+                    -->
+                </div>
+                <div class="sjo_ing_plmb" style="display: inline-block;width: 100%; margin: 30px 0 15px;line-height: 33px;">
+                    <div id="buy-s-1r" class="topics_up color_wen9 fl pos_r"> <b class="Test_True"></b> 同意 </div>
+                    <a target="_blank" href="{:U('basic/Single/info',array('id'=>'buy'))}" class="green_txt" >《{$site['site_keyword']}虚拟货币服务协议》</a>
+
+                    <a class="btn_big" type="button" value="" onclick="conRecharge();">确认</a>
+                    <p>应付：<em id="lan_txt_cost" class="lan_txt ft18 ml15">¥0
+                    </em></p>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script>
+    $('.jifencz label').click(function(){
+        $(this).siblings().find('em').removeClass('ch_z');
+        $(this).find('em').addClass('ch_z');
+        // $(this).parents('form').find('input:hidden[name="pay"]').val($(this).attr('val'));
+
+        // var pay   = $(this).parents('form').find('input:hidden[name="pay"]').val();
+
+        // if(pay == 'cardpay'){
+        //     $('#oline_pay_div').hide(100);
+        //     $(' .pay_money_p').hide(100);
+        //     $('#cardpay_div').show(100);
+        // }else{
+        //     $('#oline_pay_div').show(100);
+        //     $('.pay_money_p').show(100);
+        //     $('#cardpay_div').hide(100);
+        // }
+    });
+    //手动输入
+    $('#exchange_score').keyup(function(){
+        var exchange_score = $(this).val(),
+            sple_score = parseFloat("{$sple_score}"),
+            learn = parseFloat("{$account['learn']}"),
+            split = parseFloat("{$account['split']}");
+
+        $('#lan_txt_cost').html("¥"+exchange_score / sple_score);
+        $('#lan_txt_ols').html("需花费¥"+exchange_score / sple_score);
+    });
+
+    //协议
+    $(".topics_up").click(function(){
+        $(this).find('b').attr('class') == 'Test_True' ? $(this).find('b').attr('class','Text_error') : $(this).find('b').attr('class','Test_True');
+    });
+
+    function formatMoneyWith6digts( obj ){
+        obj.value       = obj.value.replace(/\D|^0/g,'');
+        var re_type     = $('input:radio[name="re_type"]:checked').val(),
+            sple_score  = parseFloat("{$sple_score}");
+        if(re_type == 'lcnpay'){
+            var stock = parseFloat("{$account['learn']}") * sple_score;
+        }else if(re_type == 'spipay'){
+            var stock = parseFloat("{$account['split']}") * sple_score;
+        }
+
+        if(stock <= 0){
+            stock = 0;
+        }
+        if(obj.value <= 0 || obj.value == ''){
+            obj.value = 0;
+        }
+        // if(obj.value > stock){
+        //     obj.value = stock;
+        // }
+        
+    }
+
+    // $('.foni_rea_lik label input').click(function(){
+    //     $('#lan_txt_cost').html("¥0");
+    //     $('#exchange_score').val(0);
+    //     $('#lan_txt_ols').html("需花费¥0");
+    // });
+    
+    // 确定支付
+    var conRecharge = function () {
+        var exchange_score = $.trim($('#exchange_score').val());
+        if (exchange_score == '') {
+            ui.error('请输入需要充值的数量');
+            return false;
+        }
+
+        if (exchange_score < 1) {
+            ui.error('充值的数量最少为1');
+            return false;
+        }
+
+        if(!(/^(\+|-)?\d+$/.test( exchange_score ))){
+            ui.error('充值的数量必须是正整数');
+            return false;
+        }
+
+        if($('#buy-s-1r b').hasClass('Text_error')){
+            ui.error("请同意《{$site['site_keyword']}虚拟货币服务协议");
+            return false;
+        }
+
+        var re_type     = $('input:radio[name="re_type"]:checked').val(),
+            sple_score  = parseFloat("{$sple_score}"),
+            balance     = exchange_score / sple_score;
+
+        if(re_type == 'lcnpay' || re_type == 'spipay'){
+            var type_cn = re_type == 'lcnpay' ? '余额':'收入';
+            var contion_text = "您确认花费¥"+balance+type_cn+"，充值"+exchange_score+"积分吗？";
+            ui.confirm(contion_text, {
+                yes: function () {
+                    _callback(re_type,exchange_score);
+                }
+            });
+        }else if(re_type == 'alipay' || re_type == 'wxpay'){
+            _ali_wxpay(balance, re_type, exchange_score);
+        }
+    };
+
+    function _callback(re_type,exchange_score){
+        $.ajax({
+            type: "POST",
+            url:"{:U('home/User/rechargeScore')}",
+            data:"re_type="+re_type+"&exchange_score="+exchange_score,
+            dataType:"json",
+            success:function(e){
+                if(typeof (e) != 'object'){
+                    try {
+                        e = JSON.parse(e);
+                    }catch (e){
+                        ui.error('处理异常，请稍后再试');
+                        return false;
+                    }
+                }
+                if(e.status == 1){
+                    //ui.close();
+                    ui.success(e.info, {
+                        end: function() {
+                            location.reload();
+                        }
+                    });
+                }else{
+                    ui.error(e.info);
+                    return false;
+                }
+            }
+        })
+    }
+
+    function _ali_wxpay(balance, re_type, exchange_score){
+        var url = "{:U('classroom/Pay/rechargeScore')}";
+        $("form[name='form_pay']").remove();
+        $('body').append("<form action='"+url+"'' method='post' name='form_pay' style='display:none'><input type='hidden' name='money' value='"+balance+"'><input type='hidden' name='credit' value='"+exchange_score+"'><input type='hidden' name='pay' value='"+re_type+"'></form>");
+        if(re_type == 'alipay'){
+            $("form[name='form_pay']").submit();
+        }else if(re_type == 'wxpay'){
+            var form = $("form[name='form_pay']");
+            $.ajax({
+                url   : "{:U('classroom/Pay/rechargeScore')}",
+                data  : form.serialize(),
+                async : false,
+                type  : 'post',
+                success: function(data){
+                    var data = getResponseData(data);
+                    var s;
+                    clearInterval(s);
+                    if(data.status == 1){
+                        $("body").append(data.data.html); 
+                        $(".hide_box,.shang_box").show();
+                        s = setInterval(function(){
+                            $.ajax({
+                                url: "{:U('classroom/Pay/getPayStatus')}",
+                                data:{pay_pass_num:data.data.pay_pass_num},
+                                type:'post',
+                                success: function(res){
+                                    try{
+                                        res = JSON.parse(res);
+                                        if(res.status == 1){
+                                            clearInterval(s);
+                                            $(".hide_box,.shang_box").remove();
+                                            ui.success("使用微信充值成功", {
+                                                end: function() {
+                                                    window.location.href = res.data;
+                                                }
+                                            });
+                                            return false;
+                                        }
+                                    }catch(e){
+                                        return;
+                                    }
+                                }
+                            });
+                        },1800);
+                        return true;
+                    }else{
+                        ui.error(data.info, {
+                            end: function() {
+                                window.location.href = '{:U("home/User/credit")}';
+                            }
+                        });
+                        return false;
+                    }
+                },
+                error: function(){
+                    return false
+                }
+
+            });
+        }
+        // $("form[name='form_pay']").remove();
+    }
+
+    function dashangToggle(){
+        $(".hide_box,.shang_box").remove();
+        try{
+            clearInterval(s);
+        }catch(e){}
+    }
+
+</script>
+
+<include file="__THEME__/public_footer" />

@@ -1,0 +1,30 @@
+<php>
+	if(!empty($onload)){
+</php>
+<script type="text/javascript">
+document.onkeydown=function (e) {
+    e=window.event||e;
+    var key = e.keyCode;
+    if ((e.ctrlKey && key == 82) || key == 116) {
+        parent.MainIframe.location.reload();
+        if(document.all) {
+            e.keyCode = 0;
+            e.returnValue = false;
+        }else {
+            e.cancelBubble = true;
+            e.preventDefault();
+        }
+    }
+}
+/**
+ * 初始化对象
+ */
+//表格样式
+$(document).ready(function(){
+    <php> foreach($onload as $v){ echo $v,';';}</php>
+});
+</script>
+<php>}</php>
+
+</body>
+</html>

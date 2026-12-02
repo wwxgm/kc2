@@ -1,0 +1,124 @@
+<include file="__THEME__/public_header_w3g"/>
+<link rel="stylesheet" href="__APP__/css/album_w3g.css">
+
+<div class="classh5new">
+	<div class="header2">
+        <a href="{:U('home/User/index')}" class="icon-back"></a>
+        <div">我的套餐</div>
+    </div>
+    <div uid="purchaseClass" class="classh5_section">
+        <ul>
+			<!-- class为clickon 即为 选中状态 -->
+            <li uid="purchase" <if condition="$_GET['tab'] eq null">class="clickon"</if> > <a href="{:U('home/Home/album')}">购买的套餐</a></li>
+            <li uid="collection"  <if condition="$_GET['tab'] eq 1">class="clickon"</if> ><a href="{:U('home/Home/album',['tab'=>1])}">收藏的套餐</a></li>
+        </ul>
+		<!--这是购买的套餐-->
+        <div class="classh5_content classh5_purchase">
+            <if condition="$album_data['data']">
+                <foreach name="album_data['data']" item="l">
+                    <div class="classh5_box">
+                        <a href="{:U('course/Album/view',array('id'=>$l['id']))}"> <img src="{:getCover($l['cover'] , 266,138)}" alt="套餐图片"></a>
+                        <p class="classh5_box_p"><span><a href="{:U('course/Album/view',array('id'=>$l['id']))}">{$l.album_title}</a></span>
+                            <if condition="$l['mz_price']['price'] eq 0">
+                            <span>免费</span>
+                                <else/>
+                                <span>¥{$l['mz_price']['price']}</span>
+                            </if>
+                        </p>
+                        <div>
+                            <p class="iconfontNEW"><span><php>if($marketConf['order_switch'] == 1) {</php>{$l['view_nums_mark']}<php>}else{</php>{$l['view_nums']}<php>}</php>人浏览</span></p>
+                            <p class="iconfontNEW"><span ><php>if($marketConf['order_switch'] == 1) {</php>{$l['order_count_mark']}<php>}else{</php>{$l['order_count']}<php>}</php>人在学</span></p>
+                            <p class="iconfontNEW"><a class="iconfontNEW" onclick="delAlbum(this,'{$l.cid}','col')" href="javascript:;">&#xe690;</a></p>
+                        </div>
+                    </div>
+                </foreach>
+            <else/>
+                <include file="__THEME__/no_data_w3g" />
+            </if>
+        </div>
+    </div>
+
+    <if condition="$album_data['data']">
+        <div class="loadding">
+            <if condition="$album_data['nowPage'] eq $album_data['totalPages']">
+                <div>再拉也没有了</div><else/>正在加载更多。。
+            </if>
+        </div>
+        <a class="backtop"></a>
+    </if>
+</div>
+
+
+<script>
+    $(function () {
+        var p = 1;
+
+        $(window).scroll(function() {
+            var scrollTop = $(this).scrollTop();
+            var scrollHeight = $(document).height();
+            var windowHeight = $(this).height();
+            if (scrollHeight - (scrollTop + windowHeight) <60) {
+                if(!p || p >= parseInt("{$album_data['totalPages']}")){
+                    $('.loadding').html('<div>再拉也没有了</div>');
+                    return false;
+                }else{
+                    p = p+1;
+                    ajaxBang();
+                }
+            }
+        });
+        //请求事件
+        function ajaxBang(){
+            $.ajax({
+                type: "GET",
+                url:"{:U('home/Home/album')}",
+                data:"p="+p+"&tab={$_GET['tab']}",
+                dataType:"json",
+                success:function(data){
+                    $(".classh5_content").append(data.data);
+                    if(!p || p >= data.totalPages){
+                        $('.loadding').html('<div>再拉也没有了</div>')
+                        return false;
+                    }else{
+                        p = data.nowPage;//下一页
+                    }
+                }
+            });
+        }
+    });
+
+    /**
+     * 删除套餐法
+     * @param id
+     */
+    function delAlbum(cate,id,btnclick){
+        var id=id;
+        url="{:U('course/Album/delAlbum')}";
+        //删除我购买的套餐
+        if(btnclick=="buy"){
+            fdata="type=2&rtype=1&id="+id;
+        }else if(btnclick=="col"){
+            fdata="type=2&rtype=2&id="+id;
+        }
+        ui.confirm('你确定要删除这个课程？', {
+            yes: function () {
+                $.ajax({
+                    type: "POST",
+                    url:url,
+                    data:fdata,
+                    dataType:"json",
+                    success:function(data){
+                        if(data.status==1){
+                            $(cate).parent().parent().parent().remove();
+                            // $(cate).parent().parent().parent().parent().fadeOut();
+                            // setTimeout(function(){
+                            //     window.location.href = window.location.href;
+                            // },1500);
+                        }
+                    }
+                });
+            }
+        });
+    }
+</script>
+<include file="__THEME__/public_footer_w3g"/>

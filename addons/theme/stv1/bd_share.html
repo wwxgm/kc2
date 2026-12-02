@@ -1,0 +1,37 @@
+<div class="_share_my_firends" >
+    <div class="_share_all_channel">
+        <i class="side-ills-fell"></i>
+        <p  style="padding-top: 4px; text-indent: 10px;">分享到：</p>
+        <div class="bdsharebuttonbox"  data-tag="share_1">
+            <!-- <a data-cmd="more" class="bds_more " href="#"></a> -->
+            <a href="#" class="bds_tsina" data-cmd="tsina" title="分享到新浪微博" style="margin: 6px 6px 6px 7px;"></a>
+            <a href="#" class="bds_weixin" data-cmd="weixin" title="分享到微信"  style="margin: 6px 6px 6px 7px;"></a>
+            <a href="#" class="bds_qzone" data-cmd="qzone" title="分享到QQ空间"  style="margin: 6px 6px 6px 7px;"></a>
+            <a href="#" class="bds_sqq" data-cmd="sqq" title="分享到QQ好友"  style="margin: 6px 6px 6px 7px;"></a>
+        </div>
+        <!-- 拼团分享也走这个逻辑 -->
+        <script>
+            if("{$course_event['user_asb']['share_url']}"){
+                var share_url = "{$course_event['user_asb']['share_url']}";
+            }else{
+                var share_url = "{$share_url}";
+            }
+            window._bd_share_config={
+                "common":{
+                    bdUrl:share_url,
+                    bdText:"",
+                    bdMini:"2",
+                    bdMiniList:["tsina","weixin","qzone","sqq","renren","copy"],
+                    bdPic:"",
+                    bdSize:"24"
+                },
+                share:{},
+                image:{
+                    "viewList":["tsina","weixin","qzone","sqq"],
+                    viewText:"分享到：","viewSize":"0"
+                }
+            };
+            with(document)0[(getElementsByTagName('head')[0]||body).appendChild(createElement('script')).src='__THEME__/js/baiduShare/static/api/js/share.js?cdnversion='+~(-new Date()/36e5)];
+        </script>
+    </div>
+</div>

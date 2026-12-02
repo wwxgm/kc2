@@ -1,0 +1,420 @@
+<include file="__THEME__/public_header" />
+<link rel="stylesheet" type="text/css" href="__APP__/css/base.css">
+<link rel="stylesheet" type="text/css" href="__APP__/css/index_x9.css">
+<script src="__THEME__/js/countUp.min.js"></script>
+<script src="__THEME__/js/slick.js"></script>
+<script type="text/javascript" src="__THEME__/js/jquery.SuperSlide.2.1.1.js"></script>
+
+<link href="https://cdn.bootcss.com/Swiper/4.5.0/css/swiper.min.css" rel="stylesheet">
+<script src="https://cdn.bootcss.com/Swiper/4.5.0/js/swiper.min.js"></script>
+
+<!--首页轮播图-->
+<section style="position: relative;">
+    <!--nav-->
+    <div class="nav" id="nav">
+        <div class="nav_box clearfix">
+            <div class="show_classify ind_body fl" id="show_classify">
+                <a class="classify_all" href="javascript:;"><i class="iconfont  course_feilei"></i>全部课程分类</a>
+                <ul class="mod_nav_list" id="pro_classify">
+                    <php>
+                        $cate_params = '';
+                    </php>
+                    <volist name="category_info" id="info" offset="0" length='6'>
+                        <php>
+                            if(!$info){continue;}
+                            $cate_params = ','.$info['id'];
+                        </php>
+                        <li>
+                            <div class="mod_nav" style="cursor:pointer;">
+                                <i class="iconfont daoxiang"></i>
+                                <h3 class="nav_link">{$info.title}</h3>
+                            </div>
+                            <div class="nav_side">
+                                <ul class="third_nav_list clearfix">
+                                    <volist name="info.child" id="f_cate">
+                                        <li>
+                                            <a href="{:U('course/Video/index',array_merge($default_params,['cateId'=>$cate_params.','.$f_cate['id']]))}">{$f_cate.title}</a>
+                                        </li>
+                                    </volist>
+                                </ul>
+                            </div>
+                            <?php if(!empty($info['child'])){ ?>
+                            <div class="s_classify">
+                                <volist name="info.child" id="inf">
+                                    <dl class="clearfix">
+                                        <dt class="clearfix">
+                                            <a>{$inf.title}</a>
+                                        </dt>
+                                        <?php if(!empty($inf['child'])){ ?>
+                                        <dd class="clearfix">
+                                            <volist name="inf.child" id="in">
+                                                <php>
+                                                    if(!$in){continue;}
+                                                    $cate_params2 = ','.$info['id'].','.$inf['id'];
+                                                </php>
+                                                <a href="{:U('course/Video/index',array_merge($default_params,['cateId'=>$cate_params2.','.$in['id']]))}"
+                                                    target="_blank">{$in.title}</a>
+                                            </volist>
+                                        </dd>
+                                        <?php } ?>
+                                    </dl>
+                                </volist>
+                            </div>
+                            <?php } ?>
+                        </li>
+                    </volist>
+                </ul>
+            </div>
+        </div>
+    </div>
+    <!--end-->
+    <div class="swiper-container banners">
+        <div class="swiper-wrapper">
+            <volist name="ad_list" id="adlt">
+                <div class="swiper-slide">
+                    <a style="background-image:url({:getCover($adlt['banner'],1920,420)});" href="{$adlt['bannerurl']}" title="{$adlt['banner_title']}" alt="{$adlt['banner_title']}">
+                    </a>
+                </div>
+            </volist>
+        </div>
+        <div class="swiper-pagination swiper-pagination-white"></div>
+    </div>
+</section>
+<!--end-->
+
+<div class="content">
+    <div class="container">
+        <!--广告位-->
+        <div class="ind_advertising">
+            <volist name="banner_sub" id="sub" offset="0" length="4">
+                <a href="{$sub['bannerurl']}" title="" class="item">
+                    <img src="{:getCover($sub['banner'], 285, 165)}" alt="">
+                </a>
+            </volist>
+        </div>
+
+        <!--end-->
+        <!-- 意向 -->
+        <div class="favorite-list">
+            <if condition="$cookie_favorite">
+                <div class="list-head">
+                    <div class="text">{$title}</div>
+                    <div class="more modify"><i class="eduline-v4 v4-iconfont-web-icon-"></i>修改意向课程</div>
+                </div>
+                <div class="list-wrap">
+                    <volist name="data" id="vo">
+                        <a href="{$vo.url}" class="list-item">
+                            <div class="list-pic">
+                                <img src="{:getCover($vo['cover'], 180, 100)}" alt="">
+                            </div>
+                            <div class="list-name">{$vo['video_title']}</div>
+                            <div class="list-desc">
+                                <div class="price">￥{$vo['mz_price']['price']}</div>
+                                <div class="num">{$vo['video_order_count']}人参与</div>
+                            </div>
+                        </a>
+                    </volist>
+                </div>
+            </if>
+        </div>
+        <!-- 楼层 -->
+        <div class="wrap-box">
+            <volist name="unique_cate" id="cate">
+                <div class="floor">
+                    <div class="floor-head">
+                        <div class="floor-title">{$cate['title']}</div>
+                        <div class="floor-tabs">
+                            <div class="swiper-container">
+                                <div class="swiper-wrapper">
+                                    <volist name="cate.third_cate" id="third">
+                                        <div class="swiper-slide floor-tabs-item <eq name='key' value='0'> active </eq>">
+                                            <div class="item" data-id="{$third['id']}" data-top_id="{$cate['id']}">{$third['title']}</div>
+                                        </div>
+                                    </volist>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="floor-main">
+                        <div class="floor-left">
+                            <!-- 讲师 -->
+                            <div class="floor-profes">
+                                <div class="swiper-container">
+                                    <div class="swiper-wrapper">
+                                        <volist name="cate.teachers" id="teachers">
+                                            <div class="swiper-slide">
+                                                <a href="{:U('classroom/Teacher/view', ['id'=>$teachers['id']])}"><img src="{:getCover($teachers['head_id'], 240, 230)}" alt=""></a>
+                                            </div>
+                                        </volist>
+                                    </div>
+                                    <div class="swiper-pagination"></div>
+                                </div>
+                            </div>
+                            <!-- 二级分类 -->
+                            <div class="floor-sense">
+                                <volist name="cate.child" id="ca">
+                                    <a href="{$ca['url']}" class="item">{$ca['title']}</a>
+                                </volist>
+                            </div>
+                            <!-- 线下课 -->
+                            <div class="floor-title">
+                                <span class="text">线下课</span>
+                                <a href="{:U('course/LineClass/index', ['cateId'=>$cate['id']])}" class="more">更多<i class="eduline-v4 v4-iconfont-more"></i></a>
+                            </div>
+                            <div class="floor-advertising">
+                                <div class="swiper-container">
+                                    <div class="swiper-wrapper">
+                                        <volist name="cate.courseline" id="courseline">
+                                            <div class="swiper-slide">
+                                                <a href="{:U('course/LineClass/view', ['id'=>$courseline['course_id']])}">
+                                                    <img src="{:getCover($courseline['cover'], 240, 132)}" alt="">
+                                                </a>
+                                            </div>
+                                        </volist>
+                                    </div>
+                                    <div class="swiper-pagination"></div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="floor-content">
+                            <div class="floor-panel active" id="panel_{$cate['id']}">
+                                <div class="floor-center">
+                                    <!-- 精选课程 -->
+                                    <div class="floor-couse">
+                                        <div class="floor-title">
+                                            <span class="text">精选课程</span>
+                                            <a href="{:U('course/Video/index', ['cateId'=>$cate['id'], 'best'=>1])}" class="more">更多<i class="eduline-v4 v4-iconfont-more"></i></a>
+                                        </div>
+                                        <div class="floor-list">
+                                            <volist name="cate.bestcourse" id="bestcourse">
+                                                <a href="{$bestcourse.url}" class="item">
+                                                    <div class="pic">
+                                                        <img src="{:getCover($bestcourse['cover'], 200, 115)}" alt="">
+                                                    </div>
+                                                    <div class="title">{$bestcourse.video_title}</div>
+                                                    <div class="info">
+                                                        <div class="price">¥{$bestcourse['mz_price']['price']}</div>
+                                                        <div class="number">{$bestcourse['video_order_count']}人在学</div>
+                                                    </div>
+                                                </a>
+                                            </volist>
+                                        </div>
+                                    </div>
+                                    <!-- 活动课程 -->
+                                    <div class="floor-activity">
+                                        <div class="floor-title">
+                                            <span class="text">热门活动</span>
+                                        </div>
+                                        <div class="floor-mine">
+                                            <volist name="cate.eventcourse" id="event">
+                                                <a href="{$event.url}" class="item">
+                                                    <img src="{:getCover($event['cover'], 200, 115)}" alt="">
+                                                </a>
+                                            </volist>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="floor-right">
+                                    <!-- 班级课程 -->
+                                    <div class="floor-news">
+                                        <div class="floor-title">
+                                            <span class="text">班级课程</span>
+                                            <a href="{:U('course/Video/index', ['vtype'=>6, 'best'=>1, 'cateId'=>$cate['id']])}" class="more">更多<i class="eduline-v4 v4-iconfont-more"></i></a>
+                                        </div>
+                                        <div class="floor-article point">
+                                            <volist name="cate.classes" id="classes">
+                                                <div class="item">
+                                                    <span class="icon"></span>
+                                                    <a href="{:U('course/Classes/view', ['id'=>$classes['id']])}" class="text">{$classes['video_title']}</a>
+                                                </div>
+                                            </volist>
+                                        </div>
+                                    </div>
+                                    <!-- 套餐课程 -->
+                                    <div class="floor-news">
+                                        <div class="floor-title">
+                                            <span class="text">套餐课程</span>
+                                            <a href="{:U('course/Album/index', ['vtype'=>6, 'best'=>1, 'cateId'=>$cate['id']])}" class="more">更多<i class="eduline-v4 v4-iconfont-more"></i></a>
+                                        </div>
+                                        <div class="floor-article number">
+                                            <volist name="cate.album" id="album">
+                                                <div class="item">
+                                                    <span class="icon">{$key+1}</span>
+                                                    <a href="{:U('course/Album/view', ['id'=>$album['id']])}" class="text">{$album['album_title']}</a>
+                                                </div>
+                                            </volist>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </volist>
+        </div>
+    </div>
+</div>
+
+
+<!-- 楼层 -->
+<div class="elevator">
+    <volist name="unique_cate" id="vo">
+        <div class="elevator-item">{$vo['title']}</div>
+    </volist>
+</div>
+
+<!-- 意向选择 -->
+<div class="intent" style="display: none">
+    <div class="intent-wrap">
+        <div class="intent-close eduline-v4 v4-iconfont-guanbi"></div>
+        <div class="intent-head">
+            <span>请选择你的意向课程</span>
+            <em>可选择1个意向课程</em>
+        </div>
+        <div class="intent-sliding">
+            <volist name="unique_cate" id="cate_one">
+                <div class="intent-item">
+                    <div class="intent-title">{$cate_one['title']}</div>
+                    <volist name="cate_one.child" id="cate_two">
+                        <div class="intent-info">
+                            <div class="intent-miss">
+                                <span class="intent-miss">{$cate_two['title']}</span>
+                            </div>
+                            <div class="intent-want">
+                                <volist name="cate_two.child" id="cate_three">
+                                    <span class="intent-choose"
+                                        data-id="{$cate_three['id']}">{$cate_three['title']}</span>
+                                </volist>
+                            </div>
+                        </div>
+                    </volist>
+                </div>
+            </volist>
+        </div>
+        <div class="intent-btn">选好了</div>
+    </div>
+</div>
+
+<include file="__THEME__/public_footer" />
+<script>
+    // banner
+    var bannerswiper = new Swiper('.banners', {
+        loop: true,
+        autoplay: true,
+        pagination: {
+            el: '.swiper-pagination',
+        },
+    });
+
+    // 板块内轮播
+    var profesSwiper = new Swiper('.floor-profes .swiper-container', {
+        loop: true,
+        autoplay: 5000,
+        pagination: {
+            el: '.floor-profes .swiper-pagination',
+        },
+    });
+
+    var advertisingSwiper = new Swiper('.floor-advertising .swiper-container', {
+        loop: true,
+        autoplay: 5000,
+        pagination: {
+            el: '.floor-advertising .swiper-pagination',
+        },
+    });
+
+    $(function () {
+        var cookie_favorite = parseInt("{$cookie_favorite}");
+        if (!cookie_favorite) {
+            $(".intent").show();
+        }
+    });
+
+    // 板块切换操作
+    $(".floor .floor-tabs .floor-tabs-item").bind('click', (function (e) {
+        $(this).addClass("active").siblings().removeClass("active");
+        $(this).parents('.floor').find('.floor-panel').eq($(this).index()).addClass('active').siblings().removeClass('active');
+        var cate_id = $(this).children('.item').data('id');
+        var top_id  = $(this).children('.item').data('top_id');
+
+        $.ajax({
+            type    : "POST",
+            url     : "{:U('classroom/Index/getThirdData')}",
+            data    : "cate_id=" + cate_id + "&top_id=" + top_id,
+            dataType: "json",
+            success : function (data) {
+                $("#panel_" + data.top_id).html(data.data);
+            }
+        });
+    }));
+
+    // 楼层
+    $(function () {
+        $(window).on('scroll', function () {
+            var $scroll = $(this).scrollTop();
+            if ($scroll >= 200) {
+                $('.elevator').css({
+                    'visibility': 'visible',
+                    'opacity': '1'
+                });
+            } else {
+                $('.elevator').css({
+                    'visibility': 'hidden',
+                    'opacity': '0'
+                });
+            }
+            $('.floor').each(function () {
+                var $loutitop = $('.floor').eq($(this).index()).offset().top + 400;
+                if ($loutitop > $scroll) {
+                    $('.elevator .elevator-item').removeClass('active');
+                    $('.elevator .elevator-item').eq($(this).index()).addClass('active');
+                    return false;
+                }
+            });
+        });
+    });
+
+    // 切换溢出可滑动
+    var tabsSwiper = new Swiper('.floor-tabs .swiper-container', {
+        slidesPerView: 'auto',
+    });
+
+    $('.elevator .elevator-item').on('click', function () {
+        $(this).addClass('active').siblings('li').removeClass('active');
+        var $floortop = $('.floor').eq($(this).index()).offset().top;
+        $('html,body').animate({ scrollTop: $floortop })
+    });
+
+    // 意向选择
+    $(".intent .intent-close").click(function () {
+        $(".intent").hide();
+    });
+
+    $(".modify").on('click', function () {
+        $(".intent").show();
+    });
+
+    $(".intent .intent-info .intent-choose").click(function () {
+        $(".intent .intent-info .intent-choose").removeClass("active");
+        $(this).addClass("active");
+        $(".intent .intent-btn").addClass("active");
+    });
+
+    $(".intent .intent-btn").click(function () {
+        if ($(".intent .intent-info .intent-choose").hasClass("active")) {
+            var id = $(".intent .intent-info .active").data("id");
+            $.ajax({
+                type: "POST",
+                url: "{:U('classroom/Index/getFavoriteData')}",
+                data: "id=" + id,
+                dataType: "json",
+                success: function (data) {
+                    $(".favorite-list").html(data.data);
+                }
+            });
+            $(".intent").hide();
+        }
+    });
+
+</script>

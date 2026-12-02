@@ -1,0 +1,202 @@
+<include file="__THEME__/public_header" />
+<link rel="stylesheet" href="__APP__/css/wenda.css">
+<style>
+    .title {
+        display: inline-block;
+        height: 28px;
+        line-height: 28px;
+        overflow: hidden;
+        margin-left: 20px;
+        color: black;
+        font-weight: bold;
+        font-size: 16px;
+    }
+</style>
+<!--content start-->
+<div class="content">
+	<div class="wrap">
+        <div class="class_left">
+            <div class="search-box">
+                <dl class="card-body">
+                    <dd class="clearfix">
+                        <ul class="select-list pb20" style="width: 830px">
+                            <li <if condition="$_GET['wdtype'] eq ''"> class="selected"</if>>
+                                <a href="{:U('wenda/Index/index')}">全部</a>
+                            </li>
+                            <volist name="wenda_cate" id="vo">
+                                <li <php>if($_GET['wdtype'] == $vo['zy_wenda_category_id']){echo "class='selected'";}</php> >
+                                    <a href="{:U('wenda/Index/index',array('search'=>$search, 'wdtype'=>$vo['zy_wenda_category_id']))}"
+                                    <php>if($_GET['wdtype'] == $vo['zy_wenda_category_id']){echo "id =  'wdtypewenda'";  echo "iclass =" .$vo['zy_wenda_category_id'];}</php>
+                                    >{:mStr(t($vo['title']),10)}</a>
+                                </li>
+                            </volist>
+                        </ul>
+                        <div class="subs" style="display: none">
+                            <ul class="sub-course" id="pre">
+                                <li class="selected"><a href="javascript:;" class="screen" id="cate_no" data-type="cateId" data-value="">不限</a></li>
+                            </ul>
+                            <div class="subs abb" style="display: none">
+                                <ul class="sub-course" id="citys">
+                                    <li class="selected"><a href="javascript:;" class="screen" id="cate_no" data-type="cateId" data-value="%2C">不限</a></li>
+                                </ul>
+                            </div>
+                        </div>
+                    </dd>
+                </dl>
+            </div>
+
+            <div class="search-wrap">
+                <ul class="search-ul">
+                    <php>if(ACTION_NAME=="question"){</php>
+                        <li <php>if($_GET['type']==0){echo "class='active'";    echo "id = 'mostnew'";}</php>><a href="{:U('wenda/Index/question',array('search'=>$search, 'type'=>0))}">最新</a></li>
+                        <li <php>if($_GET['type']==1){echo "class='active'";   echo "id = 'mosthot'";}</php>><a href="{:U('wenda/Index/question',array('search'=>$search, 'type'=>1))}">热门</a></li>
+                        <php>if($wdtype!=3){</php>
+                        <li <php>if($_GET['type']==2){echo "class='active'";   echo "id = 'waiting'";}</php>><a href="{:U('wenda/Index/question',array('search'=>$search, 'type'=>2))}">等待回复</a></li>
+                        <php>}</php>
+                    <php>}else{</php>
+                        <li <php>if(ACTION_NAME=="index" && $_GET['type']==0){echo "class='active'";  echo "id = 'mostnew'";}</php>><a href="{:U('wenda/Index/index',array('search'=>$search, 'type'=>0,'wdtype'=>$wdtype))}"  >最新</a></li>
+                        <li <php>if(ACTION_NAME=="index" && $_GET['type']==1){echo "class='active'";  echo "id = 'mosthot'";}</php>><a href="{:U('wenda/Index/index',array('search'=>$search, 'type'=>1,'tpid'=>$wdtype,'wdtype'=>$wdtype))}" >热门</a></li>
+                        <php>if($wdtype!=3){</php>
+                        <li <php>if(ACTION_NAME=="index" && $_GET['type']==2){echo "class='active'";   echo "id = 'waiting'";}</php>><a href="{:U('wenda/Index/index',array('search'=>$search, 'type'=>2,'tpid'=>$wdtype,'wdtype'=>$wdtype))}" >等待回复</a></li>
+                        <php>}</php>
+                    <php>}</php>
+                </ul>
+            </div>
+            <ul class="fqalist">
+                <php>if( empty($data) && empty($wendaList['data']) ) {</php>
+					<include file="__THEME__/no_data" />
+                <php>}else{</php>
+                    <!--置顶问答-->
+                    <volist name="data" id="vo">
+                        <li>
+                            <a target="_blank" class="name" href="{:U('home/UserShow/index',array('uid'=>$vo['uid']))}">
+                                <img class="lazyload" data-original="{:getUserFace($vo['uid'])}" />
+                                <span>{:getUserName($vo['uid'])}</span>
+                            </a>
+                            <em>置顶</em>
+                            <h3>
+                                <a href="{:U('wenda/Index/detail',array('id'=>$vo['id']))}">
+                                <span>{:mStr($vo['wd_description'],170)}</span>
+                                    <ul>
+                                        <volist name="vo.wd_attr" id="var" offset="0">
+                                            <li class="pub_box">
+                                                <div class="img_box">
+                                                    <img class="lazyload" data-original="{:getCover($var,277,180);}" alt="">
+                                                </div>
+                                            </li>
+                                        </volist>
+                                    </ul>
+                                </a>
+                            </h3>
+                            <div class="ctime">
+                                <p class="time_p">发表于：{$vo.ctime}</p><p class="num"><i class="icon icon-pinglun2"></i><span>{$vo.wd_comment_count}</span></p><p class="seen"><i class="icon icon-yanjing3"></i><span>{$vo.wd_browse_count}</span></p>
+                            </div>
+
+                        </li>
+                    </volist>
+                    <volist name="wendaList.data" id="vo">
+                        <li>
+                            <a target="_blank" class="name" href="{:U('home/UserShow/index',array('uid'=>$vo['uid']))}"><img class="lazyload" data-original="{:getUserFace($vo['uid'])}" /><span>{:getUserName($vo['uid'])}</span></a>
+                            <a target="_blank" class="title" href="{:U('wenda/Index/detail',array('id'=>$vo['id']))}">
+                                <h2>{$vo.wd_title}</h2>
+                            </a>
+                            <h3>
+                                <a href="{:U('wenda/Index/detail',array('id'=>$vo['id']))}">
+                                <span>{:mStr($vo['wd_description'],170)}</span>
+                                    <ul>
+                                        <volist name="vo.wd_attr" id="var" offset="0" length="3">
+                                            <li class="pub_box">
+                                                <div class="img_box">
+                                                    <img class="lazyload" data-original="{:getCover($var,277,180);}" alt="">
+                                                </div>
+                                            </li>
+                                        </volist>
+                                    </ul>
+                                </a>
+                            </h3>
+                            <div class="ctime">
+                                <p class="time_p">发表于：{$vo.ctime}</p><p class="num"><i class="icon icon-pinglun2"></i><span>{$vo.wd_comment_count}</span></p><p class="seen"><i class="icon icon-yanjing3"></i><span>{$vo.wd_browse_count}</span></p>
+                            </div>
+
+                        </li>
+                    </volist>
+                <php>}</php>
+            </ul>
+            <div class="page">
+                <div class="pagebox">
+                    {$wendaList.html}
+                </div>
+            </div>
+        </div>
+        <div class="jg_right">
+            <div class="jg_rightitem">
+                <h3 class="jg_rightitem_tit"><em></em>推荐问题</h3>
+                <ul class="dotlist">
+                    <volist name="hotwd" id="vo">
+                        <li><i class="icon icon-yuandian"></i><a href="{:U('wenda/Index/detail',array('id'=>$vo['id']))}"><php>echo mStr(h($vo['wd_description']),'30')</php></a></li>
+                    </volist>
+                    <a class="fb_btn" href="javascript:;" onclick="addwenda()">我要提问</a>
+                </ul>
+            </div>
+            <php>if($nblist) {</php>
+                <div class="jg_rightitem">
+                    <h3 class="jg_rightitem_tit"><em></em>问答牛人</h3>
+                    <ul class="peoplelist">
+                        <volist name="nblist" id="vo">
+                            <php>$sum=1;</php>
+                            <li>
+                                <a href="{:U('home/UserShow/index',array('uid'=>$vo['uid']))}"><img src="{:getUserFace($vo['uid'],'m')}" alt=""/></a>
+                                <h3><a href="{:U('home/UserShow/index',array('uid'=>$vo['uid']))}">{:getUserName($vo['uid'])}</a></h3>
+                                <p><php>if($vo['count'] >= 100){</php>
+                                    强势围观你们
+                                    <php>}else{</php>
+                                    我牛X啥都知道
+                                    <php>}</php></p>
+                                <p><i class="icon-01"></i>答题{$vo.count}次</p>
+                            </li>
+                            <php>$sum+=1;</php>
+                        </volist>
+                    </ul>
+                </div>
+            <php>}</php>
+        </div>
+        <div class="clear"></div>
+    </div>
+</div>
+
+<script>
+    function addwenda(){
+        if(MID=='0'){
+            reg_login();
+            return;
+        }
+        window.open("{:U('wenda/Index/addWenda')}");
+    }
+
+
+    //请求事件
+    function gotopage(){
+
+        if($("#wdtypewenda").length>0)
+        {
+        var   wdtype = $("#wdtypewenda").attr('iclass');
+        }
+       var p = $('#pageNum').val();
+        if($("#mostnew").length>0)
+        {
+            type  = 0;
+        }
+        if($("#mosthot").length>0)
+        {
+            type = 1;
+        }
+        if($("#waiting").length>0)
+        {
+            type = 2;
+        }
+    window.location.href= U('wenda/Index/index')+"&p="+p+"&type="+type+"&wdtype="+wdtype;
+    }
+
+
+</script>
+<include file="__THEME__/public_footer" />

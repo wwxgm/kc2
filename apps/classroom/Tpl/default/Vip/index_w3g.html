@@ -1,0 +1,135 @@
+<include file="__THEME__/public_header_w3g" />
+<script src="__THEMEW3G__/js/flexible.js"></script>
+<link rel="stylesheet" type="text/css" href="__APP__/css/vip_3g.css">
+<div class="page">
+	<div class="status border-line">
+		<if condition="$_SESSION['mid']">
+			<!-- 登录状态 -->
+			<div class="login-status">
+				<div class="pic">
+					<img class="lazyload" data-original="{:getUserFace($user['uid'],b)}" alt="">
+				</div>
+				<div class="name">{:getUserName($user['uid'])}</div>
+				<div class="desc">
+					<if condition="$user['vip_type'] gt 0">
+						剩余有效期{$user.exp_date}天
+						<else />
+						（非会员）
+					</if>
+					{$user.vip_title}
+				</div>
+				<div class="btn">
+					<if condition="$user['is_high'] neq 1 || $user['vip_type'] eq 0">
+						<a href="{:U('home/User/recharge')}">
+							<if condition="$user['vip_type'] gt 0">
+								续费升级
+							<else />
+								开通会员
+							</if>
+						</a>
+					</if>
+				</div>
+			</div>
+			<else />
+			<!-- 未登录状态 -->
+			<div class="login-status">
+				<div class="pic">
+					<img class="lazyload" data-original="__THEME__/images/noavatar/big.jpg" alt="">
+				</div>
+				<div class="desc">开通会员专享免费课程</div>
+				<div class="btn">
+					<a href="{:U('basic/Passport/login')}">立即登录</a>
+				</div>
+			</div>
+		</if>
+	</div>
+
+	<!-- 会员类型 -->
+	<div class="member-type border-line">
+		<volist name="vipInfo" id="vip" offset="0">
+			<div class="types-item">
+				<div class="pic">
+					<img class="lazyload" data-original="{:getAttachUrlByAttachId($vip['cover'])}" alt="">
+				</div>
+				<div class="level">{$vip.title}</div>
+				<div class="price">¥{$vip.vip_month}/月</div>
+				<div class="price">¥{$vip.vip_year}/年</div>
+			</div>
+		</volist>
+	</div>
+
+	<!-- 会员特权 -->
+	<div class="member-priv border-line">
+		<div class="member-title">会员特权</div>
+		<div class="priv-tabs">
+			<volist name="vipInfo" id="vip">
+				<div class="item <eq name='key' value='0'> active </eq>">{$vip.title}</div>
+			</volist>
+		</div>
+		<div class="priv-con">
+			<volist name="vipInfo" id="vip">
+				<if condition="$vip['vip_course'] eq null">
+					<div class="priv-list">
+						<div class="no-data">
+							暂时没有课程数据
+						</div>
+					</div>
+				<else />
+					<div class="priv-list <eq name='key' value='0'> active </eq>">
+						<volist name="vip.vip_course" id="vce" offset="0" length="8">
+							<div class="item">
+								<a <if condition="$vce['type'] eq 1">href="{:U('course/Video/view',array('id'=>$vce['id']))}"<else/>href="{:U('live/Index/view',array('id'=>$vce['id']))}"</if> class="pic">
+									<img class="lazyload" src="{:getCover($vce['cover'],275,160)}" alt="">
+								</a>
+								<a <if condition="$vce['type'] eq 1">href="{:U('course/Video/view',array('id'=>$vce['id']))}"<else/>href="{:U('live/Index/view',array('id'=>$vce['id']))}"</if> class="name">{:t($vce['video_title'])}</a>
+								<div class="grid">
+									<span class="line"><php>if($marketConf['order_switch'] == 1) {</php>{$vce['video_order_count_mark']}<php>}else{</php>{$vce['video_order_count']}<php>}</php>人在学习</span>
+									<if condition="$vce['price'] eq 0">
+										<span class="free">免费</span>
+										<else/>
+										<span class="price">￥{$vce['price']}</span>
+									</if>
+									
+								</div>
+							</div>
+						</volist>
+						<if condition="count($vip['vip_course']) eq 8">
+							<a href="javascript:;" class="priv-more" data-id="{$vip.id}">查看更多</a>
+						</if>
+					</div>
+				</if>
+			</volist>
+		</div>
+	</div>
+
+	<!-- 最新会员 -->
+
+	<div class="member-latest">
+		<div class="member-title">最新会员</div>
+		<div class="latest-grid">
+			<volist name="new_vip" id="nv">
+				<a href="{:U('home/UserShow/index',array('uid'=>$nv['uid']))}" class="latest-item">
+					<div class="pic">
+						<img class="lazyload" data-original="{:getUserFace($nv['uid'],b)}" alt="">
+					</div>
+					<div class="name">{:getUsername($nv['uid'])}</div>
+				</a>
+			</volist>
+		</div>
+	</div>
+</div>
+
+<script>
+	// 会员特权切换
+	$(".member-priv .priv-tabs .item").click(function() {
+		var index = $(this).index();
+		$(this).addClass("active").siblings().removeClass("active");
+		$(".member-priv .priv-con .priv-list").eq(index).addClass("active").siblings().removeClass("active");
+	});
+    //查看更多
+    $(".priv-more").click(function(){
+        var id = $(this).data('id');
+        window.location.href = "{:U('course/Video/index')}"+'?vtype=1'+'&vip_id='+id;
+    });
+</script>
+<include file="__THEME__/public_footer_w3g" />

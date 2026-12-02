@@ -1,0 +1,135 @@
+<include file="__THEME__/public_header_w3g"/>
+<link rel="stylesheet" href="__APP__/css/wenda_w3g.css">
+<div class="content">
+    <div class="header2">
+        <a href="{:U('home/User/index')}" class="icon-back"></a>
+        <div>我的问答</div>
+    </div>
+    <div class="body">
+        <ul class="fqalistnav">
+            <li class="<neq name="_GET['tab']" value='1'>on</neq>" ><a  href="{:U('home/Home/wenda')}" onclick="navClick(this,'getWenda')">我的问题</a></li>
+            <li class="<eq name="_GET['tab']" value='1'>on</eq>" ><a a href="{:U('home/Home/wenda',['tab'=>1])}" onclick="navClick(this,'getAnswer')">我的回答</a></li>
+        </ul>
+        <div class="centerbox">
+            <ul class="comment_list link_3">
+                <if condition="$wendadata['data']">
+                    <volist name="wendadata['data']" id="vo">
+                        <li>
+                            <div>
+                                <a target="_blank" title="{:getUserName($vo['uid'])}" href="{:U('home/UserShow/index',array('uid'=>$vo['uid']))}" class="otherHead" ><img class="lazyloading" src="{:getUserFace($vo['uid'],'m')}"></a>
+                                <a href="{:U('home/UserShow/index',array('uid'=>$vo['uid']))}"> <p>{:getUserName($vo['uid'])}</p></a>
+                                <p>{$vo['ctime']|friendlyDate}</p>
+                                <php>if($wenda!="meque"){</php>
+                                    <php>if(!empty($vo['commentid'])){</php>
+                                        <a href="javascript:;" class="iconfontNEW" onclick="delWendaComment({$vo['commentid']})"  >&#xe62c;</a>
+                                    <php>}  else {</php>
+                                        <a href="javascript:;" onclick="delWenda({$vo['id']})" class="fr iconfontNEW"><i></i>&#xe62c;</a>
+                                        <if condition="$vo.wd_url neq ''">
+                                            <a href="{$vo['wd_url']}" class="iconfontNEW">
+                                        <else />
+                                            <a href="{:U('wenda/Index/editWenda',array('wid'=>$vo['id']))}" class="iconfontNEW">
+                                        </if>&#xe6c8;</a>
+                                    <php>} </php>
+                                <php>}</php>
+                            </div>
+                            <div>
+                                <p><a target="_blank" href="{:U('wenda/Index/detail',array('id'=>$vo['id']))}">{:mStr(t($vo['wd_description']) , 50)}</a></p>
+                                <php>if(!empty($vo['duid'])){</php>
+                                    <div class="lzreply"> <span>我：</span> <em>{:mStr($vo['description'],150)}</em> </div>
+                                <php>}</php>
+                            </div>
+                            
+                        </li>
+                        <hr style="display: block;height: 10px;width: 100%;background-color: #EFEFEF">
+                    </volist>
+                <else/>
+                    <include file="__THEME__/no_data_w3g" />
+                </if>
+            </ul>
+            <if condition="$wendadata['data']">
+                <div class="loadding">
+                    <if condition="$wendadata['nowPage'] eq $wendadata['totalPages']">
+                        <div>再拉也没有了</div><else/>正在加载更多。。
+                    </if>
+                </div>
+                <a class="backtop"></a>
+            </if>
+        </div>
+    </div>
+
+</div>
+
+
+<script>
+
+    $(function () {
+        var p = 1;
+
+        $(window).scroll(function() {
+            var scrollTop = $(this).scrollTop();
+            var scrollHeight = $(document).height();
+            var windowHeight = $(this).height();
+            if (scrollHeight - (scrollTop + windowHeight)<60) {
+                if(!p || p >= parseInt("{$wendadata['totalPages']}")){
+                    $('.loadding').html('<div>再拉也没有了</div>');
+                    return false;
+                }else{
+                    p = p+1;
+                    ajaxBang();
+                }
+            }
+        });
+
+        //请求事件
+        function ajaxBang(){
+            $.ajax({
+                type: "GET",
+                url:"{:U('home/Home/wenda')}",
+                data:"tab={$_GET['tab']}&p="+p,
+                dataType:"json",
+                success:function(data){
+                    $(".comment_list").append(data.data);
+                    if(!p || p >= data.totalPages){
+                        $('.loadding').html('<div>再拉也没有了</div>')
+                        return false;
+                    }else{
+                        p = data.nowPage;//下一页
+                    }
+                }
+            });
+        }
+    });
+
+    //删除问答
+    function delWenda(id){
+        ui.confirm('确定要删除该问答吗？', {
+            yes: function () {
+                $.post("{:U('wenda/Index/delWenda')}", {id:id}, function(res){
+                    if(res==200){
+                        location.reload();
+                    }else{
+                        ui.error('删除失败')
+                    }
+                });
+            }
+        });
+    }
+
+    //删除回复
+    function delWendaComment(id){
+        ui.confirm('确定要删除该回答吗？', {
+            yes: function () {
+                $.post("{:U('wenda/Index/delWendacomment')}", {id:id}, function(res){
+                    if(res==200){
+                        location.reload();
+                    }else{
+                        ui.error('删除失败')
+                    }
+                });
+            }
+        });
+    }
+
+</script>
+<!--footer-->
+<include file="__THEME__/public_footer_w3g"/>

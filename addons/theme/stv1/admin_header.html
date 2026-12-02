@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta http-equiv="Content-Type" content="text/html; charset=utf-8">
+    <link href="__ADMIN__/css/admin.css" rel="stylesheet" type="text/css">
+    <script src='//player.polyv.net/script/polyvplayer.min.js'></script>
+    <script>
+    /**
+     * 全局变量
+     */
+    var SITE_URL  = '<php> echo isset($site["site_url"]) ? $site["site_url"] : SITE_URL;</php>';
+    var THEME_URL = '__THEME__';
+    var APPNAME   = '<php> echo APP_NAME;</php>';
+    var UPLOAD_URL ='{:UPLOAD_URL}';
+    var MID		  = '<php> echo $mid;</php>';
+    var UID		  = '<php> echo $uid;</php>';
+	var initNums  =  '<php> echo $initNums;</php>';
+    // Js语言变量
+    var LANG = new Array();
+    var info = {icon:0,time:1800,btn:false,title:'',closeBtn:0};
+    var success = {icon:1,time:1800,btn:false,title:'',closeBtn:0};
+    var error = {icon:2,time:1800,btn:false,title:'',closeBtn:0};
+    </script>
+    <script type="text/javascript" src="__THEME__/js/jquery-1.8.3.min.js"></script>
+    <script type="text/javascript" src="__THEME__/js/core.js"></script>
+    <script type="text/javascript" src="__ADMIN__/js/module.js"></script>
+    <script src="__THEME__/js/common.js"></script>
+    <script src="__THEME__/js/module.common.js"></script>
+    <script type="text/javascript" src="__ADMIN__/js/admin.js"></script>
+    <script type="text/javascript" src="__THEME__/js/layer/layer.js"></script>
+    <script type="text/javascript" src="__THEME__/js/ui.layer.js"></script>
+    <!--非admin应用的后台js脚本统一写在  模板风格对应的app目录下的admin.js中-->
+    <php>if(APP_NAME != 'admin' && file_exists(APP_PUBLIC_PATH.'/admin.js')){</php>
+        <script type="text/javascript" src="{:APP_PUBLIC_URL}/admin.js"></script>
+    <php>} else if(APP_NAME != 'admin' && file_exists(APP_PUBLIC_PATH.'/js/admin.js')){</php>
+        <script type="text/javascript" src="{:APP_PUBLIC_URL}/js/admin.js"></script>
+    <php>}</php>
+    <style>
+        @font-face {font-family: 'iconfontNEW';src: url('__THEME__/icon/iconfontNEW.woff?v={$site.sys_version}');}
+        .iconfontNEW{font-family: iconfontNEW;font-style: normal;}
+    </style>
+</head>
+<body>

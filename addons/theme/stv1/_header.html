@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <title>{:t($seo['_title'])}</title>
+    <meta content="{:t($seo['_keywords'])}" name="keywords">
+    <meta content="{:t($seo['_description'])}" name="description">
+    <meta name="viewport" charset="UTF-8" content="user-scalable=no"/>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, minimum-scale=1.0, maximum-scale=1.0">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta http-equiv="Access-Control-Allow-Origin" content="*">
+
+    <link rel="shortcut icon" href="{:getImageUrlByAttachId($site['site_ico'])}" type="image/x-icon">
+
+    <!-- 站点css -->
+    <!--<link href="__THEME__/css/css.php?t=css&f=common_new.css,basic_new.css,common.css,index.css,logincss.css,media.css,style.css,style_add.css,style_new.css,wenda.css,_header_footer.css&v={$site.sys_version}.css" rel="stylesheet" type="text/css" />-->
+    <link rel="stylesheet" type="text/css" href="__THEME__/css/rest.css?v={$site.sys_version}">
+	<link rel="stylesheet" type="text/css" href="__THEME__/icon/iconfont.css?v={$site.sys_version}">
+    <link rel="stylesheet" type="text/css" href="__THEME__/css/common.css?v={$site.sys_version}">
+    <link rel="stylesheet" type="text/css" href="__THEME__/css/index.css?v={$site.sys_version}">
+    <link rel="stylesheet" type="text/css" href="__THEME__/css/style.css?v={$site.sys_version}">
+    <link rel="stylesheet" type="text/css" href="__THEME__/js/tbox/box.css?v={$site.sys_version}">
+    <link rel="stylesheet" type="text/css" href="__THEME__/icon/iconfont-v4.css">
+    <link rel="stylesheet" type="text/css" href="__THEME__/icon/eduline-icon.css">
+	<style>
+        @font-face {font-family: 'iconfontNEW';src: url('__THEME__/icon/iconfontNEW.woff?v={$site.sys_version}');}
+        .iconfontNEW{font-family: iconfontNEW;}
+        /*@font-face {font-family: 'iconfont-key';src: url('__THEME__/icon/iconfont-key.woff?v={$site.sys_version}');}*/
+        /*.iconfont-key{font-family: iconfont-key;}*/
+	</style>
+    <!--<script src="__THEME__/js/js.php?t=js&f=jquery.form.js,common.js,core.js,module.js,module.common.js,jwidget_1.0.0.js,jquery.atwho.js,jquery.caret.js,ui.core.js,ui.draggable.js,plugins/core.comment.js,plugins/core.digg.js&v={$site.sys_version}.js"></script>-->
+    <script type="text/javascript" src="__THEME__/js/jquery-1.8.3.min.js"></script>
+    <script type="text/javascript" src="__THEME__/js/jquery.atwho.js"></script>
+    <script type="text/javascript" src="__THEME__/js/jquery.caret.js"></script>
+    <script type="text/javascript" src="__THEME__/js/core.js?v={$site.sys_version}"></script>
+    <script type="text/javascript" src="__THEME__/js/module.js?v={$site.sys_version}"></script>
+    <script type="text/javascript" src="__THEME__/js/module.common.js?v={$site.sys_version}"></script>
+    <script type="text/javascript" src="__THEME__/js/common.js?v={$site.sys_version}"></script>
+    <script type="text/javascript" src="__THEME__/js/script.js?v={$site.sys_version}"></script>
+    <script type="text/javascript" src="__THEME__/js/user.js?v={$site.sys_version}"></script>
+    <script type="text/javascript" src="__THEME__/js/plugins/core.comment.js?v={$site.sys_version}"></script>
+
+    <script>
+        //全局变量
+        var SITE_URL  = '<php> echo isset($site["site_url"]) ? $site["site_url"] : SITE_URL;</php>';
+        var UPLOAD_URL= '<php> echo UPLOAD_URL;</php>';
+        var THEME_URL = '__THEME__';
+        var APPNAME   = '<php> echo APP_NAME;</php>';
+        var MID		  = '<php> echo $mid;</php>';
+        var UID		  = '<php> echo $uid;</php>';
+        var initNums  =  '<php> echo $initNums;</php>';
+        var SYS_VERSION = '<php> echo $site["sys_version"];</php>';
+        var _ROOT_    = '__ROOT__';
+
+        //注册登录模板
+        var REG_LOGIN="{:U('basic/Passport/regLogin')}";
+        //邮箱验证地址
+        var CLICK_EMIL="{:U('basic/Passport/clickEmail')}";
+        //异步注册地址
+        var REG_ADDRESS="{:U('basic/Passport/ajaxReg')}";
+        //异步登录
+        var LOGIN_ADDRESS="{:U('basic/Passport/ajaxLogin')}";
+        //退出登录
+        var LOGINOUT_ADDRESS="{:U('basic/Passport/logout')}";
+        //手机号正则
+        var PHONE_MATCH = {:Model\\ValidateModel::get('phone')};
+        //邮箱正则
+        var EMAIL_MATCH = {:Model\\ValidateModel::get('email')};
+
+        $(function(){
+            $('.backtop').click(function(){
+                $('body,html').animate({scrollTop:0},300);
+                return false;
+            });
+            $('.full-course').hover(function(){
+                $(this).addClass('hover');
+            },function(){
+                $(this).removeClass('hover');
+            });
+
+            $(".search_index_val span a").click(function(){
+                var span_Val = $(this).text();
+                var a_Attr = $(this).attr("attr");
+                $(".search_index_val p").html(span_Val);
+                $("#search_cate").val(a_Attr);
+                $(".search_index #search_combo_input").attr("placeholder","搜索"+span_Val);
+                $(this).hide().siblings().show();
+            })
+
+            $(".search_index input").focus(function(){
+                $(".search_index").css("width","250px");
+                $(".search_index input").css("width","140px");
+            })
+
+        });
+
+        $(window).scroll(function(){
+            if($(window).scrollTop()>300){
+                $('.backtop').fadeIn(300);
+            }else{
+                $('.backtop').fadeOut(200);
+            }
+        });
+
+        if(navigator.userAgent.match(/(iPhone|Android|ios)/i)) {
+            $(window).load(function () {
+                $('.modular,.logos,.window-box').show();
+                $('.users').attr('style','display:block');
+            });
+        }
+
+        function closeMsg(obj){
+            $(".news-msg").remove();
+        }
+    </script>
+	<script type="text/javascript" src="__THEME__/js/layer/layer.js"></script>
+    <script type="text/javascript" src="__THEME__/js/ui.layer.js"></script>
+    <php>if(!empty($langJsList)) {</php>
+    <volist name="langJsList" id="vo">
+        <script src="{$vo}?v={$site.sys_version}"></script>
+    </volist>
+    <php>}</php>
+
+    <!-- 站点js -->
+    <!--[if lt IE 9]>
+    <script src="__THEME__/js/lazyload/html5shiv.js"></script>
+    <![endif]-->
+    <!--[if lt IE 9]><script src="js/html5.js" type="text/javascript"></script><![endif]-->
+
+</head>
+<body>

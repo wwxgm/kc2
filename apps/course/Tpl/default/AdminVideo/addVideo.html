@@ -1,0 +1,496 @@
+<include file="__THEME__/admin_header" />
+<style>
+    .clewbox{
+        position: absolute;
+        top: 0px;
+        left: 24px;
+    }
+    #attach_upload_tool{
+        position: relative;
+    }
+</style>
+<div id="container" class="so_main">
+    <php>if(!empty($pageTab)):</php>
+    <div class="tit_tab">
+        <ul>
+            <php> !$_REQUEST['tabHash'] && $_REQUEST['tabHash'] =  $pageTab[0]['tabHash'];</php>
+            <volist name='pageTab' id='t'>
+                <li><a href="{$t.url}&tabHash={$t.tabHash}" <php> if($t['tabHash'] == $_REQUEST['tabHash']){ echo 'class="on"';}</php>>{$t.title}</a></li>
+            </volist>
+        </ul>
+    </div>
+    <php>endif;</php>
+
+    <form method="POST" action="{:U('course/AdminVideo/doAddVideo')}" id="detail_form" name="detail_form" onsubmit="return j_validateCallback(this,checkForm,post_callback)">
+        <input type="hidden" name="systemdata_list" value="video_Admin" class="s-txt">
+        <input type="hidden" name="systemdata_key" value="addVideo" class="s-txt">
+        <input type="hidden" name="pageTitle" value="添加课程" class="s-txt">
+        <input type="hidden" name="id" value="{$id}" />
+        <div class="form2">
+
+            <dl class="lineD" id="dl_video_title">
+                <dt><font color="red"> * </font>课程名称：</dt>
+                <dd>
+                    <input name="video_title" id="form_video_title" type="text" value="{$video_title}" class="s-txt">
+                </dd>
+            </dl>
+			<dl class="lineD" id="dl_video_title">
+                <dt>关键字(SEO)：</dt>
+                <dd>
+                    <input name="keys" id="keys" type="text" value="{$keyws}" class="s-txt">
+                </dd>
+            </dl>
+            
+            <dl class="lineD" id="dl_video_title">
+                <dt>描述(SEO)：</dt>
+                <dd>
+                    <input name="description" id="description" type="text" value="{$description}" class="s-txt">
+                </dd>
+            </dl>
+            <dl class="lineD">
+                <dt><font color="red"> * </font>课程分类：</dt>
+                <dd>
+                    <php>$fullcategorypaths = trim($fullcategorypath , ',');</php>
+                    {:W('CategoryLevel',array('table'=>'zy_currency_category','id'=>'video_level','default'=>$fullcategorypaths ))}
+                </dd>
+            </dl>
+            <php>if(OPEN_SCHOOL && !is_school($mid)){</php>
+            <dl class="lineD" id="form_mhm_id">
+                <dt><font color="red"> * </font>所属机构：</dt>
+                <dd>
+                    <select name="mhm_id" class="mhm_select">
+                        <if condition="$trlist eq ''"><option value="0">请选择机构</option></if>
+                        <volist name="school" id="vo">
+                            <option value="{$vo.id}" <php>if($mhm_id == $vo['id']){</php>selected="selected"<php>}</php>>{$vo.title}</option>
+                        </volist>
+                    </select>
+                </dd>
+            </dl>
+            <php>}</php>
+
+            <dl class="lineD" id="form_teacherlist">
+                <dt><font color="red"> * </font>讲师选择：</dt>
+                <dd>
+                    <select name="teacher_id" class="teacher_id_select">
+                        <if condition="$trlist">
+                            <foreach name="trlist" item="tl">
+                                <option value="{$tl.id}" <php>if($teacher_id == $tl['id']){</php>selected="selected"<php>}</php> >{$tl.name}</option>
+                            </foreach>
+                            <else/>
+                            <option value="0">该机构暂时没有讲师</option>
+                        </if>
+                    </select>
+                </dd>
+            </dl>
+
+            <php>if(OPEN_SCHOOL && !is_school($mid)){</php>
+            <dl class="lineD" id="form_mhm_id">
+                <dt><font color="red"> * </font>推送机构：</dt>
+                <dd>
+                    <volist name="school" id="vo">
+                        <label><input type="checkbox" name="give_mhm_ids[]" value="{$vo.id}" <if condition="in_array($vo['id'],$give_mhm_ids)">checked=checked</if>>{$vo.title}</label>
+                    </volist>
+                </dd>
+            </dl>
+            <php>}</php>
+
+            <dl class="lineD">
+                <dt><font color="red"> * </font>封面上传：</dt>
+                <dd id="image_cover">
+                    {:W('Upload',array('callback'=>'callback','uploadType'=>'image','limit'=>1,'inputname'=>'cover','urlquery'=>'input_id=cover'))}建议尺寸：580px*320px
+                    <php>if($cover_path){</php>
+                    <div id="cover">
+                        <img style="max-width:100px;padding:2px; border:1px solid #ccc" src="{$cover_path}" />
+                        <input type="hidden" name="cover_ids" data="cover_ids" value="{$cover}" />
+                    </div>
+                    <php>}</php>
+                </dd>
+            </dl>
+
+            <dl class="lineD" id="form_term">
+                <dt><font color="red">  </font>课程订单有效期：</dt>
+                <dd>
+                    <input name="term" type="text" value="{$term|default='0'}" class="s-txt" >
+                    <p>单位：天，0为永久有效</p>
+                </dd>
+            </dl>
+
+            <dl class="lineD" id="form_listingtime">
+                <dt><font color="red"> * </font>上架时间：</dt>
+                <dd>
+                    <input name="listingtime" type="text" value="<php>if($listingtime){</php>{:date('Y-m-d H:i:s', $listingtime)}<php>}</php>" class="s-txt"  onfocus="core.rcalendar(this,'full');" readonly="readonly">
+                </dd>
+            </dl>
+
+            <dl class="lineD" id="form_uctime">
+                <dt><font color="red"> * </font>下架时间：</dt>
+                <dd>
+                    <input name="uctime" type="text" value="<php>if($uctime){</php>{:date('Y-m-d H:i:s', $uctime)}<php>}</php>" class="s-txt" onfocus="core.rcalendar(this,'full');" readonly="readonly">
+                </dd>
+            </dl>
+
+            <dl class="lineD" id="form_v_price">
+                <dt><font color="red"> * </font>原价（市场价格）：</dt>
+                <dd>
+                    <input name="v_price" type="text" value="{$v_price|default=100}" class="s-txt">元
+                </dd>
+            </dl>
+
+            <dl class="lineD" id="form_t_price">
+                <dt><font color="red"> * </font>销售价格：</dt>
+                <dd>
+                    <input name="t_price" type="text" value="{$t_price|default=100}" class="s-txt">元
+                </dd>
+            </dl>
+
+            <php>if(!is_school($mid)){</php>
+            <dl class="lineD" id="form_video_order_count_mark">
+                <dt>学习人数（营销）：</dt>
+                <dd>
+                    <input name="video_order_count_mark" type="text" value="{$video_order_count_mark}" class="s-txt">人
+                </dd>
+            </dl>
+
+            <dl class="lineD" id="form_view_nums_mark">
+                <dt>浏览人数（营销）：</dt>
+                <dd>
+                    <input name="view_nums_mark" type="text" value="{$view_nums_mark}" class="s-txt">人
+                </dd>
+            </dl>
+            <php>}</php>
+
+            <dl class="lineD" id="form_v_price">
+                <dt>会员等级：</dt>
+                <dd>
+                    <select name="vip_levels" class="s-select member_select" -style="width:200px;">
+                        <option value="0">无</option>
+                        <volist name="vip_levels" id="vo">
+                            <option value="{$key}" <if condition="$data.vip_level eq $key"> selected="selected"</if> >{$vo}</option>
+                        </volist>
+                    </select>
+                    <br><p>此vip模式免费</p>
+                </dd>
+            </dl>
+
+            <dl class="lineD">
+                <dt>附件上传：</dt>
+                <dd>
+                    {:W('UploadAttach',array('limit'=>0,'edit'=>$videofile_ids,'inputname'=>attach))}
+                    <p>支持上传多个附件，附件过多请打包上传</p>
+                </dd>
+            </dl>
+
+            <php>if($_GET['id']){</php>
+            <dl class="lineD" id="dl_author">
+                <dt><font color="red"> * </font>创建者：</dt>
+                <dd>
+                    {:getUserSpace($uid)}
+                </dd>
+            </dl>
+            <php>}</php>
+
+            <dl class="lineD">
+                <dt>是否精选：</dt>
+                <dd>
+                    <input type="checkbox" id="is_best" name="is_best" <php>if($is_best){</php>checked<php>}</php> value="1">设置精选
+                </dd>
+            </dl>
+            <dl class="lineD" id="form_best_sort">
+                <dt><font color="red">  </font>精选排序：</dt>
+                <dd>
+                    <input name="best_sort" type="text" value="{$best_sort|default=999}" class="s-txt" >
+                    <p>值越大越靠前</p>
+                </dd>
+            </dl>
+
+            <dl class="lineD" id="dl_is_charge">
+                <dt>是否免费：</dt>
+                <dd>
+                    <label><input type="radio" name="is_charge" value="0" <if condition="$is_charge eq 0"> checked="checked"</if> >否 </label>
+                    <label><input type="radio" name="is_charge" value="1" <if condition="$is_charge eq 1"> checked="checked"</if> >是 </label>
+                    <br>
+                </dd>
+            </dl>
+
+            <dl class="lineD" id="dl_is_order">
+                <dt>学习模式：</dt>
+                <dd>
+                    <label><input type="radio" name="is_order" value="0" <if condition="$is_order eq 0"> checked="checked"</if> >随机模式 </label>
+                    <label><input type="radio" name="is_order" value="1" <if condition="$is_order eq 1"> checked="checked"</if> >顺序模式 </label>
+                    <br>
+                    <p>顺序模式下课程无法试听</p>
+                </dd>
+            </dl>
+			
+            <php>if(OPEN_SCHOOL){</php>
+            <dl class="lineD" id="dl_show_place">
+                <dt>显示位置：</dt>
+                <dd>
+                    <label><input type="radio" name="show_place" value="0" <if condition="$show_place eq 0"> checked="checked"</if> >平台与机构 </label>
+                    <php>if(!is_school($mid)){</php>
+                    <label><input type="radio" name="show_place" value="1" <if condition="$show_place eq 1"> checked="checked"</if> >平台 </label>
+                    <php>}</php>
+                    <label><input type="radio" name="show_place" value="2" <if condition="$show_place eq 2"> checked="checked"</if> >机构 </label>
+                    <br>
+                </dd>
+            </dl>
+            <php>}</php>
+            
+            <php>if(OPEN_SCHOOL && !is_school($mid)){</php>
+            <dl class="lineD" id="dl_is_mount">
+                <dt>是否允许课程分销：</dt>
+                <dd>
+                    <label><input type="radio" name="is_mount" value="0" <if condition="$is_mount eq 0"> checked="checked"</if> >否 </label>
+                    <label><input type="radio" name="is_mount" value="1" <if condition="$is_mount eq 1"> checked="checked"</if> >是 </label>
+                    <br>
+                </dd>
+            </dl>
+            <php>}</php>
+
+            <dl class="lineD" id="dl_video">
+                <dt><font color="red"> * </font>课程简介：</dt>
+                <dd>
+                    {:W('Editor',array('contentName'=>'video_intro','value'=>$video_intro,'width'=>'99%','height'=>'350'))}
+                </dd>
+            </dl>
+
+            <input id="videokey" name="videokey" type="hidden" value="{$qiniu_key}">
+            <input name="video_address" type="hidden" value="{$video_address}">
+
+            <div class="page_btm">
+                <input type="submit" class="btn_b" value="保存" id="form_submit">
+            </div>
+        </div>
+    </form>
+</div>
+
+<script type="text/javascript">
+function j_validateCallback(form, call, callback) {
+    var $form = $(form);
+    if (typeof call != 'undefined' && call instanceof Function) {
+        $i = call($form);
+        if (!$i) {
+            return false;
+        }
+    }
+    var _submitFn = function() {
+        $.ajax({
+            type: form.method || 'POST',
+            url: $form.attr("action"),
+            data: $form.serializeArray(),
+            dataType: "json",
+            cache: false,
+            success: function(xMLHttpRequest, textStatus, errorThrown) {
+                if (typeof callback != 'undefined' && callback instanceof Function) {
+                    callback($form, xMLHttpRequest);
+                }
+            },
+            error: function(xhr, ajaxOptions, thrownError) {
+                ui.error("未知错误!");
+            }
+        });
+    }
+    _submitFn();
+    return false;
+}
+
+function checkForm(form) {
+    var video_title = form.find('input[name="video_title"]').val();
+    if ('' == video_title) {
+        ui.error('课程标题不能为空');
+        return false;
+    }
+    var video_intro = form.find('textarea[name="video_intro"]').val();
+    if ('' == video_intro) {
+        ui.error("课程简介不能为空");
+        return false;
+    }
+    var v_price = form.find('input[name="v_price"]').val();
+    if ('' == v_price || undefined == v_price || v_price < 0) {
+        ui.error("课程原价（市场价格）不能为空");
+        return false;
+    }
+    var t_price = form.find('input[name="t_price"]').val();
+    if ('' == t_price || undefined == t_price || t_price < 0) {
+        ui.error("课程销售价格不能为空");
+        return false;
+    }
+    var term = form.find('input[name="term"]').val();
+    if ('' == term) {
+        ui.error("课程有效期不能为空");
+        return false;
+    }
+    var listingtime = form.find('input[name="listingtime"]').val();
+    if ('' == listingtime) {
+        ui.error("上架架时间不能为空");
+        return false;
+    }
+    var uctime = form.find('input[name="uctime"]').val();
+    if ('' == uctime) {
+        ui.error("下架时间不能为空");
+        return false;
+    }
+    var myAdminLevelhidden = form.find('input[name="myAdminLevelhidden"]').val();
+    if ('0' == myAdminLevelhidden) {
+        ui.error("请选择课程分类");
+        return false;
+    }
+    var cover = form.find('input[name="cover_ids"]').val();
+    if ('' == cover) {
+        ui.error("请上传课程封面");
+        return false;
+    }
+    return true;
+}
+
+function post_callback(_formsa, data) {
+    if (data.status != undefined) {
+        if (data.status == '0') {
+            ui.error(data.info);
+        } else {
+            ui.success(data.info, {
+                end: function() {
+                    window.location.href = U('course/AdminVideo/index') + "&tabHash=index";
+                }
+            });
+        }
+    }
+}
+//删除视频
+function deletevideo(key) {
+    if ('' == key) {
+        ui.error("视频不存在！");
+        return;
+    }
+    $.ajax({
+        type: 'POST',
+        url: "{:U('course/AdminVideo/deletevideo')}",
+        data: {
+            videokey: key
+        },
+        dataType: "json",
+        cache: false,
+        success: function(data) {
+            if (data.status == '0') {
+                ui.error(data.info);
+            } else {
+                $("#videokey").val(""); //设置videokey为空
+                $("#video_upload_d").css("display", "block"); //显示上传框
+                $("#form_submit").attr('disabled', "true"); //设置上传按钮为禁用
+                ui.success(data.info);
+            }
+        },
+        error: function(xhr, ajaxOptions, thrownError) {
+            ui.error("未知错误!");
+        }
+    });
+}
+
+function callback(data) {
+    $("#" + data.input_id + "").remove();
+    $("#image_" + data.input_id).append('<div id=' + data.input_id + '>' + '<img style="max-width:100px;padding:2px; border:1px solid #ccc" src=' + UPLOAD_URL + '/' + data.src + ' />' + '</div>').find('input:file').val('');
+    $("#" + data.input_id + "_ids").val(data.attach_id);
+}
+
+function filecallback(data) {
+    $("#old_coursefile_ids").remove();
+    $("#videofile_ids").val(data.attach_id);
+}
+// 初始化事件
+$(function() {
+    $('#detail_form input:file').click(function() {
+        $('input:file').val('');
+    });
+    $('#original_recommend').change(function() {
+        var che = $("#original_recommend").attr("checked");
+        if (che == true) {
+            $("#re_sort").removeAttr("readonly");
+        } else {
+            $("#re_sort").attr("readonly", 'readonly');
+        }
+    });
+    $('#best_recommend').change(function() {
+        var che = $("#best_recommend").attr("checked");
+        if (che == true) {
+            $("#be_sort").removeAttr("readonly");
+        } else {
+            $("#be_sort").attr("readonly", 'readonly');
+        }
+    });
+    $('#is_tlimit').change(function() {
+        var che = $("#is_tlimit").attr("checked");
+        if (che == true) {
+            $("#form_limit_discount,#form_starttime,#form_endtime").show();
+            $("#limit_discount,#starttime,#endtime").removeAttr("readonly");
+        } else {
+            $("#form_limit_discount,#form_starttime,#form_endtime").hide();
+            $("#form_limit_discount,#form_starttime,#endtime").attr("readonly", "readonly");
+            $("#limit_discount,#starttime,#endtime").val('');
+        }
+    });
+
+    // 平台后台
+    '<php>if(OPEN_SCHOOL && !is_school($mid)){</php>'
+    $('.mhm_select').click(function() {
+        if ($('.mhm_select option:selected').val() != 0) {
+            $.ajax({
+                type: 'POST',
+                url: "{:U('course/AdminVideo/findSchoolTeacher')}",
+                data: {
+                    mhm_id: $('.mhm_select option:selected').val()
+                },
+                dataType: "json",
+                cache: false,
+                success: function(data) {
+                    $('#form_teacherlist').html(data.info).show();
+                }
+            });
+        } else {
+            $('#form_teacherlist').hide();
+        }
+    });
+    // var id = "{$Think.get.id}";
+    // var school = "<php> $school = (OPEN_SCHOOL && !is_school($mid));echo $school;</php>";
+    // if (id != 0 && school) {
+    //     var mhm_id = $('.mhm_select option:selected').val();
+    //     if (mhm_id != 0) {
+    //         $.ajax({
+    //             type: 'POST',
+    //             url: "{:U('course/AdminVideo/findSchoolTeacher')}",
+    //             data: {
+    //                 mhm_id: mhm_id,
+    //                 teacher_id: $('.teacher_id_select option:selected').val()
+    //             },
+    //             dataType: "json",
+    //             cache: false,
+    //             success: function (data) {
+    //                 $('#form_teacherlist').html(data.info).show();
+    //             }
+    //         });
+    //     } else {
+    //         $('#form_teacherlist').hide();
+    //     }
+    // }
+    //机构后台
+    '<php>}else{</php>'
+    $('.mhm_select').change(function() {
+        $.ajax({
+            type: 'POST',
+            url: "{:U('course/AdminVideo/searchTeacher')}",
+            data: {
+                mhm_id: $('.mhm_select option:selected').val()
+            },
+            dataType: "json",
+            cache: false,
+            success: function(data) {
+                console.log(data.info);
+                $('#form_teacherlist').html(data.info);
+            }
+        });
+    });
+    '<php>}</php>'
+});
+
+</script>
+
+<include file="__THEME__/admin_footer" />

@@ -1,0 +1,293 @@
+<include file="__THEME__/public_header_w3g"/>
+<link rel="stylesheet" href="__APP__/css/address_w3g.css">
+    <!--<div class="header2">
+        <a href="{:U('home/UserShow/index',array('uid'=>$_SESSION['mid']))}" class="icon-back"></a>
+        <div>管理收货地址</div>
+    </div>-->
+
+    <div class="body">
+        <div class="covers"></div>
+        <if condition="($data['usedCounts'] lt 10) OR ($_GET['id'] gt 0)">
+            <form class="addressbox" id="addressbox" method="POST" action="" onsubmit="return false;">
+                <div class="content">
+                    <div class="header2">
+                        <a <if condition="$_GET['param']"> href="{:U('mall/Goods/pay',['vst'=>$_GET['param']])}" <else/> href="{:U('home/User/index')}" </if>class="icon-back"></a>
+                        <div>新增收货地址</div>
+                        <if condition="($data['usedCounts'] lt 10) OR ($_GET['id'] gt 0)">
+                            <a href="javascript:;" class="save"   onclick="saveAddress()" >保存</a>
+                        </if>
+                    </div>
+                    <div class="jgzlbox">
+                        <dl>
+                            <dd>
+                                <input class="inp01" placeholder="收货人" name="name" id="name" type="text" value="{$address['name']}" maxlength="10" >
+                                <input class="inp01" name="id"  id="address_id" type="hidden" value="{$address['id']}" >
+                            </dd>
+                        </dl>
+                        <dl>
+
+                            <dd>
+                                <input placeholder="联系电话" maxlength="11" class="inp01" name="phone" id="phone" type="text" value="{$address['phone']}" >
+                            </dd>
+                        </dl>
+
+                        <dl class="pos-btns">
+                            <dd>
+                                <p id="position" class="colorhui">收货地区：{$address.location}</p>
+                                <span class="iconfontNEW floatright">&#xe681;</span>
+                            </dd>
+                            <input type="hidden" name="province" id="province" value="{$address['province']}"/>
+                            <input type="hidden" name="city" id="city" value="{$address['city']}"/>
+                            <input type="hidden" name="area" id="area" value="{$address['area']}"/>
+                        </dl>
+                        <dl class="gender-box">
+                            <dt><span class="cancel">取消</span><span class="confirm" id="ConSelect">确定</span></dt>
+                            <dd>
+                                <!--menu01-->
+                                <ul class="menu01">
+                                    <volist name="area" id="arc" >
+                                        <li><a href="javascript:(0)" onclick="choiceCity(this,{$arc['area_id']})" value="{$arc['area_id']}">{$arc.title}</a>
+                                            <!--menu02-->
+                                            <ul class="menu02" id="city">
+                                            </ul>
+                                        </li>
+                                    </volist>
+                                </ul>
+                            </dd>
+                        </dl>
+                        <dl>
+                            <dd>
+                                <textarea class="tex01" placeholder="详细地址:如道路.门牌号.小区.单元室等等" name="address"  id="address" rows="10" cols="80" maxlength="20">{$address['address']}</textarea>
+                            </dd>
+                        </dl>
+                    </div>
+                    <div class="jgzlbox">
+                        <dl>
+
+                            <dd style="color: #393939;">设为默认地址<!--<input class="checkbox" type="checkbox" <eq name="address.is_default" value="1">checked</eq> >-->
+                                <div <eq name="address.is_default" value="1">type="true"<else/>type="flase"</eq> class="checkboxtrue"><p></p></div>
+                            </dd>
+                        </dl>
+                    </div>
+                </div>
+            </form>
+            <else/>
+            <div class="header2">
+                <a href="{:U('home/User/index')}" class="icon-back"></a>
+                <div>收货地址</div>
+            </div>
+        </if>
+
+        <div class="adressbox">
+            <volist name="data['data']" id="vo">
+                <hr>
+                <dl>
+                    <dt>
+                        <div class="top">
+                            <div class="name">{$vo.name}</div>
+                            <div class="num">{$vo.phone}</div>
+                            <if condition="$_GET['param']">
+                            <div class="change" data-id="{$vo.id}">选择</div>
+                            </if>
+                        </div>
+                        <div class="bot">{$vo.location} {$vo.address}</div>
+                    </dt>
+                    <dd>
+                        <label><i style="color: <eq name="vo.is_default" value="1">#57BC4C; <else/>rgb(237, 237, 237);</eq>;" class="iconfontNEW"><eq name="vo.is_default" value="1">&#xe6ab;<else/>&#x15fd;</eq></i><!--<input type="checkbox" disabled <eq name="vo.is_default" value="1">checked</eq>>-->默认地址</label>
+                        <a   href="javascript:;"  onclick ="delAddress(this,{$vo['id']})"><i class="iconfontNEW">&#xe690;</i>删除</a>
+                        <a <if condition="$_GET['param']"> href="{:U('home/User/address',['id'=>$vo['id'],'param'=>$_GET['param']])}" <else/> href="{:U('home/User/address',array('id'=>$vo['id']))}" </if> ><i class="iconfontNEW">&#xe64b;</i>编辑</a>
+                    </dd>
+                </dl>
+                
+            </volist>
+        </div>
+
+
+    </div>
+    <script>
+        $(function(){
+            $(".header").hide();
+
+            //选择地址操作
+            $(".change").click(function(){
+                var address_id = $(this).data('id');
+                location.href = "{:U('mall/Goods/pay',['vst'=>$_GET['param']])}"+'?'+'address_id'+'='+address_id;
+            });
+        });
+
+        function delAddress(obj,id) {
+            ui.confirm('确定要删除此收货地址吗？', {
+                yes: function () {
+                    $.ajax({
+                        type: "POST",
+                        url: "{:U('home/User/delAddress')}",
+                        data: "id=" + id,
+                        dataType: "json",
+                        success: function (e) {
+                            if (e.status == 1) {
+                                ui.success(e.info);
+                                window.location.reload();
+                            } else {
+                                ui.error(e.info);
+                            }
+                        }
+                    });
+                }
+            });
+        }
+
+        function saveAddress(){
+            var address  = $('#address').val();
+            var name     = $('#name').val();
+            var phone    = $('#phone').val();
+            var province = $('#province').val();
+            var city     = $('#city').val();
+
+            if(!name){ui.error('请输入收货人姓名');return false;}
+            if(!phone){ui.error('请输入联系电话');return false;}
+            if(!PHONE_MATCH.test(phone)){
+                ui.error('请输入正确的联系电话');
+                return false;
+            }
+            if(province<=0||city<=0){
+                ui.error('请选择收货地区');
+                return false;
+            }
+            if(!address){ui.error('请输入详细地址');return false;}
+
+            var data = $('#addressbox').serialize();
+            var is_default = $(".checkboxtrue").attr('type') ? 1:0;
+            var id = $('#address_id').val();
+            var param = "{$_GET['param']}";
+            $.post(U('home/User/updateAddress'), data+"&is_default="+is_default+"&id="+id , function(data){
+                if(data.status){
+                    ui.success(data.info);
+                    setTimeout(function(){
+                        location.href="{:U('home/User/address')}"+'?'+'param'+'='+param;
+                    }, 1000);return false;
+                }else{
+                    ui.error(data.info);
+                }
+            }, 'json');
+        }
+        $(".checkboxtrue").on("click",function () {
+            if($(this).attr("type")=="true"){
+                $(this).css("backgroundColor","#CECECE");
+                $(this).children().css("left","1px");
+                $(this).attr("type","false")
+            }else{
+                $(this).css("backgroundColor","#00BED4");
+                $(this).children().css("left","27px");
+                $(this).attr("type","true")
+            }
+
+        })
+
+
+
+        /*显示地址菜单选择*/
+        $(".pos-btns").on("click",function(){
+            $(".covers").show();
+            $(this).siblings(".gender-box").show(200);
+            $("body").css("overflow","visible");
+        })
+
+        /*隐藏地址菜单选择*/
+        $(".gender-box .cancel,.covers").on("click",function(){
+            $(".gender-box").hide(200)
+            $(".covers").hide();
+            $("body").css("scr","auto");
+        })
+
+        $(".gender-box dd .menu01 li a").on("click",function(){
+            $(this).addClass("gen-on").parent().siblings().find("a").removeClass("gen-on")
+        });
+
+        //城市选择
+        function choiceCity(cate,id){
+            $.ajax({
+                type:'POST',
+                url:"{:U('home/User/getAreaList')}",
+                data:{id:id},
+                dataType:'json',
+                success:function(res){
+                    if (typeof res != 'object') {
+                        var res = eval('(' + res + ')');
+                    }
+                    $("input[name='province']").val(id);
+                    var addHtml = '';
+                    $(cate).next("#city").html('');
+                    //$(cate).next("#area").html('');
+                    if (res.status == 1) {
+                        $.each(res.data,function(i,n){
+                            addHtml += '<li><a href="javascript:(0)" onclick="choiceArea(this,'+n.area_id+')" value="'+n.area_id+'">';
+                            addHtml += n.title+'</a><ul class="menu03" id="area"></ul></li>';
+                        });
+                        $(cate).next("#city").append(addHtml);
+                        //$(cate).next("#area").append(addHtml);
+                    }else{
+                        $(cate).next("#city").append(addHtml);
+                        //$(cate).next("#area").append(addHtml);
+                    }
+                }
+            });
+        }
+        //县区选择
+        function choiceArea(cate,id){
+            $.ajax({
+                type:'POST',
+                url:"{:U('home/User/getAreaList')}",
+                data:{id:id},
+                dataType:'json',
+                success:function(res){
+                    if (typeof res != 'object') {
+                        var res = eval('(' + res + ')');
+                    }
+                    $("input[name='city']").val(id);
+                    var addHtml = '';
+                    $(cate).next("#area").html('');
+                    if (res.status == 1) {
+                        $.each(res.data,function(i,n){
+                            addHtml += '<li><a href="javascript:(0)" value="'+n.area_id+'">';
+                            addHtml += n.title+'</a></li>';
+                        });
+                        $(cate).next("#area").append(addHtml);
+                    }else{
+                        $(cate).next("#area").append(addHtml);
+                    }
+                    $(cate).addClass('gen-on').parent('li').siblings().children('a').removeClass('gen-on');
+                }
+            });
+        }
+        $("#area a").live("click",function(){
+            var aid = $(this).attr('value');
+            $("input[name='area']").val(aid);
+            $(this).addClass('gen-on').parent('li').siblings().children('a').removeClass('gen-on');
+        });
+        //城市确认选择
+        $("#ConSelect").click(function(){
+            var province = $("input[name='province']").val();
+            var city     = $("input[name='city']").val();
+            var area     = $("input[name='area']").val();
+            $.ajax({
+                type:'POST',
+                url:"{:U('home/User/getAreaInfo')}",
+                data:{province:province,city:city,area:area},
+                dataType:'json',
+                success:function(res){
+                    if (typeof res != 'object') {
+                        var res = eval('(' + res + ')');
+                    }
+                    if (res.status == 1) {
+                        $("#position").text(res.data);
+                        $(".gender-box").css("display","none");
+                        $(".covers").hide();
+                    }else{
+                        return false;
+                    }
+                }
+            });
+        });
+</script>
+
+<include file="__THEME__/public_footer_w3g"/>

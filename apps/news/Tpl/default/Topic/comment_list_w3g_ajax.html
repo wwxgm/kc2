@@ -1,0 +1,41 @@
+<if condition="$comment_data['data']">
+    <foreach name="comment_data.data" item="cl">
+        <div class="classmain_con">
+            <ul class="comment_list">
+                <li>
+                    <div class="pic"><a href="{:U('home/UserShow/index',array('uid'=>$cl['uid']))}"><img src="{:getUserFace($cl['uid'],'m')}" class="lazyloading"></a></div>
+                    <div class="name"><a href="{:U('home/UserShow/index',array('uid'=>$cl['uid']))}">{:getUserName($cl['uid'])}</a></div>
+                    <div class="text"><php>echo strip_tags($cl['content'], 'hdfth<a><br><span><b><i><strong><img>');</php></div>
+                    <div class="info">
+                        <a href="javascript:;" onclick="zanBang(this,{$cl.comment_id})"><span class="icon-zan"></span><span class="zanCount">{$cl.help_num}</span></a>
+                        <a href="javascript:;" onclick="comment(this,{$cl.comment_id})"><span class="icon-pl"></span>{$cl.commentcounts}</a>
+                        {:getDateDiffer($cl['ctime'])}
+                    </div>
+                    <php>if($mid!=""){</php>
+                    <ul class="children" style="display:none">
+                        <li style="padding-left:0px;">
+                            <div class="qa-reply-c" id="comm{$cl.comment_id}" >
+                                <div class="qa-reply-more"  id="fallbtn{$cl.comment_id}">
+                                    <a href="#">点击显示更多</a>
+                                </div>
+                            </div>
+                        </li>
+                        <li>
+                            <div class="pic"><a href="{:U('home/UserShow/index',array('uid'=>$mid))}"><img src="{:getUserFace($mid,'m')}" class="lazyloading"></a></div>
+                            <if condition="$switch eq 0">
+                                <form class="childrenform">
+                                    <div class="item pl"><textarea name="text{$cl.comment_id}" id="text{$cl.comment_id}" placeholder="写下你的评论..."></textarea></div>
+                                    <div class="item btn">
+                                        <a href="javascript:;" style="display: none" onclick="closeBang(this,{$data.id},{$cl.comment_id})">取消</a>
+                                        <button type="button" onclick="scommBang(this,{$cl.comment_id},{$data.id})">提交</button>
+                                    </div>
+                                </form>
+                            </if>
+                        </li>
+                    </ul>
+                    <php>}</php>
+                </li>
+            </ul>
+        </div>
+    </foreach>
+</if>

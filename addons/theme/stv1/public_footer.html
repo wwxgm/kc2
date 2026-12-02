@@ -1,0 +1,205 @@
+<!--footer start-->
+<php>
+    if ( isset($float_config) && !empty($float_config) ){
+        foreach($float_config as $key => $val){
+            if(null != $val || '' != $val){
+                $float[$key] = $val;
+            }else{
+                $float[$key] = $site[$key];
+            }
+        }
+    } else if ( !empty($float_conf) ) {
+        foreach($float_conf as $k => $v){
+            if($v){
+                $float[$k] = $v;
+            }else{
+                $float[$k] = $site[$k];
+            }
+        }
+    } else {
+        $float = $site;
+    }
+
+    if ( isset($footNav_config) ){
+        $foot = $footNav_config;
+    } else {
+        $foot = $footNav_conf;
+    }
+</php>
+<div class="post-service yensen">
+    <php>if( !isset($foot['is_open']) || $foot['is_open'] == 1 || !OPEN_SCHOOL) {</php>
+    <div class="other-service">
+        <volist name="site_bottom_nav" id="vo" offset="0" length="5">
+            <div class="service-class" style='width:160px; <if condition="$key eq 5">border:none;</if>'>
+                <a target="{$vo['target']}" <php>if( is_numeric($vo['url']) ) {</php>
+                        href="{:U('basic/Single/info',array('id'=>$vo['url']))}" <php>}else{</php> href="{$vo['url']}"
+                        <php>}</php> ><span>{$vo.navi_name}</span></a>
+                <volist name="vo['child']" id="v" offset="0" length="5">
+                    <a target="{$v['target']}" <php>if( is_numeric($v['url']) ) {</php>
+                        href="{:U('basic/Single/info',array('id'=>$v['url']))}" <php>}else{</php> href="{$v['url']}"
+                        <php>}</php> >{$v.navi_name}</a>
+                </volist>
+            </div>
+        </volist>
+        <div class="tel-box">
+            <div class="week">关注<a href="https://www.kehaiyang.com">课海洋</a>官方微信</div>
+            <div class="tel-icon">
+                <img src="{:getCover($site['wx_qrcode'],120,120)}">
+            </div>
+        </div>
+    </div>
+    <php>}</php>
+    <div class="copyright-box">
+        {$site['site_footer']} | <a href="https://beian.miit.gov.cn">黔ICP备17004416号-4</a><img src="https://www.kehaiyang.com/beian.png">贵公网安备 52011502001016号
+    </div>
+</div>
+<!--footer end-->
+<php>if( !isset($float['is_open']) || $float['is_open'] == 1 || !OPEN_SCHOOL) {</php>
+<div class="sidernav">
+    <ul>
+        <php>if(!$share) { </php>
+        <li>
+            <a href="javascript:;"><i class="icon-01"></i></a>
+            <div class="qq_and_phone_info_div">
+                <div class="siderbox">
+                    <p>分享课海洋到：</p>
+                    <div class="bdsharebuttonbox">
+                        <!-- <a data-cmd="more" class="bds_more " href="#"></a> -->
+                        <a href="#" class="bds_tsina" data-cmd="tsina" title="分享到新浪微博"></a>
+                        <a href="#" class="bds_weixin" data-cmd="weixin" title="分享到微信"></a>
+                        <a href="#" class="bds_qzone" data-cmd="qzone" title="分享到QQ空间"></a>
+                        <a href="#" class="bds_sqq" data-cmd="sqq" title="分享到QQ好友"></a>
+
+                        <script>
+                            window._bd_share_config = {
+                                "common": {
+                                    "bdSnsKey": {
+                                        "tqq": "https://share.baidu.com/code#"
+                                    },
+                                    "bdText": "",
+                                    "bdMini": "2",
+                                    "bdMiniList": ["tsina", "weixin", "qzone", "sqq", "renren", "copy"],
+                                    "bdPic": "",
+                                    "bdStyle": "1",
+                                    "bdSize": "24"
+                                },
+                                "share": {},
+                                "image": {
+                                    "viewList": ["tsina", "weixin", "qzone", "sqq"],
+                                    "viewText": "分享到：",
+                                    "viewSize": "0"
+                                }
+                            };
+                            with(document) 0[(getElementsByTagName('head')[0] || body).appendChild(createElement(
+                                    'script')).src = '__THEME__/js/baiduShare/static/api/js/share.js?cdnversion=' +
+                                ~(-new Date() / 36e5)];
+                        </script>
+                    </div>
+                </div>
+            </div>
+        </li>
+        <php>} </php>
+        <!--<li>-->
+        <!--<a href="javascript:;">-->
+        <!--<i class="icon-02"></i>-->
+        <!--</a>-->
+        <!--<div class="xiala">-->
+        <!--<img src="{:getCover($site['app_qrcode'],120,120)}" alt="">-->
+        <!--<p>扫描下载APP</p>-->
+        <!--</div>-->
+        <!--</li>-->
+
+        <li>
+            <a target="_blank" href="https://wpa.qq.com/msgrd?v=3&uin={$float.site_qq}&site=<php> echo isset($site["
+                site_url"]) ? $site["site_url"] : SITE_URL;</php>&menu=yes"> <i class="icon-03"></i>
+            </a>
+            <div class="qq_and_phone_info_div">
+                <div class="siderbox">
+                    <dl>
+                        <dt class="qq_info_dt">
+                            <a target="_blank" href="https://wpa.qq.com/msgrd?v=3&uin={$float.site_qq}&site=<php> echo isset($site["site_url"]) ? $site["site_url"] : SITE_URL;</php>&menu=yes">
+                                <span class="icon-qq"></span>QQ在线咨询</a>
+                        </dt>
+                    </dl>
+                    <dl>
+                        <dt><span class="icon-ph"></span>培训咨询热线：</dt>
+                        <dd style="color:#188eee;">{$float.site_phone}</dd>
+                        <dd style="color:#25c151;">{$float.site_phone_two}</dd>
+                    </dl>
+                </div>
+            </div>
+        </li>
+
+        <li>
+            <a href="javascript:;">
+                <i class="icon-05"></i>
+            </a>
+            <div class="xiala">
+                <img src="{:getCover($float['wb_qrcode'],120,120)}" alt="">
+                <p>关注课海洋<span style="color: #FB7D30">微博</span></p>
+            </div>
+        </li>
+
+        <li>
+            <a href="javascript:;">
+                <i class="icon-06"></i>
+            </a>
+            <div class="xiala">
+                <img src="{:getCover($float['wx_qrcode'],120,120)}" alt="">
+                <p>扫一扫课海洋<span style="color: #8BDA64">微信</span></p>
+            </div>
+        </li>
+            
+        <li class="backtop"><a href="javascript:;"><i class="icon-07"></i></a></li>
+    </ul>
+</div>
+<php>}</php>
+<eq name='site.site_online_count' value='1'>
+    <script src="{:SITE_URL}/online_check.php?uid={$mid}&uname={$user.uname}&mod={:MODULE_NAME}&app={:APP_NAME}&act={:ACTION_NAME}&action=trace"></script>
+</eq>
+{$site.site_analytics_code|base64_decode}
+
+<script type="text/javascript" src="__THEME__/js/lazyload/jquery.lazyload.min.js"></script>
+<script type="text/javascript">
+    $(function () {
+        // 初始化
+        var default_video_cover = "{$site.default_video_cover}";
+        $("img.lazyload").lazyload({
+            effect: "fadeIn",
+            placeholder: default_video_cover
+        });
+    });
+</script>
+
+<if condition="$thirdServiceType == 1 and $thirdServiceUrl">
+    <script>
+        $(function(){
+            touchService('__THEMEW3G__/images/1.png',"",'3%','4%')// 使用方法touchService(图标地址，链接地址，right值，bottom值)
+
+            var openUrl = "{$thirdServiceUrl}"; //弹出窗口的url
+            var iWidth = 800; //弹出窗口的宽度;
+            var iHeight = 600; //弹出窗口的高度;
+            var iTop = (window.screen.availHeight - 30 - iHeight) / 2; //获得窗口的垂直位置;
+            var iLeft = (window.screen.availWidth - 10 - iWidth) / 2; //获得窗口的水平位置;
+            $("#chatBtn").on("click",function(e) {
+                window.open(openUrl, "", "height=" + iHeight + ", width=" + iWidth + ", top=" + iTop + ", left=" + iLeft +
+                    ",_blank");
+            });
+        });
+        function touchService(src,herf,Right,Bottom){
+            function defaultEvent(e) {
+                e.preventDefault();
+            }
+
+            var right = Right ? Right: '100px';
+            var bottom = Bottom ? Bottom: '100px';
+            $("body").append('<div id="chatBtn" class="chatBtn" style="z-index: 9999;right: '+right+';bottom: '+bottom+';touch-action: none; transition: all 0s linear; position: fixed;background-color: rgb(0, 204, 205); border-radius: 55px;width: 25px; height: 25px; padding: 15px;"><img width="25px" height="25px" src="'+src+'" style="width: 25px; height: 25px;"><span></span><span id="qimo_badge"></span></div>')
+        }
+    </script>
+<elseif condition="$thirdServiceJS" />
+    <!-- <button onclick="qimoChatClick();">在线咨询</button> -->
+    {$thirdServiceJS}
+</if>
+</body>
+
+</html>

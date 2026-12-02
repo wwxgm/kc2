@@ -1,0 +1,1 @@
+document.write("<option value=\'1\' style=\'background:#99C4E3\'>|-安全生产管理培训新闻</option><option value=\'2\' style=\'background:#99C4E3\'>|-安全管理培训技巧</option><option value=\'4\'>|-首页资讯</option>");

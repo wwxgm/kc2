@@ -1,0 +1,132 @@
+<include file="__THEME__/public_header" />
+<link rel="stylesheet" type="text/css" href="__APP__/css/style.css">
+<style>
+    .full-course:hover ul{display:block}
+    .full-course ul{display:none}
+</style>
+<!-- 面包屑导航 start -->
+<div class="topbox bg3f">
+    <div class="screen-outer">
+        <div class="screen-outer">
+            <div class="score-left">
+               <!--错题列表-->
+                <div class="error-exam">
+                    <!-- <dl>
+                        <dt>试题</dt>
+                        <dd>
+                            <a href="#ex{$question.exams_question_id}" class="on">1</a>
+                        </dd>
+                    </dl>
+					 -->
+					<div class="error-exam-name">试题</div>
+					<div class="error-exam-content">
+						<div class="on">
+							<a href="#ex{$question.exams_question_id}">1</a>
+						</div>
+					</div>
+					
+                </div>
+            </div>
+            <!--答题-->
+            <div class="score-content">
+                <ul class="test-paper-box">
+                    <php>$question_num = 1;</php>
+                    <h4>试题解析</h4>
+                    <switch name="question.type_info.question_type_key">
+                        <case value="radio|multiselect|judge">
+                            <!-- 单多选 -->
+                            <li class="test-paper" id="ex{$question.exams_question_id}">
+                                <h5><small>{$question_num}</small>（{$question.type_info.question_type_title}）</h5>
+                                <p>{$question.content}</p>
+                                <ul class="answer">
+                                    <volist name="question.answer_options" id="answer">
+                                        <li><b>{$key}、</b>{$answer}</li>
+                                    </volist>
+                                </ul>
+                                <div class="choice">
+                                    <div class="collection">
+                                        <php>if($question['is_collect'] == 1){</php>
+                                            <span class="like" data-question_id="{$question.exams_question_id}" data-action="0"><i class="icon iconlike" style="background-position:-88px -8px;"></i><small>已收藏</small></span>
+                                        <php>}else{</php>
+                                            <span class="like" data-question_id="{$question.exams_question_id}" data-action="1"><i class="icon iconlike"></i><small>收藏题目</small></span>
+                                        <php>}</php>
+                                    </div>
+                                </div>
+                                <div class="lu-ms-tim block">
+                                    <em>正确答案<strong><volist name="question.answer_true_option" id="answer_true">{$answer_true}</volist></strong></strong></em>
+                                </div>
+                                <div class="block"><b>考点：</b>{$question.exams_point_title}</div>
+                                <div class="fz block"><b>解析：</b>{$question.analyze}</div>
+                            </li>
+                        </case>
+                        <case value="completion">
+                            <!-- 填空 -->
+                            <li class="test-paper" id="ex{$question.exams_question_id}">
+                                <h5><small>{$question_num}</small>（{$question.type_info.question_type_title}）</h5>
+                                <p>{$question.content}</p>
+                                <div class="choice">
+                                    <div class="collection">
+                                        <php>if($question['is_collect'] == 1){</php>
+                                            <span class="like" data-question_id="{$question.exams_question_id}" data-action="0"><i class="icon iconlike" style="background-position:-88px -8px;"></i><small>已收藏</small></span>
+                                        <php>}else{</php>
+                                            <span class="like" data-question_id="{$question.exams_question_id}" data-action="1"><i class="icon iconlike"></i><small>收藏题目</small></span>
+                                        <php>}</php>
+                                    </div>
+                                </div>
+                                <div class="lu-ms-tim block">
+                                    <em class="blank-cls">正确答案
+                                        <ul>
+                                            <volist name="question.answer_true_option" id="answer_true">
+                                            <li><span><b>{$i}</b>、{$answer_true}</span></li>
+                                            </volist>
+                                        </ul>
+                                    </em>
+                                </div>
+                                <div class="block"><b>考点：</b>{$question.exams_point_title}</div>
+                                <div class="fz block"><b>解析：</b>{$question.analyze}</div>
+                            </li>
+                        </case>
+                        <case value="essays">
+                            <!-- 解答 -->
+                            <li class="test-paper" id="ex{$question.exams_question_id}">
+                                <h5><small>{$question_num}</small>（{$question.type_info.question_type_title}）</h5>
+                                <p>{$question.content}</p>
+                                <div class="choice">
+                                    <div class="collection">
+                                        <php>if($question['is_collect'] == 1){</php>
+                                            <span class="like" data-question_id="{$question.exams_question_id}" data-action="0"><i class="icon iconlike" style="background-position:-88px -8px;"></i><small>已收藏</small></span>
+                                        <php>}else{</php>
+                                            <span class="like" data-question_id="{$question.exams_question_id}" data-action="1"><i class="icon iconlike"></i><small>收藏题目</small></span>
+                                        <php>}</php>
+                                    </div>
+                                </div>
+                                <div class="block"><b>考点：</b>{$question.exams_point_title}</div>
+                                <div class="fz block"><b>解析：</b>{$question.analyze}</div>
+                            </li>
+                        </case>
+                    </switch>
+                </ul>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script src="__APP__/js/exercise.js"></script>
+<script src="__APP__/js/score.js"></script>
+
+<script type="text/javascript">
+	$(function() {
+		var banOffTops = $(".score-left").offset().top; //获取到距离顶部的垂直距离
+		var scTops = 0; //初始化垂直滚动的距离
+		$(document).scroll(function() {
+			scTops = $(this).scrollTop(); //获取到滚动条拉动的距离
+			if (scTops >= banOffTops) {
+				//核心部分：当滚动条拉动的距离大于等于导航栏距离顶部的距离时，添加指定的样式
+				$(".score-left").addClass("score-fixed");
+			} else {
+				$(".score-left").removeClass("score-fixed");
+			}
+	
+		})
+	})
+</script>

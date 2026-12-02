@@ -1,0 +1,220 @@
+<style>
+    .swfupload-box input{float:left;border: #dcdcdc solid 1px;height: 30px;padding: 0;}
+    .progressName {height: 30px; line-height: 30px; display: inline; position: absolute; left: 10px; z-index: 999; overflow: hidden; }
+    .progressBarInProgress, .progressBarComplete, .progressBarError {height: 30px; line-height: 30px;position: absolute; top: 0; z-index: 99; font-size: 0; background-color: #A9E19B; }
+    .progressWrapper { width: 390px;position: relative; height: 30px; overflow: hidden; }
+    .progressBarStatus {height: 30px;line-height: 30px;  font-size: 12px; font-family: Arial; text-align: left; white-space: nowrap; position: absolute; right: 10px;z-index:100;}
+</style>
+<div class="swfupload-box">
+    <form id="addvform" name="addvform" action="" method="get" onsubmit="alert('提交视频');">
+        <input id="cc_title" disabled="disabled" name="cc_title" value="{$filename}" type="hidden"/>
+        <input id="tag" name="tag" disabled="disabled" value="{$site['site_keyword']}{$filename}" type="hidden"/>
+        <textarea id="description" name="description" rows="5" cols="30" disabled="disabled" style="display: none;">{$site['site_keyword']}视频简介{$filename}</textarea>
+        <input id="videoid_cc" name="videoid" type="hidden" value="" disabled="disabled"/>
+        <input  name="videofile" id="videofile" disabled="disabled" type="text" style="height: 28px;"/>
+        <div style="float:left; position:relative; width:80px; height: 30px;">
+            <div id="swfDiv" style="width:80px;height:30px;position:absolute;z-index:2;"></div>
+            <input type="button" value="浏览" id="btn_width_cc" style="width:80px;position:absolute;z-index:1;" />
+        </div>
+        <input type="button" value="开始上传" onclick="submitCCVideo();" style="width: 100px;background: #fff;font-weight: bold;float:none;">
+        <div class="fieldset flash" id="fsUploadProgressCC" style="display:none;">
+            <div class="progressWrapper">
+                <div class="progressName" id="cc_file_name"></div>
+                <div class="progressBarStatus" id="progress_cc"></div>
+                <div class="progressBarInProgress" id="progress_bar_cc"></div>
+            </div>
+        </div>
+    </form>
+</div>
+
+<script type="text/javascript" src = "__THEME__/js/ccuploader/js/swfobject.js"></script>
+
+<script type="text/javascript">
+    $(function() {
+        function flashChecker() {
+            var hasFlash = 0;　　　　 //是否安装了flash
+            var flashVersion = 0;　　 //flash版本
+            if (document.all) {
+                var swf = new ActiveXObject('ShockwaveFlash.ShockwaveFlash');
+                if (swf) {
+                    hasFlash = 1;
+                    VSwf = swf.GetVariable("$version");
+                    flashVersion = parseInt(VSwf.split(" ")[1].split(",")[0]);
+                }
+            } else {
+                if (navigator.plugins && navigator.plugins.length > 0) {
+                    var swf = navigator.plugins["Shockwave Flash"];
+                    if (swf) {
+                        hasFlash = 1;
+                        var words = swf.description.split(" ");
+                        for (var i = 0; i < words.length; ++i) {
+                            if (isNaN(parseInt(words[i]))) continue;
+                            flashVersion = parseInt(words[i]);
+                        }
+                    }
+                }
+            }
+            return {
+                f: hasFlash,
+                v: flashVersion
+            };
+        }
+        var fls = flashChecker();
+        var s = "";
+        if (!fls.f) {
+            $("#swfDiv").parents(".swfupload-box").html('<p style="margin-top: 5px;font-size: 14px;line-height:20px;background: #ff0;width: max-content;">由于您未安装flash播放器视频无法播放，点击<a style="color:#e73c31;" target="MainIframe" href="http://www.adobe.com/go/getflash">这里</a>安装</p>');
+            return false;
+        }
+    });
+
+    // 加载上传flash ------------- start
+    var swfobj = new SWFObject('__THEME__/js/ccuploader/uploader.swf', 'uploadswf', '80', '25', '8');
+    swfobj.addVariable("progress_interval", 1); //  上传进度通知间隔时长（单位：s）
+    var notify_url = "<?php echo SITE_URL.'/cc/notify.html';?>";
+    swfobj.addVariable("notify_url", notify_url); //  上传视频后回调接口
+    swfobj.addParam('allowFullscreen', 'true');
+    swfobj.addParam('allowScriptAccess', 'always');
+    swfobj.addParam('wmode', 'transparent');
+    swfobj.write('swfDiv');
+    // 加载上传flash ------------- end
+    //加载全局变量
+    var cc_videoid = '';
+    var videofilename = '';
+    var cc_title = '';
+    //-------------------
+    //调用者：flash
+    //功能：选中上传文件，获取文件名函数
+    //时间：2010-12-22
+    //说明：用户可以加入相应逻辑
+    //-------------------
+    function on_spark_selected_file(filename) {
+        document.getElementById("videofile").value = filename;
+    }
+    //-------------------
+    //调用者：flash
+    //功能：验证上传是否正常进行函数
+    //时间：2010-12-22
+    //说明：用户可以加入相应逻辑
+    //-------------------
+    function on_spark_upload_validated(status, videoid) {
+        if (status == "OK") {
+            document.getElementById("videoid_cc").value = videoid;
+            document.getElementById("videokey").value = videoid;
+            cc_videoid = videoid;
+            //            document.getElementById("videoidshow").innerHTML = videoid;
+        } else if (status == "NETWORK_ERROR") {
+            ui.error("网络错误");
+        } else {
+            ui.error("api错误码：" + status);
+        }
+    }
+    //-------------------
+    //调用者：flash
+    //功能：通知上传进度函数
+    //时间：2010-12-22
+    //说明：用户可以加入相应逻辑
+    //-------------------
+    function on_spark_upload_progress(progress) {
+        var uploadProgress = document.getElementById("progress_cc");
+        var uploadProgressBar = document.getElementById("progress_bar_cc");
+        uploadProgressBar.style.width = progress + "%";
+        if (progress == -1) {
+            uploadProgress.innerHTML = "上传出错：" + progress;
+        } else if (progress == 100) {
+            uploadProgress.innerHTML = "100% 上传完成";
+            $("#form_submit").removeAttr('style').attr('data-disabled','1');
+        } else {
+            uploadProgress.innerHTML = progress + "%";
+        }
+    }
+
+    function positionUploadSWF() {
+        document.getElementById("swfDiv").style.width = document.getElementById("btn_width").style.width;
+        document.getElementById("swfDiv").style.height = document.getElementById("btn_width").style.height;
+    }
+
+    function submitCCVideo() {
+        $("#form_submit").attr('style','background: #9e9e9e').attr('data-disabled','0');
+
+        var videofile = document.getElementById("videofile").value;
+        videofilename = videofile;
+        var videoid_cc = document.getElementById("videoid_cc").value;
+        var title = encodeURIComponent(document.getElementById("cc_title").value, "utf-8");
+        cc_title = title;
+        if (videofile != '') {
+            document.getElementById("fsUploadProgressCC").style.display = "block";
+        } else {
+            ui.error('请先上传文件');
+            return false;
+        }
+        if (videoid_cc != '') {
+            ui.error('文件正在上传');
+        }
+        var tag = encodeURIComponent(document.getElementById("tag").value, "utf-8");
+        var description = encodeURIComponent(document.getElementById("description").value, "utf-8");
+        var str_sl = '';
+        if(videofile.length >= 30){
+            str_sl = '...';
+        }
+        document.getElementById("cc_file_name").innerHTML = videofile.substring(0,30)+str_sl;
+        var url = "<?php echo SITE_URL.'/cc/upload.html';?>" + "?title=" + title + "&tag=" + tag + "&description=" + description;
+        var req = getAjax();
+        req.open("GET", url, true);
+        req.onreadystatechange = function() {
+            if (req.readyState == 4) {
+                if (req.status == 200) {
+                    var re = req.responseText; //获取返回的内容
+                    document.getElementById("uploadswf").start_upload(re); //   调用flash上传函数
+                    //                    document.getElementById("request_params").innerHTML = re;
+                }
+            }
+        };
+        req.send(null);
+    }
+
+    function delCCVideo() {
+        ui.confirm('确定取消上传？', {
+            yes: function() {
+                $.post("{:U('course/AdminVideo/delCCVideo')}", {
+                    cc_videoid: cc_videoid,
+                    videofilename: videofilename,
+                    out_title: cc_title
+                }, function(e) {
+                    if (e.status == 1) {
+                        document.getElementById("fsUploadProgressCC").style.display = "none";
+                        document.getElementById("cc_file_name").innerHTML = '';
+                        document.getElementById("progress_cc").innerHTML = '';
+                        var uploadProgressBar = document.getElementById("progress_bar_cc");
+                        uploadProgressBar.style.width = "0%";
+                        ui.success(e.info);
+                        window.location.reload();
+                    } else {
+                        ui.error(e.info);
+                    }
+                }, 'json');
+            }
+        });
+    }
+
+    function getAjax() {
+        var oHttpReq = null;
+        if (window.XMLHttpRequest) {
+            oHttpReq = new XMLHttpRequest;
+            if (oHttpReq.overrideMimeType) {
+                oHttpReq.overrideMimeType("text/xml");
+            }
+        } else if (window.ActiveXObject) {
+            try {
+                oHttpReq = new ActiveXObject("Msxml2.XMLHTTP");
+            } catch (e) {
+                oHttpReq = new ActiveXObject("Microsoft.XMLHTTP");
+            }
+        } else if (window.createRequest) {
+            oHttpReq = window.createRequest();
+        } else {
+            oHttpReq = new XMLHttpRequest();
+        }
+        return oHttpReq;
+    }
+
+</script>

@@ -1,0 +1,29 @@
+body{background-color:rgba(240,240,242)}
+.header2 .save{top:0;height:40px;line-height:40px}
+.jgzlbox{margin:0}
+.jgzlbox dl{padding:0 0 0 10px}
+.jgzlbox dd input{color:#9E9E9E}
+:-moz-placeholder{color:#9E9E9E;opacity:1}
+::-moz-placeholder{color:#9E9E9E;opacity:1}
+input:-ms-input-placeholder{color:#9E9E9E;opacity:1}
+.jgzlbox dd textarea::-webkit-input-placeholder,input::-webkit-input-placeholder{color:#9E9E9E;opacity:1}
+.jgzlbox dd textarea{color:#9E9E9E}
+.jgzlbox .mzLevel{padding:0;color:#9E9E9E}
+.jgzlbox dd textarea{line-height:50px;font-size:14px}
+.jgzlbox:last-child{margin-top:10px}
+.jgzlbox .checkboxtrue{width:50px;height:25px;float:right;margin-top:10px;background-color:#CECECE;-webkit-border-radius:15px;-moz-border-radius:15px;border-radius:15px;position:relative;margin-right:6px}
+.jgzlbox .checkboxtrue p{content:'';position:absolute;width:22px;height:22px;-webkit-border-radius:14px;-moz-border-radius:14px;border-radius:14px;top:50%;background-color:#fff;-webkit-transition:all .2s linear;-moz-transition:all .2s linear;-ms-transition:all .2s linear;-o-transition:all .2s linear;transition:all .2s linear;-webkit-transform:translateY(-52%);-moz-transform:translateY(-52%);-ms-transform:translateY(-52%);-o-transform:translateY(-52%);transform:translateY(-52%)}
+.jgzlbox [type=true]{background-color:#00BED4}
+.jgzlbox [type=false]{background-color:#CECECE}
+#position{color:#9E9E9E;position:relative}
+.jgzlbox [type=true] p{left:27px}
+.jgzlbox [type=false] p{left:1px}
+.adressbox{margin-top:20px}
+.adressbox dl{margin:0 0}
+.adressbox dl dt div div{float:left;color:#000;max-width:48%;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.adressbox .top .num{padding-left:10px;float:left}
+.adressbox dd{padding:10px 10px;line-height:20px}
+label i{font-size:20px;-webkit-transform:translateY(2px);-moz-transform:translateY(2px);-ms-transform:translateY(2px);-o-transform:translateY(2px);transform:translateY(2px)}
+hr{background-color:#F0F0F2;border-color:#F0F0F2;width:100%;height:10px}
+.floatright{padding-right:10px;position:absolute;right:10px;z-index:10;top:50%;-webkit-transform:translateY(-50%);-moz-transform:translateY(-50%);-ms-transform:translateY(-50%);-o-transform:translateY(-50%);transform:translateY(-50%)}
+.adressbox .top .change{float: right;padding-right: 15px;color: #00BED4;}

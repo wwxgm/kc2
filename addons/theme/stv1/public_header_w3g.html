@@ -1,0 +1,282 @@
+<include file="__THEME__/_header_w3g" />
+<!--<iframe src="__THEME__/_header_w3g.html" style="width:100%;z-index:1000000"></iframe>-->
+<script>
+    if(navigator.userAgent.match(/(iPhone|Android|ios)/i)) {
+        $(window).load(function () {
+            $('.modular,.logos,.window-box').show();
+            $('.users').attr('style','display:block');
+        });
+    }
+    $(window).ready(function(){
+        $(".dic-box:last").css("border-bottom","none");
+    });
+    /**
+     * 退出成功
+     */
+    function logout(){
+        var app = "<php>echo (APP_NAME == 'classroom' && MODULE_NAME == 'Index' && ACTION_NAME == 'index')</php>";
+        $.ajax({
+            type: "POST",
+            async:false,
+            url:LOGINOUT_ADDRESS,
+            dataType:"json",
+            success:function(data){
+                ui.success("退出成功！");
+                if(app == '1'){
+                    location.href = "{:U('classroom/Index/index')}";
+                }else{
+                    location.reload();
+                }
+
+            }
+        });
+    }
+</script>
+
+<div class="win hide"></div>
+<header>
+ <a href="/" class="a_box">
+    <if condition="$site.logo_head_h5 neq ''"><img src="{$site.logo_head_h5}" alt="logo">
+    <else /><img src="{$site.logo_head_w3g|default=$site['logo_head']}" alt="logo"></if>
+</a>
+ <!-- <i class="icon icon-search"></i> -->
+ <div class="users">
+     <if condition="$_SESSION['mid']">
+         <img src="{:getUserFace($user['uid'],'b')}" width="30" height="30">
+         <!--登录后显示-->
+         <span>
+             <i class="icon icon-shang1"></i>
+             <!-- <a href="{:U('home/UserShow/index',array('uid'=>$_SESSION['mid']))}">我的主页</a> -->
+             <a href="{:U('home/User/index')}">个人中心</a>
+             <a href="javascript:;" onclick="logout()">退出</a>
+         </span>
+         <else/>
+         <img src="__THEME__/images/noavatar/big.jpg">
+         <!--登录后影藏-->
+         <span>
+             <i class="icon icon-shang1"></i>
+             <a href="{:U('basic/Passport/login')}">登录</a>
+             <if condition="$this_mhm_id neq ''">
+                 <a href="{:U('basic/Passport/reg',array('this_mhm_id'=> $this_mhm_id))}">注册</a>
+                 <else/>
+                 <a href="{:U('basic/Passport/reg')}">注册</a>
+             </if>
+         </span>
+     </if>
+ </div>
+ <a href="{:U('classroom/Index/search')}" class="fill-in"><i class="icon icon-search"></i></a>
+</header>
+<div class="clear"></div>
+
+
+<style>
+    .wxnotebox{
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        background-color: rgba(0,0,0,0.8);
+        z-index: 999999;
+    }
+    .wxnotebox .box_content{
+        position: absolute;
+        top: 50%;
+        left: 50%;
+        transform: translate(-50%,-50%);
+        background-color: white;
+        width: 80%;
+        border-radius: 10px;
+        text-align: center;
+        padding-bottom: 10px;
+    }
+    .wxnotebox .box_content>div{
+        left: 0;
+        width: 100%;
+        padding-bottom: 5px;
+    }
+    .wxnotebox .box_content .box_top img{
+        display: inline-block;
+        background-color: #fe8206;
+        margin-top: 10%;
+        border-radius: 5px;
+        width: 50px;
+        height: 50px;
+    }
+    .wxnotebox .box_content .box_top p{
+        width: 80%;
+        margin: 0 auto;
+        text-align: left;
+        padding-top: 20px;
+        font-size: 16px;
+    }
+    .box_bottom{
+        top: 50%;
+        border-top: 1px dashed #fe8206
+    }
+    .wxnotebox .box_content div .twoma{
+        width: 140px;
+        height: 140px;
+        position: relative;
+        left: 0;
+        top: 0;
+        margin: 0 auto;
+        padding: 10px;
+        margin-top: 10%;
+    }
+    .box_bottom p{
+        width: 150px;
+        height: 40px;
+        line-height: 40px;
+        text-align: center;
+        border-radius: 20px;
+        margin: 0 auto;
+        color: white;
+        background-color: #fe8206;
+        font-size: 14px;
+        margin-top:5%;
+    }
+    .horn{
+    position: absolute;
+    width: 87.8%;
+    height: 87.8%;
+    border:1px dashed #fe8206;
+  }
+  .horn>div{
+    width: 10px;
+    height: 10px;
+    position:absolute;
+  }
+  .horn .lt{
+    border-top: 3px solid #fe8206;
+    border-left: 3px solid #fe8206;
+    left: -2px;
+    top: -2px;
+  }
+  .horn .rt{
+    border-top: 3px solid #fe8206;
+    border-right: 3px solid #fe8206;
+    right: -2px;
+    top: -2px;
+  }
+  .horn .rb{
+    border-bottom:3px solid #fe8206;
+    border-right: 3px solid #fe8206;
+    right: -2px;
+    bottom: -2px;
+  }
+  .horn .lb{
+    border-bottom:3px solid #fe8206;
+    border-left: 3px solid #fe8206;
+    left: -2px;
+    bottom: -2px;
+  }
+  #qrcode{
+      padding: 10px;
+  }
+  .box_top a.btn{
+        color: #fff;
+        font-size: 16px;
+        width: 30%;
+        margin: 0 auto;
+        background-color: #00bed4;
+        border-radius: 4px;
+        line-height: 35px;
+    }
+</style>
+<!-- <div class="maskbox" style="display: none;">
+    <div class="box_content">
+        <div class="box_top">
+            <img src="" width="50" height="50" alt="">
+            <p>扫描二维码，关注“{$seo['_keywords']}”，即可看到网站所有课程。。。</p>
+        </div>
+        <div class="box_bottom">
+            <div class="twoma">
+                <div class="horn">
+                    <div class="lt"></div>
+                    <div class="rt"></div>
+                    <div class="rb"></div>
+                    <div class="lb"></div>
+                </div>
+                <div id="qrcode"></div>
+            </div>
+            <p>长按识别图中二维码</p>
+        </div>
+    </div>
+</div> -->
+<div class="wxnotebox" style="display: none;">
+    <div class="box_content">
+        <div class="box_top">
+            <p>您的默认密码为：123456。请尽快修改新密码</p>
+            <a href="javascript:;" class="btn" id="wx_changepsw">确定</a>
+        </div>
+    </div>
+</div>
+
+<script src="//static.runoob.com/assets/qrcode/qrcode.min.js"></script>
+<script type="text/javascript">
+    $(function () {
+        //定时显示关注公众号
+        /*var wx_follow = '{$wx_follow}';
+        if(wx_follow == 1){
+            setTimeout(function(){
+                var qrcode = new QRCode(document.getElementById("qrcode"),"http://weixin.qq.com/r/8jsAGIrEcNcPrc57927g");
+                $(".maskbox").css('display','block');
+            },5000);
+        }*/
+        var wx_note = '{$wx_note}';
+        if(wx_note == 1){
+            $(".wxnotebox").css('display','block');
+        };
+
+        $("#wx_changepsw").click(function(){
+            $.post(U("home/User/clearwx"),{},function(data){
+                window.location.href = U('home/User/changepsw');
+            },'json');
+        });
+    })
+
+    if(navigator.userAgent.match(/(iPhone|Android|ios)/i)) {
+        $(window).load(function () {
+            $('.modular,.logos,.window-box').show();
+        });
+    }
+
+    $(".modular").on("click",function(){
+        $(".win").show();
+        $(".window-box").animate({marginLeft:"0"});
+        var dis = $(".win").css('display');
+        if(dis == 'block'){
+            $("body").css("overflow-y","hidden");
+        }
+    });
+
+    $(".win").on("click",function(){
+        $(".window-box").animate({marginLeft:'-70%'});
+        $(".win").hide();
+        var dis = $(".win").css('display');
+        if(dis == 'none'){
+            $("body").css("overflow-y","visible");
+        }
+    });
+      function show_list(obj){
+        if ($(obj).siblings('.course-class').css("display")=="none") {
+              $(obj).siblings('.course-class').show();
+        }
+        else {
+            $(obj).siblings('.course-class').hide();
+        }
+
+      };
+</script>
+<script type="text/javascript" src="__THEME__/js/lazyload/jquery.lazyload.min.js"></script>
+<script type="text/javascript">
+    $(function () {
+        // 初始化
+        $("img.lazyload").lazyload({
+            effect: "fadeIn",
+            placeholder: "__THEME__/images/loading_image.png",
+            threshold: 100,
+        });
+    });
+</script>

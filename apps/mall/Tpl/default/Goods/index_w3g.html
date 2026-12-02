@@ -1,0 +1,262 @@
+<include file="__THEME__/public_header_w3g"/>
+
+<style>
+    .maskbox{position:fixed;left:0;top:100px;width:100%;height:100%;z-index:99;display:none}
+    .one-nav-layer{width:100%;overflow:hidden;background-color:#fff;padding-bottom:20px;overflow-y:auto;height:246px;position:relative}
+    .one-nav-layer ul{float:left;width:33%;line-height:40px}
+    .one-nav-layer ul li{float:none;margin:0;width:100%;height:auto}
+    .one-nav-layer ul li a{padding-left:10px}
+    .one-nav-layer ul li [type=chick]{color:#00bed4;border-bottom:1px solid #00bed4}
+    .one-nav-layer [type=button]{border-radius:4px;padding:5px 15px;color:#fff;position:absolute;right:20px;bottom:10px;background-color:#00BED4;border:1px solid transparent}
+    .maskbox{background-color:rgba(0,0,0,.5)}
+    .malllist{background-color:#f0f0f0}
+    .malllist a{-webkit-border-radius:10px;-moz-border-radius:10px;border-radius:10px;background-color:#fff;padding:0 10px 5px 10px}
+    .malllist .info{margin:5px 0}
+    .malllist .info .num{font-size:13px;line-height:13px}
+    .malllist .info .num:nth-child(2){font-size:12px}
+</style>
+<div class="maskbox"></div>
+<div class="body">
+    <ul class="selectul">
+        
+        <li class="r02 border_sx" name="list_dl" style="width: 50%">
+            <div class="hd"><php>if($cateId){</php>{$title}<php>}else{</php>全部<php>}</php><i></i></div>
+            <div class="bd">
+                <dl>
+                    <div class="one-nav-layer"  >
+                        <php>
+                            function createHtml($createFromData = [],$cid = null){
+                                foreach ($createFromData as $key => $value) {
+                                    if (is_array($value) && $value) {
+                                        $attr  = [];
+                                        $isone = false;
+                                        foreach ($value as $k => $v) {
+
+                                            if ($isone === false) {
+                                                echo '<ul class="three-selectul selectul-' . $v['pid'] . '">';
+                                                echo '<li data-pid="' . $v['pid'] . '" data-cid="0"><a href="javascript:void(0)">不限</a></li>';
+                                                $isone = true;
+                                            }
+                                            echo '<li data-pid="' . $v['pid'] . '" data-cid="' . $v['id'] . '"><a href="javascript:void(0)">' . $v['title'] . '</a></li>';
+                                            if ($v['child']) {
+                                                $attr[] = $v['child'];
+                                            }
+                                        }
+                                        echo '</ul>';
+                                        if ($attr) {
+                                            createHtml($attr);
+                                        }
+
+                                    }
+                                }
+                            }
+                            createHtml([$cateData],0);
+
+                        </php>
+                        <div type="button" id="search_by_cid">确定</div>
+
+                    </div>
+
+                </dl>
+            </div>
+        </li>
+        <li class="r01" name="list_dl" style="width: 50%">
+            <div class="hd"><switch name="sort_type"><case value="1">精选</case><case value="2">最新</case><case value="price_up">积分最低</case><case value="price_down">积分最高</case><default/>综合排序</switch><i></i></div>
+            <div class="bd">
+                <dl>
+                    <dd <eq name="sort_type" value="">class="active"</eq>><a href="javascript:;" class="screen" data-type="sort_type" data-value="">综合排序</a></dd>
+                    <dd <eq name="sort_type" value="1">class="active"</eq>><a href="javascript:;" class="screen" data-type="sort_type" data-value="1">精华</a></dd>
+                    <dd <eq name="sort_type" value="2">class="active"</eq>><a href="javascript:;" class="screen" data-type="sort_type" data-value="2">最新</a></dd>
+                    <dd <eq name="sort_type" value="price_up">class="active"</eq>><a href="javascript:;" class="screen" data-type="sort_type" data-value="price_up">积分最低</a></dd>
+                    <dd <eq name="sort_type" value="price_down">class="active"</eq>><a href="javascript:;" class="screen" data-type="sort_type" data-value="price_down">积分最高</a></dd>
+                </dl>
+            </div>
+        </li>
+    </ul>
+    <div class="itembox">
+        <div class="itemboxcon">
+            <div id="picScroll01" class="picScroll">
+                <div class="bd">
+                    <if condition="$listData">
+                        <ul class="malllist" <if condition="count($listData) eq 1">style="background-color:#fff"</if> >
+                            <volist name="listData" id="vo">
+                                <li style="width: 48%;margin:6px 1% 0">
+                                    <a href="{:U("mall/Goods/view",array('id'=>$vo['goods_id']))}">
+                                    <img src="{:getCover($vo['cover_ids'],360,360)}" class="lazyloading" alt="{$vo.title}" />
+                                    <h3>{$vo.title}</h3>
+                                    <!--<p>{$vo.info|msubstr=0,10, 'utf-8',true}</p>-->
+                                    <div class="info">
+                                        <div class="num"><span><if condition="in_array('credpay',$payConfig['pay'])">{$vo.price}积分<else/>￥{$vo['price']/$sple_score}</if></span></div>                                        
+                                        <div class="num" style="float:right;">库存:{$vo.stock}</div>
+                                    </div>
+                                    <!--<div class="places">剩余<span>{$vo.stock}</span>名额</div>-->
+                                    </a>
+                                </li>
+                            </volist>
+                        </ul>
+                        <else/>
+                        <include file="__THEME__/no_data_w3g" />
+                    </if>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script>
+    /*确定点击*/
+    (function () {
+        $(".bd").on("click",".one-nav-layer ul li a",function () {
+            $(this).parent().parent().children().children().attr("type","");
+
+            $(this).attr("type","chick");
+        });
+
+        $(".bd").on("click",".one-nav-layer [type=button]",function(){
+            var typedata=[];
+            for (var i=0;i<$("[type=chick]").length;i++){
+                typedata[i]=$($("[type=chick]")[i]).attr("uid")
+            }
+            /*typedata 为uid 分类识别凭证*/
+            /* 请求处理程序..*/
+
+
+        });
+    })();
+    $(function(){
+
+        $(".hd").click(function(){
+            if($(".maskbox").css("display")=="none") {
+                $(".maskbox").css({"display": "block"});
+            }else{
+                $(".maskbox").css({"display": "none"});
+            }
+            $(".one-nav-layer .three-selectul").first().show().siblings('ul').hide();
+        });
+
+        // 条件选择
+        $(".three-selectul li").click(function(){
+            // 当前选中
+            $(this).addClass("on").siblings("li").removeClass("on");
+            var id = $(this).data('cid');
+            // 锁定当前点击的列表
+            $(this).parents(".three-selectul").addClass("locked");
+            $(this).parents(".three-selectul").nextAll(".three-selectul").removeClass("locked");
+            $(this).siblings().each(function(){
+                var cid = $(this).data('cid');
+                if(cid == 0){
+                    return false;
+                }
+                $(".selectul-"+cid).removeClass("locked");
+                $(".selectul-"+cid).find("li").first().addClass("on").siblings().removeClass("on");
+            });
+            $(this).parents(".three-selectul").siblings(".three-selectul").not($(".locked")).hide();
+
+            $(".selectul-"+id).show();
+        });
+
+        //分类筛选
+        var cateId = "",
+            sort_type = "{$sort_type}";
+        $("#search_by_cid").click(function(){
+            //获取选中分类
+            cateId = $(".three-selectul.locked").last().find(".on").data("cid");
+            if(cateId == 0){
+                cateId = $(".three-selectul.locked").last().prev().find(".on").data("cid");
+            }
+            //获取排序规则
+            var sort = $(".active a.screen").data("value");
+            if(sort){
+                sort_type = sort;
+            }
+            var url = U("mall/Goods/index",['cateId='+cateId,'sort_type='+sort_type]);
+            window.location.href = url;
+        });
+
+        //同步请求
+        $(".screen").click(function(){
+            var _this = this;
+            var totalPages = "{$data.totalPages}";
+            var type = $(_this).data("type"),
+                    value = $(_this).data("value"),
+                    baseUrl = "{:U('mall/Goods/index')}";
+            if(type == 'p'){
+                value = $("input[name='pageNum']").val();
+                if(value > totalPages){
+                    value = totalPages;
+                }
+            }
+            window.location.href = getRequestUrl(type,value,baseUrl);
+        });
+        function getRequestUrl(field,value,baseUrl){
+            //匹配是否有该参数
+            var reg = new RegExp("(^|&)" + field + "=([^&]*)(&|$)", "i");
+            var r = window.location.search.substr(1).match(reg);
+            //已经存在参数
+            var in_params = false;
+            if (r != null){
+                in_params = true;
+            }
+            //获取参数部分
+            var url = window.location.search;
+            var replaceReg = new RegExp(field+'=[^&]+','g');
+            if(value){
+                //合法参数传递方式
+                if(in_params){
+                    url = url.replace(replaceReg,field+'='+value);
+                }else{
+                    if(url.indexOf("?") != -1){
+                        url += '&'+field+'='+value;
+                    }else{
+                        url += '?'+field+'='+value;
+                    }
+                }
+
+            }else{
+                //如果value不存在,移除该参数
+                url = url.replace(replaceReg,'');
+            }
+            url = url.replace(/&{2,}/,'&').replace(/&$/,'');
+            return baseUrl ? baseUrl+url: document.domain + url;
+        }
+
+
+        //下拉加载更多
+        var p = 1;
+        $(window).scroll(function () {
+            var scrollTop = $(this).scrollTop();
+            var scrollHeight = $(document).height();
+            var windowHeight = $(this).height();
+            if (scrollHeight - (scrollTop + windowHeight) < 60) {
+                if (!p || p >= parseInt("{$data['totalPages']}")) {
+                    $('.loadding').html('<div>再拉也没有了</div>');
+                    return false;
+                } else {
+                    p = p + 1;
+                    ajaxBang();
+                }
+            }
+        });
+
+        function ajaxBang() {
+            $.ajax({
+                type: "GET",
+                url: "{:U('mall/Goods/index')}",
+                data: "p=" + p +
+                    "&sort_type={$_GET['sort_type']}&cateId={$_GET['cateId']}",
+                dataType: "json",
+                success: function (data) {
+                    $(".malllist").append(data.data)
+                    if (!p || p >= data.totalPages) {
+                        $('.loadding').html('<div>再拉也没有了</div>')
+                        return false;
+                    } else {
+                        p = data.nowPage+1; //下一页
+                    }
+                }
+            });
+        }
+
+    });
+</script>
+<include file="__THEME__/public_footer_w3g"/>

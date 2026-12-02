@@ -1,0 +1,176 @@
+<include file="__THEME__/public_header_w3g"/>
+ <style media="screen">
+     .no_bind{width: 200px;height: 100px;margin: 0 auto;padding-top: 30px;}
+     .no_bind a{display: inline-block;color: #204f83;}
+     .pd20{padding: 20px;}
+     /* .aply_num{height: 40px;background: #fafafa;border: 1px solid #e5e5e5;margin-top: 20px;margin-bottom: 12px;} */
+     .aply_num span{margin: 7px 0 0 20px;display: inline-block;font-size: 14px;color: #333;}
+     .aply_num .icon-gou{color: #2a982f;float: right;margin-right: 10px;line-height: 40px;}
+     .cent_r_box>a{display: inline-block;}
+     #delBond{float: right;margin-right: 5px;}
+     .cent_r_box .icon-qiehuanxiaoqu{font-size: 14px;}
+     .header2,.header2 div{height: 50px;line-height: 50px;}
+     .header2{border: none;}
+     .header2 .icon-back{line-height: 50px;height: 50px;top: 0;left: 0;background-position: -485px -185px;}
+     .tabspaw {
+        width: 100%;
+        height: 10px;
+        background-color: #F3F3F3;
+        border: none;
+        outline: 0;
+        box-shadow: none;
+    }
+ </style>
+<div class="header2">
+    <a href="{:U('home/User/index')}" class="icon-back"></a>
+    <div><if condition="$alipay_info">我的<else/>绑定</if>支付宝</div>
+</div>
+<hr class="tabspaw">
+<div class="body">
+    <hr>
+
+    <div class="center_right_con Manage_all" style="display:block;">
+        <if condition="$_GET['tag'] eq 1">
+
+            <div class="user-Release">
+                <form method="post" action="{:U('home/User/saveAlipay')}" class="infobox">
+                    <dl>
+                        <dt>姓名：</dt>
+                        <dd>
+                            <input type="text" class="inp01" id="real_name" rel="姓名" name="real_name" placeholder="支付宝账号绑定的真实姓名"  style="color:#666">
+                            <!--<p >该账户在支付宝登记的实名，最长支持100个英文/50个汉字。</p>-->
+                        </dd>
+                    </dl>
+                    <dl>
+                        <dt>账号：</dt>
+                        <dd>
+                            <input type="text" class="inp01" rel="账号" id= "alipay_account"  name="alipay_account" placeholder="支付宝账号，仅支持邮箱和和手机" style="color:#666">
+                            <!--<p >支付宝登录号，仅支持邮箱和手机号格式。</p>-->
+                        </dd>
+                    </dl>
+                    <dl>
+                        <dd>
+                            <a href="javascript:;" class="btn" type="button" onclick="saveAlipay(this)">提 交</a>
+                        </dd>
+                    </dl>
+                </form>
+
+                <script type="text/javascript">
+                    function saveAlipay(o){
+                        var form = $(o).parents('form');
+
+                        if(!$('#real_name').val()){
+                            ui.error('请输入真实姓名');
+                            $('#real_name').focus();
+                            return false;
+                        }
+                        if(!$('#alipay_account').val()){
+                            ui.error('请输入支付宝账号');
+                            $('#alipay_account').focus();
+                            return false;
+                        }
+                        
+                        $.post("{:U('home/User/saveAlipay')}", form.serialize(), function(data){
+                            if(data.status){
+                                ui.success(data.info);
+                                setTimeout(function(){
+                                    window.location = "{:U('home/User/alipay')}";
+                                }, 2000);
+                            }else{
+                                ui.error(data.info);
+                            }
+                        }, 'json');
+                    }
+                </script>
+                <style type="text/css">
+                    .user-Release{padding:0 5% 20px}
+                    .user-Release dt{color:#333;line-height: 36px;}
+                    .user-Release dt span{color:#f23838;padding: 0 5px}
+                    .user-Release dd select,.user-Release dd input{border:1px solid #eee;height: 30px;background: #f7f7f7;border-radius: 4px}
+                    .user-Release dd textarea{width: 100%;line-height: 18px;border: 1px solid #eee;background: #f7f7f7;padding: 0 5px;border-radius: 4px;}
+                    .user-Release dd p{color:#888;font-size: 12px;line-height: 30px;}
+                    .user-Release dd input{width:70%;height: 36px;}
+                    .user-Release dd .btn{background-color: #00bed4;color: #fff;font-size: 16px;text-align: center;margin-top: 20px;border-radius: 4px;line-height: 40px;margin:0 auto;}
+                    .user-set-sz .label{ width:110px}
+                    .user-set-sz li p{ left:115px}
+                    .user-set-sz{ padding-left:130px}
+                    dl dd,dl dt{float:left}
+                    hr{background-color:rgba(240,240,242,1);border-color:rgba(240,240,242,1);color:rgba(240,240,242,1);width:100%;height:10px}
+                    dl dd{width:79%;font-family:PingFang-SC-Regular;color:rgba(57,57,57,1);float:right}
+                    dl{overflow:hidden;padding:10px 0;border-bottom:1px solid rgba(229,229,229,1)}
+                    dl:nth-child(3){border:none;padding-top:20px}
+                    input::placeholder{font-family:PingFang-SC-Regular;color:rgba(212,212,212,1)}
+                    dl:nth-child(3) dd{width:100%;float:none}
+                    .user-Release dd input{background-color:#fff;border:none;width:100%;outline-color:transparent}
+                    .user-set-sz .user-submit{width:332px}
+                </style>
+            </div>
+
+            <else/>
+            <style>
+                .cent_r_box_list dd{width:100%;height:68px;line-height:68px;border-bottom:1px solid #E5E5E5}
+                .cent_r_box_list dd div.numPhone{width:87.61904761904762%;margin:0 auto}
+                .cent_r_box_list dd div img{width:44px;height:44px;border-radius:44px}
+                .numPhone{display:flex;display:-webkit-flex;justify-content:space-between;align-items:center;font-size:0}
+                .numPhone div{display:flex;display:-webkit-flex;align-items:center}
+                .numPhone div span{padding-left:12px;font-size:15px;color:rgba(98,98,98,1)}
+                .numPhone div a{font-size:15px;color:#2B92F9}
+                .icon-qiehuanxiaoqu{width:44px;height:44px;border-radius:44px;line-height:44px;text-align:center;background-color:#F1F1F1}
+                .cent_r_box_list dd:last-child span{font-size:15px;color:#626262;padding-left:12px}
+            </style>
+            <div class="cent_r_box">
+                <if condition="$alipay_info">
+                    <dl class="cent_r_box_list">
+                        <dd>
+                            <div class="numPhone">
+                                <div >
+                                    <img src="https://t.v4.51eduline.com/data/upload/avatar/02/e7/4f/original_200_200.jpg?v1535090208" alt="">
+                                    <span >
+                                        {$alipay_info['account']}
+                                    </span>
+                                </div>
+
+                                <div>
+                                    <a href="javascript:;" id="delBond">解绑</a>
+                                </div>
+                            </div>
+                        </dd>
+                        <dd>
+                            <div class="numPhone">
+                                <a href="{:U('home/User/alipay',['tag'=>1])}">
+                                    <i class="icon icon-qiehuanxiaoqu"></i>
+                                    <span>换个账号</span>
+                                </a>
+                            </div>
+                        </dd>
+                    </dl>
+                    
+                    
+                   
+                    <script>
+                        $('#delBond').click(function(){
+                            ui.confirm('确定解绑？', {
+                                yes: function () {
+                                    $.post("{:U('home/User/doBondAlipay')}", [], function(data){
+                                        if(data.status){
+                                            ui.success(data.info);
+                                            setTimeout(function(){
+                                                window.location = "{:U('home/User/alipay')}";
+                                            }, 2000);
+                                        }else{
+                                            ui.error(data.info);
+                                        }
+                                    }, 'json');
+                                }
+                            });
+                        });
+                    </script>
+                    <else/>
+                    <div class="no_bind"><span>您还未绑定支付宝账号</span><a href="{:U('home/User/alipay',['tag'=>1])}">去绑定 >></a></div>
+                </if>
+            </div>
+
+        </if>
+    </div>
+</div>
+<include file="__THEME__/public_footer_w3g" />

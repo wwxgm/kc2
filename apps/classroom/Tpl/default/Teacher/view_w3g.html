@@ -1,0 +1,125 @@
+<include file="__THEME__/public_header_w3g"/>
+    <style>
+        .teachertop h3 {top: calc(33% + 33px);}
+        .monsli {top: calc(51% + 60px);}
+        .monsli ul {width: 164px;color: #fff;margin: auto;}
+        .teachertop .monsli ul li{float: left;border-left:1px solid #fff;padding: 0 7px;}
+    </style>
+    <div class="body">
+		<div class="teachertop">
+        	<img class="bg" src="<php>if($data['cover']){</php>{:getCover($data['cover'],640,442)}<php>}else{</php>__APP__/images/bg_percenter.png<php>}</php>" alt="" />
+            <div class="photo">
+            	<img src="{:getCover($data['head_id'],200,200)}" alt="{$data.name}"/>
+                <!--<php>if($data['teacher_title_cover']){</php>
+                <i><img src="{$data.teacher_title_cover}" alt="" /></i>
+                <php>}</php>-->
+            </div>
+            <div class="tit">
+                <h3>{:t($data['name'])}</h3>
+                <!-- <i class="icon-01"></i>
+                <i class="icon-01"></i> -->
+            </div>
+            <p>{:t($data['name'])}</p>
+        </div>
+        <div class="teacherbot">
+            <div class="teachermain-hd bgw">
+            	<ul class="cou_head_funs">
+                    <li class="change on"><a href="javascript:;">简介</a></li>
+                    <li class="change"><a href="javascript:;">课程</a></li>
+                </ul>
+            </div>
+            <div class="teachermain-bd teacherInfo" style="display: block">
+                
+                <div class="classitem bgw">
+                    <div class="classtit"><em></em>讲师简介</div>
+                    <div class="classcon">
+                        <php>if($data['info']){</php>
+                        <ul class="teachermore-ul">
+                            <li>{$data.info}</li>
+                        </ul>
+                        <php>}else{</php>
+                        <p style="font-size:14px;padding: 12px;">该讲师还没有简介哦</p>
+                        <php>}</php>
+                    </div>
+                    <php>if($school){</php>
+                    <div class="classtit"><em></em>机构简介</div>
+                    <div class="classcon">
+                        <dl class="class_jg_dl">
+                            <dt><a href="{$school.domain}"><img src="{$school['cover']}" alt=""></a></dt>
+                            <dd>
+                                <h3>
+                                    <a href="{$school.domain}" class="name-len">{$school['title']}<span class="icon-star"></span></a>
+                                    <!--
+                                    <div class="class_jg_btn">
+                                        <php>if($school['state']['following']){</php>
+                                        <a href="javascript:;" onclick="setFollow({$school['uid']}, false)">已关注</a>
+                                        <php>}else{</php>
+                                        <a href="javascript:;" onclick="setFollow({$school['uid']}, true)">+关注</a>
+                                        <php>}</php>
+                                    </div>
+                                    -->
+                                </h3>
+                                <div class="class_jg_txt" style="margin:20px 0;">{$school['info']}</div>
+                            </dd>
+                        </dl>
+                    </div>
+                    <php>}</php>
+                </div>
+            </div>
+            <div class="teachermain-bd teacherInfo classcon" style="display: none">
+                <php>if($video_list['data']){</php>
+                <ul class="teacher-classlist">
+                    <volist name="video_list.data" id="vo" offset="0" length="3">
+                        <li>
+                            <if condition="$vo['type'] eq 2"> 
+                                <a href="{:U('live/Index/view',array('id'=>$vo['id']))}" title="{$vo['video_title']}">
+                                    <else/>
+                                    <a href="{:U('course/Video/view',array('id'=>$vo['id']))}" title="{$vo['video_title']}">
+                            </if>
+                            <img src="{:getCover($vo['cover'],194,112)}" alt="{$vo['video_title']}">
+                            <h3>{$vo.video_title}</h3>
+                            <p class="free">
+                                <if condition="$vo['price'] eq 0">
+                                    <span style="color: #56b02a;">免费</span>
+                                <else/>
+                                    <span style="color: #fb7d30;">￥{$vo.t_price}</span>
+                                </if>
+                            </p>
+                            </a>
+                        </li>
+                    </volist>
+                </ul>
+                <div class="classtit"><php>if($video_list['data']){</php><a href="{:U('course/Video/index',array('tid'=>$data['id']))}" class="new_btns_more">更多课程</a><php>}</php></div>
+                <php>}else{</php>
+                <p style="font-size:14px;padding: 12px;">该讲师暂无课程</p>
+                <php>}</php>
+            </div>
+        </div>
+    </div>
+
+<script>
+$(function(){
+    $(".change").click(function(){
+        $(this).addClass("on").siblings().removeClass("on");
+        var index = $(this).index();
+        $(".teacherInfo").hide().eq(index).show();
+    });
+    $(".opeanInfo").click(function(){
+        $("#showInfo").show();
+        $(".opeanInfo").hide();
+    });
+
+});
+    function setFollow(uid, follow){
+        action = follow?'doFollowMhm':'unFollow';
+        $.post(U('basic/Follow/'+action), {fid:uid}, function(data){
+            if(data.status){
+                ui.success('操作成功');
+                setTimeout('window.location.reload()', 1000);
+            }else{
+                ui.error(data.info);
+            }
+        }, 'json');
+    }
+</script>
+<include file="__THEME__/public_footer_w3g"/>

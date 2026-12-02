@@ -1,0 +1,321 @@
+<include file="__THEME__/public_header" />
+<link rel="stylesheet" href="__APP__/css/index.css">
+<include file="../User/public/_top" />
+
+<style>
+    .user-imglist .finish_new{width: 45% !important;float: left;margin-left: 5px !important;}
+</style>
+
+<style>
+    .deletetk{width:1910px;background-color:rgba(0,0,0,.5);position:fixed;top:0;left:0;z-index:10;display:none}
+    .deletetk_box{position:absolute;top:45%;left:50%;-webkit-transform:translate(-50%,-50%);transform:translate(-50%,-50%);width:260px;height:111px;background-color:#fff}
+    .deletetk p:nth-child(2){font-size:14px;position:absolute;top:25px;left:55px}
+    .deletetk p:nth-child(3){position:absolute;bottom:10px;right:10px}
+    .deletetk p a{height:28px;display:inline-block;padding:0 15px;border:1px sloid #1E9FFF;background-color:#1E9FFF;color:#fff;line-height:28px;text-align:center}
+    .deletetk p a:hover{cursor:pointer}
+    .deletetk p a:nth-child(2){background-color:#fff;border:1px solid #dedede;color:#000}
+    .deletetk_box p:nth-child(1){width:30px;height:30px;background-position:-90px 0;position:absolute;top:20px;left:20px}
+    .user-imglist .position-rt{height: 153px;}
+</style>
+<div class="deletetk">
+	<div class="deletetk_box">
+		<p class="layui-layer-ico layui-layer-ico3"></p>
+		<p>确定要删除该课程吗？</p>
+		<p>
+			<a class="yangshi1 yangshi" uid="1">确定</a>
+			<a class="yangshi2 yangshi" uid="2">取消</a>
+		</p>
+	</div>
+</div>
+
+<script>
+	/* 弹框 是否删除*/
+	function delbox(a,b){
+		$(".deletetk").css("display","block");
+		$(".deletetk").css("height",$(window).height());
+		$(".yangshi").on("click",function(){
+		if($(this).attr("uid")==1){
+			$(".deletetk").css("display","none");
+			delcourse(a,b)
+		}else{
+			$(".deletetk").css("display","none")
+		}
+	})
+	}
+		
+</script>
+
+<div class="content cbg">
+    <div class="wrap">
+        <!--中 -->
+        <div class="center_right">
+            <div class="center_right_tit">
+                <ul>
+                    <li <if condition="$_GET['tab'] eq null">class="on"</if> ><a href="{:U('home/Home/courseLine')}">已预约的线下课</a></li>
+                    <!-- <li><a onclick="navClick(this,'failed')" href="javascript:;">已完成的线下课</a></li> -->
+                    <li <if condition="$_GET['tab'] eq 2">class="on"</if> ><a href="{:U('home/Home/courseLine',['tab'=>2])}">已完成的线下课</a></li>
+                    <li <if condition="$_GET['tab'] eq 1">class="on"</if> ><a href="{:U('home/Home/courseLine',['tab'=>1])}">收藏的线下课</a></li>
+                    <php>if($_GET['tab'] == 1){</php>
+					<li class="floatright administrator">管理</li>
+					<li class="floatright adminimages"></li>
+                    <php>}</php>
+				</ul>
+            </div>
+            <input type = "hidden"  id = "clickstate"  value = "done"/>
+
+            <div class="center_right_con">
+                <if condition="$data['data']">
+                    <ul class="user-imglist">
+                        <if condition="$_GET['tab'] eq null OR $_GET['tab'] eq 2">
+                            <foreach name="data['data']" item="l">
+                                <li style="height:200px;">
+                                    <div class="position-rt">
+                                        <div class="Operation-list" >
+											<div class="deleteItem"><p onclick="delcourse(this,{$l.id})">删除</p></div>
+                                        </div>
+                                        <div class="user-imglistbt">
+                                            课程名称：<a href="{:U('course/LineClass/view',array('id'=>$l['video_id']))}">{:mStr($l['course_name'], 10)}</a><br/>
+                                            老师： {$l.tname}<br/>
+                                            联系方式：<font color="#2388c0">
+                                            <if condition="$l['tphone']">
+                                                {$l.tphone}
+                                                <elseif condition="$l['temail']"/>
+                                                {$l.temail}
+                                                <else/>
+                                                暂无联系方式
+                                            </if>
+                                        </font><br/>
+                                            授课方式：线下授课<br/>
+                                            授课地点：{:mStr($l['address'],10)}<br/>
+                                            订单状态：{$l.pay_status}<br/>
+                                            订单时间：{:date("Y-m-d H:i",$l['ctime'])}<br/>
+                                            价格：<font color="#2388c0">{$l.price}</font><br/>
+                                        </div>
+                                    </div>
+                                    <if condition="$l['learn_status'] == 1">
+                                        <a href="javascript:;"  class="finish" style="color: #fff;display: block;">待讲师确认</a>
+                                        <else/>
+                                        <if condition="$l['learn_status'] != 2">
+                                            <a href="javascript:;"  class="finish <if condition="$l['price'] == 0">finish_new</if>" onclick="saveFinished('{$l.id}',1)">确定完成</a>
+                                            <if condition="$l['price'] == 0">
+                                                <a href="javascript:;"  class="finish finish_new" onclick="cancelOrder('{$l.id}')">取消预约</a>
+                                            </if>
+                                        </if>
+                                    </if>
+                                </li>
+                            </foreach>
+                            <div class="page">
+                                <div class="pagebox">
+                                    {$data['html']}
+                                </div>
+                            </div>
+                            <else/>
+                            <foreach name="data['data']" item="l">
+                                <li>
+                                    <a href="{:U('course/LineClass/view',array('id'=>$l['course_id']))}" class="img">
+                                        <img src="{:getCover($l['cover'] , 266,138)}" class="lazyloading" >
+                                    </a>
+                                    <div class="user-title">
+                                        <h3><a href="{:U('course/LineClass/view',array('id'=>$l['course_id']))}">{:mStr(t($l['course_name']),10)}</a></h3>
+                                        <p><a href="{:U('classroom/Teacher/view',array('id'=>$l['teacher_id']))}">{$l['teacher_name']}</a></p>
+                                        <span>
+                                            <if condition="$l['price'] eq 0">
+                                                <strong style="color: #56b02a;">免费</strong>
+                                                <else/>
+                                                <strong>¥{$l.price}</strong>
+                                            </if>
+                                            <small><php>if($marketConf['order_switch'] == 1) {</php>{$l['course_order_count_mark']}<php>}else{</php>{$l['course_order_count']}<php>}</php>人在学</small></span>
+										<div class="deleteItem"><p onclick="delbox(this,{$l.collection_id})">删除</p></div>
+                                    </div>
+                                </li>
+                            </foreach>
+                            <div class="page">
+                                <div class="pagebox">
+                                    {$data['html']}
+                                </div>
+                            </div>
+                        </if>
+                    </ul>
+                <else/>
+                    <include file="__THEME__/no_data" />
+                </if>
+            </div>
+        </div>
+
+        <!--左-->
+        <include file="../User/public/_right" />
+    </div>
+</div>
+<script>
+var btnclick="getbuycourselist";
+var fdata;
+var magstatus;
+var mid = "{$mid}";
+/*$(function(){
+    var url="{:U('home/Home/getbuycourselist')}";
+	//异步加载我购买的课程
+    $.ajax({
+        type: "POST",
+        url:url,
+        data:"p=1&is_del=0&ordertype=1",
+        dataType:"json",
+        success:function(data){
+            appendHtml(data,btnclick,'getbuycourselist');
+        }
+    });
+});*/
+    //头部点击事件
+    function navClick(cate,type){
+        $(".user-imglist").html("");
+        btnclick=type;
+        magstatus=false;
+        url="{:U('home/Home/getbuycourselist')}";
+        if(type=="getbuycourselist"){
+           fdata="is_del=0";
+            $('#clickstate').val('done');
+        }else{
+            fdata="is_del=1";
+            $('#clickstate').val('failed');
+        }
+        $(".center_right_tit ul li a").parent().removeClass("on");
+        $(cate).parent().addClass("on");
+        p=1;
+        ajaxBang(url,type,fdata);
+    }
+//点击查看更多事件
+function fallBang(cate){
+    var clickid=$(cate).attr('id');
+    var url="{:U('home/Home/"+clickid+"')}";
+    ajaxBang(url,clickid,fdata,function(){
+        if(magstatus==true){
+            $(".Operation-list").css("display","block");
+        }else{
+            $(".Operation-list").css("display","none");
+
+        }
+    });
+
+}
+
+//请求事件
+function ajaxBang(url,type,callback){
+    var ordertype;
+
+    url = "{:U('home/Home/getbuycourselist')}";
+    if($('#clickstate').val() == 'done')
+    {
+        ordertype = 1;
+    }
+    if($('#clickstate').val() == 'failed')
+    {
+        ordertype = 2;
+    }
+    $.ajax({
+        type: "POST",
+        url:url,
+        data:"p="+p+"&ordertype="+ordertype,
+        dataType:"json",
+        success:function(data){
+            appendHtml(data,type);
+            callback && callback();
+        }
+    });
+}
+
+/**
+ * 删除课程方法
+ * @param id
+ */
+function delcourse(cate,id){
+    var id=id;
+    var tablename = 'zy_teacher_course';
+    url="{:U('home/Home/delCollect')}";
+    fdata="id="+id+"&tableName="+tablename;
+    $.ajax({
+        type: "POST",
+        url:url,
+        data:fdata,
+        dataType:"json",
+        success:function(data){
+           if(data==200){
+               ui.success('删除收藏成功', {
+                   end: function() {
+                       window.location.reload();
+                   }
+               });
+               return false;
+           }else{
+               ui.error("删除收藏失败");
+               return false;
+           }
+        }
+    });
+}
+    /**
+     * 完成约课方法
+     * @param id
+     */
+    function saveFinished(id,type){
+        url="{:U('home/Home/saveFinished')}";
+        fdata={id:id,type:type};
+        $.ajax({
+            type: "POST",
+            url:url,
+            data:fdata,
+            dataType:"json",
+            success:function(data){
+                if(data.status==1){
+                    ui.success(data.info, {
+                        end: function() {
+                            window.location.reload();
+                        }
+                    });
+                    return false;
+                }else{
+                    ui.error(data.info);
+                    return false;
+                }
+            }
+        });
+    }
+
+    /**
+     * 取消预约方法
+     * @param id
+     */
+    function cancelOrder(id){
+        url="{:U('home/Home/cancelOrder')}";
+        fdata={id:id};
+        $.ajax({
+            type: "POST",
+            url:url,
+            data:fdata,
+            dataType:"json",
+            success:function(data){
+                if(data.status==1){
+                    ui.success(data.info, {
+                        end: function() {
+                            window.location.reload();
+                        }
+                    });
+                    return false;
+                }else{
+                    ui.error(data.info);
+                    return false;
+                }
+            }
+        });
+    }
+	/*管理完成*/ 
+	$(".floatright").on("click",function(){
+		if($(".administrator").html()=="管理"){
+			$(".administrator").html("完成")
+			$(".deleteItem").css("display","block")
+		}else{
+			$(".administrator").html("管理")
+			$(".deleteItem").css("display","none")
+		}
+		
+	})
+</script>
+<include file="__THEME__/public_footer" />

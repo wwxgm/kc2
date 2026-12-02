@@ -1,0 +1,20 @@
+<style>
+    .center_left dl{padding-bottom:0}
+</style>
+<div class="center_left">
+    <dl style="border-bottom: solid 1px #e7e6e5;">
+        <dt><a href="javascript:;" onclick="magbtn(this)">我的设置</a></dt>
+        <dd>
+            <ul>
+                <li <php>if(ACTION_NAME=="setInfo"){echo "class='on'";}</php> ><a href="{:U('home/User/setInfo',['tab'=>'info'])}">账户设置</a></li>
+                <!-- <li <php>if(ACTION_NAME=="profileInfo"){echo "class='on'";}</php> ><a href="{:U('home/User/profileInfo')}">档案设置</a></li> -->
+                <li <php>if(ACTION_NAME=="authTeacher"){echo "class='on'";}</php> ><a href="{:U('home/User/authTeacher')}">讲师认证</a></li>
+                <eq name="face_status" value="1"><li <php>if(ACTION_NAME=="face"){echo "class='on'";}</php> ><a href="{:U('home/User/face')}">人脸识别</a></li></eq>
+                <li <php>if(ACTION_NAME=="address"){echo "class='on'";}</php> ><a href="{:U('home/User/address')}">收货地址设置</a></li>
+                <php>if($GLOBALS['ts']['teacher'] == 1 && $is_teacher == 1){</php>
+                <li <php>if(ACTION_NAME=="teacherDeatil"){echo "class='on'";}</php>><a href="{:U('home/User/teacherDeatil',['tab'=>0])}">教师信息设置</a></li>
+                <php>}</php>
+            </ul>
+        </dd>
+    </dl>
+</div>

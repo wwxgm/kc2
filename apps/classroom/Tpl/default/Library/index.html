@@ -1,0 +1,269 @@
+<include file="__THEME__/public_header" />
+<link rel="stylesheet" href="__APP__/css/library.css">
+<div class="content">
+    <div class="wrap">
+
+        <div class="class_left">
+            <div class="search-wrap">
+                <dl class="search-dl">
+                    <dd class="clearfix">
+                        <ul class="select-list" >
+                            <li><a href="javascript:void(0);" class="screen <eq name='cate_id' value='0'>active</eq>" data-type="cateId" data-value="0">全部</a></li>
+                            <volist name="category" id="vo">
+                                <li>
+                                    <a href="javascript:;" class="screen <eq name='vo.doc_category_id' value='$cateId'>active</eq>" data-type="cateId" data-value="{$vo.doc_category_id}" >{$vo['title']}</a>
+                                </li>
+                            </volist>
+                        </ul>
+                        <div class="subs" <php>if(!$category_two){</php>style="display: none"<php>}</php>>
+                            <ul class="sub-course">
+                                <li><a href='javascript:;' class="screen <eq name='cate_id' value=''>active</eq>" data-type="cateId" data-value="{$cateId}">不限</a></li>
+                                <volist name="category_two" id="vo">
+                                    <li>
+                                        <a href="javascript:;"  class="screen <eq name='vo.doc_category_id' value='$cate_id'>active</eq>" data-type="cateId" data-value="{$cateId}%2C{$vo.doc_category_id}" >{$vo['title']}</a>
+                                    </li>
+                                </volist>
+                            </ul>
+                            <div class="subs" <php>if(!$category_three){</php>style="display: none"<php>}</php>>
+                                <ul class="sub-course">
+                                    <li><a href='javascript:;' class="screen <eq name='cate_ids' value=''>active</eq>" data-type="cateId" data-value="{$cateId}%2C{$cate_id}">不限</a></li>
+                                    <volist name="category_three" id="vo">
+                                        <li>
+                                            <a href="javascript:;"  class="screen <eq name='vo.doc_category_id' value='$cate_ids'>active</eq>" data-type="cateId" data-value="{$cateId}%2C{$cate_id}%2C{$vo.doc_category_id}" >{$vo['title']}</a>
+                                        </li>
+                                    </volist>
+                                </ul>
+                            </div>
+                        </div>
+                    </dd>
+                </dl>
+            </div>
+            <div class="search-wrap">
+                <ul class="search-ul">
+                    <li class="sortList <eq name='sort_type' value=''>fir</eq>"><a href="javascript:;" class="screen" data-type="sort_type" data-value="">综合排序</a></li>
+                    <li class="sortList <eq name='sort_type' value='1'>fir</eq>"><a href="javascript:;" class="screen" data-type="sort_type" data-value="1">精华</a></li>
+                    <li class="sortList <eq name='sort_type' value='hot'>fir</eq>"><a href="javascript:;" class="screen" data-type="sort_type" data-value="hot">最热</a></li>
+                </ul>
+            </div>
+            <ul class="library-list">
+                <php>if($data['data']){</php>
+                    <volist name="data.data" id="l">
+                    <li>
+                        <i class="<switch name='l.attach_info.extension'><case value='ppt|pptx|pptm|ppsx|potm|ppam|ppsm'>icon-01</case><case value='word|doc|docx|docm|dotx'>icon-02</case>
+                        <case value='xls|xlsx|xltx|xltm|xlsb|xlam'>icon-03</case><case value='pdf'>icon-04</case><case value='txt'>icon-05</case><case value='zip'>icon-06</case><default/>icon-none</switch>"></i>
+                        <h3><a href="javascript:;">{:mStr(h($l['title']),25)}</a></h3>
+                        <div class="info"><span>{$l.info}</span></div>
+                        <div class="info"><span>更新时间：{:date("Y-m-d H:i",$l['ctime'])}</span><span>文件大小：{$l['attach_info']['size']}</span><span>文件类型：{$l['attach_info']['extension']}</span></div>
+                        <div class="num"><span>所需积分：<em class="price"><eq name="l.price" value="0">免费<else/>{$l.price}</eq></em></span>下载次数：<span class="downNums">{$l.down_nums}</span></div>
+                        <php>if($l['collection'] > 0){</php>
+                            <a href="javascript:;" onClick="collectLibrary(this,0,{$l['doc_id']})" class="scbtn had"><em class="icon icon-shoucang1"></em>{$l['collect_num']}收藏</a>
+                        <php>}else{</php>
+                            <a href="javascript:;" onClick="collectLibrary(this,1,{$l['doc_id']})" class="scbtn"><em class="icon icon-shoucang1"></em>{$l['collect_num']}收藏</a>
+                        <php>}</php>
+                        <a class="downbtn" href="javascript:;" data-id="{$l.doc_id}">下载</a>
+                    </li>
+                    </volist>
+                <php>}else{</php>
+                    <include file="__THEME__/no_data" />
+                <php>}</php>
+            </ul>
+            <php>if($data['totalPages'] > 1){</php>
+            <div class="page">
+                <div class="pagebox">
+                    {$data.html}
+                </div>
+            </div>
+            <php>}</php>
+        </div>
+        <div class="jg_right">
+            <div class="jg_rightitem">
+                <h3 class="jg_rightitem_tit"><em></em>热门文档</h3>
+                <ul class="testrightlist">
+                    <volist name="hotDoc" id="vo">
+                        <li><a class="downbtn" href="javascript:;" data-id="{$l.doc_id}">{$vo.title}</a></li>
+                    </volist>
+                </ul>
+            </div>
+        </div>
+        <div class="clear"></div>
+        <!--
+        <php>if($guess_you_like){</php>
+        <div class="guess_like">
+            <h3 class="guess_like_tit">猜你喜欢</h3>
+            <ul class="classlist02 clearfix">
+                <volist name="guess_you_like" id="val" offset="2" length='5'>
+                    <li>
+                        <div class="pic">
+                            <php>if($val['type'] == 1){</php>
+                            <a href="{:U('course/Video/view',array('id'=>$val['id']))}"><img src="{:getCover($val['cover'],266,170)}" alt=""></a>
+                            <php>}else{</php>
+                            <a href="{:U('live/Index/view',array('id'=>$val['id']))}"><img src="{:getCover($val['cover'],266,170)}" alt=""></a>
+                            <php>}</php>
+                            <php>if($val['type'] == 2){</php>
+                            <div class="txt">
+                                <div class="fl orange class">直播中</div>
+                                <span class="fl">进度：{$val['live']['now']}/{$val['live']['count']}节</span>
+                            </div>
+                            <php>}</php>
+                        </div>
+                        <h3>
+                            <php>if($val['type'] == 1){</php>
+                            <a href="{:U('course/Video/view',array('id'=>$val['id']))}">{:mStr($val['video_title'],20)}</a>
+                            <php>}else{</php>
+                            <a href="{:U('live/Index/view',array('id'=>$val['id']))}">{:mStr($val['video_title'],20)}</a>
+                            <php>}</php>
+                        </h3>
+                        <div class="info">
+                            <div class="fr">{$val['teacherInfo']['name']}</div>
+                            <div class="price">￥{$val['t_price']}<span class="sx">可试学</span></div>
+                        </div>
+                    </li>
+                </volist>
+            </ul>
+        </div>
+        <php>}</php>
+        -->
+    </div>
+</div>
+<div class="layer-shade"></div>
+<div class="layer-dialog downbox"></div>
+<script>
+// 页面加载完毕执行
+
+    $(function(){
+        $(".downbtn").click(function(){
+            if(MID == 0){
+                reg_login();
+                return false;
+            }
+
+            var sid = $(this).data("id");
+
+            if(!sid){
+                ui.error('参数错误');
+                return false;
+            }
+            $.ajax({
+                type: "GET",
+                url: "{:U('classroom/Library/getLibraryInfo')}",
+                data: "source_id=" + sid,
+                dataType: "json",
+                success: function (data) {
+                    $(".layer-content").html("");
+                    if (data.data != "") {
+                        var html = '<div class="layer-title">文档下载</div>'+
+                                '<div class="layer-content"><div class="txt">'+data.title+ '<p>'+
+                                '<span>文件大小：'+data.attach_info.size+ '</span> <span>文件类型：' + data.attach_info.extension + '</span></p>'+
+                                '<p><em class="free">所需积分：' + data.price + '</em></p></div>'+
+                                '</div>'+
+                                '<div class="layer-btn">' +
+                                '<a class="cancel" href="javascript:;">取消</a>'+
+                                '<a href="javascript:;" onclick="downLibrary(' + data.doc_id + ')" >确认</a>'+
+                                '</div>' ;
+                        $(".layer-shade").show();
+                        $(".downbox").html(html).show();
+                    }
+                }
+            });
+
+    //        var num = $(this).siblings('.num').children('.downNums').text();
+    //        var new_num = parseInt(num)+1;
+    //        $(this).siblings('.num').children('.downNums').html('');
+    //        $(this).siblings('.num').children('.downNums').html(new_num);
+        });
+
+        $(".pagebox a").click(function(e){
+            e = e || window.event;
+            if(e.preventDefault) {
+                e.preventDefault();
+                e.stopPropagation();
+            }else{
+                e.returnValue = false;
+                e.cancelBubble = true;
+            }
+            var type = 'p',
+                value = $(this).attr('p'),
+                replace = {p:value},
+                baseUrl = "{:U('classroom/Library/index')}";
+            window.location.href = getRequestUrl(type,value,baseUrl,replace);
+        });
+
+        //同步请求
+        $(".screen").click(function(){
+            var _this = this;
+            var totalPages = "{$data.totalPages}";
+            var type = $(_this).data("type"),
+                    value = $(_this).data("value"),
+                    baseUrl = "{:U('classroom/Library/index')}",
+                    replace = {p:1};
+            if(type == 'p'){
+                value = $("input[name='pageNum']").val();
+                if(value > totalPages){
+                    value = totalPages;
+                }
+                replace = {p:value};
+            }
+            window.location.href = getRequestUrl(type,value,baseUrl,replace);
+        });
+    });
+
+    $('.cancel').live("click",function(){
+        $(".layer-shade,.downbox").hide();
+    });
+
+    function downLibrary(down_id){
+        if(MID == 0){
+            reg_login();
+            return false;
+        }
+
+        if(!down_id){
+            ui.error('参数错误');
+            return false;
+        }
+        $.ajax({
+            type: "POST",
+            url: "{:U('classroom/Library/downW3g')}",
+            data: "source_id=" + down_id,
+            dataType: "json",
+            success: function (data) {
+                if(data.status == 1){
+                    $(".layer-shade").hide();
+                    $(".downbox").hide();
+                    var url = '{:U("classroom/Library/downLink")}'+'&source_id='+down_id;
+                    window.location.href = url;
+                }else{
+                    ui.error(data.info);
+                }
+            }
+        });
+    }
+
+    //收藏文库
+    function collectLibrary(cate,type,tid){
+        if(UID=='0'){
+            reg_login();
+            return;
+        }
+        $.ajax({
+            type: 'POST',
+            url:"{:U('classroom/Library/collect')}",
+            data:{type:type,source_id:tid},
+            dataType:"json",
+            cache: false,
+            success: function(data){
+                if(data.status == '0'){
+                    ui.error(data.info)
+                    window.location.reload();
+                } else {
+                    ui.success(data.info,{
+                        end:function(){
+                            window.location.reload();
+                        }
+                    });
+                }
+            },
+        });
+    }
+</script>
+<include file="__THEME__/public_footer" />

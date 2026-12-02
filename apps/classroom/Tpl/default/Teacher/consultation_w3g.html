@@ -1,0 +1,17 @@
+<include file="__THEME__/public_header_w3g"/>
+
+<style media="screen">
+    body{position: static!important;}
+    .min-height{position: absolute;top: 91px;bottom: 0;overflow: hidden;width: 100%;}
+    iframe { height: 100%;width: 100%; }
+    #preloader{display: none;}
+</style>
+
+<div class="header2">
+    <a href="<if condition='$reurl'>{$reurl}<else/>/</if>" class="icon icon-fanhui1 icon-back"></a>我的咨询记录
+</div>
+
+<!-- 内容 -->
+<div class="min-height">
+    <iframe src="{$thirdServiceUrl}" />
+</div>

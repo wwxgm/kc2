@@ -1,0 +1,56 @@
+<include file="__THEME__/public_header" />
+<include file="public/_top" />
+<link rel="stylesheet" href="__APP__/css/usershow.css">
+<!--centerbox end-->
+
+<div class="left-all">
+    <div class="center_right">
+        <div class="center_right_tit">
+            <div class="center_right_tit">
+                <div class="user-con-title">
+                    <h5>直播</h5>
+                    <!--<a href="{:U('live/Index/index')}">更多></a>-->
+                    <!--<a href="javascript:void(0);">个人资料</a>-->
+                </div>
+            </div>
+        </div>
+        <div class="center_right_con Manage_all">
+            <ul class="user-imglist">
+                <if condition="$live_data['data']">
+                    <foreach name="live_data['data']" item="l" key='k'>
+                        <li>
+                            <a href="{:U('live/Index/view',array('id'=>$l['live_id']))}" class="img"><img src="{:getCover($l['cover'] , 248,153)}" class="lazyloading" data-bd-imgshare-binded="1"></a>
+                            <div class="user-title">
+                                <h3><a href="{:U('live/Index/view',array('id'=>$l['live_id']))}">{$l.video_title}</a></h3>
+                                <!-- <p><a href="{$l.domain}">{$l.mhm_title}</a></p> -->
+                                <span>
+                                   <if condition="$l['mz_price']['price'] eq 0">
+                                        <strong style="color: #56b02a;">免费</strong>
+                                        <else/>
+                                        <strong>¥{$l['mz_price']['price']}</strong>
+                                    </if>
+                                    <small><php>if($marketConf['order_switch'] == 1) {</php>{$l['video_order_count_mark']}<php>}else{</php>{$l['video_order_count']}<php>}</php>人在学</small>
+                                </span>
+                            </div>
+                        </li>
+                    </foreach>
+                    <else/>
+                    <include file="__THEME__/no_data" />
+                </if>
+            </ul>
+
+            <if condition="$live_data['data']">
+                <div class="page">
+                    <div class="pagebox">
+                        {$live_data['html']}
+                    </div>
+                </div>
+            </if>
+        </div>
+    </div>
+</div>
+
+
+<include file="public/_right" />
+
+<include file="__THEME__/public_footer" />

@@ -1,0 +1,64 @@
+<div class="bot">
+	<!--<div class="tit">每日一签</div>
+	<div class="con g-sign">
+		<div class="sign">签到赚积分</div>
+		<div class="txt">已签到<span id="check_in_num"><?php echo $con_num ;?><em>天</em></span></div>
+        <a  id="check_in_click" {$ischeck?'':' onclick="checkIn()"'} >
+            <?php echo $ischeck ? '已签到' . $con_num . '天':'我要签到';?>
+        </a>
+	</div>
+-->
+
+	<div class="bot_box">
+		<img src="__APP__/images/SignIn.png" alt="">
+		<div id="con_num">已签到{$con_num}天</div>
+		<div>签到领积分</div>
+		<a  id="check_in_click" {$ischeck?'':' onclick="checkIn()"'} >
+		<?php echo $ischeck ? '已签到' :'立即签到  ';?>
+		</a>
+	</div>
+</div>
+
+<style>
+
+</style>
+
+<script type="text/javascript">
+
+function checkIn(){
+	$(".center_left .g-sign a").css("background","#999");
+	if($('#check_in_click').parent().attr('locked')){
+		return false;
+	}
+	$.post(U('widget/CheckIn/check_in') , {} , function (res){
+        function IsPC() {
+            var userAgentInfo = navigator.userAgent;
+            var Agents = ["Android", "iPhone",
+                "SymbianOS", "Windows Phone",
+                "iPad", "iPod"];
+            var flag = true;
+            for (var v = 0; v < Agents.length; v++) {
+                if (userAgentInfo.indexOf(Agents[v]) > 0) {
+                    flag = false;
+                    break;
+                }
+            }
+            return flag;
+        }
+        var ispc=IsPC();
+		if ( res ){
+		    if(ispc==true){
+                $('#con_num').text('已签到'+res+'天');
+                $('#check_in_click').text("已签到");
+                $('.center_left .g-sign a').css({"background":'#999'}).attr('locked', 'yes');
+                setCreditScore && setCreditScore(parseInt(res)*5);
+			}else{
+                $('#con_num').text('已签到'+res+'天');
+                $('#check_in_click').text('已签到'+res+'天');
+                $('.center_left .g-sign a').css({"background":'#999'}).attr('locked', 'yes');
+                setCreditScore && setCreditScore(parseInt(res)*5);
+			}
+		}
+	});
+}
+</script>

@@ -1,0 +1,90 @@
+<include file="__THEME__/public_header" />
+<link rel="stylesheet" href="__APP__/css/index.css">
+<include file="../User/public/_top" />
+<style>
+    .center_right_tit div a{width: 80px;}
+    .detailmeg{width:710px}
+    .otherHead{width: 80px;height: 80px;}
+</style>
+<!--centerbox end-->
+<div class="content cbg">
+    <div class="wrap">
+        <div class="center_right">
+            <div class="center_right_tit">
+                <div class="user-con-title">
+                    <ul>
+                        <li class="on"> <a href="{:U('home/User/teacherVideoUser')}">购买的学员</a></li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="center_right_con">
+                    <if condition="$data['data'] eq null">
+                        <include file="__THEME__/no_data" />
+                        <else/>
+                        <ul class="user-wenda">
+                        <foreach name="data['data']" item="l" key="k">
+                        <li  class="li">
+                            <div class="discusslist"> <a target="_blank" title="Sunflower" class="otherHead" href="{:U('home/UserShow/index',array('uid'=>$l['uid']))}"><img width="80" height="80" src="{:getUserFace($l['uid'],'b')}"></a>
+                                <div class="detailmeg">
+                                    <div class="mynote">
+                                        <a target="_blank" href="{:U('home/UserShow/index',array('uid'=>$l['uid']))}">{$l['uname']}</a>
+                                        <br/>
+                                        <a>
+                                            <php> if(!empty($l['intro'])): </php>
+                                                {:mStr($l['intro'], 60);}
+                                            <php> else: </php>
+                                                这个人很懒，什么都没有留下~
+                                            <php> endif; </php>
+                                        </a>
+                                    </div>
+                                    <div class="fbtime">时间：
+                                        <span>{$l.ctime|friendlyDate}</span>
+                                        <div class="Operation-wd">
+                                            <a href="{:U('home/Home/learn',array('uid'=>$l['uid']))}" ><span>学习记录</span></a>
+                                            <a href="{:U('home/Home/exams',array('uid'=>$l['uid']))}" ><span>考试记录</span></a>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </li>
+                        </foreach>
+                    </if>
+                </ul>
+                <if condition="$data['data']">
+                    <div class="page">
+                        <div class="pagebox">
+                            {$data['html']}
+                        </div>
+                    </div>
+                </if>
+            </div>
+        </div>
+
+        <!--左-->
+        <include file="../User/public/_right" />
+    </div>
+</div>
+<script>
+    //分页
+    $(".pagebox a").click(function(e){
+        e = e || window.event;
+        if(e.preventDefault) {
+            e.preventDefault();
+            e.stopPropagation();
+        }else{
+            e.returnValue = false;
+            e.cancelBubble = true;
+        }
+        $(this).removeAttr('href');
+        var type = 'p',
+                value = $(this).attr('p'),
+                replace = {p:value},
+                baseUrl = "{:U('home/Home/follow')}";
+        window.location.href = getRequestUrl(type,value,baseUrl,replace);
+    });
+
+
+</script>
+<!--footer-->
+<include file="__THEME__/public_footer" />

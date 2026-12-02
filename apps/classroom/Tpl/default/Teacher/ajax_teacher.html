@@ -1,0 +1,12 @@
+<volist name="listData" id="vo">
+    <li>
+        <a href="{:U('classroom/Teacher/view',array('id'=>$vo['id']))}" class="name">
+          <img src="{:getAttachUrlByAttachId($vo['head_id'])}" alt="{$vo.name}">
+            <div class="tit">
+                <h3>{:mStr(t($vo['name']),15)}</h3>
+                <span>{:mStr(t($vo['school']),10)}</span>
+            </div>
+            <!-- <div class="dis">{:mStr($vo['info'],35)}</div> -->
+        </a>
+    </li>
+</volist>

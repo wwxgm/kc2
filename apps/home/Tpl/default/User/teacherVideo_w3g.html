@@ -1,0 +1,253 @@
+<include file="__THEME__/public_header_w3g"/>
+<style>
+	.commentbox .list02{padding:0;}
+	.iconfontNEW{font-size: 18px;position: absolute;right: 1%;top: 5px;z-index: 1;}
+	.list02 li{padding-bottom: 10px}
+	
+</style>
+
+<!--header-->
+<!--container-->
+<div class="content">
+    <div class="header2">
+        <a href="{:U('home/User/index')}" class="icon-back"></a>
+        <div>我的授课</div>
+    </div>
+    <div class="body">
+        <ul class="classlistnav">
+            <li  <if condition="$_GET['tab'] eq 'course'">class="on"</if>><a href="{:U('home/User/teacherVideo',['tab'=>course])}">我的点播课程</a></li>
+            <li  <if condition="$_GET['tab'] eq 'live'">class="on"</if>><a href="{:U('home/User/teacherVideo',['tab'=>live])}">我的直播课程</a></li>
+            <li  <if condition="$_GET['tab'] eq 'under_course'">class="on"</if>><a href="{:U('home/User/teacherVideo',['tab'=>under_course])}">我的线下课程</a></li>
+        </ul>
+        <div class="commentbox">
+
+            <if condition="$_GET['tab'] eq 'course'">
+
+                <if condition="$course_data['data']">
+                    <ul class="list02">
+                        <volist name="course_data['data']" id="l">
+                            <li>
+                                <a href="{:U('course/Video/view',array('id'=>$l['id']))}" class="img"><img src="{:getCover($l['cover'] , 222,144)}"/></a>
+                                <div class="position-rt-float">
+                                    <php>if($l['is_activity'] == 0){</php>
+                                    <span class="position-rt-float-a">审核未通过</span>
+                                    <php>}else if($l['is_activity'] == 2 || $l['is_activity'] == 3){</php>
+                                    <span class="position-rt-float-a">审核中</span>
+                                    <php>}else{</php>
+                                    <if condition="$l['is_activity'] eq 4">
+                                        <span class="position-rt-float-a">添加章节</span>
+                                    </if>
+                                    <!--<span  style="float:left;"  class="position-rt-float-a" onclick="doClick('uploadvideo')"><a href="{:U('home/User/updateVideo','id='.$l['id'])}" class="a1">修改</a></span>-->
+                                    <span  class="position-rt-float-b iconfontNEW" onclick="delvideo(this,'{$l.id}')">&#xe690;</span>
+                                    <php>}</php>
+                                </div>
+                                <h2><a href="{:U('course/Video/view',array('id'=>$l['id']))}">{:mStr($l['video_title'],10)}</a></h2>
+                                <div class="user-imglistbt">
+                                    <span>
+                                        <php>if($marketConf['order_switch'] == 1) {</php>{$l['video_order_count_mark']}<php>}else{</php>{$l['video_order_count']}<php>}</php>人购买</span><span style="margin-left:15px;">{$l.video_collect_count}人收藏
+                                    </span>
+                                </div>
+                            </li>
+                        </volist>
+                    </ul>
+                    <div class="loadding">
+                        <if condition="$course_data['nowPage'] eq $course_data['totalPages']">
+                            <div>再拉也没有了</div><else/>正在加载更多。。
+                        </if>
+                    </div>
+                    <a class="backtop"></a>
+                <else/>
+                    <include file="__THEME__/no_data_w3g" />
+                </if>
+
+            <elseif condition="$_GET['tab'] eq 'live'"/>
+
+                <if condition="$live_data['data']">
+                    <ul class="list02">
+                        <volist name="live_data['data']" id="l">
+                            <li>
+                                <a href="{:U('live/Index/view',array('id'=>$l['id']))}" class="img"><img src="{:getCover($l['cover'] , 222,144)}"> </a>
+                                <div class="position-rt-float">
+                                    <php>if($l['is_activity'] == 2 || $l['is_activity'] == 3  || $l['is_activity'] == 5  || $l['is_activity'] == 6){</php>
+                                    <span class="position-rt-float-a">审核中</span>
+                                    <php>}else{</php>
+                                    <span  style=" margin-left:15px;"  class="position-rt-float-b iconfontNEW" onclick="delvideo(this,'{$l.id}')">&#xe690;</span>
+                                    <php>}</php>
+                                </div>
+                                <h2>
+									<a href="{:U('course/Video/view',array('id'=>$l['id']))}">{:mStr($l['video_title'],10)}</a>
+								</h2>
+								<!-- 新增购买收藏  -->
+								<div class="user-imglistbt">
+                                    <span>
+                                        <php>if($marketConf['order_switch'] == 1) {</php>{$l['video_order_count_mark']}<php>}else{</php>{$l['video_order_count']}<php>}</php>人购买</span><span style="margin-left:15px;">{$l.video_collect_count}人收藏
+                                    </span>
+                                </div>
+                            </li>
+                        </volist>
+                    </ul>
+                    <div class="loadding">
+                        <if condition="$live_data['nowPage'] eq $live_data['totalPages']">
+                            <div>再拉也没有了</div><else/>正在加载更多。。
+                        </if>
+                    </div>
+                    <a class="backtop"></a>
+                <else/>
+                    <include file="__THEME__/no_data_w3g" />
+                </if>
+
+            <elseif condition="$_GET['tab'] eq 'under_course'"/>
+
+                <if condition="$under_course_data['data']">
+                    <ul class="list02">
+                        <volist name="under_course_data['data']" id="l">
+                            <li>
+                                <a href="{:U('course/LineClass/view',array('id'=>$l['course_id']))}" class="img"><img src="{:getCover($l['cover'] , 222,144)}"> </a>
+
+                                <div class="position-rt-float">
+                                    <php>if($l['is_activity'] == 0){</php>
+                                    <span class="position-rt-float-a">审核中</span>
+                                    <php>}else{</php>
+                                    <!--<span  style="float:left;"  class="position-rt-float-a" onclick="doClick('uploadvideo')"><a href="{:U('home/User/updateLineClass',array('id'=>$l['course_id']))}" class="a1">修改</a></span>-->
+                                    <span  style=" margin-left:15px;"  class="position-rt-float-b iconfontNEW" onclick="delLineClass(this,'{$l.course_id}')">&#xe690;</span>
+                                    <php>}</php>
+                                </div>
+
+                                <h2><a href="{:U('course/LineClass/view',array('id'=>$l['course_id']))}">{:mStr($l['course_name'],10)}</a></h2>
+                                <div class="user-imglistbt"><span><php>if($marketConf['order_switch'] == 1) {</php>{$l['course_order_count_mark']}<php>}else{</php>{$l['course_order_count']}<php>}</php>人购买</span></div>
+                            </li>
+                        </volist>
+                    </ul>
+                    <div class="loadding">
+                        <if condition="$under_course_data['nowPage'] eq $under_course_data['totalPages']">
+                            <div>再拉也没有了</div><else/>正在加载更多。。
+                        </if>
+                    </div>
+                    <a class="backtop"></a>
+                <else/>
+                    <include file="__THEME__/no_data_w3g" />
+                </if>
+
+            </if>
+
+        </div>
+    </div>
+
+</div>
+
+<script>
+    $(function () {
+        var p = 1;
+
+        $(window).scroll(function() {
+            var scrollTop = $(this).scrollTop();
+            var scrollHeight = $(document).height();
+            var windowHeight = $(this).height();
+            if (scrollTop + windowHeight == scrollHeight) {
+                '<php>if($_GET["tab"] == "course"){</php>'
+                var totalPages = "{$course_data['totalPages']}";
+                '<php>} else if ($_GET["tab"] == "live"){</php>'
+                var totalPages = "{$live_data['totalPages']}";
+                '<php>} else if ($_GET["tab"] == "under_course"){</php>'
+                var totalPages = "{$under_course_data['totalPages']}";
+                '<php>}</php>'
+                if(!p || p >= parseInt(totalPages)){
+                    $('.loadding').html('<div>再拉也没有了</div>');
+                    return false;
+                }else{
+                    p = p+1;
+                    ajaxBang();
+                }
+            }
+        });
+
+        //请求事件
+        function ajaxBang(){
+            $.ajax({
+                type: "GET",
+                url:"{:U('home/User/teacherVideo')}",
+                data:"tab={$_GET['tab']}&p="+p,
+                dataType:"json",
+                success:function(data){
+                    $(".list02").append(data.data);
+                    if(!p || p >= data.totalPages){
+                        $('.loadding').html('<div>再拉也没有了</div>')
+                        return false;
+                    }else{
+                        p = data.nowPage;//下一页
+                    }
+                }
+            });
+        }
+
+    });
+
+    //删除点播课程
+    function delvideo(cate,id){
+        ui.confirm('确定要删除这个点播课程?', {
+            yes: function () {
+                $.ajax({
+                    type: "POST",
+                    url: "{:U('home/User/delvideo')}",
+                    data: "id=" + id,
+                    dataType: "json",
+                    success: function (data) {
+                        if (data.status == 1) {
+                            ui.success("删除成功!");
+                            setTimeout(function () {
+                                window.location.href = window.location.href;
+                            }, 1500);
+                        }
+                    }
+                });
+            }
+        });
+    }
+
+    //删除直播课程
+    function dellive(cate,id){
+        ui.confirm('确定要删除这个直播课程?', {
+            yes: function () {
+                $.ajax({
+                    type: "POST",
+                    url:"{:U('home/User/dellive')}",
+                    data:"id="+id,
+                    dataType:"json",
+                    success:function(data){
+                        if(data.status==1){
+                            ui.success("删除成功!");
+                        }else{
+                            ui.error(data.info);
+                        }
+                    }
+                });
+            }
+        });
+    }
+
+    //删除线下课程
+    function delLineClass(cate,id){
+        ui.confirm('确定要删除这个线下课程?', {
+            yes: function () {
+                $.ajax({
+                    type: "POST",
+                    url:"{:U('home/User/delLineClass')}",
+                    data:"id="+id,
+                    dataType:"json",
+                    success:function(data){
+                        if(data.status==1){
+                            ui.success("删除成功!");
+                            setTimeout(function () {
+                                window.location.href = window.location.href;
+                            }, 1500);
+                        } else {
+                            ui.error(data.info);
+                        }
+                    }
+                });
+            }
+        });
+    }
+
+</script>
+<include file="__THEME__/public_footer_w3g"/>

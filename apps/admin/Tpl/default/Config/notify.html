@@ -1,0 +1,56 @@
+<include file="__THEME__/admin_header"/>
+<div id="container" class="so_main">
+    <!-- START TAB框 -->
+    <php>if(!empty($pageTab)):</php>
+    <div class="tit_tab">
+        <ul>
+            <php> !$_REQUEST['tabHash'] && $_REQUEST['tabHash'] = $pageTab[0]['tabHash'];</php>
+            <volist name='pageTab' id='t'>
+                <li><a href="{$t.url}&tabHash={$t.tabHash}"
+                    <php> if($t['tabHash'] == $_REQUEST['tabHash']){ echo 'class="on"';}</php>
+                    >{$t.title}</a></li>
+            </volist>
+        </ul>
+    </div>
+    <php>endif;</php>
+    <!-- END TAB框 -->
+
+    <div class="list">
+        <form action="{:U('admin/Config/saveNotifyNode')}" method='POST' style="margin-top:18px">
+            <input type="hidden" name="tabhash" value="{$_REQUEST['tabHash']}"/>
+            <input type="hidden" name="type" value="{$type}"/>
+            <table width="100%" cellspacing="0" cellpadding="0" border="0">
+                <tr>
+                    <th class="line_l" width="20%">节点名称</th>
+                    <th class="line_l" width="10%">节点描述</th>
+                    <th class="line_l" width="10%">所属应用</th>
+                    <th class="line_l">发送类型</th>
+                    <th class="line_l">操作</th>
+                </tr>
+                <volist name='nodeList' id='vo'>
+                    <tr>
+                        <td>{$vo.node}</td>
+                        <td>{$vo.nodeinfo}</td>
+                        <td>{$vo.appname}</td>
+                        <td>
+                            <input type="hidden" name="sendType[{$vo['node']}][type]" value="{$vo['node']}">
+                            <label><input type='checkbox' disabled="disabled" name="sendType[{$vo['node']}][send_email]" value='1'
+                                <eq name='vo.send_email' value='1'>checked='checked'</eq>
+                                >发送邮件</label>
+                            <label><input type='checkbox' disabled="disabled" name="sendType[{$vo['node']}][send_message]" value='1'
+                                <eq name='vo.send_message' value='1'>checked='checked'</eq>
+                                >发送系统消息</label></td>
+                        <td>
+                            <a href="{:U('admin/Config/notifytpl',array('node'=>$vo['node'],'tabHash'=>'notifytpl','redirectTabHash'=>$_REQUEST['tabHash'],'type'=>$type))}">编辑模板</a>&nbsp;&nbsp;&nbsp;<a
+                                href="{:U('admin/Config/delNotifyNode',array('node'=>$vo['node']))}">删除</a></td>
+                    </tr>
+                </volist>
+            </table>
+
+            <div class="page_btm">
+                <input class="btn_b" value="保存" name='sub' type="submit">
+            </div>
+        </form>
+    </div>
+</div>
+<include file="__THEME__/admin_footer"/>

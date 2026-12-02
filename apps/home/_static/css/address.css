@@ -1,0 +1,33 @@
+@charset "utf-8";
+/***************************/
+.addresstit{padding:10px 0;color:#00BED4;font-size:14px;}
+.addressbox dl{padding:5px 0 5px 130px;line-height:40px;}
+.addressbox dt{position:absolute;margin-left:-120px;width:100px;color:#333;text-align:right;font-size:14px;}
+.addressbox dt span{margin:0 5px 0 0;color:#d63535;}
+.addressbox dd{margin-bottom:10px;font-size:14px;}
+.addressbox dd .sel01{width:100px;height:40px;border:solid 1px #b6c7d6;border-radius:4px;}
+.addressbox dd .inp01{padding:0 10px;width:390px;height:40px;border:solid 1px #b6c7d6;border-radius:4px;}
+.addressbox .btn{display:block;width:70px;height:24px;border:solid 1px #00BED4;border-radius:4px;background-color:#00BED4;color:#fff;text-align:center;font-size:16px;line-height:24px;}
+.adrtable{margin-bottom:20px;color:#333;font-size:14px;}
+.adrtable.line{border:solid 1px #eee;}
+.adrtable caption{padding:10px;color:#00BED4;font-size:14px;}
+.adrtable td,.adrtable th{padding:10px 12px;height:30px;border:solid 1px #eee;border-width:1px 0;}
+.adrtable th{background-color:#f6f9fc;}
+.adrtable label{cursor:pointer;}
+.adrtable input[type=checkbox]{margin:-3px 4px 0 0;}
+.adrtable th b{margin-right:30px;}
+.adrtable th span{margin-right:30px;}
+.adrtable td,.adrtable th{padding:10px 12px;}
+.adrtable td a.cc{color:#00BED4;}
+.adrtable td a.cc:hover{text-decoration:underline;}
+.adrtable td span{margin:0 5px;}
+.adrtable td img{width:124px;height:76px;}
+.adrtable td.bl{border-left:solid 1px #eee;}
+.adrtable a.fr{margin-left:5px;width:54px;height:24px;border:solid 1px #bdb6b6;border-radius:3px;color:#999;text-align:center;line-height:24px;}
+.adrtable a.fr:hover{color:#333;}
+.adrtable .or_btn{position:relative;color:#333;}
+.adrtable .or_lin{display:block;width:100px;height:40px;line-height:40px;}
+.adrtable .or_lin i{margin-left:3px;width:8px;height:5px;background-position:-171px -23px;}
+.adrtable .or_box{position:absolute;top:40px;left:0;width:90px;border:solid 1px #bdb6b6;background-color:#fff;line-height:34px;}
+.adrtable .or_box a{display:block;padding-left:10px;}
+.adrtable .or_box .on a,.adrtable .or_box a:hover{background-color:#00BED4;color:#fff;}

@@ -1,0 +1,78 @@
+<!DOCTYPE HTML><head>
+	<meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
+	<meta name="format-detection" content="telephone=no" />
+	<title>{:t($seo['_title'])}</title>
+    <meta content="{:t($seo['_keywords'])}" name="keywords">
+    <meta content="{:t($seo['_description'])}" name="description">
+	<meta name="viewport" content="user-scalable=no, initial-scale=1.0, maximum-scale=1.0 minimal-ui"/>
+	<meta name="apple-mobile-web-app-capable" content="yes"/>
+	<meta name="apple-mobile-web-app-status-bar-style" content="black">
+	
+    <link href="__THEMEW3G__/css/reset.css" rel="stylesheet">
+    <link href="__THEMEW3G__/css/public.css" rel="stylesheet">
+    <link href="__THEMEW3G__/css/style.css" rel="stylesheet">
+	<link href="__THEMEW3G__/icon/iconfont.css" rel="stylesheet">
+    <link rel="stylesheet" href="__THEMEW3G__/js/layer/need/layer.css">
+    <link rel="stylesheet" type="text/css" href="__THEMEW3G__/icon/iconfont-v4.css">
+    <link rel="stylesheet" type="text/css" href="__THEMEW3G__/icon/eduline-icon.css">
+	<php>if (!isset($_SERVER['HTTP_X_HOST'])) {</php>
+		<style>
+			@font-face {font-family: 'iconfontNEW';src: url('__THEME__/icon/iconfontNEW.woff?v={$site.sys_version}');}
+			.iconfontNEW{font-family: iconfontNEW;}
+		</style>
+	<php>}else{</php>
+		<style>
+			@font-face {font-family: 'iconfontNEW';src: url('/addons/theme/stv1/_static/icon/iconfontNEW.woff');}
+		   .iconfontNEW{font-family: iconfontNEW;}
+		</style>
+	<php>}</php>
+    <link rel="shortcut icon" href="{:getImageUrlByAttachId($site['site_ico'])}" type="image/x-icon">
+	
+	<script>
+		//全局变量
+		var SITE_URL  = '<php> echo isset($site["site_url"]) ? $site["site_url"] : SITE_URL;</php>';
+		var UPLOAD_URL= '<php> echo UPLOAD_URL;</php>';
+		var THEME_URL = '__THEME__';
+		var APPNAME   = '<php> echo APP_NAME;</php>';
+		var MID		  = parseInt('<php> echo $mid;</php>');
+		var UID		  = '<php> echo $uid;</php>';
+		var initNums  =  '<php> echo $initNums;</php>';
+		var SYS_VERSION = '<php> echo $site["sys_version"];</php>';
+		var _ROOT_    = '__ROOT__';
+		// Js语言变量
+		var LANG = new Array();
+		//注册登录模板
+		var REG_LOGIN="{:U('basic/Passport/regLogin')}";
+		//邮箱验证地址
+		var CLICK_EMIL="{:U('basic/Passport/clickEmail')}";
+		//异步注册地址
+		var REG_ADDRESS="{:U('basic/Passport/ajaxReg')}";
+		//异步登录
+		var LOGIN_ADDRESS="{:U('basic/Passport/ajaxLogin')}";
+		//退出登录
+		var LOGINOUT_ADDRESS="{:U('basic/Passport/logout')}";
+		//手机号正则
+        var PHONE_MATCH = {:Model\\ValidateModel::get('phone')};
+        //邮箱正则
+        var EMAIL_MATCH = {:Model\\ValidateModel::get('email')};
+    </script>
+    <script src="__THEMEW3G__/js/jquery-1.8.3.min.js" charset="utf-8"></script>
+    <script src="__THEME__/js/core.js?v={$site.sys_version}" charset="utf-8" ></script>
+    <script src="__THEMEW3G__/js/header_footer.js" charset="utf-8"></script>
+    <script src="__THEMEW3G__/js/index.js" charset="utf-8"></script>
+    <script src="__THEMEW3G__/js/layer/layer.js" charset="utf-8"></script>
+    <script src="__THEMEW3G__/js/ui.layer_w3g.js" charset="utf-8"></script>
+
+</head>
+<body>
+
+	<!--preloader-->
+	<div id="preloader">
+		<div id="status">
+			<p class="center-text">
+				数据加载中...
+				<em>加载速度取决于你的网络情况</em>
+			</p>
+		</div>
+	</div>
+	<!--header-->

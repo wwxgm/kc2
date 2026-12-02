@@ -1,0 +1,470 @@
+<!--header end  background:url(centerbg.jpg) center center no-repeat;-->
+<style>
+    .wrap {
+        margin: 0 auto 20px;
+    }
+
+    .center_left dl {
+        padding-bottom: 0px;
+    }
+
+    /*个人主页、首页*/
+    .centerbox {
+        height: 320px;
+        position: relative
+    }
+
+    .center_right_tit div a.on {
+        border-color: #00BED4;
+        background-color: #fff;
+        color: #00BED4
+    }
+
+    .center_right_tit div a {
+        float: left;
+        display: block;
+        padding: 0 25px;
+        height: 54px;
+        font-size: 16px;
+        line-height: 54px
+    }
+
+    .center_right_tit div a:hover,
+    .center_right_tit li a:hover {
+        border-color: #00BED4;
+        background-color: #fff;
+        color: #00BED4
+    }
+
+    .center_left li.on a {
+        background-color: #00BED4 !important;
+        color: #fff !important
+    }
+
+    .center-info h3 span img {
+        border: none
+    }
+
+    .bdimgshare-content,
+    .sr-bdimgshare-black .bdimgshare-bg {
+        display: none
+    }
+
+    .center_left .top li {
+        border-top: none;
+        line-height: normal
+    }
+
+    .center-info .name {
+        font-size: 20px;
+        line-height: 34px
+    }
+
+    .content {
+        padding: 0;
+        background-color: #f0f0f2
+    }
+
+    /*.center-info img{float:left;margin-right:20px;width:120px;height:120px}*/
+    .center-info img {
+        width: 140px;
+        height: 140px
+    }
+
+    .center-info-txt {
+        float: left
+    }
+
+    .center-info h3 {
+        margin-top: 30px
+    }
+
+    .center_right_tit div a {
+        float: right;
+        height: 50px;
+        line-height: 50px
+    }
+
+    .user-con-title a {
+        width: 65px
+    }
+
+    .look-home .on a {
+        color: #00BED4
+    }
+
+    .bdshare-button-style1-24 .bds_more,
+    .bdshare-button-style1-24 a {
+        margin: 6px
+    }
+
+    .user-imglist .act {
+        float: left;
+        width: 100%
+    }
+
+    .bdshare-button-style1-24 .bds_more,
+    .bdshare-button-style1-24 a {
+        margin: 6px
+    }
+
+    /*我的回答字体*/
+    .detailmeg {
+        font-size: 14px;
+        float: right;
+        width: 766px;
+    }
+
+    .cbg .textjie {
+        text-align: center;
+        height: auto
+    }
+
+    .cbg .textjie p {
+        max-width: 750px;
+        margin: 0 auto
+    }
+
+    .cbg .textjie p:nth-child(1) {
+        padding-top: 100px;
+        font-size: 20px;
+        font-family: MicrosoftYaHei;
+        color: rgba(49, 51, 54, 1)
+    }
+
+    .cbg .textjie p:nth-child(2) {
+        font-size: 16px;
+        font-family: MicrosoftYaHei;
+        padding: 20px 0;
+        color: rgba(134, 134, 134, 1)
+    }
+</style>
+<if condition="$isteacher">
+    <style>
+        .center-type .box {
+            width: 33%;
+        }
+
+        a.bg:hover {
+            cursor: pointer
+        }
+    </style>
+</if>
+<form id="user_img_forms" action="{:U('home/User/doAddUserAttach')}" method="POST" enctype="multipart/form-data">
+    <if condition="$user['background_id']">
+        <div class="centerbox"
+            style="background:url({:getAttachUrlByAttachId($user['background_id'])}) center center no-repeat;background-size: cover;">
+            <else />
+            <div class="centerbox"
+                style="background:url(__APP__/images/centerbg.png) center center no-repeat;background-size: cover;"
+                id="cover_yulan">
+    </if>
+
+
+    <div class="top-information">
+        <ul>
+            <li>
+                <P>人气</P>
+                <P>{$vusercount|default=0}</P>
+            </li>
+            <li>
+                <P>积分</P>
+                <P>{$credit['credit']['score']['value']|default=0}</P>
+            </li>
+            <li>
+                <P>粉丝</P>
+                <P>{$tmp[$uid]['follower']|default=0}</P>
+            </li>
+            <li>
+                <P>关注</P>
+                <P>{$tmp[$uid]['following']|default=0}</P>
+            </li>
+            <!--<li><p>{$tmp[$uid]['following']|default=0}</p><span>关注</span></li>
+                    <li><p>{$tmp[$uid]['follower']|default=0}</p><span>粉丝</span></li>
+                    <li><p>{$credit['credit']['score']['value']|default=0}</p><span>积分</span></li>-->
+        </ul>
+    </div>
+    <div class="center-info">
+        <img src="{:getUserFace($user['uid'],'b')}">
+    </div>
+    <div class="wrap">
+        <!--<div class="place">个人中心<span>&gt;</span>
+                    <if condition="($user_show_type eq 'user') OR ($is_me)">
+                        <a href="{:U('home/UserShow/index',array('uid'=>$_SESSION['mid']))}">我的主页</a>
+                        <else/>
+                        <a href="{:U('home/UserShow/index',array('uid'=>$userid))}">TA的主页</a>
+                    </if>
+                </div>-->
+
+
+        <!--<div class="center-info-txt">
+                    <h3>
+                        <span class="name">{:strip_tags(getUserSpace($user['uid']))}</span>
+                    </h3>
+                    <p>{:mStr($user['intro'],46)}</p>
+                </div>-->
+
+        <div class="_right-box-all">
+            <div class="act">
+                <div class="fr zhuang-left">
+                    <div class="_share_my_firends">
+                        <div class="_share_all_channel">
+                            <i class="side-ills-fell"></i>
+                            <p>分享到：</p>
+                            <div class="bdsharebuttonbox">
+                                <!-- <a data-cmd="more" class="bds_more " href="#"></a> -->
+                                <a href="#" class="bds_tsina" data-cmd="tsina" title="分享到新浪微博"></a>
+                                <a href="#" class="bds_weixin" data-cmd="weixin" title="分享到微信"></a>
+                                <a href="#" class="bds_qzone" data-cmd="qzone" title="分享到QQ空间"></a>
+                                <a href="#" class="bds_sqq" data-cmd="sqq" title="分享到QQ好友"></a>
+
+                                <!--<script>window._bd_share_config={"common":{"bdSnsKey":{"tqq":"http://share.baidu.com/code#"},"bdText":"","bdMini":"2","bdMiniList":["tsina","weixin","qzone","sqq","renren","copy"],"bdPic":"","bdStyle":"1","bdSize":"24"},"share":{},"image":{"viewList":["tsina","weixin","qzone","sqq"],"viewText":"分享到：","viewSize":"0"}};with(document)0[(getElementsByTagName('head')[0]||body).appendChild(createElement('script')).src='http://bdimg.share.baidu.com/static/api/js/share.js?v=89860593.js?cdnversion='+~(-new Date()/36e5)];</script>-->
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <if condition="$is_me">
+                    <div class="fr zhuang-right">
+                        <a class="bg" href="javascript:;">
+                            <i class="iconfontNEW">&#xe6c8;</i>更改背景
+                            <input type="file" name="cover" id="cover" class="b bg-img" value="更改背景" title="更改背景"
+                                onchange="handleFiles(this)"
+                                style="opacity: 0;width: 96px;height: 28px;margin: 0 0 0 -86px;position: absolute;">
+                        </a>
+                    </div>
+                </if>
+            </div>
+        </div>
+    </div>
+    </div>
+</form>
+<div class="content cbg">
+    <div class="textjie">
+        <p>{:strip_tags(getUserSpace($user['uid']))}</p>
+        <p>{:mStr($user['intro'],46)}</p>
+    </div>
+    <div class="study-navigation">
+        <!-- <div class="wrap">
+                <ul class="look-home">
+                    <volist name="pc_nav" id="nav" offset='0' length='8'>
+                        <if condition="$nav['action_name'] eq exams">
+                            <li <if condition="$nav['html_id']"> id="{$nav['html_id']}"</if> <if condition="($action_name eq exams) or ($action_name eq querycert)"> class='on'</if>><a href="{$nav['url']}">{$nav.title}</a></li>
+                        <else/>
+                            <li <if condition="$nav['html_id']"> id="{$nav['html_id']}"</if> <if condition="$action_name eq $nav['action_name']"> class='on'</if>><a href="{$nav['url']}">{$nav.title}</a></li>
+                        </if>
+                    </volist>
+
+                    <div class="more-option-study">
+                        <p>更多</p><i></i>
+                        <div class="more-option-study-content">
+                            <volist name="pc_nav" id="nav" offset='8'>
+                                <if condition="$nav['action_name'] eq wenti">
+                                    <li <if condition="$nav['html_id']"> id="{$nav['html_id']}"</if> <if condition="($action_name eq wenti) or ($action_name eq getwentilist)"> class='on'</if>><a href="{$nav['url']}">{$nav.title}</a></li>
+                                <else/>
+                                    <li <if condition="$nav['html_id']"> id="{$nav['html_id']}"</if> <if condition="$action_name eq $nav['action_name']"> class='on'</if>><a href="{$nav['url']}">{$nav.title}</a></li>
+                                </if>
+                            </volist>
+
+                        </div>
+                    </div>
+                </ul>
+            </div>-->
+        <div class="wrap">
+            <ul class="look-home">
+                <if condition="$pc_nav['index']">
+                    <li <php>if(ACTION_NAME=="index"){echo "class='on'";}</php>><a href="{:U('home/User/index')}">首页</a>
+                    </li>
+                </if>
+                <if condition="$pc_nav['course']">
+                    <li <php>if(ACTION_NAME=="course"){echo "class='on'";}</php>><a
+                            href="{:U('home/Home/course')}">点播</a></li>
+                </if>
+                <!--<li <php>if(ACTION_NAME=="crow"){echo "class='on'";}</php>><a href="{:U('home/Home/crow')}">众筹</a></li>-->
+                <if condition="$pc_nav['live']">
+                    <li <php>if(ACTION_NAME=="live"){echo "class='on'";}</php>><a href="{:U('home/Home/live')}">直播</a>
+                    </li>
+                </if>
+                <if condition="$pc_nav['courseLine']">
+                    <li <php>if(ACTION_NAME=="courseLine"){echo "class='on'";}</php>><a
+                            href="{:U('home/Home/courseLine')}">线下课</a></li>
+                </if>
+                <if condition="$pc_nav['classes']">
+                    <li <php>if(ACTION_NAME=="classes"){echo "class='on'";}</php>><a href="{:U('home/Home/classes')}">班级</a>
+                    </li>
+                </if>
+                <if condition="$pc_nav['album']">
+                    <li <php>if(ACTION_NAME=="album"){echo "class='on'";}</php>><a href="{:U('home/Home/album')}">套餐</a>
+                    </li>
+                </if>
+                <if condition="$pc_nav['share']">
+                    <li <php>if(ACTION_NAME=="share"){echo "class='on'";}</php>><a href="{:U('home/Home/share')}">分享</a>
+                    </li>
+                </if>
+                <!--<li <php>if(ACTION_NAME=="group"){echo "class='on'";}</php>><a href="{:U('home/Home/group')}">小组</a></li>-->
+                <php>if($GLOBALS['ts']['teacher'] == 1 && $is_teacher == 1){</php>
+                <if condition="$pc_nav['teacher_course']">
+                    <li <php>if(ACTION_NAME=="teacher_course"){echo "class='on'";}</php> ><a
+                            href="{:U('home/Home/teacher_course')}">线下课管理</a></li>
+                </if>
+                <if condition="$pc_nav['teacherVideo']">
+                    <li id="letuploadvideo" <php>if(ACTION_NAME=="teacherVideo"){echo "class='on'";}</php> ><a
+                            href="{:U('home/User/teacherVideo',['tab'=>'course'])}">我的授课</a></li>
+                </if>
+                <php>}else{</php>
+                <if condition="$pc_nav['exams']">
+                    <li <php>if(ACTION_NAME=="exams" || ACTION_NAME == 'querycert'){echo "class='on'";}</php>><a
+                            href="{:U('home/Home/exams')}">考试</a></li>
+                </if>
+                <if condition="$pc_nav['wenda']">
+                    <li id="wendalist" <php>if(ACTION_NAME=="wenda"){echo "class='on'";}</php>><a
+                            href="{:U('home/Home/wenda')}">问答</a></li>
+                </if>
+                <php>}</php>
+                <div class="more-option-study">
+                    <p>更多</p><i></i>
+                    <div class="more-option-study-content">
+                        <php>if($GLOBALS['ts']['teacher'] == 1 && $is_teacher == 1){</php>
+                        <if condition="$pc_nav['exams']">
+                            <li <php>if(ACTION_NAME=="exams" || ACTION_NAME == 'querycert'){echo "class='on'";}</php>><a
+                                    href="{:U('home/Home/exams')}">考试</a></li>
+                        </if>
+                        <if condition="$pc_nav['wenda']">
+                            <li id="wendalist" <php>if(ACTION_NAME=="wenda"){echo "class='on'";}</php>><a
+                                    href="{:U('home/Home/wenda')}">问答</a></li>
+                        </if>
+                        <php>}</php>
+                        <if condition="$pc_nav['wenti']">
+                            <li id="wentiliston" <php>if(ACTION_NAME=="wenti" || $_GET['act'] == 'getwentilist') {echo
+                                "class='on'";}</php>><a href="{:U('home/Home/wenti')}">提问</a></li>
+                        </if>
+                        <if condition="$pc_nav['review']">
+                            <li id="review" <php>if(ACTION_NAME=="review"){echo "class='on'";}</php>><a
+                                    href="{:U('home/Home/review')}">点评</a></li>
+                        </if>
+                        <if condition="$pc_nav['note']">
+                            <li id="note" <php>if(ACTION_NAME=="note"){echo "class='on'";}</php>><a
+                                    href="{:U('home/Home/note')}">笔记</a></li>
+                        </if>
+                        <if condition="$pc_nav['follow']">
+                            <li <php>if(ACTION_NAME=="follow"){echo "class='on'";}</php>><a
+                                    href="{:U('home/Home/follow')}">关注</a></li>
+                        </if>
+                        <if condition="$pc_nav['collect']">
+                            <li id="collect" <php>if(ACTION_NAME=="collect"){echo "class='on'";}</php>><a
+                                    href="{:U('home/Home/collect')}">收藏</a></li>
+                        </if>
+                        <if condition="$pc_nav['learn']">
+                            <li <php>if(ACTION_NAME=="learn"){echo "class='on'";}</php>><a
+                                    href="{:U('home/Home/learn')}">学习记录</a></li>
+                        </if>
+                        <if condition="$pc_nav['goods']">
+                            <li <php>if(ACTION_NAME=="goods"){echo "class='on'";}</php>><a
+                                    href="{:U('home/Home/goods')}">兑换记录</a></li>
+                        </if>
+                        <!-- <li><a href="{:U('home/Home/statis')}">统计</a></li> -->
+                    </div>
+                </div>
+            </ul>
+        </div>
+    </div>
+</div>
+<script type="text/javascript">
+    //勿删 何兴斌
+    // window.onload=function(){
+    //     var view_main_nav = document.getElementById('view_main_nav');
+
+    //     window.onscroll = function(){
+    //         var scrollTop = document.documentElement.scrollTop || document.body.scrollTop;
+
+    //         if(scrollTop <= 563){
+    //             $('#view_main_nav').removeAttr("style");
+    //         }else if(scrollTop > view_main_nav.offsetTop && scrollTop <= 563){
+    //             $('#view_main_nav').removeAttr("style");
+    //         }else if(scrollTop > view_main_nav.offsetTop){
+    //             $('#view_main_nav').attr("style","position: fixed;top: 0;z-index: 9;background: #fff;");
+    //         }else{
+    //             $('#view_main_nav').removeAttr("style");
+    //         }
+    //     }
+    // };
+
+    //    $('.wrap .box a').click(function () {
+    //        $('body,html').animate({scrollTop:563},200);
+    //    });
+
+    window.URL = window.URL || window.webkitURL;
+    var fileElem = document.getElementById("cover");
+
+    function handleFiles(obj) {
+        var files = obj.files,
+            img = new Image();
+        if (window.URL) {
+            // style="background:url(centerbg.jpg) center center no-repeat;"
+            $('#cover_yulan').attr('style', "background:url(" + window.URL.createObjectURL(files[0]) +
+                ") center center no-repeat");
+        } else if (window.FileReader) {
+            //opera不支持createObjectURL/revokeObjectURL方法。我们用FileReader对象来处理
+            var reader = new FileReader();
+            $('#cover_yulan').attr('style', "background:url(" + this.result + ") center center no-repeat");
+        } else {
+            //ie
+            obj.select();
+            obj.blur();
+            var nfile = document.selection.createRange().text;
+            document.selection.empty();
+            img.src = nfile;
+            $('#cover_yulan').attr('style', "background:url(" + nfile + ") center center no-repeat");
+            //fileList.style.filter="progid:DXImageTransform.Microsoft.AlphaImageLoader(sizingMethod='image',src='"+nfile+"')";
+        }
+        $('#user_img_forms').submit();
+    }
+    var topapp = document.getElementsByClassName("study-navigation")[0].offsetTop;
+
+    $(window).scroll(function () {
+        if (document.getElementsByClassName("study-navigation")[0].offsetTop - document.documentElement
+            .scrollTop <= 0) {
+            $(".study-navigation").css({
+                "position": "fixed",
+                "top": "0",
+                "left": "0",
+                "z-index": "1001"
+            })
+        }
+        if (document.documentElement.scrollTop <= topapp) {
+            $(".study-navigation").css({
+                "position": "static"
+            });
+        }
+    })
+
+
+    window.onbeforeunload = function () {
+        var scrollPos;
+        if (typeof window.pageYOffset != 'undefined') {
+            scrollPos = window.pageYOffset;
+        } else if (typeof document.compatMode != 'undefined' && document.compatMode != 'BackCompat') {
+            scrollPos = document.documentElement.scrollTop;
+        } else if (typeof document.body != 'undefined') {
+            scrollPos = document.body.scrollTop;
+        }
+        document.cookie = "scrollTop=" + scrollPos; //存储滚动条位置到cookies中
+        document.cookie = "url=" + window.location.href;
+    };
+
+    window.onload = function () {
+        if (document.cookie.match(/url=([^;]+)(;|$)/) != null) {
+            var dataurl = document.cookie.match(/url=([^;]+)(;|$)/)[0];
+            var dadaurl = "url=" + window.location.href + ";";
+            if (dataurl == dadaurl) {
+                if (document.cookie.match(/scrollTop=([^;]+)(;|$)/) != null) {
+                    var arr = document.cookie.match(/scrollTop=([^;]+)(;|$)/); //cookies中不为空，则读取滚动条位置
+                    document.documentElement.scrollTop = parseInt(arr[1]);
+                    document.body.scrollTop = parseInt(arr[1]);
+                }
+            } else {
+                document.documentElement.scrollTop = document.getElementsByClassName("study-navigation")[0]
+                    .offsetTop;
+            }
+        }
+    }
+</script>

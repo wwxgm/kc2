@@ -1,0 +1,194 @@
+<include file="__THEME__/public_header" />
+<link rel="stylesheet" href="__APP__/css/goods_view.css">
+<style>
+	.hd{width: 400px;}.showInfo{display: none;}##qrcode img{width: 100px;height: 100px}
+	ul li .name{text-align:left;margin-top:0;}
+	ul li .name a{font-size:14px;}
+</style>
+<div class="content bgf7">
+	<div class="wrap">
+        <div class="productbox">
+        	<div class="pic"><img src="{:getCover($data['cover_id'],360,360)}" alt="{$data.title}" /></div>
+            <div class="info">
+            	<div class="title">
+                    <span class="mb">手机浏览
+                        <div id="qrcode" class="fxp">
+                            {:qrcode_img(U('mall/Goods/view',['id'=>$_GET['id']]),['margin'=>0]);}
+                        </div>
+                    </span>{$data.title}
+                </div>
+                <div class="jfen">
+                	<ul>
+                    	<li><p>{$data.goods_count}</p>兑换人数</li>
+                		<li><p>{$data.stock}</p>仓库剩余</li>
+                    </ul>
+                	<div class="fl">所需<if condition="in_array('credpay',$payConfig['pay'])">积分<else/>金额</if><input type="hidden" id="price" name="price" value="{$data.price}" />
+                    <span class="num"><if condition="in_array('credpay',$payConfig['pay'])">{$data.price}<else/>{$data['price']/$sple_score}</if></span></div>
+                </div>
+                <div class="item">
+                    <div>
+						<label>快递费</label>
+                        <if condition="in_array('credpay',$payConfig['pay'])">
+                        <span class="num">{$data.fare}</span>积分<else/><span class="num">￥{$data['fare']/$sple_score}</span>
+                        </if>
+					</div>
+                </div>
+                <div class="item g-boder">
+                	<label>简介</label>
+                    <div class="con g-text">{$data.info|mStr=87|default="暂无相关简介。。"}<php>if(mb_strlen($data['info'],'utf-8') > 87 ){</php><a href="javascript:void(0);" class="showInfo" style="float: right;">展开全部</a><php>}</php></div>
+                    <div class="con close" style="display:none;">{$data.info}<a href="javascript:void(0);" class="hideInfo" style="float: right;">收起全部</a></div>
+                </div>
+                <div class="item" style="padding:0">
+					<div class="con g-num">
+						<a class="adbtn minus" href="javascript:;">-</a>
+						<input id="count" name="count" type="text" value="1" onkeyup="formatMoneyWith6digts(this);"/>
+						<a class="adbtn add" href="javascript:;">+</a>
+					</div>
+
+                    <div class="con g-btn">
+                        <if condition="$data.stock heq 0">
+                            <a class="btn" href="javascript:;" style='background-color: gray'>立即兑换</a>
+                        <else/>
+                            <a class="btn" href="javascript:;" onclick="saveGoods();">立即兑换</a>
+                        </if>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="productinfo">
+        	<div class="productleft">
+                <div class="goods-con-title">
+                    <div class="title on" style="float: left;">详情</div>
+                    <div class="title" style="float: left;">点评</div>
+                </div>
+                <div class="goods_box" style="font-size: 13px;">
+                    <php>if(!$data['details']){</php>
+                      <p>暂时没有该商品的详情介绍</p>
+                    <php>}else{</php>
+                      {$data.details}
+                    <php>}</php>
+                </div>
+                <div class="goods_box" style="font-size: 13px;display: none">
+                    {:W('Resource',array('type'=>5,'ispage'=>true,'kztype'=>1,'kzid'=>$data['goods_id'],'switch'=>$switch,'startype'=>'all','template'=>'goods_comment'))}
+                </div>
+            </div>
+            <div class="productright">
+            	<div class="title">兑换记录</div>
+                <div class="box">
+                	<ul class="recordlist">
+                        <php>if(!$goodsOrder){</php>
+                            <li><span style="font-size: 14px;">暂时还没有人兑换过该商品</span></li>
+                        <php>}else{</php>
+                            <foreach name="goodsOrder" item="list">
+                            <li>
+                                <img src="{:getUserFace($list['uid'],'m')}" class="lazyloading" alt="{$list.uname}" />
+                                <h3><span>{$list.ctime}</span><a href="{:U('home/UserShow/index',array('uid'=>$list['uid']))}">{$list.uname}</a></h3>
+                                <p>兑换了{$list.count}个<a href="">{$list['goods_info'].title}</a></p>
+                            </li>
+                            </foreach>
+                        <php>}</php>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+<style>
+    .video-review .reply-star{display:none !important;}
+</style>
+
+<script>
+    //导航选择卡
+    $(".goods-con-title .title").click(function(){
+        $(this).addClass("on").siblings().removeClass("on");
+        var index = $(this).index();
+        $(".goods_box").hide().eq(index).show();
+    });
+</script>
+<script type="text/javascript">
+    $(function(){
+        $(".showInfo").click(function(){
+            $(".hideInfo").parent().show();
+            $(this).parent().hide();
+        });
+        $(".hideInfo").click(function(){
+            $(this).parent().hide();
+            $(".showInfo").parent().show();
+        });
+        var total_count = '{$data.stock}';
+        if(total_count < 1){
+            total_count = 1;
+        }
+        $(".add").click(function(){
+            var t =$(this).prev("input");
+            var	num = parseInt(t.val());
+            if( num >= total_count){
+                t.val(total_count);
+            }else{
+                t.val(num+1);
+            }
+        });
+
+        $(".minus").click(function(){
+            var inputObj = $(this).next("input");
+            var t=parseInt(inputObj.val());
+            if(t <= 1){
+                inputObj.val(1);
+            }else{
+              inputObj.val(t-1);
+            }
+        });
+        //地址选择操作
+        $("#charge_address").click(function(){
+            ui.box.load(U('mall/Goods/getAddress'),'选择收货地址');
+        });
+    });
+
+    function formatMoneyWith6digts( obj ){
+        obj.value = obj.value.replace(/\D/g,'')
+        var stock = parseInt('{$data.stock}');
+        if(stock < 1){
+            stock = 1;
+        }
+        if(obj.value < 1){
+            obj.value = 1;
+        }
+        if(obj.value > stock){
+            obj.value = stock;
+        }
+    }
+
+    var uid = '{$uid}';
+    var goods_id = app_id = "{$data['goods_id']}";
+    var arr = ['他妈的', '你妈的', '傻×', '衮蛋', '你妹儿'];
+
+    function saveGoods(){
+        if(uid<=0){
+            reg_login();
+            return false;
+        }
+        var count = $("#count").val();
+
+        $.ajax({
+            type: "POST",
+            url: "{:U('mall/Goods/getPayUrl')}",
+            data:{
+                count:count,
+                goods_id:goods_id,
+            },
+            dataType:"json",
+            success:function(res){
+                var res = getResponseData(res);
+                if(res.status == 1){
+                    window.location.href = res.data;
+                }else{
+                    ui.error(res.message);
+                    return false;
+                }
+            }
+        });
+    }
+
+</script>
+
+<include file="__THEME__/public_footer" />

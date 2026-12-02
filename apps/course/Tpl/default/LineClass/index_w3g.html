@@ -1,0 +1,344 @@
+<include file="__THEME__/public_header_w3g"/>
+<link rel="stylesheet" type="text/css" href="__APP__/css/line_class_3g.css">
+<link rel="stylesheet" type="text/css" href="__THEME__/css/style.css">
+<link rel="stylesheet" type="text/css" href="__THEMEW3G__/css/style_add_3g.css">
+<style>
+	.selectdiv{position: relative;z-index: 10;background-color: white;}
+    .selebox{width: 100vw;height: 100vh;position: fixed;z-index: 9;background-color: rgba(0,0,0,0.3);display: none;}
+    .icon-01{background-image:url(__THEME__/icon/icon.png);width:8px;height:12px;background-position:-220px -219px}
+    .icon-02{margin-left:5px;background-image:url(__THEME__/icon/icon.png);width:12px;height:7px;background-position:-469px -172px}
+</style>
+
+<div class="selebox"></div>
+<!-- 导航筛选 -->
+<div>
+    <!--<div class="nav-screen-all">
+        <div class="nav-screen-head"><if condition="$cateId">{:msubstr($title,0,6,'utf-8',true)}<else/>课程专业</if><i class="icon icon-arrowDown"></i></div>
+
+        <if condition="OPEN_SCHOOL">
+            <div class="nav-screen-head"><if condition="$mhm_id">{:msubstr($mhm_title,0,6,'utf-8',true)}<else/>选择机构</if><i class="icon icon-arrowDown"></i></div>
+        </if>
+
+        <div class="nav-screen-head">筛选条件<i class="icon icon-arrowDown"></i></div>
+    </div>-->
+    <div class="cover"></div>
+    <div class="selectdiv">
+        <div>
+            
+            <dl>
+                <dt>课程：<span class="<php>if(!$selectedCates){</php>on<php>}</php>"><a href="{:U('course/LineClass/index')}">不限</a></span></dt>
+                
+                <volist name="selCate[0]" id="vo">
+                    <dt class="<eq name='vo.zy_currency_category_id' value='$selectedCates[0]'>on</eq>" >
+                        <a href="{:U('course/LineClass/index',array_merge($default_params,['cateId'=>$vo['zy_currency_category_id']]))}">{$vo['title']}</a>
+                    </dt>
+                </volist>
+            </dl>
+
+            <!--子集导航-->
+            <php>
+                unset($selCate[0]);
+                $level = 0;
+                $cate_params = '';
+            </php>
+            <volist name="selCate" id="subCate">
+                <php>
+                    if(!$subCate){
+                    continue;
+                    }
+                    $cate_params .= ','.$selectedCates[$level];
+                    $level++;
+                </php>
+                    <dl class="two-menu">
+                        <dt class="<php>if(!$selectedCates[$level]){</php>on<php>}</php>">
+                            <a href="{:U('course/LineClass/index',array_merge($default_params,['cateId'=>$cate_params]))}">不限</a>
+                        </dt>
+                        <volist name="subCate" id="vo">
+                            <dt class="<eq name='vo.zy_currency_category_id' value='$selectedCates[$level]'>on</eq>" >
+                                <a href="{:U('course/LineClass/index',array_merge($default_params,['cateId'=>$cate_params.','.$vo['zy_currency_category_id']]))}">{$vo['title']}</a>
+                            </dt>
+                        </volist>
+                    </dl>
+            </volist>
+        </div>
+        <php>if(OPEN_SCHOOL){</php>
+        <div>
+            
+            <dl>
+                <dt>机构： <span class="<php>if(!$_GET['mhm_id']){</php>on<php>}</php>"><a href="javascript:void(0)" class="one-on screen" data-type="mhm_id" data-value="">不限</a></span></dt>
+           
+                <foreach name="school" item="mhm" key="k">
+                    <dt <eq name='Think.get.mhm_id' value='$k'>class="on"</eq>><a href="javascript:void(0)" class="one-on screen>" data-type="mhm_id" data-value="{$k}" onclick="cl(this)">{$mhm}</a></dt>
+                </foreach>
+            </dl>
+        </div>
+        <php>}</php>
+        <div>
+            <div>排序:</div>
+            <dl style="margin: 0;">
+                <dt <eq name="orderBy" value="new">class="on"</eq>><a href="javascript:;" class="screen" data-type="orderBy" data-value="new">最新</a></button></dt>
+                <dt <eq name="orderBy" value="hot">class="on"</eq>><a href="javascript:;" class="screen" data-type="orderBy" data-value="hot">最热</a></dt>
+                <php>if($orderBy == 't_price'){</php>
+                    <dt <eq name="orderBy" value="t_price">class="on"</eq>>
+                        <a href="javascript:;" class="screen" data-type="orderBy" data-value="t_price_down">价格<i class="icon-01"></i></a>
+                    </dt>
+                <php>}else{</php>
+                    <dt <eq name="orderBy" value="t_price_down">class="on"</eq>>
+                        <a href="javascript:;" class="screen" data-type="orderBy" data-value="t_price">价格<i class="icon-01"></i></a>
+                    </dt>
+                <php>}</php>
+            </dl>
+        </div>
+        <div class="jiujiunone">
+            <php>if($default_params){</php>
+                <div style="line-height: 32px"><a class="fl screen prevValue" href="{:U('course/LineClass/index')}">清空条件</a></div>
+            <php>}</php>
+            <span class="jiujiunone_span">线下课</span>
+            <div class="iconfontNEW jiujiunone_span">&#xe664;</div>
+            <div class="clickoffon">筛选</div>
+
+        </div>
+    </div>
+
+
+    <!--<div class="nav-screen-content">
+
+        &lt;!&ndash; 课程专业 start &ndash;&gt;
+        <ul class="one-nav-layer">
+            &lt;!&ndash; 一级 &ndash;&gt;
+            <li><a href="{:U('course/LineClass/index')}"  class="one-on <eq name='cateId' value=''>active</eq>">不限</a></li>
+            <volist name="selCate" id="vo">
+                <li>
+                    <a href="javascript:void(0)" class="one-on screen <eq name='vo.zy_currency_category_id' value='$cateId'>active</eq>" data-type="cateId" data-value="{$vo.zy_currency_category_id}" >{:msubstr(t($vo['title']),0,10,'utf-8',true)}</a>
+                    <ul class="two-nav-layer" <if condition="$vo['zy_currency_category_id'] eq $cateId">style="display:block;"</if>>
+                        <li><a href="javascript:void(0)" class="two-on <eq name='cate_id' value=''>active2</eq>">不限</a></li>
+                        <volist name="cate" id="vo">
+                            <li>
+                                <a href="javascript:void(0)" class="two-on screen <eq name='vo.zy_currency_category_id' value='$cate_id'>active2</eq>" data-type="cateId" data-value="{$cateId}%2C{$vo.zy_currency_category_id}" >{:msubstr(t($vo['title']),0,10,'utf-8',true)}</a>
+                                <ul class="three-nav-layer" <if condition="$vo['zy_currency_category_id'] eq $cate_id">style="display:block;"</if>>
+                                    <li><a href="javascript:void(0)" class="three-on <eq name='cate_ids' value=''>active2</eq>">不限</a></li>
+                                    <volist name="childCate" id="vo">
+                                        <li><a href="javascript:void(0)" class="two-on screen <eq name='vo.zy_currency_category_id' value='$cate_ids'>active2</eq>" data-type="cateId" data-value="{$cateId}%2C{$cate_id}%2C{$vo.zy_currency_category_id}" >{:msubstr(t($vo['title']),0,10,'utf-8',true)}</a><li>
+                                    </volist>
+                                </ul>
+                            <li>
+                        </volist>
+                    </ul>
+                </li>
+            </volist>
+        </ul>
+        &lt;!&ndash; 课程专业 end &ndash;&gt;
+
+        &lt;!&ndash; 机构 start&ndash;&gt;
+        <ul class="one-nav-layer">
+            <li><a href="javascript:void(0)" class="one-on screen" data-type="mhm_id" data-value="">不限</a></li>
+            <foreach name="school" item="mhm" key="k">
+                <li><a href="javascript:void(0)" class="one-on screen" data-type="mhm_id" data-value="{$k}">{$mhm}</a></li>
+            </foreach>
+        </ul>
+        &lt;!&ndash; 机构 end &ndash;&gt;
+
+        &lt;!&ndash; 筛选条件 start &ndash;&gt;
+        <div class="one-nav-layer">
+            &lt;!&ndash;<dl class="date-layer">
+                <dt><h4>开班时间<small>（以月为单位）</small></h4></dt>
+                <dd><input type="text" name=""></dd>
+                <i>～</i>
+                <dd><input type="text" name=""></dd>
+            </dl>&ndash;&gt;
+            <dl class="date-layer date-condition">
+                <dt><h4>排序</h4></dt>
+                <dd><button><a href="{:U('course/LineClass/index')}" >综合排序</a></button></dd>
+                <dd><button><a href="javascript:;" class="screen" data-type="orderBy" data-value="new">最新</a></button></dd>
+                <dd><button><a href="javascript:;" class="screen" data-type="orderBy" data-value="hot">最热</a></button></dd>
+                <dd><button><a href="javascript:;" class="screen price-on" data-type="orderBy" data-value="t_price">价格从低到高</a></button></dd>
+                <dd><button><a href="javascript:;" class="screen" data-type="orderBy" data-value="t_price_down">价格从高到低</a></button></dd>
+            </dl>
+            &lt;!&ndash;<dl class="deta-cancel">
+                <dd><button class="btn02">确定</button></dd>
+                <dd><button class="btn01">重置</button></dd>
+            </dl>&ndash;&gt;
+        </div>
+        &lt;!&ndash; 筛选条件 end &ndash;&gt;
+    </div>-->
+
+</div>
+
+<!-- 课程列表 start-->
+<div class="line-course-all-tab">
+    <ul class="lineclasslist">
+        <php>if($data['data']){</php>
+        <volist name="data.data" id="vo">
+            <li>
+                <div class="line-course-img-txt">
+                    <a href="{:U('course/LineClass/view',array('id'=>$vo['course_id']))}">
+                    <span class="img">
+                        <img src="{:getCover($vo['cover'],580,320)}" style="min-width: 137px;height:auto;">
+                    </span>
+                    <span class="txt">
+                        <h4>{:t($vo['course_name'])}</h4>
+                        <if condition="$vo['price'] eq 0"><b style="color: #56b02a;">免费 </b><else/><b>¥{$vo['course_price']}</b></if>
+                        <p>{:date('Y-m-d',$vo['listingtime'])}～{:date('Y-m-d',$vo['uctime'])}</p>
+                    </span>
+                    </a>
+                </div>
+                <div class="line-course-service">
+                    <a href="{:U('course/LineClass/view',array('id'=>$vo['course_id']))}"><if condition="$vo['is_buy'] eq 1">已购买<else/>预约课程</if></a>
+                </div>
+            </li>
+        </volist>
+        <php>}else{</php>
+            <include file="__THEME__/no_data_w3g" />
+        <php>}</php>
+    </ul>
+</div>
+<php>if($data['data']){</php>
+    <div class="loadding">
+        <if condition="$data['nowPage'] eq $data['totalPages']">
+            <div>再拉也没有了。。</div><else/>正在加载更多。。
+        </if>
+    </div>
+    <a class="backtop"></a>
+<php>}</php>
+ <!--footer start-->
+<div class="footer" style="display: none;">
+    <!-- 回到顶部 -->
+    <span class="icon icon-huidaodingbu"></span>
+</div>
+<!--footer end-->
+<script>
+        function cl(a){
+            var _this = a;
+            var type = $(_this).data("type"),
+                value = $(_this).data("value"),
+                baseUrl = "{:U('course/LineClass/index')}";
+            window.location.href = getRequestUrl(type,value,baseUrl);
+        }
+        //同步请求
+        $(".screen").click(function(){
+            var _this = this;
+            var type = $(_this).data("type"),
+                value = $(_this).data("value"),
+                baseUrl = "{:U('course/LineClass/index')}";
+            window.location.href = getRequestUrl(type,value,baseUrl);
+        });
+        function getRequestUrl(field,value,baseUrl){
+            if(field){
+                //匹配是否有该参数
+                var reg = new RegExp("(^|&)" + field + "=([^&]*)(&|$)", "i");
+                var r = window.location.search.substr(1).match(reg);
+                //已经存在参数
+                var in_params = false;
+                if (r != null){
+                    in_params = true;
+                }
+                //获取参数部分
+                var url = window.location.search;
+                var replaceReg = new RegExp(field+'=[^&]+','g');
+                if(value){
+                    //合法参数传递方式
+                    if(in_params){
+                        url = url.replace(replaceReg,field+'='+value);
+                    }else{
+                        if(url.indexOf("?") != -1){
+                            url += '&'+field+'='+value;
+                        }else{
+                            url += '?'+field+'='+value;
+                        }
+                    }
+
+                }else{
+                    //如果value不存在,移除该参数
+                    url = url.replace(replaceReg,'');
+                }
+            }
+            url = url.replace(/&{2,}/,'&').replace(/&$/,'');
+            setsearchUrl = url;
+            return baseUrl ? baseUrl+url: document.domain + url;
+        }
+
+        var p = 1;
+        $(window).scroll(function(){
+            var scrollTop = $(this).scrollTop();
+            var scrollHeight = $(document).height();
+            var windowHeight = $(this).height();
+            if(scrollHeight-(scrollTop+windowHeight)<60){
+                if(!p || p >= "{$data['totalPages']}"){
+//					$('.loadding').html('<div>再拉也没有了。。</div>');
+                    return false;
+                }else{
+                    p = p+1;
+                    ajaxBang();
+                }
+            }
+        });
+        //请求事件
+        function ajaxBang(){
+            $.ajax({
+                type: "GET",
+                url:"{:U('course/LineClass/index')}",
+                data:"p="+p+"&orderBy={$_GET['orderBy']}&cateId={$_GET['cateId']}&mhm_id={$_GET['mhm_id']}",
+                dataType:"json",
+                success:function(data){
+                    appendHtml(data);
+                }
+            });
+        }
+        //追加html
+        function appendHtml(data){
+            $(".lineclasslist").append(data.data);
+            if(!p || p >= data.totalPages){
+                $('.loadding').html('<div>再拉也没有了。。</div>')
+                return false;
+            }else{
+                p = data.nowPage;//下一页
+            }
+        }
+
+
+    function randomString(len) {
+        len = len || 32;
+        var $chars = 'ABCDEFGHJKMNPQRSTWXYZabcdefhijkmnprstwxyz2345678';    /****默认去掉了容易混淆的字符oOLl,9gq,Vv,Uu,I1****/
+        var maxPos = $chars.length;
+        var pwd = '';
+        for (i = 0; i < len; i++) {
+            pwd += $chars.charAt(Math.floor(Math.random() * maxPos));
+        }
+        return pwd;
+    }
+    if($(".clickoffon").html()=="收起"){
+
+    }else{
+        $(".prevValue").css("display","none")
+    }
+    /*点击事件*/
+    $(".clickoffon").on("click",function () {
+        if($(this).html()=="收起"){
+            $(".prevValue").css("display","none")
+            $(this).html("筛选");
+            $(".clickoffon").css("background","none");
+            $(".clickoffon").css("color","#979797");
+            $(".clickoffon").css("marginRight","0");
+            $(".jiujiunone_span").css("display","inline");
+            $(".selectdiv>div").css("display","none");
+            $(".jiujiunone").css("display","block")
+            $("body").css("overflow-y","auto")
+            $(".selebox").hide()
+        }else{
+            $(this).html("收起");
+            $(".prevValue").css("display","block")
+            $(".clickoffon").css("backgroundColor","#00BED4");
+            $(".clickoffon").css("color","white");
+            $(".clickoffon").css("marginRight","2%");
+            $(".jiujiunone_span").css("display","none");
+            $(".selectdiv>div").css("display","block");
+            $(".jiujiunone").css("display","block")
+             $("body").css("overflow-y","hidden")
+            $(".selebox").show()
+        }
+    })
+</script>
+
+<script src="__THEMEW3G__/js/course_h5.js"></script>
+
+<include file="__THEME__/public_footer_w3g"/>

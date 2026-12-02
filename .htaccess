@@ -1,0 +1,208 @@
+Options +FollowSymLinks
+<IfModule mod_rewrite.c>
+RewriteEngine On
+
+# API新版规则
+RewriteRule ^/?service/(.*)$                                /index.php?app=service&service_name=$1&%{QUERY_STRING} 	[L]
+
+#一级导航
+RewriteRule ^/?$                                            /index.php?app=classroom&mod=Index&act=index&%{QUERY_STRING} [L]
+RewriteRule ^/?admin.html$                                  /index.php?app=admin&mod=Index&act=index&%{QUERY_STRING} [L]
+RewriteRule ^/?admin/login.html$                            /index.php?app=admin&mod=Public&act=login&%{QUERY_STRING} [L]
+RewriteRule ^/?course.html$                                 /index.php?app=course&mod=Video&act=index&%{QUERY_STRING} [L]
+RewriteRule ^/?album.html$                                  /index.php?app=course&mod=Album&act=index&%{QUERY_STRING} [L]
+RewriteRule ^/?live.html$                                   /index.php?app=live&mod=Index&act=index&%{QUERY_STRING} [L]
+RewriteRule ^/?school.html$                                 /index.php?app=school&mod=Index&act=index&%{QUERY_STRING} [L]
+RewriteRule ^/?teacher.html$                                /index.php?app=classroom&mod=Teacher&act=index&%{QUERY_STRING} [L]
+RewriteRule ^/?mall.html$                                   /index.php?app=mall&mod=Goods&act=index&%{QUERY_STRING} [L]
+RewriteRule ^/?question.html$                               /index.php?app=wenda&mod=Index&act=index&%{QUERY_STRING} [L]
+RewriteRule ^/?exam.html$                                   /index.php?app=exams&mod=Index&act=index&%{QUERY_STRING} [L]
+RewriteRule ^/?group.html$                                  /index.php?app=group&mod=Index&act=index&%{QUERY_STRING} [L]
+RewriteRule ^/?event.html$                                  /index.php?app=event&mod=Index&act=index&%{QUERY_STRING} [L]
+RewriteRule ^/?news.html$                                   /index.php?app=news&mod=Topic&act=index&%{QUERY_STRING} [L]
+RewriteRule ^/?library.html$	                            /index.php?app=classroom&mod=Library&act=index&%{QUERY_STRING} [L]
+RewriteRule ^/?changecity/init.html$                        /index.php?app=public&mod=ChangeCity&act=index&%{QUERY_STRING} [L]
+RewriteRule ^/?lineclass.html$                              /index.php?app=course&mod=LineClass&act=index&%{QUERY_STRING} [L]
+RewriteRule ^/?vip.html$                                    /index.php?app=classroom&mod=Vip&act=index&%{QUERY_STRING} [L]
+RewriteRule ^/?card_receipt/(.*).html$                      /index.php?app=classroom&mod=CardReceipt&act=index&tab=$1&%{QUERY_STRING} [L]
+RewriteRule ^/?messageBoard.html$                          	/index.php?app=classroom&mod=MessageBoard&act=index&%{QUERY_STRING} [L]
+
+#登录/注册
+RewriteRule ^/?login.html$                                  /index.php?app=basic&mod=Passport&act=login&%{QUERY_STRING} [L]
+RewriteRule ^/?register.html$                               /index.php?app=basic&mod=Passport&act=reg&%{QUERY_STRING} [L]
+RewriteRule ^/?repwd.html$                                  /index.php?app=home&mod=Repwd&act=index&%{QUERY_STRING} [L]
+
+#课程详情
+RewriteRule ^/?course/([0-9]+).html$                        /index.php?app=course&mod=Video&act=view&id=$1&%{QUERY_STRING} [L]
+RewriteRule ^/?course/watch/([0-9]+)_([0-9]+).html$         /index.php?app=course&mod=Video&act=watch&id=$1&s_id=$2&%{QUERY_STRING} [L]
+RewriteRule ^/?watch_wx/([0-9]+)_([0-9]+)_([0-9]+).html$    /index.php?app=course&mod=Video&act=watch&id=$1&s_id=$2&wx=$3&%{QUERY_STRING} [L]
+RewriteRule ^/?course/coupon/([0-9]+).html$                 /index.php?app=course&mod=PayVideo&act=coupon&id=$1&%{QUERY_STRING} [L]
+
+#直播详情
+RewriteRule ^/?live/([0-9]+).html$                          /index.php?app=live&mod=Index&act=view&id=$1&%{QUERY_STRING} [L]
+RewriteRule ^/?live/watch/([0-9]+).html$                    /index.php?app=live&mod=Index&act=watch&id=$1&%{QUERY_STRING} [L]
+RewriteRule ^/?live/teacher/([0-9]+).html$                  /index.php?app=live&mod=Index&act=live_teacher&id=$1&%{QUERY_STRING} [L]
+RewriteRule ^/?live/playback/([0-9]+)_([0-9]+)_(.*).html$   /index.php?app=live&mod=Index&act=getLivePlayback&id=$1&type=$2&ac=$3&%{QUERY_STRING} [L]
+
+#班级详情
+RewriteRule ^/?album/([0-9]+).html$                         /index.php?app=course&mod=Album&act=view&id=$1&%{QUERY_STRING} [L]
+
+#线下课详情
+RewriteRule ^/?lineclass/([0-9]+).html$                     /index.php?app=course&mod=LineClass&act=view&id=$1&%{QUERY_STRING} [L]
+
+#考试详情
+RewriteRule ^/?exam/([0-9]+).html$                          /index.php?app=exams&mod=Index&act=exam&id=$1&%{QUERY_STRING} [L]
+RewriteRule ^/?exam/report/([0-9]+)/([0-9]+).html$          /index.php?app=exams&mod=UserExam&act=exam_info&exam_id=$1&paper_id=$2&%{QUERY_STRING} [L]
+
+#机构详情
+#RewriteRule ^/?school/([0-9]+)_(\w+).html$                 /index.php?app=school&mod=School&act=index&id=$1&doadmin=$2&%{QUERY_STRING} [L]
+RewriteRule ^/?school/set_info.html$                        /index.php?app=school&mod=User&act=index&%{QUERY_STRING} [L]
+RewriteRule ^/?school/authentication.html$                  /index.php?app=school&mod=User&act=setInfo&%{QUERY_STRING} [L]
+RewriteRule ^/?school/domain_name.html$                     /index.php?app=school&mod=User&act=domainName&%{QUERY_STRING} [L]
+RewriteRule ^/?school/finance.html$                         /index.php?app=school&mod=User&act=finance&%{QUERY_STRING} [L]
+RewriteRule ^/?school/advertising.html$                     /index.php?app=school&mod=User&act=advertising&%{QUERY_STRING} [L]
+
+#讲师详情
+RewriteRule ^/?teacher/([0-9]+).html$                       /index.php?app=classroom&mod=Teacher&act=view&id=$1&%{QUERY_STRING} [L]
+RewriteRule ^/?teacher/index/([0-9]+).html$                 /index.php?app=classroom&mod=Teacher&act=about&id=$1&%{QUERY_STRING} [L]
+RewriteRule ^/?teacher/review/([0-9]+).html$                /index.php?app=classroom&mod=Teacher&act=review&id=$1&%{QUERY_STRING} [L]
+RewriteRule ^/?teacher/follow/([0-9]+).html$                /index.php?app=classroom&mod=Teacher&act=follow&id=$1&%{QUERY_STRING} [L]
+RewriteRule ^/?teacher/(.*)/([0-9]+).html$                  /index.php?app=classroom&mod=Teacher&act=course&type=$1&id=$2&%{QUERY_STRING} [L]
+
+
+#积分商城
+RewriteRule ^/?mall/([0-9]+).html$                          /index.php?app=mall&mod=Goods&act=view&id=$1&%{QUERY_STRING} [L]
+
+#资讯详情
+RewriteRule ^/?news/([0-9]+).html$                          /index.php?app=news&mod=Topic&act=view&id=$1&%{QUERY_STRING} [L]
+
+#问答详情
+RewriteRule ^/?question/([0-9]+).html$                      /index.php?app=wenda&mod=Index&act=detail&id=$1&%{QUERY_STRING} [L]
+RewriteRule ^/?question/type/([0-9]+).html$                 /index.php?app=wenda&mod=Index&act=index&wdtype=$1&%{QUERY_STRING} [L]
+RewriteRule ^/?question/([0-9]+)/([0-9]+)/([0-9]+).html$    /index.php?app=wenda&mod=Index&act=classifywd&type=$1&tpid=$2&wdtype=$3&%{QUERY_STRING} [L]
+RewriteRule ^/?question/add.html$                           /index.php?app=wenda&mod=Index&act=addWenda&%{QUERY_STRING} [L]
+
+#管理中心
+RewriteRule ^/?my/index.html$                               /index.php?app=home&mod=User&act=index&%{QUERY_STRING} [L]
+RewriteRule ^/?my/set_up/(.*).html$                         /index.php?app=home&mod=User&act=setInfo&tab=$1&%{QUERY_STRING} [L]
+RewriteRule ^/?my/certified_teacher.html$                   /index.php?app=home&mod=User&act=authTeacher&%{QUERY_STRING} [L]
+RewriteRule ^/?my/course.html$                              /index.php?app=home&mod=Home&act=course&%{QUERY_STRING} [L]
+RewriteRule ^/?my/live.html$                                /index.php?app=home&mod=Home&act=live&%{QUERY_STRING} [L]
+RewriteRule ^/?my/lineclass.html$                           /index.php?app=home&mod=Home&act=courseLine&%{QUERY_STRING} [L]
+RewriteRule ^/?my/album.html$                               /index.php?app=home&mod=Home&act=album&%{QUERY_STRING} [L]
+RewriteRule ^/?my/classes.html$                             /index.php?app=home&mod=Home&act=classes&%{QUERY_STRING} [L]
+RewriteRule ^/?my/share.html$                               /index.php?app=home&mod=Home&act=share&%{QUERY_STRING} [L]
+RewriteRule ^/?my/group.html$                               /index.php?app=home&mod=Home&act=group&%{QUERY_STRING} [L]
+RewriteRule ^/?my/course.html$                              /index.php?app=home&mod=Home&act=course&%{QUERY_STRING} [L]
+RewriteRule ^/?my/question.html$                            /index.php?app=home&mod=Home&act=wenda&%{QUERY_STRING} [L]
+RewriteRule ^/?my/put_question.html$                        /index.php?app=home&mod=Home&act=wenti&%{QUERY_STRING} [L]
+RewriteRule ^/?my/comment.html$                             /index.php?app=home&mod=Home&act=review&%{QUERY_STRING} [L]
+RewriteRule ^/?my/note.html$                                /index.php?app=home&mod=Home&act=note&%{QUERY_STRING} [L]
+RewriteRule ^/?my/follow.html$                              /index.php?app=home&mod=Home&act=follow&%{QUERY_STRING} [L]
+RewriteRule ^/?my/collect.html$                             /index.php?app=home&mod=Home&act=collect&%{QUERY_STRING} [L]
+RewriteRule ^/?my/learn.html$                               /index.php?app=home&mod=Home&act=learn&%{QUERY_STRING} [L]
+RewriteRule ^/?my/goods.html$                               /index.php?app=home&mod=Home&act=goods&%{QUERY_STRING} [L]
+RewriteRule ^/?my/arrange_course.html$                      /index.php?app=home&mod=Home&act=teacher_course&%{QUERY_STRING} [L]
+RewriteRule ^/?my/upload.html$                              /index.php?app=home&mod=User&act=teacherVideo&%{QUERY_STRING} [L]
+RewriteRule ^/?my/upload_course.html$                       /index.php?app=home&mod=User&act=uploadVideo&%{QUERY_STRING} [L]
+RewriteRule ^/?my/recharge/(.*)/(.*).html$                  /index.php?app=home&mod=User&act=recharge&wpay=$1&ppn=$2&%{QUERY_STRING} [L]
+RewriteRule ^/?my/recharge.html$                            /index.php?app=home&mod=User&act=recharge&%{QUERY_STRING} [L]
+RewriteRule ^/?my/account.html$                             /index.php?app=home&mod=User&act=account&%{QUERY_STRING} [L]
+RewriteRule ^/?my/account/(.*)/(.*).html$                   /index.php?app=home&mod=User&act=account&wpay=$1&ppn=$2&%{QUERY_STRING} [L]
+RewriteRule ^/?my/credit.html$                              /index.php?app=home&mod=User&act=credit&%{QUERY_STRING} [L]
+RewriteRule ^/?my/member.html$                              /index.php?app=home&mod=User&act=member&%{QUERY_STRING} [L]
+RewriteRule ^/?my/spilt.html$                               /index.php?app=home&mod=User&act=spilt&%{QUERY_STRING} [L]
+RewriteRule ^/?my/alipay.html$                              /index.php?app=home&mod=User&act=alipay&%{QUERY_STRING} [L]
+RewriteRule ^/?my/bank_card.html$                           /index.php?app=home&mod=User&act=card&%{QUERY_STRING} [L]
+RewriteRule ^/?my/card_coupons.html$                        /index.php?app=home&mod=User&act=videoCoupon&%{QUERY_STRING} [L]
+RewriteRule ^/?my/discount.html$                            /index.php?app=home&mod=User&act=discount&%{QUERY_STRING} [L]
+RewriteRule ^/?my/vip_card.html$                            /index.php?app=home&mod=User&act=vipCard&%{QUERY_STRING} [L]
+RewriteRule ^/?my/recharge_card.html$                       /index.php?app=home&mod=User&act=rechargeCard&%{QUERY_STRING} [L]
+RewriteRule ^/?my/course_card.html$                         /index.php?app=home&mod=User&act=courseCard&%{QUERY_STRING} [L]
+RewriteRule ^/?my/recardco.html$                            /index.php?app=home&mod=User&act=exchangeCard&%{QUERY_STRING} [L]
+RewriteRule ^/?my/order.html$                               /index.php?app=home&mod=Home&act=order&%{QUERY_STRING} [L]
+RewriteRule ^/?my/address.html$                             /index.php?app=home&mod=User&act=address&%{QUERY_STRING} [L]
+RewriteRule ^/?my/exams.html$                               /index.php?app=home&mod=Home&act=exams&%{QUERY_STRING} [L]
+RewriteRule ^/?my/teacher_info.html$                        /index.php?app=home&mod=User&act=teacherDeatil&%{QUERY_STRING} [L]
+RewriteRule ^/?my/upload_articles.html$                     /index.php?app=home&mod=User&act=updateArticle&%{QUERY_STRING} [L]
+RewriteRule ^/?my/article_info/([0-9]+).html$               /index.php?app=home&mod=User&act=checkDeatil&id=$1&%{QUERY_STRING} [L]
+RewriteRule ^/?my/upload_experience.html$                   /index.php?app=home&mod=User&act=updateDetails&%{QUERY_STRING} [L]
+RewriteRule ^/?my/changepsw.html$                   		/index.php?app=home&mod=User&act=changepsw&%{QUERY_STRING} [L]
+
+#个人首页
+RewriteRule ^/?user/index/([0-9]+).html$                    /index.php?app=home&mod=UserShow&act=index&uid=$1&%{QUERY_STRING} [L]
+RewriteRule ^/?user/course/([0-9]+).html$                   /index.php?app=home&mod=UserShow&act=course&uid=$1&%{QUERY_STRING} [L]
+RewriteRule ^/?user/live/([0-9]+).html$                     /index.php?app=home&mod=UserShow&act=live&uid=$1&%{QUERY_STRING} [L]
+RewriteRule ^/?user/group/([0-9]+).html$                    /index.php?app=home&mod=UserShow&act=group&uid=$1&%{QUERY_STRING} [L]
+RewriteRule ^/?user/question/([0-9]+).html$                 /index.php?app=home&mod=UserShow&act=question&uid=$1&%{QUERY_STRING} [L]
+RewriteRule ^/?user/follow/([0-9]+).html$                   /index.php?app=home&mod=UserShow&act=follow&uid=$1&%{QUERY_STRING} [L]
+RewriteRule ^/?user/wenda/([0-9]+).html$                    /index.php?app=home&mod=UserShow&act=wenda&uid=$1&%{QUERY_STRING} [L]
+RewriteRule ^/?user/note/([0-9]+).html$                     /index.php?app=home&mod=UserShow&act=note&uid=$1&%{QUERY_STRING} [L]
+RewriteRule ^/?user/fans/([0-9]+).html$                     /index.php?app=home&mod=UserShow&act=fans&uid=$1&%{QUERY_STRING} [L]
+RewriteRule ^/?user/follow/([0-9]+).html$                   /index.php?app=home&mod=UserShow&act=follow&uid=$1&%{QUERY_STRING} [L]
+
+#消息
+RewriteRule ^/?message/index.html$                          /index.php?app=basic&mod=Message&act=index&%{QUERY_STRING} [L]
+RewriteRule ^/?message/comment.html$                        /index.php?app=basic&mod=Message&act=comment&%{QUERY_STRING} [L]
+RewriteRule ^/?message/notify.html$                         /index.php?app=basic&mod=Message&act=notify&%{QUERY_STRING} [L]
+RewriteRule ^/?message/reply/([0-9]+)_([0-9]+).html$        /index.php?app=basic&mod=Message&act=detail&id=$1&type=$2&%{QUERY_STRING} [L]
+
+#单页
+RewriteRule ^/?single/(.*).html$                            /index.php?app=basic&mod=Single&act=info&id=$1&%{QUERY_STRING} [L]
+RewriteRule ^/?indie/(.*).html$                             /index.php?app=basic&mod=Single&act=indie&ie=$1&%{QUERY_STRING} [L]
+
+#第三方登录
+RewriteRule ^/?login_callback/(.*)/(.*)/(.*).html$          /index.php?app=basic&mod=Widget&act=displayAddons&type=$1&addon=$2&hook=$3&%{QUERY_STRING} [L]
+
+#app下载
+RewriteRule ^/?appdownload.html$                            /index.php?app=home&mod=Index&act=appDownload&%{QUERY_STRING} [L]
+
+#筛选优化
+RewriteRule ^/?course/((?:[a-zA-z]+\d+)+).html$                     /index.php?app=classroom&mod=Video&act=index&squery=$1%{QUERY_STRING} [L]
+RewriteRule ^/?(exam|live|wenda|exams)/((?:[a-zA-z]+\d+)+).html$    /index.php?app=$1&mod=Index&act=index&squery=$2&%{QUERY_STRING} [L]
+
+#3g版发现(底部导航)
+RewriteRule ^/?find.html                                    /index.php?app=classroom&mod=Index&act=find&%{QUERY_STRING} [L]
+
+# 购买商品
+RewriteRule ^/?pay/mall_(.*).html$                      	/index.php?app=mall&mod=Goods&act=pay&vst=$1&%{QUERY_STRING} [L]
+
+# 购买考试
+RewriteRule ^/?pay/exams_(.*).html$                      	/index.php?app=exams&mod=Index&act=pay&vst=$1&%{QUERY_STRING} [L]
+
+#点播、直播、班级、线下课购买页
+RewriteRule ^/?pay/video.html$                              /index.php?app=course&mod=PayVideo&act=payLibrary&%{QUERY_STRING} [L]
+RewriteRule ^/?pay/(.*)/(.*)/(.*).html$                     /index.php?app=course&mod=PayVideo&act=index&vst=$1&wpay=$2&ppn=$3&%{QUERY_STRING} [L]
+RewriteRule ^/?pay/(.*).html$                               /index.php?app=course&mod=PayVideo&act=index&vst=$1&%{QUERY_STRING} [L]
+
+#支付宝购买课程回调
+RewriteRule ^/?alipay_alinu.html$                           /index.php?app=basic&mod=Thirdparty&act=alinu&%{QUERY_STRING} [L]
+RewriteRule ^/?alipay_aliru/(.*).html                       /index.php?app=course&mod=PayVideo&act=aliru&passback_params=$1&%{QUERY_STRING} [L]
+RewriteRule ^/?link/(.*)/(.*)                               /index.php?app=course&mod=TradeRefundAndQuery&act=tradeRefundAndQuery&type=$1&tno=$2&%{QUERY_STRING} [L]
+RewriteRule ^/?wxpay_sunu.html$                             /index.php?app=basic&mod=Thirdparty&act=wxpaySuccess&%{QUERY_STRING} [L]
+RewriteRule ^/?appwxpay_sunu.html$                          /index.php?app=basic&mod=Thirdparty&act=appWxpaySuccess&%{QUERY_STRING} [L]
+RewriteRule ^/?xcxwxpay_sunu.html$                          /index.php?app=basic&mod=Thirdparty&act=xcxWxpaySuccess&%{QUERY_STRING} [L]
+
+#充值积分/会员
+RewriteRule ^/?alipay_alinu_scvp.html$                      /index.php?app=basic&mod=Thirdparty&act=alinu_&%{QUERY_STRING} [L]
+RewriteRule ^/?alipay_aliru_scvp.html                       /index.php?app=classroom&mod=Pay&act=aliru&%{QUERY_STRING} [L]
+RewriteRule ^/?wxpay_success.html$                          /index.php?app=basic&mod=Thirdparty&act=wxpaySuccess_&%{QUERY_STRING} [L]
+RewriteRule ^/?appwxpay_success.html$                       /index.php?app=basic&mod=Thirdparty&act=appWxpaySuccess_&%{QUERY_STRING} [L]
+
+#验证微吼直播key
+RewriteRule ^/?whlive_fail.html$                            /index.php?app=live&mod=Index&act=authWhLiveFail&%{QUERY_STRING} [L]
+RewriteRule ^/?auth_whlive.html$                            /index.php?app=basic&mod=Thirdparty&act=authWhLiveKey&%{QUERY_STRING} [L]
+
+# 七牛处理回调
+RewriteRule ^/?qiniu/persistent/pipelineToHLS$              /index.php?app=basic&mod=Qiniu&act=persistentNotifyUrlForHLS&%{QUERY_STRING} [L]
+
+# HLS站点key值获取
+RewriteRule ^/?qiniu/getVideoKey$					        /index.php?app=basic&mod=Qiniu&act=getVideoKey&%{QUERY_STRING} [L]
+RewriteRule ^/?getVideoKey/(.*)$					    	/index.php?app=basic&mod=Public&act=getVideoKey&token=$1&%{QUERY_STRING} [L]
+
+# cc视频上传
+RewriteRule ^/?cc/notify.html$						        /index.php?app=basic&mod=Public&act=notify&%{QUERY_STRING} [L]
+RewriteRule ^/?cc/upload.html$				                /index.php?app=basic&mod=Public&act=ccUpload&%{QUERY_STRING} [L]
+# 微信公众号消息
+RewriteRule ^/?wx/message$									/index.php?app=basic&mod=Thirdparty&act=wxValid [L]
+</IfModule>

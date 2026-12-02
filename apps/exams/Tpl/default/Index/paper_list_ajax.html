@@ -1,0 +1,30 @@
+<php>if($list['data']){</php>
+    <volist name="list.data" id="vo">
+        <li>
+            <a href="javascript:;">
+                <h4>{$vo.exams_paper_title}</h4>
+                <p><small>{$vo.exams_count|default='0'}人参考</small><strong>共<if condition="$vo['assembly_type'] neq 1">{$vo.paper_options.questions_count|default="0"}<else/>{$vo.questions_count|default="0"}</if>题</strong><if condition="$vo['price'] neq 0"><strong class="price" style="margin-left: 70px;color: #ee5347;">￥{$vo.price}</strong></if></p>
+            </a>
+            <dl>
+                <dt><h4>{$vo['exams_paper_title']}</h4></dt>
+                <dd><p><em>题数</em><if condition="$vo['assembly_type'] neq 1">{$vo.paper_options.questions_count|default="0"}<else/>{$vo.questions_count|default="0"}</if>题</p></dd>
+                <dd><p><em>总分</em><if condition="$vo['assembly_type'] neq 1">{$vo.paper_options.score}<else/>{$vo.score|default="0"}</if>分</p></dd>
+                <dd><p><em>考试时间</em><php>if($vo['reply_time'] == 0){</php>不限制<php>}else{</php>{$vo.reply_time}<php>}</php>分钟</p></dd>
+                <if condition="($vo['price'] eq 0) OR ($vo['is_buy'] eq 1)">
+                    <dd class="a_btn clearfix">
+                        <php>if($exams_module['is_practice'] == 0){</php>
+                            <a href="{:U('exams/index/examsroom',['paper_id'=>$vo['exams_paper_id'],'joinType'=>2])}" class="c02" style="width: 100%;">考试模式</a>
+                        <php>}else{</php>
+                            <a href="{:U('exams/index/examsroom',['paper_id'=>$vo['exams_paper_id'],'joinType'=>1])}" class="c01">练习模式</a>
+                            <a href="{:U('exams/index/examsroom',['paper_id'=>$vo['exams_paper_id'],'joinType'=>2])}" class="c02">考试模式</a>
+                        <php>}</php>
+                    </dd>                           
+                <else/>
+                    <dd class="a_btn clearfix">
+                        <a href="javascript:;" onclick="payExams(this,{$vo['exams_paper_id']})" class="c01" style="width: 100%;">立即购买（￥{$vo.price}）</a>
+                    </dd>
+                </if>
+            </dl>
+        </li>
+    </volist>
+<php>}</php>

@@ -1,0 +1,98 @@
+<link rel="stylesheet" type="text/css" href="__THEME__/css/reg_login.css?v={$site.sys_version}">
+
+<div id="transparent" style="display: none;">
+
+    <div id="loging-worap-regsiter">
+        <a class="loging-Cancel" href="javascript:;" onclick="removeReg()">×</a>
+        <!--登录-->
+        <div id="loging-worap">
+            <div class="title">登录</div>
+            <div class="loging" style="padding:0 20px;margin:0;width:auto;border:0">
+                <ul>
+                    <li class="her-login">
+                        <div class="input-box">
+                            <i class="icon-zhanghao"></i>
+                            <input name="log_username" id="log_username" class="regsiter-width" maxlength="30" type="text" placeholder="请输入用户名/手机号/邮箱/身份证">
+                            <em>×</em>
+                        </div>
+                    </li>
+                    <li class="her-login">
+                        <div class="input-box">
+                            <i class="icon-mima"></i>
+                            <input name="log_pwd" id="log_pwd" class="regsiter-width" maxlength="30" type="password" placeholder="请输入登录密码">
+                            <em>×</em>
+                        </div>
+                    </li>
+                    <li class="her-login">
+                        <input name="" id="logSub" onclick="logSub()" class="loging-xy-submit" type="submit" value="登录"/>
+                    </li>
+                </ul>
+                <div class="loging-xy">
+                    <div class="loging-bottom">
+                        <eq name="face_login" value="1">
+                        <div class="login-ft" style="width: auto;">
+                            <a href="{:U('basic/Passport/faceLogin')}" style="background: url('__THEME__/images/face_scanning.png') no-repeat;"></a>
+                        </div>
+                        </eq>
+                        <php>if(Eduline\Addons::requireHooks('login_input_footer') && Eduline\Addons::hook('login_input_footer')):</php>
+                        <div class="login-ft" style="">
+                            {:Eduline\\Addons::hook('login_input_footer')}
+                        </div>
+                        <php>endif;</php>
+                        <div class="loging-xy-bottom">
+                            <if condition="$this_mhm_id neq ''">
+                                <a class="goto_res" href="{:U('basic/Passport/reg',array('this_mhm_id'=> $this_mhm_id))}">去注册</a>
+                                <else/>
+                                <a class="goto_res" href="{:U('basic/Passport/reg')}">注册账号</a>
+                            </if>
+                            <a href="{:U('home/Repwd/index')}" sty>忘记密码？</a></div>
+                        <style>
+                            #transparent a{color: #00BED4;}
+                            .icon-qzone {
+                                background-position: -461px -661px;
+                                background-image:url(__THEME__/icon/icon.png);
+                            }
+                            .icon-weixin {
+                                background-position: -511px -661px;
+                                background-image:url(__THEME__/icon/icon.png);
+                            }
+                            .icon-sina {
+                                background-position: -561px -661px;
+                                background-image:url(__THEME__/icon/icon.png);
+                            }
+                        </style>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div id="loging-back"></div>
+</div>
+
+<script>
+    $(document).keydown(function (event) {
+        if ($("#transparent").css("display") == "block") {
+            if (event.keyCode == 13) {
+                logSub();
+            }
+        }
+    });
+    /**
+     * 取消注册
+     */
+    function removeReg() {
+        $("#transparent").css("display", "none");
+    }
+
+    $('.loging li .input-box em').on("click",function(){
+        $(this).siblings(".regsiter-width").val("").focus();
+    });
+
+    $(".loging li .input-box .regsiter-width").blur(function(){
+        $(this).parent(".loging li .input-box").css({"box-shadow":"0px 0px 0 0 rgba(255,255,255,1)","border": "1px solid #eeeeee"})
+    });
+
+    $(".loging li .input-box .regsiter-width").focus(function(){
+        $(this).parent(".loging li .input-box").css({"box-shadow":"0px 0px 1px 1px rgba(0,190,212,1)","border": "1px solid transparent"})
+    });
+</script>

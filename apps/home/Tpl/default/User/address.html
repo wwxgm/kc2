@@ -1,0 +1,159 @@
+<include file="__THEME__/public_header" />
+<link rel="stylesheet" href="__APP__/css/address.css">
+<link rel="stylesheet" href="__APP__/css/right.css">
+<!--header end-->
+<style type="text/css">
+    .center_left{border-radius: 4px;overflow:hidden;float: left;}
+    .center_right{float: right;}
+    .center_right_tit div .on{color:#00BED4;}
+</style>
+<div class="content cbg" >
+    <div class="wrap">
+        <include file="../User/public/_left_setting" />
+        <div class="center_right">
+            <div class="center_right_tit">
+                <h5>收货地址</h5>
+            </div>
+            <div class="center_right_con">
+                <!-- <h3 class="addresstit">新增收货地址</h3> -->
+                <if condition="($data['usedCounts'] lt 10) OR ($_GET['id'] gt 0)">
+                    <form class="addressbox" id="addressbox" method="POST" action="" onsubmit="return false;">
+                        <input class="inp01" name="id"  id="address_id" type="hidden" value="{$address['id']}" >
+                        <dl>
+                            <dt><span>*</span>所在地区：</dt>
+                            <dd style="width: 450px;">
+                                <style>
+                                    select{margin-right: 19px !important;height: 38px;width: 121px;border-radius: 4px;border: solid 1px #b6c7d6;line-height: 34px;padding: 4px;}
+                                </style>
+                                <php>$area = $address['province'].','.$address['city'].','.$address['area'];</php>
+                                {:W('CategoryLevel',array('table'=>'area','id'=>'city_ids_','default'=>rtrim($area,',')))}
+                            </dd>
+                        </dl>
+                        <dl>
+                            <dt><span>*</span>详细地址：</dt>
+                            <dd>
+                                <input class="inp01" name="address" id="address" type="text" value="{$address['address']}" maxlength="20" >
+                            </dd>
+                        </dl>
+                        <dl>
+                            <dt><span>*</span>收货人姓名：</dt>
+                            <dd>
+                                <input class="inp01" name="name" id="name" type="text" value="{$address['name']}" maxlength="10" >
+                            </dd>
+                        </dl>
+                        <dl>
+                            <dt><span>*</span>手机号码：</dt>
+                            <dd>
+                                <input maxlength="11" class="inp01" name="phone" id="phone" type="text" value="{$address['phone']}" >
+                            </dd> 
+                        </dl>
+                        <dl>
+                            <dd>
+                                <label><input <eq name="address.is_default" value="1">checked</eq> type="checkbox" class="default" >默认收货地址</label>
+                            </dd>
+                        </dl>
+                        <dl>
+                            <dd><a href="javascript:;" onclick="saveAddress()" class="btn">保存</a>
+                        </dl>
+                    </form>
+                </if>
+
+                <table class="adrtable" width="100%" border="0">
+                <caption>已保存了{$data.usedCounts}条地址，还能保存{$data['usableCounts']}条地址</caption>
+
+                  <tr>
+                    <th scope="col">收货人</th>
+                    <th scope="col">所在地区</th>
+                    <th scope="col">详细地址</th>
+                    <th scope="col">联系电话</th>
+                    <th scope="col">操作</th>
+                  </tr>
+                  <volist name="data['data']" id="vo">
+                  <tr>
+                    <td>{$vo.name}</td>
+                    <td>{$vo.location}</td>
+                    <td>{$vo.address}</td>
+                    <td>{$vo.phone}</td>
+                    <td><a class="cc" href="{:U('home/User/address',array('id'=>$vo['id']))}" >修改</a><span>|</span><a class="cc" href="javascript:;" onclick="delAddress(this,{$vo['id']})">删除</a></td>
+                  </tr>
+                  </volist>
+                </table>
+            </div>
+        </div>
+    </div>
+</div>
+<script type="text/javascript">
+function saveAddress(){
+    var address = $('#address').val();
+    var name = $('#name').val();
+    var phone = $('#phone').val();
+    var city_ids_hidden = $('input[name="city_ids_hidden"]').val();
+    var city = $('select#city option:selected').val();
+
+    if(!city_ids_hidden || city_ids_hidden == ''){
+        ui.error("请先选择地区");
+        return false;
+    }
+    if(!address){
+        ui.error("请输入详细地址");
+        return false;
+    }
+
+    if(!name){
+        ui.error("请输入收货人姓名");
+        return false;
+    }
+    /*if(!/^[\u4E00-\u9FA5·]{2,5}$/.test($.trim(name))){
+            ui.error('请输入正确的收货人姓名');
+            return false;
+    }*/
+    if(!phone){
+        ui.error("请输入联系电话");
+        return false;
+    }
+    if(!PHONE_MATCH.test(phone)){
+        ui.error("请输入正确的联系电话");
+        return false;
+    }
+
+    var data = $('#addressbox').serialize();
+    var is_default = $(".default").is(':checked') ? 1:0;
+    var id = $('#address_id').val();
+    $.post(U('home/User/updateAddress'), data+"&is_default="+is_default+"&id="+id , function(data){
+        if(data.status){
+            ui.success(data.info, {
+                end: function() {
+                    location.href=U('home/User/address')
+                }
+            });
+        }else{
+            ui.error(data.info);
+        }
+    }, 'json');
+}
+function delAddress(obj,id) {
+    ui.confirm('确定要删除此收货地址吗？', {
+        yes: function () {
+            $.ajax({
+                type: "POST",
+                url:"{:U('home/User/delAddress')}",
+                data:"id="+id,
+                dataType:"json",
+                success:function(e){
+                    if(e.status == 1){
+                        ui.success(e.info, {
+                            end: function() {
+                                window.location.reload();
+                            }
+                        });
+                    }else{
+                        ui.error("请先选择地区");
+                    }
+                }
+            });
+        }
+    });
+}
+</script>
+
+<include file="__THEME__/public_footer" />

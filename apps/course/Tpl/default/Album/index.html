@@ -1,0 +1,400 @@
+<include file="__THEME__/public_header" />
+<link rel="stylesheet" href="__APP__/css/album_class.css">
+<div class="content">
+  <div class="wrap">
+    <div class="search-box">
+      <dl class="card-body taoke J_search">
+        <dt class="J_select" data-type="cid">
+          <span>按分类：</span>
+          <ul class="select-list">
+            <li class="<php>if(!$selectedCates){</php>selected<php>}</php>">
+              <a href="{:U('course/Album/index')}">全部</a>
+            </li>
+            <!--一级-->
+            <volist name="selCate[0]" id="vo">
+              <li class="<eq name='vo.zy_currency_category_id' value='$selectedCates[0]'>selected</eq>" >
+                <a href="{:U('course/Album/index',array_merge($default_params,['cid'=>$vo['zy_currency_category_id']]))}">{$vo['title']}</a>
+              </li>
+            </volist>
+          </ul>
+          <php>
+            unset($selCate[0]);
+            $level = 0;
+            $cate_params = '';
+          </php>
+          <!--子级分类-->
+          <volist name="selCate" id="subCate">
+            <php>
+              if(!$subCate){
+                continue;
+              }
+              $cate_params .= ','.$selectedCates[$level];
+              $level++;
+            </php>
+            <ul class="select-list">
+              <li class="<php>if(!$selectedCates[$level]){</php>selected<php>}</php>">
+                <a href="{:U('course/Album/index',array_merge($default_params,['cid'=>$cate_params]))}">全部</a>
+              </li>
+              <!--二级-->
+              <volist name="subCate" id="vo">
+                <li class="<eq name='vo.zy_currency_category_id' value='$selectedCates[$level]'>selected</eq>">
+                  <a href="{:U('course/Album/index',array_merge($default_params,['cid'=>$cate_params.','.$vo['zy_currency_category_id']]))}">{$vo['title']}</a>
+                </li>
+              </volist>
+            </ul>
+          </volist>
+        </dt>
+        <!-- <dd class="clearfix J_select" data-type="tid">
+        <span>按讲师：</span>
+        <ul class="select-list J_teach_more">
+        <li class="<if condition="$_GET['tid'] eq ''">selected</if>">
+        <a data-id="0" data-type="tid" href="javascript:;">全部</a>
+        </li>
+        <volist name="teachers" id="tVo">
+        <li class="<if condition="$tVo['id'] eq $_GET['tid']">selected</if>" >
+        <a data-id="{$tVo['id']}" data-type="tid" href="javascript:;">{$tVo['name']}</a>
+        </li>
+        </volist>
+        <a class="select_hide" href="javascript:;">更多↓</a>
+        </ul>
+        </dd> -->
+      <php>if(OPEN_SCHOOL){</php>
+      <dd class="clearfix J_select" data-type="mhm_id">
+        <span>按机构：</span>
+        <ul class="select-list J_teach_more">
+          <li class="<if condition="$_GET['mhm_id'] eq ''">selected</if>">
+            <a data-id="0" data-type="mhm_id" href="javascript:;">全部</a>
+          </li>
+          <volist name="school" id="sVo">
+            <li class="<if condition="$sVo['id'] eq $_GET['mhm_id']">selected</if>" >
+              <a data-id="{$sVo['id']}" data-type="mhm_id" href="javascript:;">{$sVo['title']}</a>
+            </li>
+          </volist>
+          <a class="select_hide" href="javascript:;">更多↓</a>
+        </ul>
+      </dd>
+      <php>}</php>
+      <php>if(!empty($years)){</php>
+      <dd class="clearfix J_select" data-type="ctime">
+        <span>按年份：</span>
+        <ul class="select-list" style="height:auto">
+          <volist name="years" id="yvo">
+            <li><a data-id="{$yvo}" href="javascript:;">{$yvo}</a></li>
+          </volist>
+          <a class="select_hide" href="javascript:;" style="display:none;">更多↓</a>
+        </ul>
+      </dd>
+      <php>}</php>
+    </dl>
+  </div>
+  <div class="content-card">
+    <dl class="card-body">
+      <dt>
+        <div class="nav-item <if condition="$_GET['order'] eq '' ">active</if>">
+          <a data-id="" data-type="order" href="javascript:;" id="order">综合排序</a>
+        </div>
+        <div class="nav-item <if condition="$_GET['order'] eq 'new' ">active</if>">
+          <a data-id="new" data-type="order" href="javascript:;">最新</a>
+        </div>
+        <div class="nav-item price_btn <if condition="($_GET['sort'] eq 'price_up') or ($_GET['sort'] eq 'price_down')">active</if>">
+          <if condition="$_GET['sort'] neq ''">
+            <if condition="$_GET['sort'] eq 'price_up'">
+              <a href="javascript:;" data-type="sort" data-id="price_down" <if condition="($_GET['sort'] eq 'price_up') or ($_GET['sort'] eq 'price_down')">active</if>">从低到高</a>
+              <elseif condition="$_GET['sort'] eq 'price_down'"/>
+              <a href="javascript:;" data-type="sort" data-id="price_up" <if condition="($_GET['sort'] eq 'price_up') or ($_GET['sort'] eq 'price_down')">active</if>">从高到低</a>
+              <else/>
+              <a href="javascript:;">价格排序</a>
+            </if>
+            <else/>
+            <a href="javascript:;">价格排序</a>
+          </if>
+
+          <div class="price_sort_box">
+            <ul class="price_ara_ul">
+              <if condition="$_GET['sort'] eq 'price_up'">
+                <li data-type="sort" data-id="price_down">从高到低</li>
+                <elseif condition="$_GET['sort'] eq 'price_down'"/>
+                <li data-type="sort" data-id="price_up">从低到高</li>
+                <else/>
+                <li data-type="sort" data-id="price_up">从低到高</li>
+                <li data-type="sort" data-id="price_down">从高到低</li>
+              </if>
+            </ul>
+          </div>
+        </div>
+        <div class="nav-item price_ara">
+          <a href="javascript:;">价格区间<i class="icon-02"></i></a>
+          <div class="price_ara_box">
+            <ul class="price_ara_ul">
+              <li data-type="lower" class="<if condition="$lower eq '1'">selected</if>" data-id="1">不限</li>
+              <li data-type="lower" class="<if condition="$lower eq '1,99'">selected</if>" data-id="1,99">￥1-99</li>
+              <li data-type="lower" class="<if condition="$lower eq '100,499'">selected</if>" data-id="100,499">￥100-499</li>
+              <li data-type="lower" class="<if condition="$lower eq '500,1000'">selected</if>" data-id="500,1000">￥500-1000</li>
+              <li data-type="lower" class="<if condition="$lower eq '1000,'">selected</if>" data-id="1000,">￥1000以上</li>
+            </ul>
+            <div class="price_ara_sw">
+              <input placeholder="￥" type="text" name="lower">
+              <span>-</span>
+              <input placeholder="￥" type="text" name="toper">
+              <a class="sub" data-type="lower" href="javascript:;">确定</a>
+            </div>
+          </div>
+        </div>
+      </dt>
+    </dl>
+
+  </div>
+  <div class="taoke_box">
+    <ul class="taokelist J_list">
+      <php>if($album_list['data']){</php>
+      <volist name="album_list.data" id="vo">
+        <li>
+          <div class="info">
+            <form action="{:U('course/PayVideo/checkPay')}" method="POST" target="_blank" class="pay_form">
+              <input type="hidden" value="{$vo['id']}" name="vid" />
+              <input type="hidden" value="zy_album" name="check_type" />
+              <input type="hidden" value="套餐：{$vo['album_title']}" name="title" />
+              <input type="hidden" value="{$vo['price']}" name="money" />
+              <input type="hidden" value="{:U('course/PayVideo/index',['vst'=>$vo['pay_url']])}" name="pay_url" />
+            </form>
+            <a href="{:U('course/Album/view',array('id'=>$vo['id']))}" style="position: relative;"><img class="lazyload" data-original="{:getCover($vo['cover'],400,220)}" alt="">
+
+              <!-- 显示活动类型 -->
+              <if condition="$vo['has_event'] eq 1">
+                <span class="huodong">
+                  <if condition="$vo['event_type_info']['type_code'] eq 1">
+                    <i class="icon icon-zhekoudazhe" style="transform: rotateY(180deg);"></i> 
+                    <elseif condition="$vo['event_type_info']['type_code'] eq 2"/>
+                    <i class="icon icon-icon-test-copy"></i>
+                    <elseif condition="$vo['event_type_info']['type_code'] eq 5"/>
+                    <i class="icon icon-miaosha"></i>
+                  </if>
+                  {$vo['event_type_info']['text']}
+                </span>
+              </if>
+            </a>
+            <div class="txt">
+              <h3><a href="{:U('course/Album/view',array('id'=>$vo['id']))}">{:mStr($vo['album_title'],20)}</a></h3>
+              <p>{:mStr(t($vo['album_intro']),50)}</p>
+              <div class="intro">
+                <div class="fl">讲师：
+                  <volist name="vo.teachers" id="tvo">
+                    <a href="{:U('classroom/Teacher/view',array('id'=>$tvo['id']))}">
+                      <span>{:mStr(t($tvo['name']),10)}</span>
+                    </a>
+                  </volist>
+                </div>
+              </div>
+              <div class="intro">
+                <div class="fl">收藏数：<span>{$vo['collect_count']}</span></div>
+                <div class="fl">浏览数：<span><php>if($marketConf['view_switch'] == 1) {</php>{$vo['view_nums_mark']}<php>}else{</php>{$vo['view_nums']}<php>}</php></span></div>
+                <div class="fl">学员数：<span><php>if($marketConf['order_switch'] == 1) {</php>{$vo['order_count_mark']}<php>}else{</php>{$vo['order_count']}<php>}</php></span></div>
+              </div>
+            </div>
+          </div>
+          <div class="group">
+            <ul class="leftlist">
+              <volist name="vo.video" id="val">
+                <li <if condition="$key eq (count($vo['video']) - 1)"> style="background: none;"</if> >
+                  <if condition="$val['type'] eq 2">
+                    <a href="{:U('live/Index/view',array('id'=>$val['id']))}">
+                      <else />
+                      <a href="{:U('course/Video/view',array('id'=>$val['id']))}">
+                      </if>
+                      <img class="lazyload" data-original="{:getCover($val['cover'],140,78)}" alt="{$val['video_title']}">
+                    </a>
+                    <p>{:mStr($val['video_title'],10)}</p>
+                    <span style="color: #fe6d00;text-decoration :line-through;">¥{$val['t_price']}</span>
+                  </li>
+                </volist>
+              </ul>
+              <div class="rightbox">
+                <div class="rightbox-item">
+                  <div class="price">
+                    <div class="num">共有<span><php>echo count($vo['video']);</php></span>门课程</div>
+                    <if condition="$vo['price']">
+                      <span class="c2"><em>¥</em> {$vo['price']}</span>
+                      <else/>
+                      <span class="c2" style="color: #55bc61">免费</span>
+                    </if>
+                    <span class="c3">原价：¥ {$vo['oPrice']}</span>
+                  </div>
+                  <if condition="$vo['isBuy']">
+                    <a href="{:U('course/Album/view',array('id'=>$vo['id']))}">已购买</a>
+                    <else />
+                    <a href="javascript:;" class="charge_video">立即购买</a>
+                  </if>
+                </div>
+              </div>
+            </div>
+          </li>
+        </volist>
+        <php>}else{</php>
+        <include file="__THEME__/no_data" />
+        <php>}</php>
+      </ul>
+      <php>if($album_list && $album_list['totalPages'] >1 ){</php>
+      <div class="page">
+        <div class="pagebox">
+          {$album_list.html}
+        </div>
+      </div>
+      <php>}</php>
+    </div>
+
+    <div class="clear"></div>
+
+  </div>
+</div>
+<script type="text/javascript">
+//购买操作
+$('a.charge_video').on('click',function () {
+  if(MID == 0){
+    reg_login();
+    return false;
+  }
+  var form  = $(this).parents('.group').siblings('.info').find('.pay_form');
+  var vid   = form.find('input:hidden[name="vid"]').val();
+  var vtype = form.find('input:hidden[name="check_type"]').val();
+
+  if(!vid || !vtype){
+    ui.error('参数错误');
+    return false;
+  }
+
+  var money = form.find('input:hidden[name="money"]').val();
+
+  if(money <= 0){
+    ui.confirm('确定加入该套餐？', {
+      yes: function () {
+        $.post(U("course/PayVideo/add_order"), {vid: vid, vtype: vtype}, function (data) {
+          if(data.status == 1){
+            ui.success(data.info, {
+              end: function() {
+                window.location.reload();
+              }
+            });
+            return false;
+          } else {
+            ui.error(data.info);
+            return false;
+          }
+        }, 'json');
+      }
+    });
+    return false;
+  }
+
+  $.post(U("course/PayVideo/checkPay"),form.serialize(),function(data){
+    if(data.status == 1){
+      window.location.href = form.find('input:hidden[name="pay_url"]').val();
+    } else if(data.status == 9){
+      ui.error(data.info, function(){
+        window.location.reload();
+      });
+    } else {
+      ui.error(data.info);
+      return false;
+    }
+  },'json');
+});
+
+var uid = '{$uid}';
+
+//隐藏显示 加载更多
+$(function(){
+  $('.J_search dd').each(function(index, element) {
+    $(element).attr('data-height',$(element).height());
+    if($(".J_teach_more").height()>=46){
+      $(element).find('.select_hide').show();
+      $(element).find('ul').css({'height':'46px'});
+      $(element).find('.select_hide').click(function(e) {
+        if($(element).find('ul').height()>46){
+          $(".J_teach_more").css({'height':'46px'});
+          $(element).find('.select_hide').html('更多↓');
+        }else{
+          $(".J_teach_more").css({'height':"auto"});
+          $(element).find('.select_hide').html('收起↑');
+        }
+      });
+    }
+  });
+});
+
+//分页
+$(".pagebox a").click(function(e){
+  e = e || window.event;
+  if(e.preventDefault) {
+    e.preventDefault();
+    e.stopPropagation();
+  }else{
+    e.returnValue = false;
+    e.cancelBubble = true;
+  }
+  $(this).removeAttr('href');
+  var type = 'p',
+  value = $(this).attr('p'),
+  replace = {p:value},
+  baseUrl = "{:U('course/Album/index')}";
+  window.location.href = getRequestUrl(type,value,baseUrl,replace);
+});
+
+//同步请求
+$(".select-list li a,.card-body .nav-item a,.price_ara_ul li").click(function(){
+  var _this = this;
+  var type = $(_this).data("type"),
+  value = $(_this).data("id"),
+  baseUrl = "{:U('course/Album/index')}",
+  replace = {p:1};
+  if(type == 'lower'){
+    if(!value){
+      var up = $("input[name='lower']").val();
+      var down = $("input[name='toper']").val();
+      if(up.match(/^\d+$/) && down.match(/^\d+$/)){
+        value = up+','+down;
+      }else{
+        ui.error("请输入数字");
+        return false;
+      }
+    }
+  }
+  window.location.href = getRequestUrl(type,value,baseUrl,replace);
+});
+
+//收藏套餐
+function collectAlbum(cate,id){
+  if(uid<=0){
+    reg_login();
+    return;
+  }
+  var type = $(cate).attr('data-type');
+  $.ajax({
+    type: 'POST',
+    url:"{:U('course/Public/collect')}",
+    data:{type:type,sctype:1,source_id:id,is_video:3},
+    dataType:"json",
+    cache: false,
+    success: function(data){
+      if(data.status == '0'){
+        ui.error(data.info);
+      } else {
+        ui.success(data.info, {
+          end: function() {
+            window.location.reload();
+          }
+        });
+//$(cate).removeClass().addClass("wenda-gz-Toggle");
+if(type == 1){ //收藏
+  $(cate).html('取消收藏');
+  $(cate).attr('data-type',0);
+}else{
+  $(cate).html('收藏套餐');
+  $(cate).attr('data-type',1);
+}
+}
+},
+});
+}
+
+</script>
+<include file="__THEME__/public_footer" />

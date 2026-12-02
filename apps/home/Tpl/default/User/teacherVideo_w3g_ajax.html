@@ -1,0 +1,76 @@
+<if condition="$_GET['tab'] eq 'course'">
+
+    <if condition="$course_data['data']">
+        <volist name="course_data['data']" id="l">
+                <li>
+                    <a href="{:U('course/Video/view',array('id'=>$l['id']))}" class="img"><img src="{:getCover($l['cover'] , 222,144)}"/></a>
+                    <div class="position-rt-float">
+                        <php>if($l['is_activity'] == 0){</php>
+                        <span class="position-rt-float-a">审核未通过</span>
+                        <php>}else if($l['is_activity'] == 2 || $l['is_activity'] == 3){</php>
+                        <span class="position-rt-float-a">审核中</span>
+                        <php>}else{</php>
+                        <if condition="$l['is_activity'] eq 4">
+                            <span class="position-rt-float-a">添加章节</span>
+                        </if>
+                        <!--<span  style="float:left;"  class="position-rt-float-a" onclick="doClick('uploadvideo')"><a href="{:U('home/User/updateVideo','id='.$l['id'])}" class="a1">修改</a></span>-->
+                        <span  style=" margin-left:15px;"  class="position-rt-float-b iconfontNEW" onclick="delvideo(this,'{$l.id}')">&#xe690;</span>
+                        <php>}</php>
+                    </div>
+                    <h2><a href="{:U('course/Video/view',array('id'=>$l['id']))}">{:mStr($l['video_title'],10)}</a></h2>
+                    <div class="user-imglistbt">
+                                    <span>
+                                        <php>if($marketConf['order_switch'] == 1) {</php>{$l['video_order_count_mark']}<php>}else{</php>{$l['video_order_count']}<php>}</php>人购买</span><span style="margin-left:15px;">{$l.video_collect_count}人收藏
+                                    </span>
+                    </div>
+                </li>
+            </volist>
+    </if>
+
+<elseif condition="$_GET['tab'] eq 'live'"/>
+
+    <if condition="$live_data['data']">
+        <volist name="live_data['data']" id="l">
+                <li>
+                    <a href="{:U('live/Index/view',array('id'=>$l['id']))}" class="img"><img src="{:getCover($l['cover'] , 222,144)}"> </a>
+                    <div class="position-rt-float">
+                        <php>if($l['is_activity'] == 2 || $l['is_activity'] == 3  || $l['is_activity'] == 5  || $l['is_activity'] == 6){</php>
+                        <span class="position-rt-float-a">审核中</span>
+                        <php>}else{</php>
+                        <span  style=" margin-left:15px;"  class="position-rt-float-b iconfontNEW" onclick="delvideo(this,'{$l.id}')">&#xe690;</span>
+                        <php>}</php>
+                    </div>
+                    <h2><a href="{:U('course/Video/view',array('id'=>$l['id']))}">{:mStr($l['video_title'],10)}</a></h2>
+					<!-- 新增购买收藏  -->
+					<div class="user-imglistbt">
+                        <span>
+                           <php>if($marketConf['order_switch'] == 1) {</php>{$l['video_order_count_mark']}<php>}else{</php>{$l['video_order_count']}<php>}</php>人购买</span><span style="margin-left:15px;">{$l.video_collect_count}人收藏
+                        </span>
+                    </div>
+                </li>
+            </volist>
+    </if>
+
+<elseif condition="$_GET['tab'] eq 'under_course'"/>
+
+    <if condition="$under_course_data['data']">
+        <volist name="under_course_data['data']" id="l">
+            <li>
+                <a href="{:U('course/LineClass/view',array('id'=>$l['course_id']))}" class="img"><img src="{:getCover($l['cover'] , 222,144)}"> </a>
+
+                <div class="position-rt-float">
+                    <php>if($l['is_activity'] == 0){</php>
+                    <span class="position-rt-float-a">审核中</span>
+                    <php>}else{</php>
+                    <!--<span  style="float:left;"  class="position-rt-float-a" onclick="doClick('uploadvideo')"><a href="{:U('home/User/updateLineClass',array('id'=>$l['course_id']))}" class="a1">修改</a></span>-->
+                    <span  style=" margin-left:15px;"  class="position-rt-float-b iconfontNEW" onclick="delLineClass(this,'{$l.course_id}')">&#xe690;</span>
+                    <php>}</php>
+                </div>
+
+                <h2><a href="{:U('course/LineClass/view',array('id'=>$l['course_id']))}">{:mStr($l['course_name'],10)}</a></h2>
+                <div class="user-imglistbt"><span><php>if($marketConf['order_switch'] == 1) {</php>{$l['course_order_count']}<php>}else{</php>{$l['video_order_count']}<php>}</php>人购买</span></div>
+            </li>
+        </volist>
+    </if>
+
+</if>

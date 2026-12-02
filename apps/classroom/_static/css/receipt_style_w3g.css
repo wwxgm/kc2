@@ -1,0 +1,50 @@
+body{background: #f0f0f2;}
+/*优惠券*/
+.divBox,.divBox>img{width:100%;}
+.divBox{position:relative;}
+li .divBox p{position:absolute;}
+.divBox .Use,.divBox .divBoxTltle{color:white;}
+.divBox .Use{top: 44%;left: 7%;font-size:18px;}
+.divBox .divBoxTltle{top:10%;left:50%;}
+.divBox .divBoxTltle>.num{font-size:22px;color: white;padding-right:10px;}
+.divBox .divBoxTltle>span:nth-child(3){color: #308CAB;}
+
+.divBox .divBoxDay,.divBox .divBoxlimit{left: 45%;color:#308CAB;}
+.divBox .divBoxDay{top:40%;}
+.divBox .divBoxlimit{top:55%;}
+.divBox .divBoxBot{bottom:6%;left:1%;color:#666666;}
+@media screen and (max-width: 362px){
+    .divBox .divBoxDay,.divBox .divBoxlimit{left: 35%;color:#308CAB;}
+}
+/*余额券*/
+.yueyouxiao{left:50%;top:40%;font-size: 16px;color:#308CAB;}
+/*课程券*/
+.kecheng{top:10%;right:5%}
+.kecheng{color:#308CAB}
+.kecheng>.num{font-size:20px;color:#fff;padding-right:10px;text-overflow:ellipsis;overflow:hidden;white-space:nowrap;display:inline-block;width:131px}
+
+
+.vip_center{overflow: hidden;position:relative;}
+section{padding: 0 4%;}
+.vip_center .receipt_font{font-size: 24px;color: #333;background-color:white;}
+.vip_center .receipt_mine{font-size: 14px;color: #8D8D8D;position:absolute;top:0;right:5%;}
+.receipt_list li{float: left;height:42px;width: 20%;text-align: center}
+.receipt_list li a{color: #333;font-size: 16px;line-height: 42px;}
+.receipt_list .on a{color: #00BED4;border-bottom: 1px solid #00BED4;height: 41px;}
+.receipt_list{height: 42px;clear:both;}
+.content_list ul{width: 100%;}
+.content_list li{width: 100%;margin: 30px auto;}
+.content_list li .left_box{float: left;border-radius: 10px;height: 100%; }
+.content_list li .left_box .num{font-size: 28px;font-weight: bold;font-family: "微软雅黑";}
+.content_list li .left_box .fracture{font-size: 16px;text-indent: 6px;display: inline-block;}
+.content_list li .left_box .coupon{font-size: 12px;color: #fff;border-radius: 4px;display: inline-block;padding: 0 2px;margin-left: 6px;}
+.content_list li .left_box p{margin-left: 10px;}
+.content_list li .left_box .first_p{margin-bottom: 16px;}
+.content_list li .left_box .second_p{font-size: 12px;color: #656565;margin-bottom: 16px;}
+.content_list li .left_box .three_p{font-size: 12px;color: #656565;margin-bottom: 16px;}
+.content_list li .left_box .four_p{font-size: 12px;color: #888;}
+.content_list a{float: left;color: #fff;font-size:16px;display: block;text-align: center;}
+@media screen and (min-width: 700px) and (max-width:1024px) { .content_list li{width: 70%;}}
+.content_list li .left_box .three_p span,.content_list li .left_box .second_p span{font-size: 12px;color: #f77a7a;}
+.header{width:100%;height: 100%;padding:0;background-color:#f0f0f2;}
+.receipt_list>ul{overflow:hidden;border-bottom:1px solid #DEDFDF;padding: 0 4%;}

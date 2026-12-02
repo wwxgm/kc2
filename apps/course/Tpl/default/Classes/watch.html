@@ -1,0 +1,1810 @@
+<include file="__THEME__/public_header" />
+
+<link href="__APP__/css/video.css" rel="stylesheet" type="text/css" />
+<link rel="stylesheet" href="__THEME__/js/layer/theme/default/layer.css">
+<php>if(empty($_SESSION['mid'])){</php>
+<include file="__THEME__/reg_login" />
+<php>}</php>
+<style>
+    .video_rinfo-con .fl .grade-back-set{background-image:url(__APP__/icon/icon.png);background-position:-159px -218px;height:18px;margin-top:3px}
+    .search_index_val>div{z-index: 0;}
+    .aplayer .aplayer-info .aplayer-controller .aplayer-time .aplayer-icon:hover path{fill: #666!important;}
+    .aplayer .aplayer-info .aplayer-controller .aplayer-time .aplayer-icon path{fill: #666!important;}
+    .baoliwei_video{z-index: 999;position: absolute;width: 100%;bottom:0}
+    .baoliwei_video div{z-index: 999}
+    [class^="icon-"], [class*="icon-"] {background-image: url('../icon/icon.png');display: inline-block;vertical-align: middle;}
+    .video-top{z-index: 1000;position: absolute;}
+    .marquee_content1{position: absolute;width: max-content;height: 1rem;color: red;font-size: 1rem;opacity: 40;z-index: 1001;top: 70px;}
+</style>
+
+<!-- 遮罩层 -->
+<div class="mask"></div>
+<div class="clear"></div>
+
+<!--
+<div class="coursebox f-cb" id="j-coursebox">-->
+<div class="g-mn2c m-courselb">
+    <div id="video_play1" class="m-courselearn">
+        <!--左边视屏头部标题系列-->
+        <div class="video-top">
+            <div class="video-top-l">
+                <if condition="$_GET['is_look']"><a href="{:U('course/Classes/view',array('id'=>$aid,'is_look'=>1))}"><else/><a href="{:U('course/Classes/view',array('id'=>$aid))}"></if><i class="video-fh"></i><span>返回课程主页&nbsp;&nbsp;&nbsp;|</span></a>
+            </div>
+            <div class="video-top-con">
+                <a class="cl-pre" id="j-prev" href="#"></a>
+                <h2>{$video_title}</h2>
+                <a class="cl-next" id="j-next" href="#"></a>
+            </div>
+            <div class="video-top-r">
+                <!--<eq name="is_free" value="0"><a id="buyNowTop" href="javascript:;" class="fl">购买课程</a></eq>-->
+                <if condition=" $is_colle eq 0">
+                    <a class="wenda-gz fr" href="javascript:;" onClick="collectVideo(this,{$vid})" title="收藏课程"></a>
+                    <else />
+                    <a class="wenda-gz-Toggle"  href="#" title="已收藏此课程"></a>
+                </if>
+            </div>
+        </div>
+        <!--end-->
+
+        <!-- zhangr - start - video -->
+        <div class="learn-box" id="video_stop"></div>
+        <!---视屏提示-->
+        <div class="vedioPlay-msg" style="display: none">
+            <div class="vedioPlay-msgbox">
+                <p>继续学习，请点击<a href="{:U('course/Classes/view','id='.$aid)}">立即购买</a></p>
+            </div>
+        </div>
+        <!--视屏提示结束-->
+
+        <div class="video_player_box">
+            <php>if($video_type == 1){</php>
+            <!--课程为视频-->
+                <!--视频存储在cc-->
+                <if condition="$video_upload_room eq 4">
+                    <div class="learn-box" id="vplayer" style="z-index: 455" >
+                        <div class="marquee_content" id="marquee_content"></div>
+                        <script src="https://p.bokecc.com/player?vid={$videokey}&siteid={$ccvideo_config['cc_userid']}&autoStart=true&width=100%&height=100%&playertype=1" type="text/javascript"></script>
+                    </div>
+                    <script type="text/javascript">
+                        var currentTime = 0; // 播放进度
+                        var duration    = 0; // 视频总时长
+                        var record_time = 0; // 学习记录时间
+                        var learntime   = 0; // 学习总时长
+                        var speed       = parseInt("{$marquee.times}");     // 跑马灯重现时间
+                        var show_time   = parseInt("{$marquee.show}");      // 跑马灯显示时长
+                        var per_time    = show_time + speed;                // 
+                        var storage     = window.localStorage;storage.clear();
+                        var marquee_on  = "{$marquee.is_open}";             // 是否开启跑马灯
+                        var popup_time  = parseInt("{$popup_problem_time}");// 弹题时间
+                        var is_drag     = parseInt("{$is_drag}");           // 控制拖动进度条【1：可拖动，0：不可拖动】
+                        var learn_record= parseInt("{$learn_record_time}");      // 记忆播放时间
+                        var content    = "{$marquee.content}";
+
+                        // 未初始化时进行拖动
+                        if(!is_drag){
+                            storage.setItem('play_time', 0);
+                        }
+
+                        //监听播放时间
+                        function setTime(){
+                            learntime = learntime+1;
+                        }
+                        
+                        //播放器初始化完成回调
+                        function on_CCH5player_ready(obj) {
+                            $(function(){
+                                if(learn_record){
+                                   obj.videoElement.currentTime = learn_record; 
+                                   storage.setItem('play_time', learn_record);
+                                }
+                                // 初始化完成未播放时拖动进度
+                                if(!is_drag){
+                                    var play_time = parseInt(storage.getItem('play_time'));
+                                    currentTime   = Math.floor(obj.videoElement.currentTime);
+                                    if( currentTime-play_time>1 ){
+                                        obj.videoElement.currentTime = play_time;
+                                    }
+                                }
+                                //使用事件监听方式捕捉事件
+                                obj.videoElement.addEventListener("timeupdate",function(){
+                                    //用秒数来显示当前播放进度
+                                    currentTime = Math.floor(obj.videoElement.currentTime);
+                                    //视频总时长
+                                    duration    = Math.floor(obj.videoElement.duration);
+                                    // 拖动进度
+                                    if(!is_drag){
+                                        var play_time = parseInt(storage.getItem('play_time'));
+                                        if( currentTime-play_time>1 ){
+                                            obj.videoElement.currentTime = play_time;
+                                        }
+                                        if(currentTime != play_time){
+                                            storage.setItem('play_time', currentTime);
+                                        }
+                                    }
+                                    // 学习记录
+                                    record_time = storage.getItem('record_time');
+                                    if(record_time != currentTime && currentTime > 0 && currentTime % 4 == 0 ){
+                                        addLearnLog(currentTime, duration, 0);
+                                        storage.setItem('record_time', currentTime);
+                                    }
+                                    // 跑马灯
+                                    if(marquee_on){
+                                        $("#marquee_content").text(content);
+                                        var exsit_time = storage.getItem('marquee_time');
+                                        var yu         = (currentTime+1)%(per_time/1000);
+                                        if( exsit_time != currentTime && (yu == 0 || currentTime == 1) ){
+                                            marqueeOn();
+                                            storage.setItem('marquee_time', currentTime);
+                                        }
+                                    }
+                                    // 弹题
+                                    if(popup_time){
+                                        var pop_time = storage.getItem('pop_time');
+                                        if( pop_time != currentTime && currentTime == popup_time ){
+                                            obj.videoElement.pause();
+                                            ui.box.load("{:U('course/Video/popupProblem',array('course_hour_id'=>$sid, 'is_cc'=>1))}", "请回答以下试题",'',{},'GET',{shadeClose: false,closeBtn:0});
+                                            storage.setItem('pop_time', currentTime);
+                                        }
+                                    }
+                                },false);
+                            });
+                        }
+
+                        //开始播放回调
+                        function on_CCH5player_play() {
+                            setLearntime = setInterval(setTime, 1000);
+                        }
+
+                        //暂停播放回调
+                        function on_CCH5player_pause() {
+                            clearInterval(setLearntime);
+                            addLearnLog(currentTime , duration , 1);
+                        }
+
+                        //播放完成回调
+                        function on_CCH5player_ended() {
+                            clearInterval(setLearntime);
+                            addLearnLog(currentTime , duration , 1);
+                            $.ajax({
+                                type: "POST",
+                                url:"{:U('course/Classes/getNextSection')}",
+                                data:{vid:"<php>echo $_GET['id'];</php>",sid:"<php>echo $_GET['s_id'];</php>"},
+                                dataType:"json",
+
+                                success:function(data){
+                                    if(data){
+                                        setTimeout(function(){
+                                            window.location.href = data;
+                                        }, 800);
+                                    }
+                                }
+                            });
+                        }
+
+                        //添加观看记录
+                        function addLearnLog(timespan , total_time,is_true){
+                            var t          = parseInt(timespan);
+                            var total_time = parseInt(total_time);
+                            //player_seek_time = is_true ? t : 0;
+                            var video_type = "{$video_type}";
+
+                            if((t && (t % 4 == 0)) || is_true == 1){
+                                $.ajax({
+                                    type: "POST",
+                                    url:"{:U('course/Video/updateLearn')}",
+                                    data:{time:t,player_seek_time:learntime,vid:"<php>echo $_GET['id'];</php>",sid:"<php>echo $_GET['s_id'];</php>",totaltime:total_time,is_true:is_true,type:video_type},
+                                    dataType:"json",
+                                    success:function(){
+                                    }
+                                });
+                            }
+                        }
+                        // 跑马灯
+                        function marqueeOn(){
+                            var timer       = 0;                                // 定时器
+                            var win_width   = $(".CCH5playerContainer").width(); // 获取并计算初始宽度
+                            var win_height  = $(".CCH5playerContainer").height();// 获取并计算初始高度
+                            var _left       = 0;                                // 跑马灯位置左距
+                            var _top        = 0;                                // 跑马灯位置高度
+                            var mar_wid     = 0;                                // 跑马灯宽带
+                            var mar_het     = 0;                                // 跑马灯高度
+                            // 监听窗口大小变动
+                            $(window).resize(function(){
+                                if($('#vplayer').height()){
+                                    win_width   = $(".CCH5playerContainer").width();
+                                    win_height  = $(".CCH5playerContainer").height();
+                                }else{
+                                    win_width   = window.innerWidth;
+                                    win_height  = window.innerHeight;
+                                }
+                            });
+                            //随机位置
+                            function randomLocation(){
+                                mar_wid = parseInt($('#marquee_content').css('width'));
+                                mar_het = parseInt($('#marquee_content').css('height'));
+                                _top    = parseInt(Math.random()*(win_height-mar_het),10);
+                                _left   = parseInt(Math.random()*(win_width-mar_wid),10);
+                            }
+                            //隐藏跑马灯
+                            function close(){
+                                $('.marquee_content').css('opacity','0');
+                                clearInterval(marquee_show);
+                            }
+
+                            var marquee_show = setInterval(marquee, per_time);
+                            function marquee(){
+                                randomLocation();
+                                $(".marquee_content").css( { left : _left, top : _top, opacity : '1' } );
+                                // 关闭跑马灯
+                                setTimeout(close, show_time);
+                            }
+                        }
+
+                        function isQuestion(){
+                            $.post("{:U('course/Video/isQuestion')}", $('form').serialize(), function(data) {
+                                if(data.status == 1) {
+                                    ui.success(data.info);
+                                    setTimeout(function (args) {
+                                        ui.box.close();
+                                    },1000);
+                                    setTimeout(function () {
+                                        listenerRight();
+                                    },1500);
+                                    return false;
+                                } else {
+                                    $('.lu-ms-tim,.test-paper .fz').show(100);
+                                    ui.error(data.info);
+                                    $('.query_btn_a').removeAttr('onclick').html('换一题').attr('onclick','query()');
+                                    return false;
+                                }
+                            }, 'json');
+                        }
+
+                        function query(){
+                            ui.box.close();
+                            setTimeout(function(){
+                                ui.box.load("{:U('course/Video/popupProblem',array('course_hour_id'=>$_GET["s_id"],'exams_nct'=>9))}", "请继续回答以下试题",'',{},'GET',{shadeClose: false,closeBtn:0});
+                            },1000);
+                        }
+
+                        function listenerRight(){
+                            console.log('listener in');
+                            var aa = document.querySelector("div[id^='layui-layer']");
+                            if( !aa ){
+                                console.log('box closed');
+                                document.querySelector('video[id^="cc_"]').play();
+                            }
+                        }
+                    </script>
+                <elseif condition="$video_upload_room eq 7" />
+                    <!--保利威存储-->
+                    <script src='//player.polyv.net/script/polyvplayer.min.js'></script>
+                    <div class="marquee_content1" id="marquee_content1"></div>
+                    <div style="z-index: 455;top:70px" id='plv_{$vvid}' class="baoliwei_video"></div>
+                    <script>
+                        var token = '<?php echo $token; ?>';
+                        var vid = '<?php echo $vvid; ?>';
+                        var start_play    = parseInt("{$learn_record_time}");//已观看时间
+                        //console.log(token)
+                        var player = polyvObject('#plv_'+vid).videoPlayer({
+                            'width':'100%',
+                            'height':'100%',
+                            'vid' : vid,
+                            'forceH5':true ,
+                            'autoplay':true,
+                            'hideSwitchPlayer':true, //禁止h5与flash播放器切换
+                            //'ban_seek':'on', //播放器将会彻底禁止拖拽
+                            'ban_seek_by_limit_time':'on',
+                            'watchStartTime':start_play,//从第几秒开始播放，需少于视频时长
+                            'playsafe': token,
+                            //'code':'eduline',
+                            'flashParams':{'wmode':'window','allowScriptAccess':'always','allowFullScreen':'true'}
+                        });
+                        //
+                        var play_time = 0; // 播放进度
+                        var total_time    = 0; // 视频总时长
+                        var time_v = 0; // 学习记录时间
+                        //var learntime   = 0; // 学习总时长
+                        var storage     = window.localStorage;storage.clear();
+                        var popOb_time  = parseInt("{$popup_problem_time}");// 弹题时间
+                        var is_drag     = parseInt("{$is_drag}");           // 控制拖动进度条【1：可拖动，0：不可拖动】
+
+                        var speed       = parseInt("{$marquee.times}");     // 跑马灯重现时间
+                        var show_time   = parseInt("{$marquee.show}");      // 跑马灯显示时长
+                        var marquee_on  = parseInt("{$marquee.is_open}");             // 是否开启跑马灯
+                        var content    = "{$marquee.content}";
+                        var per_time    = show_time + speed;
+                        //console.log(marquee_on);
+                        // 未初始化时进行拖动
+                        if(!is_drag){
+                            storage.setItem('play_record_v', 0);
+                        }
+                        //开始播放视频
+                        window.s2j_onVideoPlay = function(){
+                            intervals=setInterval(setLearntime,1000);
+                        }
+                        //暂停播放
+                        window.s2j_onVideoPause  = function(){
+                            clearInterval(intervals);
+                            var times      = parseInt(player.j2s_getCurrentTime());
+                            var total_time = parseInt(player.j2s_getDuration());
+                            //记录播放时间,大于2秒记录
+                            if(times > 2){
+                                addLearnLog(times , total_time,1);
+                            }
+                        };
+                        //播放结束
+                        window.s2j_onPlayOver = function(){
+                            clearInterval(intervals);
+                            var times      = parseInt(player.j2s_getCurrentTime());
+                            var total_time = parseInt(player.j2s_getDuration());
+                            if(times > 2){
+                                addLearnLog(times , total_time,1);
+                            }
+                            if( total_time != 0 && times >= total_time ){
+                                // 获取下一解锁课时并跳转
+                                $.ajax({
+                                    type: "POST",
+                                    url:"{:U('course/Classes/getNextSection')}",
+                                    data:{vid:"<php>echo $_GET['id'];</php>",sid:"<php>echo $_GET['s_id'];</php>"},
+                                    dataType:"json",
+                                    success:function(data){
+                                        if(data){
+                                            var height = $('.baoliwei_video').height();
+                                            var width = $('.baoliwei_video').width();
+                                            var index = ui.open({
+                                                type:3,
+                                                icon:2,
+                                                shade: [0.7, '#fff'], //0.1透明度的白色背景
+                                                offset: [height / 2+'px', width / 2+'px'],
+                                            });
+                                            setTimeout(function(){
+                                                window.location.href = data;
+                                            }, 800);
+                                        }
+                                    }
+                                });
+                            }
+                        };
+                        //定时器监听视频播放进度
+                        function setLearntime() {
+                            var time_v  = storage.getItem('play_record_v');
+                            if (player != undefined && player.j2s_realPlayVideoTime != undefined && player.j2s_getCurrentTime != undefined && player.j2s_getDuration != undefined) {
+                                var play_time = parseInt(player.j2s_getCurrentTime());//当前视频播放的时间
+                                var play_total = parseInt(player.j2s_getDuration());//当前视频总时长
+                                // 弹题
+                                if(popOb_time){
+                                    var pop_ob_time = storage.getItem('pop_ob_time');
+                                    if( pop_ob_time != play_time && play_time == popOb_time ){
+                                        clearInterval(intervals);
+                                        player.j2s_pauseVideo();//播放暂停
+                                        ui.box.load("{:U('course/Video/popupProblem',array('course_hour_id'=>$sid, 'is_cc'=>1))}", "请回答以下试题",'',{},'GET',{shadeClose: false,closeBtn:0});
+                                        storage.setItem('pop_ob_time', play_time);
+                                    }
+                                }
+                                // 跑马灯 --是否开启跑马灯
+                                if(marquee_on){
+                                    $("#marquee_content1").text(content);
+                                    var exsit_time = storage.getItem('marquee_time1');
+                                    var yu         = (play_time+1)%(per_time/1000);
+                                    if( exsit_time != play_time && (yu == 0 || play_time == 1) ){
+                                        marqueeOn();
+                                        storage.setItem('marquee_time1', play_time);
+                                    }
+                                }
+                                //定时更新学习记录
+                                if( time_v != play_time){    // 时间取整，避免同一秒内多次请求
+                                    time_v  = play_time;
+                                    if(time_v > 0 && time_v % 4 == 0 ){
+                                        addLearnLog(time_v , play_total,0);  //0表示不及时更新学习记录，即4秒一次
+                                    }
+                                    storage.setItem( 'play_record_v', time_v);
+                                }
+                            }
+                        }
+                        // 跑马灯
+                        function marqueeOn(){
+                            var timer       = 0;                                // 定时器
+                            var win_width   = $(".baoliwei_video").width(); // 获取并计算初始宽度
+                            var win_height  = $(".baoliwei_video").height();// 获取并计算初始高度
+                            var _left       = 0;                                // 跑马灯位置左距
+                            var _top        = 0;                                // 跑马灯位置高度
+                            var mar_wid     = 0;                                // 跑马灯宽带
+                            var mar_het     = 0;                                // 跑马灯高度
+                            // 监听窗口大小变动
+                            $(window).resize(function(){
+                                if($('.baoliwei_video').height()){
+                                    win_width   = $(".baoliwei_video").width();
+                                    win_height  = $(".baoliwei_video").height();
+                                }else{
+                                    win_width   = window.innerWidth;
+                                    win_height  = window.innerHeight;
+                                }
+                            });
+                            //随机位置
+                            function randomLocation(){
+                                mar_wid = parseInt($('#marquee_content1').css('width'));
+                                mar_het = parseInt($('#marquee_content1').css('height'));
+                                _top    = parseInt(Math.random()*(win_height-mar_het),10);
+                                _left   = parseInt(Math.random()*(win_width-mar_wid),10);
+                            }
+                            //隐藏跑马灯
+                            function close(){
+                                $('.marquee_content1').css('opacity','0');
+                                clearInterval(marquee_show);
+                            }
+
+                            var marquee_show = setInterval(marquee, per_time);
+                            function marquee(){
+                                randomLocation();
+                                $(".marquee_content1").css( { left : _left, top : _top, opacity : '1' } );
+                                // 关闭跑马灯
+                                setTimeout(close, show_time);
+                            }
+                        }
+                        //问题
+                        function isQuestion(){
+                            $.post("{:U('course/Video/isQuestion')}", $('form').serialize(), function(data) {
+                                if(data.status == 1) {
+                                    ui.success(data.info);
+                                    setTimeout(function (args) {
+                                        ui.box.close();
+                                    },1000);
+                                    setTimeout(function () {
+                                        player.j2s_resumeVideo();//播放视频
+                                    },1500);
+                                    return false;
+                                } else {
+                                    $('.lu-ms-tim,.test-paper .fz').show(100);
+                                    ui.error(data.info);
+                                    $('.query_btn_a').removeAttr('onclick').html('换一题').attr('onclick','query()');
+                                    return false;
+                                }
+                            }, 'json');
+                        }
+                        //换题
+                        function query(){
+                            ui.box.close();
+                            setTimeout(function(){
+                                ui.box.load("{:U('course/Video/popupProblem',array('course_hour_id'=>$_GET["s_id"],'exams_nct'=>9))}", "请继续回答以下试题",'',{},'GET',{shadeClose: false,closeBtn:0});
+                            },1000);
+                        }
+                        //添加观看记录
+                        function addLearnLog(timespan , total_time,is_true){
+                            var t          = parseInt(timespan);
+                            var total_time = parseInt(total_time);
+                            var video_type = "{$video_type}";
+                            if((t && (t % 4 == 0)) || is_true == 1){
+                                $.ajax({
+                                    type: "POST",
+                                    url:"{:U('course/Video/updateLearn')}",
+                                    data:{time:t,player_seek_time:t,vid:"<php>echo $_GET['id'];</php>",sid:"<php>echo $_GET['s_id'];</php>",totaltime:total_time,is_true:is_true,type:video_type},
+                                    dataType:"json",
+                                    success:function(){
+                                    }
+                                });
+                            }
+                        }
+                    </script>
+                <else/>
+                    <!--videojs 播放-->
+                    <link id="videojs_css" href="__THEME__/js/videojs/video-js.css" rel="stylesheet" type="text/css" />
+                    <script id="videojs_js" src="__THEME__/js/videojs/video.min.js"></script>
+                    <script src="__THEME__/js/videojs/videojs-7/self.js"></script>
+                    <script id="hls_streams" src="__THEME__/js/videojs/videojs-contrib-hls.min.js"></script>
+                    <script src="__THEME__/js/videojs/videojs-7/videojs-flash.js"></script>
+                    <div>
+
+                        <!--视频存储在其他服务器-->
+                        <div id="vplayer" class="learn-box">
+                            <php>if($is_hls == 1){</php>
+
+                            <php>}else{</php>
+                            <video type="2" id="my-video" class="video-js vjs-big-play-centered" src="{$video_address}" controls preload="auto" width="100%" height="100%" poster="">
+                            </video>
+                            <php>}</php>
+                        </div>
+
+                        <script type="text/javascript">
+
+                            function IEVersion() {
+                                var userAgent = navigator.userAgent; //取得浏览器的userAgent字符串
+                                var isIE = userAgent.indexOf("compatible") > -1 && userAgent.indexOf("MSIE") > -1; //判断是否IE<11浏览器
+                                var isEdge = userAgent.indexOf("Edge") > -1 && !isIE; //判断是否IE的Edge浏览器
+                                var isIE11 = userAgent.indexOf('Trident') > -1 && userAgent.indexOf("rv:11.0") > -1;
+                                if(isIE) {
+                                    var reIE = new RegExp("MSIE (\\d+\\.\\d+);");
+                                    reIE.test(userAgent);
+                                    var fIEVersion = parseFloat(RegExp["$1"]);
+                                    if(fIEVersion == 7) {
+                                        return 7;
+                                    } else if(fIEVersion == 8) {
+                                        return 8;
+                                    } else if(fIEVersion == 9) {
+                                        return 9;
+                                    } else if(fIEVersion == 10) {
+                                        return 10;
+                                    } else {
+                                        return 6;//IE版本<=7
+                                    }
+                                } else if(isEdge) {
+                                    return 'edge';//edge
+                                } else if(isIE11) {
+                                    return 11; //IE11
+                                }else{
+                                    return -1;//不是ie浏览器
+                                }
+                            }
+                            // 判断是否是IE 然后加载
+                            var _ifIE               = IEVersion();
+                            var hlsvideo            = {$is_hls|default=0};
+                            var myPlayer;               // 播放容器
+                            var storage             = window.localStorage;
+                            var isplay              = true;  // 是否弹题
+                            var learn_recordTime    = parseInt("{$learn_record_time}");
+                            var is_drag             = parseInt("{$is_drag}");
+                            var popup_time          = parseInt("{$popup_problem_time}");
+                            var player_seek_time    = 0;
+
+                            function loadPlay(){
+                                <?php if($is_hls == 1){ ?>
+                                    var html = '<video playsinline id="my-video" class="video-js vjs-big-play-centered"  controls preload="auto" width="100%" height="100%" poster="">'+
+                                    '<source id="videoType" src="{$video_address}" type="application/x-mpegURL">'+
+                                    '</video>';
+                                <?php }else{ ?>
+                                    var html = '<video id="my-video" class="video-js vjs-big-play-centered" controls preload="auto" width="100%" height="100%" poster="">'+
+                                    '<source id="videoType" src="{$video_address}" type="video/mp4">' +
+                                    '</video>';
+                                <?php } ?>
+                                $('#vplayer').html(html);
+                               
+                                if(_ifIE!=-1&&_ifIE!=11&&_ifIE!="edge"){
+                                    document.querySelector("#videoType").type="video/mp4";
+                                    myPlayer   = videojs('my-video',{
+                                        techOrder:  ['flash'],
+                                        loop:       false,
+                                        language:   'zh-CN',
+                                        autoplay:   true,
+                                        controlBar: {
+                                            LiveDisplay: false,
+                                            playbackRateMenuButton:{
+                                                playbackRates:[0.5,1.0,1.5,2.0,2.5]
+                                            }
+                                        }
+                                    },function(){
+                                        var content = "{$marquee.content}";
+                                        $(".video-js").prepend('<div class="marquee_content" id="marquee_content">'+content+'</div>');
+                                        // 未初始化时进行拖动
+                                        if(!is_drag){
+                                            var play_time = storage.getItem('play_time');
+                                            if(null == play_time){
+                                                play_time = 1;
+                                            }
+                                            currentTime   = parseInt(myPlayer.currentTime());
+                                            if( currentTime-play_time>1 ){
+                                                myPlayer.currentTime(play_time);
+                                            }
+                                        }
+                                    });
+                                }else{
+                                    myPlayer   = videojs('my-video',{
+                                        loop    : false,
+                                        language: 'zh-CN',
+                                        autoplay: true,
+                                        controlBar: {
+                                            LiveDisplay: false,
+                                            playbackRateMenuButton:{
+                                                playbackRates:[0.5,1.0,1.5,2.0,2.5]
+                                            }
+                                        }
+                                    },function(){
+                                        var content = "{$marquee.content}";
+                                        $(".video-js").prepend('<div class="marquee_content" id="marquee_content">'+content+'</div>');
+                                        // 未初始化时进行拖动
+                                        if(!is_drag){
+                                            var play_time = storage.getItem('play_time');
+                                            if(null == play_time){
+                                                play_time = 1;
+                                            }
+                                            currentTime   = parseInt(myPlayer.currentTime());
+                                            if( currentTime-play_time>1 ){
+                                                myPlayer.currentTime(play_time);
+                                            }
+                                        }
+                                    });
+                                }
+                                
+                                //设置播放进度
+                                var setlinterval = setInterval(function(){
+                                    myPlayer.currentTime(learn_recordTime);
+                                },10)
+                                setTimeout(function () {
+                                    clearInterval(setlinterval)
+                                },1500);
+                                // 初始化完成未播放时拖动进度
+                                if(learn_recordTime){
+                                   storage.setItem('play_time', learn_recordTime);
+                                }
+                                if(!is_drag){
+                                    var play_time = parseInt(storage.getItem('play_time'));
+                                    currentTime   = parseInt(myPlayer.currentTime());
+                                    if( currentTime-play_time>1 ){
+                                        myPlayer.currentTime(play_time);
+                                    }
+                                }
+                                // 添加事件
+                                myPlayer.on('play', videojsplay);
+                                myPlayer.on('pause',videojspause);
+                                myPlayer.on('ended', videojsended);
+                                myPlayer.on('timeupdate', videojstimeupdate);
+                            }
+                            //播放
+                            loadPlay();
+                            
+                            var learntime = 0;
+
+                            function setTime(){
+                                learntime = learntime+1;
+                            }
+
+                            var setLearntime = null;
+
+                            //播放
+                            function videojsplay() {
+                                setLearntime = setInterval(setTime, 1000);
+                            }
+                            //暂停
+                            function videojspause() {
+                                clearInterval(setLearntime);
+                                var times      = parseInt(myPlayer.currentTime());
+                                var total_time = parseInt(myPlayer.duration());
+                                if(times > 2){
+                                    addLearnLog(times , total_time,1);
+                                }
+                            }
+                            //结束
+                            function videojsended() {
+                                clearInterval(setLearntime);
+                                var times      = parseInt(myPlayer.currentTime());
+                                var total_time = parseInt(myPlayer.duration());
+                                if(times > 2){
+                                    addLearnLog(times , total_time,1);
+                                }
+                                if( total_time != 0 && times >= total_time ){
+                                    // 获取下一解锁课时并跳转
+                                    $.ajax({
+                                        type: "POST",
+                                        url:"{:U('course/Classes/getNextSection')}",
+                                        data:{vid:"<php>echo $_GET['id'];</php>",sid:"<php>echo $_GET['s_id'];</php>"},
+                                        dataType:"json",
+                                        success:function(data){
+                                            if(data){
+                                                var height = $('#vplayer').height();
+                                                var width = $('#vplayer').width();
+                                                var index = ui.open({
+                                                    type:3,
+                                                    icon:2,
+                                                    shade: [0.7, '#fff'], //0.1透明度的白色背景
+                                                    offset: [height / 2+'px', width / 2+'px'],
+                                                });
+                                                setTimeout(function(){
+                                                    window.location.href = data;
+                                                }, 800);
+                                            }
+                                        }
+                                    });
+                                }
+                            }
+                            //时间更新
+                            function videojstimeupdate() {
+                                var test_time  = {$test_time};  // 试看时间
+                                var is_free    = {$is_free};    // 课程是否免费
+                                var free       = {$free};       // 课时是否免费
+
+                                var times      = storage.getItem('learn_curr_time');
+                                var total_time = parseInt(myPlayer.duration());
+                                var curr_times = parseInt(myPlayer.currentTime());
+
+                                // 拖动进度
+                                if(!is_drag){
+                                    var play_time = parseInt(storage.getItem('play_time'));
+                                    if( curr_times-play_time>1 ){
+                                        myPlayer.currentTime(play_time);
+                                    }
+                                    if(curr_times != play_time){
+                                        storage.setItem('play_time', curr_times);
+                                    }
+                                }
+                        
+                                if( total_time != 0 && curr_times >= total_time ){
+                                    // 获取下一解锁课时并跳转
+                                    $.ajax({
+                                        type: "POST",
+                                        url:"{:U('course/Classes/getNextSection')}",
+                                        data:{vid:"<php>echo $_GET['id'];</php>",sid:"<php>echo $_GET['s_id'];</php>"},
+                                        dataType:"json",
+                                        success:function(data){
+                                            if(data){
+                                                var height = $('#vplayer').height();
+                                                var width = $('#vplayer').width();
+                                                var index = ui.open({
+                                                    type:3,
+                                                    icon:2,
+                                                    shade: [0.7, '#fff'], //0.1透明度的白色背景
+                                                    offset: [height / 2+'px', width / 2+'px'],
+                                                });
+                                                setTimeout(function(){
+                                                    window.location.href = data;
+                                                }, 800);
+                                            }  
+                                        }
+                                    });
+                                }
+
+                                if( times != curr_times){    // 时间取整，避免同一秒内多次请求
+                                    times  = curr_times;
+                                    
+                                    if(times > 0 && times % 4 == 0 ){
+                                        addLearnLog(times , total_time,0);  //0表示不及时更新学习记录，即4秒一次
+                                    }
+                                    storage.setItem( 'learn_curr_time', times);
+                                }
+
+                                if(isplay){
+                                    if((times && popup_time) && times == popup_time){
+                                        isplay=false;
+                                        myPlayer.pause();
+                                        myPlayer.dispose();
+                                        ui.box.load("{:U('course/Video/popupProblem',array('course_hour_id'=>$sid))}", "请回答以下试题",'',{},'GET',{shadeClose: false,closeBtn:0});
+                                        return false;
+                                    }
+                                }
+
+                                if(is_free == 0 && free == 0){
+                                    if (times > test_time){
+                                        myPlayer.pause();
+                                        $("#vplayer").html('');
+                                        $(".vedioPlay-msg").css("display","block");
+                                    }
+                                }
+                            }
+
+                            //添加观看记录
+                            function addLearnLog(timespan , total_time,is_true){
+                                learn_recordTime = timespan
+                                var t          = parseInt(timespan);
+                                var total_time = parseInt(total_time);
+                                //player_seek_time = is_true ? t : 0;
+                                var video_type = "{$video_type}";
+
+                                if((t && (t % 4 == 0)) || is_true == 1){
+                                    $.ajax({
+                                        type: "POST",
+                                        url:"{:U('course/Video/updateLearn')}",
+                                        data:{time:t,player_seek_time:learntime,vid:"<php>echo $_GET['id'];</php>",sid:"<php>echo $_GET['s_id'];</php>",totaltime:total_time,is_true:is_true,type:video_type},
+                                        dataType:"json",
+                                        success:function(){
+                                        }
+                                    });
+                                }
+                            }
+                        </script>
+                </if>
+            <php>}else if($video_type == 2){</php>
+            <!--课程为音频-->
+                <if condition="$upload_room neq 4">
+                    <div id="mplayer" class="learn-box">
+                        <div id="aplayer" class="aplayer"></div>
+                    </div>
+                    <script src="__THEME__/js/aplayer/APlayer.min.js"></script>
+                    <link href="__THEME__/js/aplayer/APlayer.min.css" rel="stylesheet"/>
+                    <script>
+                        var video_type = "{$video_type}";
+                        var storage = window.localStorage;
+                        var ap = new APlayer({
+                            element: document.getElementById('aplayer'),
+                            narrow: false,
+                            autoplay: true,
+                            showlrc: false,
+                            music: {
+                                title: "{$video_title}",
+                                author: "{:getUsername($teacher_id)}",
+                                url: "{$video_address}",
+                                pic: "{:getCover($cover,920,500)}"
+                            }
+                        });
+                        var duration = ap.audio.duration;
+                        ap.on('timeupdate', function (t) {
+                            var times       = storage.getItem('time');             
+                            var currentTime = parseInt(ap.audio.currentTime);
+                            var duration    = parseInt(ap.audio.duration);
+
+                            // 获取下一解锁课时并跳转
+                            if( duration != 0 && currentTime >= duration ){
+                                $.ajax({
+                                    type: "POST",
+                                    url:"{:U('course/Classes/getNextSection')}",
+                                    data:{vid:"<php>echo $_GET['id'];</php>",sid:"<php>echo $_GET['s_id'];</php>"},
+                                    dataType:"json",
+                                    success:function(data){
+                                        if(data){
+                                            var height = $('#mplayer').height();
+                                            var width = $('#mplayer').width();
+                                            var index = ui.open({
+                                                type:3,
+                                                icon:2,
+                                                shade: [0.7, '#fff'], //0.1透明度的白色背景
+                                                offset: [height / 2+'px', width / 2+'px'],
+                                            });
+                                            setTimeout(function(){
+                                                window.location.href = data;
+                                            }, 800);
+                                        }
+                                    }
+                                });
+                            }
+
+                            if(times != currentTime){
+                                times = currentTime;
+                                if((times > 0 && (times % 4 == 0))){
+                                    $.ajax({
+                                        type: "POST",
+                                        url:"{:U('course/Video/updateLearn')}",
+                                        data:{time:times,player_seek_time:times,vid:"<php>echo $_GET['id'];</php>",sid:"<php>echo $_GET['s_id'];</php>",totaltime:duration,type:video_type},
+                                        dataType:"json",
+                                        success:function(){
+                                        }
+                                    });
+                                }
+                                storage.setItem( 'time', times);
+                            }
+                        });
+                        //ap.init();
+                    </script>
+
+                <else/>
+                    <div id="mplayer" class="learn-box">
+                        <script src="https://p.bokecc.com/player?vid={$videokey}&siteid={$ccvideo_config['cc_userid']}&autoStart=true&width=100%&height=100%&playertype=1" type="text/javascript"></script>
+                        <!-- cc音频学习记录 -->
+                        <script type="text/javascript">
+                            var currentTime = 0; // 播放进度
+                            var duration    = 0; // 视频总时长
+                            var record_time = 0; // 学习记录时间
+                            var learntime   = 0; // 学习总时长
+                            var storage     = window.localStorage;storage.clear();
+                            var is_drag     = parseInt("{$is_drag}");           // 控制拖动进度条【1：可拖动，0：不可拖动】
+                            var learn_record= parseInt("{$learn_record_time}");      // 记忆播放时间
+                            //监听播放时间
+                            function setTime(){
+                                learntime = learntime+1;
+                            }
+                            //播放器初始化完成回调
+                            function on_CCH5player_ready(obj) {
+                                $(function(){
+                                    if(learn_record){
+                                       obj.videoElement.currentTime = learn_record; 
+                                       storage.setItem('play_time', learn_record);
+                                    }
+                                    // 初始化完成未播放时拖动进度
+                                    if(!is_drag){
+                                        var play_time = parseInt(storage.getItem('play_time'));
+                                        currentTime   = Math.floor(obj.videoElement.currentTime);
+                                        if( currentTime-play_time>1 ){
+                                            obj.videoElement.currentTime = play_time;
+                                        }
+                                    }
+                                    //使用事件监听方式捕捉事件
+                                    obj.videoElement.addEventListener("timeupdate",function(){
+                                        //用秒数来显示当前播放进度
+                                        currentTime = Math.floor(obj.videoElement.currentTime);
+                                        //视频总时长
+                                        duration    = Math.floor(obj.videoElement.duration);
+                                        // 拖动进度
+                                        if(!is_drag){
+                                            var play_time = parseInt(storage.getItem('play_time'));
+                                            if( currentTime-play_time>1 ){
+                                                obj.videoElement.currentTime = play_time;
+                                            }
+                                            if(currentTime != play_time){
+                                                storage.setItem('play_time', currentTime);
+                                            }
+                                        }
+                                        // 学习记录
+                                        record_time = storage.getItem('record_time');
+                                        if(record_time != currentTime && currentTime > 0 && currentTime % 4 == 0 ){
+                                            addLearnLog(currentTime, duration, 0);
+                                            storage.setItem('record_time', currentTime);
+                                        }
+                                    },false);
+                                });
+                            }
+                            //开始播放回调
+                            function on_CCH5player_play() {
+                                setLearntime = setInterval(setTime, 1000);
+                            }
+
+                            //暂停播放回调
+                            function on_CCH5player_pause() {
+                                clearInterval(setLearntime);
+                                addLearnLog(currentTime , duration , 1);
+                            }
+
+                            //播放完成回调
+                            function on_CCH5player_ended() {
+                                clearInterval(setLearntime);
+                                addLearnLog(currentTime , duration , 1);
+                                $.ajax({
+                                    type: "POST",
+                                    url:"{:U('course/Classes/getNextSection')}",
+                                    data:{vid:"<php>echo $_GET['id'];</php>",sid:"<php>echo $_GET['s_id'];</php>"},
+                                    dataType:"json",
+
+                                    success:function(data){
+                                        if(data){
+                                            setTimeout(function(){
+                                                window.location.href = data;
+                                            }, 800);
+                                        }
+                                    }
+                                });
+                            }
+
+                            //添加观看记录
+                            function addLearnLog(timespan , total_time,is_true){
+                                var t          = parseInt(timespan);
+                                var total_time = parseInt(total_time);
+                                var video_type = "{$video_type}";
+
+                                if((t && (t % 4 == 0)) || is_true == 1){
+                                    $.ajax({
+                                        type: "POST",
+                                        url:"{:U('course/Video/updateLearn')}",
+                                        data:{time:t,player_seek_time:learntime,vid:"<php>echo $_GET['id'];</php>",sid:"<php>echo $_GET['s_id'];</php>",totaltime:total_time,is_true:is_true,type:video_type},
+                                        dataType:"json",
+                                        success:function(){
+                                        }
+                                    });
+                                }
+                            }
+                        </script>
+                    </div>
+                </if>
+            <php>}else if($video_type == 3){</php>
+            <!--课程为文本-->
+                <div id="tplayer" class="learn-box" style="overflow-y: auto;background: #FFF;">{$video_address}</div>
+            <php>}else if($video_type == 4){</php>
+            <!--课程为文档-->
+                <php>if($baidudoc == 1){</php>
+                <div id="dplayer" class="learn-box" >
+                    <iframe src="__THEME__/../baidudoc.html?docId={$doc_token.docId}&token={$doc_token.token}&host={$doc_token.host}" width="100%" height="100%" allowfullscreen="true" style="border: none;"></iframe>
+                </div>
+                <php>}else{</php>
+                <div id="dplayer" class="learn-box" > 
+                    <iframe src="__THEME__/js/pdfjs/web/viewer.html?file={$video_address}" width="100%" height="100%" allowfullscreen="true" style="border: none;"></iframe>
+                </div>
+                <php>}</php>
+            <php>}else if($video_type == 5){</php>
+            <!--课程为视频链接-->
+                <div id="vplayer" class="learn-box">
+                    <div class="marquee_content" id="marquee_content"></div>
+                    <if condition="$is_hls eq 1">
+                        <video playsinline id="my-video" class="video-js vjs-big-play-centered"  controls preload="auto" width="100%" height="100%" poster="" >
+                            <source src="{$video_address}" type="application/x-mpegURL">
+                        </video>
+                        <script type="text/javascript" src="__THEME__/js/videojs/video.min.js"></script>
+                        <link rel="stylesheet" type="text/css" href="__THEME__/js/videojs/video-js.css">
+                    <else/>
+                        <video type="2" id="my-video" class="vjs-big-play-centered" src="{$video_address}" controls preload="auto" width="100%" height="100%" poster="" ></video>
+                    </if>
+                </div>            
+                <script type="text/javascript">
+                    $(function(){
+                        var time         = 0;
+                        var is_hls       = "{$is_hls}";
+                        var storage      = window.localStorage;
+                        var learntime    = 0,player_seek_time = 0,setLearntime = null;
+                        var is_drag      = parseInt("{$is_drag}"); // 控制拖动进度条【1：可拖动，0：不可拖动】
+                        var content      = "{$marquee.content}";
+                        var learn_record = parseInt("{$learn_record_time}");
+
+                        if(is_hls == 1){
+                            var myPlayer   = videojs('my-video',{
+                                loop:false,
+                                controlBar: {
+                                    LiveDisplay: false,
+                                    playbackRateMenuButton:{
+                                        playbackRates:[0.5,1.0,1.5,2.0,2.5]
+                                    }
+                                }
+                            },function(){
+                                $("#marquee_content").text(content);
+                            });
+                            //添加视频准备完成后的回调函数
+                            myPlayer.on('loadedmetadata', function() {
+                                myPlayer.play();                       //自动播放
+                                if(learn_record){
+                                    myPlayer.currentTime(learn_record);    //续播
+                                    storage.setItem('play_time', learn_record);
+                                }
+                                // 初始化完成未播放时拖动进度
+                                if(!is_drag){
+                                    var play_time = parseInt(storage.getItem('play_time'));
+                                    currentTime   = parseInt(myPlayer.currentTime());
+                                    if( currentTime-play_time>1 ){
+                                        myPlayer.currentTime(play_time);
+                                    }
+                                }
+
+                            });
+                            //监听进度条时间
+                            time = myPlayer.duration();
+                            myPlayer.on('timeupdate',videojstimeupdate);
+                        }else{
+                            var myPlayer = document.getElementById('my-video');
+                            //添加视频准备完成后的回调函数
+                            myPlayer.addEventListener('loadedmetadata', function() {
+                                myPlayer.play();                        // 自动播放
+                                $("#marquee_content").text(content);     // 跑马灯
+                                if(learn_record){
+                                    myPlayer.currentTime=learn_record;  // 续播
+                                    storage.setItem('play_time', learn_record);
+                                }
+                                // 初始化完成未播放时拖动进度
+                                if(!is_drag){
+                                    var play_time = parseInt(storage.getItem('play_time'));
+                                    currentTime   = parseInt(myPlayer.currentTime);
+                                    if( currentTime-play_time>1 ){
+                                        myPlayer.currentTime = play_time ;
+                                    }
+                                }
+
+                            });
+                            //监听进度条时间
+                            time = myPlayer.duration;
+                            myPlayer.addEventListener('timeupdate',videotimeupdate);
+                        }
+                        
+                        //监听播放时间
+                        function setTime(){
+                            learntime = learntime+1;
+                        }
+
+                        //播放
+                        function videojsplay() {
+                            setLearntime = setInterval(setTime, 1000);
+                        }
+
+                        if(is_hls == 1){
+                            myPlayer.on('play', videojsplay);
+                            myPlayer.on('pause',videojspause);
+                            myPlayer.on('ended', videojsended);
+                            //暂停
+                            function videojspause() {
+                                clearInterval(setLearntime);
+                                var times      = parseInt(myPlayer.currentTime());
+                                var total_time = parseInt(myPlayer.duration());
+                                if(times > 2){
+                                    addLearnLog(times , total_time,1);
+                                }
+                            }
+                            //结束
+                            function videojsended() {
+                                clearInterval(setLearntime);
+                                var times      = parseInt(myPlayer.currentTime());
+                                var total_time = parseInt(myPlayer.duration());
+                                if(times > 2){
+                                    addLearnLog(times , total_time,1);
+                                }
+                                if( total_time != 0 && times >= total_time ){
+                                    // 获取下一解锁课时并跳转
+                                    $.ajax({
+                                        type: "POST",
+                                        url:"{:U('course/Classes/getNextSection')}",
+                                        data:{vid:"<php>echo $_GET['id'];</php>",sid:"<php>echo $_GET['s_id'];</php>"},
+                                        dataType:"json",
+                                        success:function(data){
+                                            if(data){
+                                                var height = $('#vplayer').height();
+                                                var width = $('#vplayer').width();
+                                                var index = ui.open({
+                                                    type:3,
+                                                    icon:2,
+                                                    shade: [0.7, '#fff'], //0.1透明度的白色背景
+                                                    offset: [height / 2+'px', width / 2+'px'],
+                                                });
+                                                setTimeout(function(){
+                                                    window.location.href = data;
+                                                }, 800);
+                                            }
+                                        }
+                                    });
+                                }
+                            }
+                        }else{
+                            myPlayer.addEventListener('play',videojsplay);
+                            myPlayer.addEventListener('pause',videojspause);
+                            myPlayer.addEventListener('ended', videojsended);
+                            //暂停
+                            function videojspause() {
+                                clearInterval(setLearntime);
+                                var times      = parseInt(myPlayer.currentTime);
+                                var total_time = parseInt(myPlayer.duration);
+                                if(times > 2){
+                                    addLearnLog(times , total_time,1);
+                                }
+                            }
+                            //结束
+                            function videojsended() {
+                                clearInterval(setLearntime);
+                                var times      = parseInt(myPlayer.currentTime);
+                                var total_time = parseInt(myPlayer.duration);
+                                if(times > 2){
+                                    addLearnLog(times , total_time,1);
+                                }
+                                if( total_time != 0 && times >= total_time ){
+                                    // 获取下一解锁课时并跳转
+                                    $.ajax({
+                                        type: "POST",
+                                        url:"{:U('course/Classes/getNextSection')}",
+                                        data:{vid:"<php>echo $_GET['id'];</php>",sid:"<php>echo $_GET['s_id'];</php>"},
+                                        dataType:"json",
+                                        success:function(data){
+                                            if(data){
+                                                var height = $('#vplayer').height();
+                                                var width = $('#vplayer').width();
+                                                var index = ui.open({
+                                                    type:3,
+                                                    icon:2,
+                                                    shade: [0.7, '#fff'], //0.1透明度的白色背景
+                                                    offset: [height / 2+'px', width / 2+'px'],
+                                                });
+                                                setTimeout(function(){
+                                                    window.location.href = data;
+                                                }, 800);
+                                            }
+                                        }
+                                    });
+                                }
+                            }
+                        }
+
+                        //videojs时间更新
+                        function videojstimeupdate() {
+                            var test_time  = {$test_time};
+                            var is_free    = {$is_free};//课程是否免费
+                            var free       = {$free};//课时是否免费
+
+                            var total_time = parseInt(myPlayer.duration());
+                            var times      = storage.getItem('learn_curr_time');
+                            var curr_times = parseInt(myPlayer.currentTime());
+
+                            // 拖动进度
+                            if(!is_drag){
+                                var play_time = parseInt(storage.getItem('play_time'));
+                                if( curr_times-play_time>1 ){
+                                    myPlayer.currentTime(play_time);
+                                }
+                                if(curr_times != play_time){
+                                    storage.setItem('play_time', curr_times);
+                                }
+                            }
+
+                            if( total_time != 0 && curr_times >= total_time ){
+                                // 获取下一解锁课时并跳转
+                                $.ajax({
+                                    type: "POST",
+                                    url:"{:U('course/Classes/getNextSection')}",
+                                    data:{vid:"<php>echo $_GET['id'];</php>",sid:"<php>echo $_GET['s_id'];</php>"},
+                                    dataType:"json",
+                                    success:function(data){
+                                        if(data){
+                                            var height = $('#vplayer').height();
+                                            var width = $('#vplayer').width();
+                                            var index = ui.open({
+                                                type:3,
+                                                icon:2,
+                                                shade: [0.7, '#fff'], //0.1透明度的白色背景
+                                                offset: [height / 2+'px', width / 2+'px'],
+                                            });
+                                            setTimeout(function(){
+                                                window.location.href = data;
+                                            }, 800);
+                                        }
+                                    }
+                                });
+                            }
+
+                            if( times     != parseInt(myPlayer.currentTime()) ){
+                                times      = parseInt(myPlayer.currentTime());
+                                if(times > 0 && times % 4 == 0 ){
+                                    addLearnLog(times , total_time , 0);  //0表示不及时更新学习记录，即4秒一次
+                                }
+                                storage.setItem( 'learn_curr_time', times);
+                            }
+
+                            if(is_free == 0 && free == 0){
+                                if (times > test_time){
+                                    myPlayer.pause();
+                                    $("#vplayer").html('');
+                                    $(".vedioPlay-msg").css("display","block");
+                                }
+                            }
+                        }
+
+                        //video时间更新
+                        function videotimeupdate() {
+                            var test_time  = {$test_time};
+                            var is_free    = {$is_free};//课程是否免费
+                            var free       = {$free};//课时是否免费
+
+                            var total_time = parseInt(myPlayer.duration);
+                            var times      = storage.getItem('learn_curr_time');
+                            var curr_times = parseInt(myPlayer.currentTime);
+
+                            // 拖动进度
+                            if(!is_drag){
+                                var play_time = parseInt(storage.getItem('play_time'));
+                                if( curr_times-play_time>1 ){
+                                    myPlayer.currentTime = play_time;
+                                }
+                                if(curr_times != play_time){
+                                    storage.setItem('play_time', curr_times);
+                                }
+                            }
+
+                            if( total_time != 0 && curr_times >= total_time ){
+                                // 获取下一解锁课时并跳转
+                                $.ajax({
+                                    type: "POST",
+                                    url:"{:U('course/Classes/getNextSection')}",
+                                    data:{vid:"<php>echo $_GET['id'];</php>",sid:"<php>echo $_GET['s_id'];</php>"},
+                                    dataType:"json",
+                                    success:function(data){
+                                        if(data){
+                                            var height = $('#vplayer').height();
+                                            var width = $('#vplayer').width();
+                                            var index = ui.open({
+                                                type:3,
+                                                icon:2,
+                                                shade: [0.7, '#fff'], //0.1透明度的白色背景
+                                                offset: [height / 2+'px', width / 2+'px'],
+                                            });
+                                            setTimeout(function(){
+                                                window.location.href = data;
+                                            }, 800);
+                                        }
+                                    }
+                                });
+                            }
+
+                            if( times     != parseInt(myPlayer.currentTime) ){
+                                times      = parseInt(myPlayer.currentTime);
+                                if(times > 0 && times % 4 == 0 ){
+                                    addLearnLog(times , total_time , 0);  //0表示不及时更新学习记录，即4秒一次
+                                }
+                                storage.setItem( 'learn_curr_time', times);
+                            }
+
+                            if(is_free == 0 && free == 0){
+                                if (times > test_time){
+                                    myPlayer.pause();
+                                    $("#vplayer").html('');
+                                    $(".vedioPlay-msg").css("display","block");
+                                }
+                            }
+                        }
+
+                        //添加观看记录
+                        function addLearnLog(timespan , total_time , is_true){
+                            var t          = parseInt(timespan);
+                            var total_time = parseInt(total_time);
+                            var video_type = "{$video_type}";
+
+                            if((t && (t % 4 == 0)) || is_true == 1){
+                                
+                                $.ajax({
+                                    type: "POST",
+                                    url:"{:U('course/Video/updateLearn')}",
+                                    data:{time:t,player_seek_time:learntime,vid:"<php>echo $_GET['id'];</php>",sid:"<php>echo $_GET['s_id'];</php>",totaltime:total_time,is_true:is_true,type:video_type},
+                                    dataType:"json",
+                                    success:function(){
+                                    }
+                                });
+
+                            }
+                        }
+                    });
+                </script>
+            <php>}</php>
+        </div>
+
+        <div id="j-hideRightBtn" class="u-hideleftbtn" title="隐藏课程目录"></div>
+    </div>
+
+</div>
+
+<!-- 文档、文本课时学习记录 -->
+<script type="text/javascript">
+    $(function(){
+        var video_type = "{$video_type}";
+        //添加观看记录
+        if(video_type == 3 || video_type == 4){
+            $.ajax({
+                type: "POST",
+                url:"{:U('course/Video/updateLearn')}",
+                data:{type:video_type,vid:"<php>echo $_GET['id'];</php>",sid:"<php>echo $_GET['s_id'];</php>"},
+                dataType:"json",
+                success:function(){
+                }
+            });
+        }
+    });
+</script>
+
+<!------------右边------------>
+<div id="course-toolbar-box" class="g-sd2">
+    <div class="m-ctb">
+        <!--右边teb-->
+        <ul class="tabs" id="tags">
+            <li class="current"><a style="color:#FFF;" href="javascript:;" onClick="muluBang(this)" class=""><i class="tabs-ml"></i>目录</a></li>
+            <li><a href="javascript:;" id="note" onClick="noteBang(this,'{$aid}','{$type}')"><i class="tabs-bj"></i>笔记</a></li>
+            <!-- <li><a href="javascript:;" ><i class="tabs-dp"></i>点评</a> </li> -->
+            <li><a href="javascript:;" id="question" onClick="questionBang(this,'{$aid}','{$type}')"><i class="tabs-tw"></i>提问</a></li>
+        </ul>
+    </div>
+
+    <!--teb内容切换盒子-->
+    <div id="tagcontent_box">
+        <!--课程-->
+        <div class="m-chapterList" id="tagcontent0" style="display: block;">
+            <volist name="menu" id="vo">
+                <div class="section">
+                    <div class="section_bj"> </div>
+                    <a class="fl ksname"  href="javascript:;" >{:mStr($vo['title'], 25)}</a>
+                </div>
+                <php>if($vo['child']){</php>
+                <volist name="vo.child" id="vo1">
+                    <if condition="$vo1['is_activity'] eq 1 || ($_GET['is_look'] eq 1 and $vo1['is_activity'] neq 0)">
+                        <div class="<if condition='$sid eq $vo1["id"]' >section-cur section<else />section</if>"  >
+                            <php >if($vo1['video_type'] == 1 || $vo1['video_type'] == 5){</php>
+                                <i class="fl ksicon-30-mark type-video"></i>
+                            <php>}else if($vo1['video_type'] == 2){</php>
+                                <i class="fl ksicon-30-mark type-audio"></i>
+                            <php>}else if($vo1['video_type'] == 3){</php>
+                                <i class="fl ksicon-30-mark type-txt"></i>
+                            <php>}else if($vo1['video_type'] == 4){</php>
+                                <i class="fl ksicon-30-mark type-doc"></i>
+                            <php>}else if($vo1['video_type'] == 6){</php>
+                                <i class="fl ksicon-30-mark type-exam"></i>
+                            <php>}</php>
+
+                            <if condition="$data['is_order'] eq 1 AND ($vo1['is_lock'] eq 1 AND $vo1['id'] neq $first_section_id)"><i class="lock_section"></i></if>
+                            <if condition="$data['is_order'] eq 0 OR ($data['is_order'] eq 1 AND ($vo1['is_lock'] eq 0 AND $vo1['id'] eq $first_section_id) )">
+                                <if condition="$vo1['content_type'] eq 1 ">
+                                    <a class="fl ksname" href="{:U('course/Classes/watch',array('id'=>$vo1['vid'],'s_id'=>$vo1['id'],'is_look'=>$_GET['is_look']))}" >{:mStr($vo1['title'], 25)}</a>
+                                <else/>
+                                    <if condition="$vo1['is_free'] eq 1 or $data['is_buy'] or $mybuy eq 1 or $data['mz_price']['price'] eq 0">
+                                        <a class="fl ksname" href="{:U('exams/Index/examsroom',array('paper_id'=>$vo1['eid'],'joinType'=>2))}">
+                                    <else/>
+                                        <a class="fl ksname" href="{:U('exams/Index/examsroom',array('paper_id'=>$vo1['eid'],'joinType'=>2,'s_id'=>$vo1['id'], 'view'=>urlencode(jiami($view_url))))}">
+                                    </if>
+                                    {:mStr($vo1['title'], 25)}</a>
+                                </if>
+                            <else/>
+                                <a class="fl ksname" href="javascript:;">{:mStr($vo1['title'], 25)}</a>
+                            </if>
+                            
+                            <if condition="$vo1['learn_record']">
+                                <if condition="$vo1['learn_record']['finish']">
+                                    <div class="learntime-status">
+                                        <p class="flishfont">已学完</p>
+                                        <i class="pic4 learn-status"></i>
+                                    </div>
+                                <else/>
+                                    <div class="learntime-status">
+                                        <p class="flishfont">已学至{:secondsToHour($vo1['learn_record']['time'])}</p>
+                                        <i class="pic3 learn-status"></i>
+                                    </div>
+                                </if>
+                            </if>
+                        </div>
+                    </if>
+                </volist>
+                <php>}</php>
+            </volist>
+        </div>
+
+        <!--笔记-->
+        <div class="p10 tagcontent txt_l" id="tagcontent1" style="display: none">
+            <form>
+                <input type="hidden" value="6" name="kztype">
+                <input type="hidden" value="0" class="kzid" name="kzid">
+                <div class="tips1 l5">我的笔记</div>
+                <div class="editwrap_tittle mt22">
+                    <div class="tips r5">标题限<span id="notetittle_length">45</span>字符内</div>
+                    <textarea name="tittle" class="j-edittxt edittxt" maxlength="45" id="notetittle" placeholder="在此输入笔记标题... " onblur=""></textarea>
+                    <label for="edittxt" class="j-hint hint" id="auto-id-drt6TisVISpRhnQa"></label>
+                </div>
+                <div class="editwrap mt22">
+                    <div class="tips r5">内容限<span id="notecont_length">100</span>字符内</div>
+                    <textarea name="content" class="j-edittxt edittxt" maxlength="100" id="notecont" placeholder="在此记录你的想法... "></textarea>
+                    <label for="edittxt" class="j-hint hint" id="auto-id-drt6TisVISpRhnQa"></label>
+                </div>
+                <div class="mt5 clearfix">
+                    <label class="checklabel fl">
+                        <input type="checkbox" class="j-privatecheck" hidefocus="true" id="note_isopen" checked="checked" value="1" name="is_open">
+                        &nbsp;公开</label>
+                    <input type="button" onClick="noteaddBang(this,'{$aid}','{$type}')" class="bg_btn_gray Secrecy fr" style="cursor:pointer" value="保存">
+                </div>
+            </form>
+            <ul class="video-list"></ul>
+            <div style="margin-top:28px;" class="wie" id="txtmydianbonote">
+                <div style="text-align:center;height:auto;overflow:hidden; color:#999999; font-size:12px">暂无数据</div>
+            </div>
+        </div>
+
+        <div class="p10 tagcontent txt_r" id="tagcontent3" style="display: none;">
+            <form >
+                <input type="hidden" value="6" name="kztype">
+                <input type="hidden" value="0" class="kzid" name="kzid">
+                <div class="tips1 l5">我的提问</div>
+                <!--
+                <div class="editwrap_tittle mt22">
+                 <div class="tips r5">标题限<span id="questiontitle_length">45</span>字符内</div>
+                    <textarea name="tittle" class="j-edittxt edittxt" maxlength="50" id="questiontitle" placeholder="请键入问题标题... "></textarea>
+                    <label for="edittxt" class="j-hint hint" id="auto-id-drt6TisVISpRhnQa"></label>
+                </div>
+                -->
+                <div class="editwrap mt22">
+                    <div class="tips r5">内容限<span id="questioncont_length">150</span>字符内</div>
+                    <textarea name="content" class="j-edittxt edittxt" maxlength="150" id="questioncont" placeholder="请添加问题描述... "></textarea>
+                    <label for="edittxt" class="j-hint hint" id="auto-id-drt6TisVISpRhnQa"></label>
+                </div>
+                <div class="mt5 clearfix">
+                    <input type="button" onClick="addquestionBang(this,'{$aid}','{$type}')" style="border:none;cursor:pointer;" class="bg_btn_gray Secrecy fr" value="保存">
+                </div>
+            </form>
+            <ul class="video-list">
+
+            </ul>
+            <div style="margin-top:28px;" class="wie" id="txtmydianboqst">
+                <div style="text-align:center;height:auto;overflow:hidden; color:#999999; font-size:12px">暂无数据</div>
+            </div>
+        </div>
+    </div>
+</div>
+<script type="text/javascript">
+    $('#notetittle').bind('input propertychange', function() {
+        length=45-$("#notetittle").val().length;
+        $("#notetittle_length").html(length);
+    });
+    $('#notecont').bind('input  propertychange', function() {
+        length=100-$("#notecont").val().length;
+        $("#notecont_length").html(length);
+    });
+    $('#questiontitle').bind('input propertychange', function() {
+        length=45-$("#questiontitle").val().length;
+        $("#questiontitle_length").html(length);
+    });
+    $('#questioncont').bind('input propertychange', function() {
+        length=150-$("#questioncont").val().length;
+        $("#questioncont_length").html(length);
+    });
+
+    //收藏课程
+    function collectVideo(cate,vid){
+        if(UID=='0'){
+            reg_login();
+            return;
+        }
+        $.ajax({
+            type: 'POST',
+            url:"{:U('classroom/Public/collect')}",
+            data:{type:1,sctype:2,source_id:vid},
+            dataType:"json",
+            cache: false,
+            success: function(data){
+                if(data.status == '0'){
+                    ui.error(data.info);
+                } else {
+                    $(cate).removeClass().addClass("wenda-gz-Toggle");
+                }
+
+            },
+
+        });
+    }
+
+    $(function(){
+        <?php if(!$video_address){ ?>
+        alert('该课程无法播放');
+        return false;
+        <?php } ?>
+
+        <?php if($is_free==0 && $isBuyVideo==false && $free==0 && $video_type>1){ ?>
+        $("#mplayer,#tplayer,#dplayer,#aplayer").html('');
+        $(".vedioPlay-msg").css("display","block");
+        <?php } ?>
+
+        $('#myxuebinum').html(parseFloat('<?php echo $price;?>'));
+        //获取上一个兄弟节点的href
+        var prevhref=$('.section-cur').prev().children('a').attr("href");
+        $("#j-prev").attr("href",prevhref);
+        //获取下一个兄弟节点href
+        var nexthref=$('.section-cur').next().children('a').attr("href");
+        $("#j-next").attr("href",nexthref);
+        //立即购买
+        $("#buyNow,#buyNowTop").live('click',function(){
+            var mid = "{$mid}";
+            if(mid <= 0){
+                reg_login();
+                return false;
+            }
+            $('.buyOperating').show();
+            var mask_height = $(document).height();
+            $('.mask').height(mask_height).show();
+            return false;
+        });
+        //暂不购买
+        $('.w-close a,.buy-btn .cancel').live('click',function(){
+            $('.buyOperating,.mask').hide();
+        });
+        //同意协议
+        $('.agreement #protocol').click(function(){
+            var type = $(this).attr('class');
+            if(type == 'no-agree'){
+                $(this).attr('class','agree');
+            }else{
+                $(this).attr('class','no-agree');
+            }
+        });
+    });
+    var status=1;//1为展开  0为收缩
+    var width=$("#course-toolbar-box").width();
+    var vwidth=$(".m-courselearn").width();
+    $("#j-hideRightBtn").click(function(){
+        if(status==1){
+            var cont=width+vwidth;
+            $(this).removeClass().addClass("u-hiderightbtn");
+
+            $("#course-toolbar-box").animate({width:"0px"});
+            $(".m-courselearn").animate({width:cont});
+            status=0;
+        }else{
+            var csum=vwidth-width;
+            $(this).removeClass().addClass("u-hideleftbtn");
+            $("#course-toolbar-box").animate({width:width});
+            $(".m-courselearn").animate({width:vwidth});
+            status=1;
+        }
+    });
+
+    //目录点击
+    function muluBang(cate){
+        $("#tagcontent_box").children().css("display","none");
+        $("#tags").children().removeClass("current");
+        $("#tagcontent0").css("display","block");
+        $(cate).parent().addClass("current");
+
+    }
+    //笔记点击
+    function noteBang(cate,aid,type){
+        $(".video-list").html("");
+        $("#tagcontent_box").children().css("display","none");
+        $("#tags").children().removeClass("current");
+        $("#tagcontent1").css("display","block");
+        $(cate).parent().addClass("current");
+        $.ajax({
+            type: 'POST',
+            url:"{:U('course/Album/getnotelist')}",
+            data:{type:type,oid:aid},
+            dataType:"json",
+            cache: false,
+            success: function(data){
+                if(data.data!=""){
+                    $(".video-list").append(data.data);
+                    $("#txtmydianbonote").css("display","none");
+                }
+
+            },
+
+        });
+    }
+    //提问点击
+    function questionBang(cate,aid,type){
+        $(".video-list").html("");
+        $("#tagcontent_box").children().css("display","none");
+        $("#tags").children().removeClass("current");
+        $("#tagcontent3").css("display","block");
+        $(cate).parent().addClass("current");
+        $.ajax({
+            type: 'POST',
+            url:"{:U('course/Album/getquestionlist')}",
+            data:{type:type,oid:aid},
+            dataType:"json",
+            cache: false,
+            success: function(data){
+                if(data.data!=""){
+                    $(".video-list").append(data.data);
+                    $("#txtmydianbonote").css("display","none");
+                }
+            },
+        });
+    }
+    //添加笔记
+    function noteaddBang(cate,aid,type){
+        if(MID=='0'){
+            reg_login();
+            return;
+        }
+        var cont=$("#notecont").val();
+        var tittle=$("#notetittle").val();
+        var isopen=0;
+        if($("#note_isopen").attr("checked")){
+            isopen=1;
+        }
+        $(cate).val("保存中..");
+        $(cate).attr("disabled",true);
+        $.ajax({
+            type: 'POST',
+            url:"{:U('course/Note/add')}",
+            data:{kztype:type,kzid:aid,is_open:isopen,title:tittle,content:cont},
+            dataType:"json",
+            cache: false,
+            success: function(data){
+                if(data.status == '0'){
+                    $(cate).val("保存");
+                    $(cate).attr("disabled",false);
+                    ui.error(data.info);
+                } else {
+                    $("#notecont").val("");
+                    $(cate).val("保存");
+                    $(cate).attr("disabled",false);
+                    noteBang("#note",aid,type);
+                }
+
+
+            },
+
+        });
+    }
+
+    //添加提问
+    function addquestionBang(cate,aid,type){
+        if(MID=='0'){
+            reg_login();
+            return;
+        }
+
+        var cont = $("#questioncont").val();
+        var title= $("#questiontitle").val();
+
+        $(cate).val("保存中..");
+        $(cate).attr("disabled",true);
+        $.ajax({
+            type: 'POST',
+            url:"{:U('course/Question/add')}",
+            data:{kztype:type,kzid:aid,title:title,content:cont},
+            dataType:"json",
+            cache: false,
+            success: function(data){
+                if(data.status == '0'){
+                    $(cate).val("保存");
+                    $(cate).attr("disabled",false);
+                    ui.error(data.info);
+                } else {
+                    $("#questioncont").val("");
+                    $(cate).val("保存");
+                    $(cate).attr("disabled",false);
+                    questionBang("#question",aid,type);
+                }
+            },
+
+        });
+    }
+    //购买操作
+    var buyOperat = function(id){
+        if(!id){
+            ui.error('该课程不存在');
+            return;
+        }
+        if($(".agree").size() < 1){
+            ui.error("购买专辑必须同意《收费课程服务协议》");
+            return;
+        }
+        // var id = '<?php echo $_GET["aid"]; ?>';
+        $.post(U('course/Video/buyOperating'),{id:id},function(txt){
+            if(txt.status == '0'){
+                $(".buyOperating").hide();
+                $(".mask").hide();
+                ui.error(txt.info);
+            } else {
+                $(".buyOperating").hide();
+                $(".mask").hide();
+                ui.success(txt.info,{
+                    end:function(){}
+                });
+                window.location.href = window.location.href;
+            }
+        },'json');
+    }
+</script>
+<!-- 
+    <script type="text/javascript">
+    // 禁止F12查看
+    document.onkeydown = function () {
+        if (window.event && window.event.keyCode == 123) {
+            window.event.returnValue = false;
+        }
+    }
+    // 禁用右键菜单
+    document.oncontextmenu = function(){
+        return false;
+    }
+    // 禁用网页上选取的内容
+    document.onselectstart = function(){
+        return false;
+    }
+    // 禁止复制
+    document.oncopy = function(){
+        return false;
+    }
+</script>    
+-->
+
+</body>
+
+<if condition="$marquee['is_open']">
+    <style>
+        .marquee_content{position: relative; width: max-content; height: 1rem; color: red; z-index: 102;font-size: 1rem;opacity:0;}
+    </style>
+    <if condition="$video_upload_room neq 4">
+        <script>
+            $(function () {
+                var timer       = 0;                            // 定时器
+                var speed       = parseInt("{$marquee.times}"); // 出现间隔时间
+                var show_time   = parseInt("{$marquee.show}");  // 显示时长
+                var win_width   = $('#vplayer').width();        // 获取并计算初始宽度
+                var win_height  = $('#vplayer').height();       // 获取并计算初始高度
+                var _left       = 0;                            // 跑马灯位置左距
+                var _top        = 0;                            // 跑马灯位置高度
+                var mar_wid     = 0;                            // 跑马灯宽带
+                var mar_het     = 0;                            // 跑马灯高度
+                var per_time    = show_time + speed;
+
+                // 监听窗口大小变动
+                $(window).resize(function(){
+                    if($('#vplayer').height()){
+                        win_width = $('#vplayer').width();
+                        win_height = $('#vplayer').height();
+                    }else{
+                        win_width   = window.innerWidth;
+                        win_height  = window.innerHeight;
+                    }
+                });
+                //随机位置
+                function randomLocation(){
+                    mar_wid = parseInt($('#marquee_content').css('width'));
+                    mar_het = parseInt($('#marquee_content').css('height'));
+                    _top    = parseInt(Math.random()*(win_height-mar_het),10);
+                    _left   = parseInt(Math.random()*(win_width-mar_wid),10);
+                }
+                //隐藏跑马灯
+                function close(){
+                    $('.marquee_content').css('opacity','0');
+                }
+
+                setInterval(marquee, per_time);
+                function marquee(){
+                    randomLocation();
+                    $(".marquee_content").css( { left : _left, top : _top, opacity : '1' } );
+                    // 关闭跑马灯
+                    setTimeout(close, show_time);     
+                }
+            });  
+        </script>
+    </if>
+<else />
+    <style>#marquee_content{opacity: 0;}</style>
+</if>
+</html>

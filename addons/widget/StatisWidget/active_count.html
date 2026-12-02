@@ -1,0 +1,277 @@
+<link rel="stylesheet" href="__THEME__/js/select/ySelect.css">
+<style type="text/css">
+.tit_tab{border-bottom: none;}
+.tit_tab li a.on{border-bottom:none;color: #FFF;display: inline-block;background: #3b5999;}
+.tit_tab li a{padding: 0px 10px;}
+.lineD{
+    float: left;
+    border: none;
+    /*margin-left: -72px;*/
+}
+.from2{
+    display: block;
+}
+.s-txt{
+    width:120px;height:26px;line-height:12px;border-radius: 7px;border: 1px solid #7A5AE8;outline:none
+}
+    .s-select{border-radius: 7px;border: 1px solid #7A5AE8;outline:none}
+.page_btm{float: left;margin-top: -50px;border: none;margin-left: 396px;z-index: 20};
+.timebox{width: 622px}
+    .timebox .time{margin-top: 10px;margin-left: -70px}
+    .timebox .timeselect{margin-top: 6px;margin-left: 112px}
+    .tit_tab .day{margin-top: -2px;border-radius: 7px;border: 1px solid #7A5AE8;outline:none}
+</style>
+<div class="form2" id='search_form' style="display: block;">
+<form name="statis" method="POST" action="{:U('admin/Home/activeCount')}">
+<div class="form2" style="">
+    <php>if(OPEN_SCHOOL && !is_school($mid)) {</php>
+    <dl class="lineD" id="dl_phone" style="margin-top: 10px;overflow: visible;">
+		<dt style="text-align: left;width: 80px">机构选择 : </dt>
+		<dd style="margin-left: 75px">
+		<!-- <select name="mhm_id[]" class='s-select' style="">
+            <option value="0">全部</option>
+			<volist name="school" id="s">
+				<option value="{$key}" <if condition="$config['mhm_id'][0] eq $key"> selected </if> >{$s}</option>
+			</volist>
+        </select> -->
+        
+        <select name="mhm_id[]" size="" class='s-select select-institutions' multiple="multiple">
+            <volist name="school" id="s">
+                <option value="{$key}" <if condition="$config['mhm_id'] eq $key"> selected </if> >{$s}</option>
+            </volist>
+        </select>
+<!--		<p>按住ctrl可多选,最多选择5项,不选默认为平台</p>-->
+		</dd>
+	</dl>
+	<php>}</php>
+	<dl class="lineD" id="dl_phone">
+		<dt style="margin-top: 10px;margin-left: -60px">快速选择时间 : </dt>
+		<dd>
+		
+        <div class="tit_tab" style="margin-left: -58px">
+	        <select name="quick_time" class="day" style="">
+	            <volist name="button" id="btn">
+	            <option value="{$key|urlencode}">{$btn}</option>
+	            </volist>
+	        </select>
+	    </div>
+	    </dd>
+	</dl>
+	<dl class="timebox">
+		<dt class="time">选择时间段 : </dt>
+		<dd class="timeselect">
+	    <input type="text" readonly="readonly" onfocus="core.rcalendar(this,'full');" value="{$_GET.start_ctime}" id="start_ctime" class="s-txt" name="start_ctime">
+        -
+        <input type="text" readonly="readonly" onfocus="core.rcalendar(this,'full');" value="{$_GET.end_ctime}" id="end_ctime" class="s-txt" name="end_ctime">
+<!--        <p>选择时间段后,以此时间为筛选时间</p>-->
+		</dd>
+	</dl>
+    <div class="page_btm">
+        <input type="submit" class="btn_b" value="开始统计" id='form_submit' style=" height: 30px;
+        background: #7A5AE8;"/>
+    </div>
+</div>
+</form>
+</div>
+<!--<div class="Toolbar_inbox">-->
+<!--	<a onclick="admin.fold('search_form')" class="btn_a"><span>统计过滤</span></a>-->
+<!--</div>-->
+<!-- START LIST -->
+<!-- 总量统计 -->
+<div class="calculate">
+    <div class="calculate-left">总量统计</div>
+    <div class="calculate-list">
+        <volist name="total" id="vo">
+        <neq name="vo.title" value="">
+        <div class="calculate-multi">
+            <span class="mu-name">{$vo.title}:</span>
+            <span class="mu-price">{$vo.count}</span>
+        </div>
+        <else />
+        <div class="calculate-radio">{$vo.count}</div>
+        </neq>
+        </volist>
+    </div>
+</div>
+<div id="{$name}_chart" style="width: {$width};height:{$height};margin-top: 36px">
+</div>
+<if condition="$config['show'] eq 1">
+    <div style="width: 100%;"><h2 style="width: 60px; margin: 20px auto;">详情表</h2></div>
+    <div>
+        <!-- <if condition="$data.totalPages gt 300">
+            第<input type="text" name="stratPage" style="width:20px;">页 
+            - <input type="text" name="endPage"   style="width:20px;">页
+        </if> -->
+        <a href="javascript:;" -title="300页以内" id="export">导出详情</a>
+    </div>
+    <div class="list" id='list'>
+        <table width="100%" border="0" cellspacing="0" cellpadding="0">
+            <tr>
+                <th>名称</th>
+                <th>日期</th>
+                <th>商品订单</th>
+                <th>课程订单</th>
+                <th>直播订单</th>
+                <th>班级订单</th>
+                <th>套餐订单</th>
+                <th>线下课订单</th>
+                <th>评论量</th>
+                <th>回复量</th>
+                <th>问答数</th>
+            </tr>
+            <volist name="data" id='vo'>
+                <?php $outkey = $key; ?>
+                <volist name="vo" id="d">
+                    <?php $midkey = $key; ?>
+                <tr>
+                    <td>{$outkey}</td>
+                    <td>{$midkey}</td>
+                    <td <if condition="$d.goods neq 0"> style="color:green;font-weight:900;" <else/> style="color:red;" </if> >{$d.goods}</td>
+                    <td <if condition="$d.video neq 0"> style="color:green;font-weight:900;" <else/> style="color:red;" </if> >{$d.video}</td>
+                    <td <if condition="$d.live neq 0"> style="color:green;font-weight:900;" <else/> style="color:red;" </if> >{$d.live}</td>
+                    <td <if condition="$d.classes neq 0"> style="color:green;font-weight:900;" <else/> style="color:red;" </if> >{$d.classes}</td>
+                    <td <if condition="$d.album neq 0"> style="color:green;font-weight:900;" <else/> style="color:red;" </if> >{$d.album}</td>
+                    <td <if condition="$d.teacher neq 0"> style="color:green;font-weight:900;" <else/> style="color:red;" </if> >{$d.teacher}</td>
+                    <td <if condition="$d.comment neq 0"> style="color:green;font-weight:900;" <else/> style="color:red;" </if> >{$d.comment}</td>
+                    <td <if condition="$d.review neq 0"> style="color:green;font-weight:900;" <else/> style="color:red;" </if> >{$d.review}</td>
+                    <td <if condition="$d.wenda neq 0"> style="color:green;font-weight:900;" <else/> style="color:red;" </if> >{$d.wenda}</td>
+                </tr>
+                </volist>
+            </volist>
+            <!-- <div class="page"><div class="pagebox">{$data.html}</div></div> -->
+        </table>
+        <!-- <div class="page"><div class="pagebox">{$data.html}</div></div> -->
+    </div>
+    <!-- <style type="text/css">
+        .page { margin-bottom: 20px; }
+    </style> -->
+</if>
+<script  type="text/javascript" src="__THEME__/js/echarts/echarts.min.js"></script>
+<script type="text/javascript" src="__THEME__/js/select/ySelect.js"></script>
+<script type="text/javascript">
+$(function(){
+	// 限制机构选择的个数
+
+	$("select[name='mhm_id[]']").change(function(){
+		if($(this).find("option:selected").length == 5){
+			$(this).find("option:not(:selected)").attr('disabled','disabled').css({backgroundColor: '#EEE'});
+			return false;
+		}else{
+			$(this).find("option").removeAttr("disabled").css({backgroundColor: '#FFF'});
+		}
+	});
+
+    var time = '{:date("Y-m-d")}';
+    // 折线
+    var {$name}Echarts = echarts.init(document.getElementById('{$name}_chart'));
+
+    // 指定图表的配置项和数据
+    var option = {
+        title: {
+            text: '用户活跃度'
+        },
+        legend: {
+        	show:false
+        },
+        xAxis: {
+            type: 'category',
+            boundaryGap: false,
+            data:JSON.parse('{:json_encode($xAxis)}')
+        },
+        yAxis:{
+            type:'value',
+            minInterval:1,
+            axisLabel:{
+                formatter:'{value}'
+            }
+        },
+        tooltip: {
+            trigger: 'axis',
+            axisPointer : {
+                type : 'line',//shadow
+                lineStyle:{
+                    width:2,
+                    type:'dashed',
+                    color:'#66D7FF'
+                }
+            }
+            
+        },
+        toolbox: {
+            feature: {
+                // dataZoom:{show:true},
+                mark:{show:true},
+                magicType:{
+                    type:['line','bar']
+                },
+                restore:{},
+                saveAsImage: {
+                    name:time+'活跃度'
+                },
+                
+            }
+        },
+        grid:{
+            show:true,
+            containLabel:false
+        },
+        color:['#5458c9','#1d96e8',  '#d4237a','#2aa515', '#e0620d','#11c0b6',  '#594d9c', '#f4ba2a']
+    };
+
+    var yDatas = JSON.parse('{:json_encode($yAxis)}');
+    option.series = [];
+    option.legend.data = [];
+    if(yDatas.length > 1){
+        option.legend.show = true;
+    }
+    for (var i = yDatas.length - 1; i >= 0; i--) {
+        var data = yDatas[i];
+        var item = {
+                name:data.name,
+                type:'line',
+                stack: data.name,
+                data:data.count,
+                markPoint : {
+                    symbolSize:40,
+                    data : [
+                        {type : 'max', name: '最高活跃度'},
+                        {type : 'min', name: '最低活跃度'}
+                    ]
+                },
+                smooth: true
+            };
+        option.series.push(item);
+        option.legend.data.push(data.name);
+    }
+
+    // option.legend.data = JSON.parse('{:json_encode($legend)}');
+
+
+    // 使用刚指定的配置项和数据显示图表。
+    {$name}Echarts.setOption(option);
+
+    $("#submit").click(function(){
+        var start_time = $("input[name='start_ctime']").val();
+        var end_time = $("input[name='end_ctime']").val();
+        window.location.href = '{:U("admin/Home/studentActive")}&time='+start_time+' ~ '+end_time+'&start_ctime='+start_time+'&end_ctime='+end_time;
+    });
+
+    //数据导出
+    $("#export").on('click', function(){
+        window.location.href = "{:U('admin/Home/export', array('tpl'=>'active'))}";
+    });
+
+     // 使用下拉多选功能
+    $('.select-institutions').ySelect(
+        {
+            placeholder: '请先选择一些项目',
+            searchText: '搜索',
+            showSearch: false,
+            numDisplayed: 4,
+            overflowText: '已选中 {n}项',
+            isCheck: false
+        }
+    );
+
+});
+</script>

@@ -1,0 +1,436 @@
+<style type="text/css">
+    #show_icon img {width: 100px;height: 100px;}
+    .pop-area .l {width: auto;}
+    .pop-area .r {margin: 0;}
+    .pop-area .r span {padding: 5px 10px;background-color: #2E4C8C;color: #FFF;margin-right: 10px;cursor: pointer;}
+    .pop-area .r span.on {background-color: #1D325F;}
+    .bottom {margin-bottom: 20px;}
+    .list tr {cursor: pointer;}
+    .list table td , .list table th{width:25%;}
+    #confirm{
+        background: white;
+        position: absolute;
+        top: 100%;
+        width: 100%;
+        left: 0;
+        text-align: left;
+        padding: 1% 0;
+    }   
+    #confirm .btn_b{
+        margin-left: 9%;
+    }
+</style>
+ 
+<dl class="pop-area" style="width: 800px;text-align: left;">
+    <dt class="mb10" style="overflow:hidden;*zoom:1;">
+        <div class="l">名　　称：</div>
+        <div class="r"><input type="text" id="title" value="{$title}" class="s-txt" style="width:245px;"></div>
+    </dt>
+    <!--如果是添加节或修改节才有以下选项-->
+    <php>if( $pid || $lev){</php>
+        <dt class="mb10" style="overflow:hidden;*zoom:1;">
+            <div class="l">是否免费：</div>
+            <div class="r">
+                <input type="radio" name="free" value="0" <if condition="$is_free eq 0 OR $oper eq 'add'">checked="checked"</if>>否
+                <input type="radio" name="free" value="1" <if condition="$is_free eq 1">checked="checked"</if> >是
+            </div>
+        </dt>
+
+        <dt class="mb10" style="overflow:hidden;*zoom:1;">
+            <div class="l">购买价格：</div>
+            <div class="r">
+                <input type="text" id="course_hour_price" value="{$course_hour_price}" class="s-txt" style="width:245px;">
+            </div>
+            此价格不为0时，该课时可单独购买，课时设置为免费时不生效
+        </dt>
+
+        <dt class="mb10" style="overflow:hidden;*zoom:1;">
+            <div class="l">课时类型：</div>
+            <div class="r">
+                <input type="radio" name="course_content_type" value="1" <if condition="$cid OR $oper eq 'add'">checked="checked"</if> class="course_content_type" >课件
+                <input type="radio" name="course_content_type" value="2" <if condition="$eid">checked="checked"</if> class="course_content_type" >考试
+            </div>
+        </dt>
+
+        <!--
+        <dt class="mb10" style="overflow:hidden;*zoom:1;">
+          <div class="l">课程文件：</div>
+          <div class="r"><span class="on">内部文件</span></div>
+        </dt>
+        -->
+        <!-- 课程百分比 -->
+        <if condition="$is_order eq 1">
+            <dt class="mb10 percentum" style="overflow:hidden;*zoom:1; <eq name='content_type' value='2'> display: none;</eq>">
+              <div class="l">完成百分比：</div>
+              <div class="r"><input type="text" id="percentum" value="{$percentum|default=0}" class="s-txt" style="width:245px;"></div>
+              此设置为0时，默认播放完后解锁
+            </dt>
+            <dt class="mb10 passLine" style="overflow:hidden;*zoom:1; <neq name='content_type' value='2'> display: none;</neq>">
+              <div class="l">及格分数线：</div>
+              <div class="r"><input type="text" id="pass_line" value="{$pass_line|default=0}" class="s-txt" style="width:245px;"></div>
+            </dt>
+        </if>
+
+
+        <dl class="lineD">
+            <dt>附件上传：</dt>
+            <dd>
+                {:W('UploadAttach',array('limit'=>1,'edit'=>$file_ids,'inputname'=>videofile))}
+                <p>仅支持上传一个附件，多个附件请打包上传</p>
+            </dd>
+        </dl>
+
+        <div class="div_search_video" style="<if condition="$eid">display:none;</if>" >
+            <!--视频搜索-->
+            <dd style="text-align: left;">
+                <!--分类筛选-->
+                <php>$fullcategorypaths = trim($fullcategorypath , ',');</php>
+                {:W('CategoryLevel',array('table'=>'zy_currency_category','id'=>'video_level','default'=>$fullcategorypaths ))}
+                <select id="s_type">
+                    <option value="0">不限</option>
+                    <option value="1">视频</option>
+                    <option value="2">音频</option>
+                    <option value="3">文本</option>
+                    <option value="4">文档</option>
+                    <option value="5">视频链接</option>
+                </select>
+                <input type="text" id="s_title">
+                <input type="button" class="btn_b" onclick="getData(1)" value="搜索"/>
+            </dd>
+
+            <div class="list">
+                <table width="100%" border="0" cellspacing="0" cellpadding="0">
+                    <tbody>
+                    <tr>
+                        <th class="line_l">文件名</th>
+                        <th class="line_l">文件类型</th>
+                        <th class="line_l">上传人</th>
+                        <th class="line_l">上传时间</th>
+                    </tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <div class="list bottom" id="video_list">
+                <table width="100%" border="0" cellspacing="0" cellpadding="0">
+                    <tbody></tbody>
+                </table>
+                <div class="Toolbar_inbox">
+                    <div id="video_page" class="page right"></div>
+                </div>
+            </div>
+        </div>
+        
+        <div class="div_search_exams" style="<if condition="$cid OR $oper eq 'add'">display:none;</if>">
+            <!--试题搜索-->
+            <dd style="text-align: left;">
+                {:W('CategoryLevel', array('table' => 'exams_subject', 'id' => 'exams_subject_id'))}<input type="text" id="exams_paper_title" name="exams_paper_title" placeholder="试卷名称">
+                <!--考试板块 暂时勿删-->
+                <!--<select id="exams_module_id">-->
+                    <!--<option value="-2">不限</option>-->
+                    <!--<volist name="exams_module" id="eme">-->
+                        <!--<option value="{$eme['exams_module_id']}">{$eme['title']}</option>-->
+                    <!--</volist>-->
+                <!--</select>-->
+                <input type="button" class="btn_b" onclick="getPaperData(1)" value="搜索"/>
+            </dd>
+
+            <div class="list">
+                <table width="100%" border="0" cellspacing="0" cellpadding="0">
+                    <tbody>
+                        <tr>
+                            <th class="line_l">试题ID</th>
+                            <th class="line_l">名称</th>
+                            <th class="line_l">分类</th>
+                            <th class="line_l">	版块</th>
+                            <th class="line_l">难度等级</th>
+                            <th class="line_l">试题数</th>
+                            <th class="line_l">总分数</th>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <div class="list bottom" id="exams_list" style="text-align: left;">
+                <table width="100%" border="0" cellspacing="0" cellpadding="0">
+                    <tbody></tbody>
+                </table>
+                <div class="Toolbar_inbox">
+                    <div id="exams_page" class="page right"></div>
+                </div>
+            </div>
+
+        </div>
+        
+    <php>}</php>
+
+   
+    <div class="clear"></div>
+</dl>
+
+<script type="text/javascript">
+    $(function () {
+        $(".layui-layer-title").before('<div id="confirm"> '+
+    '<input type="hidden" id="cid" value="{$cid}" class="s-txt">'+
+    '<input type="hidden" id="eid" value="{$eid}" class="s-txt">'+
+    '<input type="button" class="btn_b" onclick="addTreeCategory()" value="确定"/>'+
+    '<input type="button" class="btn_w ml10" onclick="ui.box.close()" value="取消"/>'+'</div>')
+
+
+
+        $('.course_content_type').click(function() {
+            if ($("input[name='course_content_type']:checked").val() == 1) {
+                $('.div_search_video').show();
+                $('.div_search_exams').hide();
+                $('.percentum').show();
+                $('.passLine').hide();
+            } else if ($("input[name='course_content_type']:checked").val() == 2) {
+                $('.div_search_video').hide();
+                $('.div_search_exams').show();
+                $('.percentum').hide();
+                $('.passLine').show();
+            }
+        });
+
+        //点播课件库
+        getData(1);
+        $("#video_page span a").live('click', function () {
+            var rel = $(this).attr("rel");
+            if (rel) {
+                getData(rel);
+            }
+        });
+
+        $('#video_list tr').live('click', function () {
+            var _this = this;
+            var cid = $(_this).attr('data-id');
+            $('#cid').val(cid);
+            $(_this).siblings('tr').removeClass('bg_hover');
+            $(_this).addClass('bg_hover');
+        });
+
+        //课程考试库
+        getPaperData(1);
+        $("#exams_page a").live('click',function(){
+            $(this).attr('disabled',"true").removeAttr("href");
+            var page = $(this).attr("p");
+            if(page){
+                getPaperData(page);
+            }
+        });
+
+        $('#exams_list tr').live('click' , function(){
+            var _this = this;
+            var eid   = $(_this).attr('data-id');
+            $('#eid').val(eid);
+            $(_this).siblings('tr').removeClass('bg_hover');
+            $(_this).addClass('bg_hover');
+        });
+
+        $("#exams_page a").live('click',function(){
+            $(this).attr('disabled',"true").removeAttr("href");
+            var page = $(this).attr("p");
+            if(page){
+                getPaperData(page);
+            }
+        });
+    })
+
+    var curPage = 1; //当前页码
+    var total, pageSize, totalPage; //总记录数，每页显示数，总页数
+
+    //获取数据
+    function getData(page) {
+        var s_type = $('#s_type option:selected').val();
+        var s_title = $('#s_title').val();
+        var s_vid = "{$_GET['vid']}";
+        var s_cate = $('input[name="video_levelhidden"]').val();
+        $.ajax({
+            type: 'POST',
+            url: "{:U('course/AdminVideo/getVideoList')}",
+            data: {'pageNum': page - 1, s_type: s_type, s_title: s_title,s_vid:s_vid,s_cate:s_cate},
+            dataType: 'json',
+            beforeSend: function () {
+                $("#video_list tbody").append("<tr><td>loading...</td></li>");//显示加载动画
+            },
+            success: function (json) {
+                $("#video_list tbody").empty();//清空数据区
+                total = json.total; //总记录数
+                pageSize = json.pageSize; //每页显示条数
+                curPage = page; //当前页
+                totalPage = json.totalPage; //总页数
+                var html = "";
+                var list = json.data;
+                if (list) {
+                    $.each(list, function (index, array) { //遍历json数据列
+                        if(array['id'] == '{$cid}'){
+                            var bg_hover = 'bg_hover';
+                        }
+                        html += "<tr data-id=" + array['id'] + " class='"+bg_hover+"'><td>" + array['title'] + "</td><td>" + array['type'] + "</td><td>" + array['uid'] + "</td><td>" + array['ctime'] + "</td></tr>";
+                    })
+                } else {
+                    html += "<tr><td>没有需要显示的数据</td></tr>";
+                }
+                $("#video_list tbody").append(html);
+            },
+            complete: function () { //生成分页条
+                getPageBar();
+            },
+            error: function () {
+                ui.error("数据加载失败");
+            }
+        });
+    }
+
+    //获取分页条
+    function getPageBar() {
+        //页码大于最大页数
+        if (curPage > totalPage) curPage = totalPage;
+        //页码小于1
+        if (curPage < 1) curPage = 1;
+        pageStr = "<span>共" + total + "条</span><span>" + curPage
+            + "/" + totalPage + "</span>";
+
+        //如果是第一页
+        if (curPage == 1) {
+            pageStr += "<span>首页</span><span>上一页</span>";
+        } else {
+            pageStr += "<span><a href='javascript:void(0)' rel='1'>首页</a></span> <span><a href='javascript:void(0)' rel='" + (curPage - 1) + "'>上一页</a></span>";
+        }
+
+        //如果是最后页
+        if (curPage >= totalPage) {
+            pageStr += "<span>下一页</span><span>尾页</span>";
+        } else {
+            pageStr += "<span><a href='javascript:void(0)' rel='" + (parseInt(curPage) + 1) + "'> 下一页</a></span><span><a href='javascript:void(0)' rel='" + totalPage + "'>尾页</a> </span>";
+        }
+
+        $("#video_page").html(pageStr);
+    }
+
+    //搜索题库
+    function getPaperData(page) {
+        var exams_paper_title  = $('#exams_paper_title').val();
+        var exams_subject_id  = $('#exams_subject_idhidden').val();
+        var exams_module_id  = -1;//$('#exams_module_id option:selected').val();
+        $.ajax({
+            type: 'POST',
+            url: "{:U('exams/AdminPaper/index')}",
+            data: {'p':page, exams_paper_title:exams_paper_title, exams_subject_id:exams_subject_id, exams_module_id:exams_module_id},
+            dataType:'json',
+            success:function(json){
+                $("#exams_list tbody").empty();//清空数据区
+                var html  = "";
+                var list  = json.data;
+                if(list) {
+                    $.each(list,function(index,array){ //遍历json数据列
+                        if(array['exams_paper_id'] == '{$eid}'){
+                            var bg_hover = 'bg_hover';
+                        }
+                        html += "<tr data-id="+array['exams_paper_id']+" class='"+bg_hover+"'><td>"+array['exams_paper_id']+"</td></td><td>"+array['exams_paper_title']+"</td><td>"+array['paper_subject']+"</td><td>"+array['exams_module_title']+"</td><td>"+array['level_title']+"</td><td>"+array['questions_count']+"</td><td>"+array['score']+"</td></tr>";
+                    });
+                } else {
+                    html += "<tr><td>没有试卷了。。</td></tr>";
+                }
+                $("#exams_list tbody").append(html);
+                $("#exams_page").html(json.html);
+            },
+            // error:function(){
+            //     ui.error("数据加载失败。。");
+            // }
+        });
+    }
+
+    /**
+     * 添加分类操作
+     * @return void
+     */
+    var addTreeCategory = function () {
+        var title = $.trim($('#title').val());
+        var cid = $.trim($('#cid').val());//视频id
+        var eid = $.trim($('#eid').val());//试卷id
+        var id = "{$id}";
+        var stable = "{$stable}";
+        var vid = "{$vid}";//课程id
+        var free = $("input[name='free']:checked").val();
+        var course_hour_price = $.trim($('#course_hour_price').val());
+        var course_content_type = $("input[name='course_content_type']:checked").val();
+        var percentum = $.trim($('#percentum').val());//课时百分比
+        var pass_line = $.trim($('#pass_line').val());//考试分数线
+        var attach =$("input[name='attach[]']").val();//附件
+
+        var oper = "{$oper}";//操作 add添加 up编辑
+        // 判断是否输入内容
+        if (title === '') {
+            ui.error('请输入名称');
+            return false;
+        }
+        // else if(getLength(title) > 30){
+        //     ui.error('字数超出30字限制');
+        //     return false;
+        // }
+
+        // if ( free == 0 && !Number(course_hour_price) ){
+        //     ui.error('非免费课时价格不能为0');
+        //     return false;
+        // }
+        
+        if (course_content_type == 1){
+            if (id > 0 && cid === '') {
+                ui.error('请选择视频文件');
+                return false;
+            }
+        } else if(course_content_type == 1){
+            if (id > 0 && eid === '') {
+                ui.error('请选择试卷');
+                return false;
+            }
+        }
+
+        //课时百分比判断
+        if(percentum && !/^[0-9]\d*$/.test(percentum)){
+            ui.error('请输入正确的百分比');
+            return false;
+        }
+        if (percentum > 100) {
+            ui.error('百分比不能大于100');
+            return false;
+        }
+        //考试分数线判断
+        if(pass_line && !/^((([0].\d{0,1}|[0-9]{0,3}.\d{0,1})))$/.test(pass_line)){
+            ui.error('请输入正确的分数线');
+            return false;
+        }
+
+        var data = {
+            title: title,
+            vid: vid,
+            cid: cid,
+            eid: eid,
+            pid: id,
+            stable: stable,
+            free: free,
+            oper: oper,
+            course_hour_price: course_hour_price,
+            course_content_type: course_content_type,
+            percentum: percentum,
+            pass_line: pass_line,
+            attach: attach
+        };
+        // 提交添加
+        $.post(U('course/AdminVideo/doAddLesson'), data, function (msg) {
+            if (msg.status == 1) {
+                ui.success(msg.data, {
+                    end: function () {
+                        location.href = location.href;
+                    }
+                });
+                ui.box.close();
+            } else {
+                ui.error(msg.data);
+                return false;
+            }
+        }, 'json');
+    };
+
+</script>

@@ -1,0 +1,321 @@
+a {
+    text-decoration: unset;
+    color: initial
+}
+
+* {
+    padding: 0;
+    margin: 0;
+    font-size: 10px;
+    font-family: "微软雅黑"
+}
+
+.iconfontNEW {
+    font-family: iconfontNEW
+}
+
+ul li {
+    list-style: none
+}
+
+.work_content .header {
+    width: auto;
+    height: auto;
+    border: none;
+    padding: 0
+}
+
+.work_content .header img {
+    width: 100%
+}
+
+.section {
+    padding: 0 15px;
+}
+
+.section .elesent {
+    border-bottom: 1px solid rgba(241, 241, 241, 1);
+    overflow: hidden;
+    padding: 10px 0 5px 0
+}
+
+.section .elesent div {
+    float: left;
+    width: 30%;
+    color: #999A9A;
+}
+
+.section .elesent div:nth-child(1) {
+    border-left: 2px solid #00BED4;
+    padding-left: 3%;
+}
+
+.work_imgages {
+    width: 40.7189%;
+    display: block;
+    float: left;
+    background: rgba(119, 119, 119, 1);
+    border-radius: 6px;
+    overflow: hidden;
+    margin-right: 10px;
+}
+
+.section .work_imgages img {
+    width: 100%;
+}
+
+.work_item_item {
+    width: 100%;
+    overflow: hidden;
+    position: relative;
+    padding: 10px 0;
+    border-bottom: 1px solid rgba(189, 189, 189, .2)
+}
+
+.work_item_cont>p {
+    color: #9E9E9E;
+    padding: 5px 0
+}
+
+.work_items {
+    position: relative;
+    overflow: hidden
+}
+
+.work_item_del,
+.work_item_next {
+    position: absolute
+}
+
+.work_item_del {
+    top: 0;
+    right: 0;
+    font-size: 1rem
+}
+
+.work_item_next {
+    padding: 3px 5px;
+    border: 1px solid #00B2CC;
+    color: #00B2CC;
+    -webkit-border-radius: 5px;
+    -moz-border-radius: 5px;
+    border-radius: 5px;
+    right: 0;
+    bottom: 10px
+}
+
+.work_items p:nth-child(2) {
+    padding: 6% 0
+}
+
+.aboutgengduo {
+    text-align: center;
+    line-height: 36px;
+    height: 36px
+}
+
+@media screen and (max-width:390px) {
+    .work_items p {
+        width: 70%;
+        text-overflow: ellipsis;
+        overflow: hidden;
+        white-space: nowrap
+    }
+
+    .work_items p:nth-child(3) {
+        width: 60%
+    }
+
+    .work_item_next {
+        font-size: 10px
+    }
+}
+
+@media screen and (max-width:375px) {
+    .work_items p:nth-child(2) {
+        padding: 4% 0
+    }
+}
+
+#timeobx {
+    position: fixed;
+    display: none;
+    bottom: 0;
+    left: 0;
+    background-color: rgba(0, 0, 0, .5);
+    width: 100%;
+    height: 555px;
+    z-index: 10
+}
+
+#timeobx .timeobxcont {
+    position: absolute;
+    bottom: 50px;
+    left: 0;
+    width: 90%;
+    background-color: #fff;
+    padding: 2% 5% 0 5%
+}
+
+.trueAndfalse span:nth-child(2) {
+    float: right
+}
+
+.yearmonday {
+    height: 200px;
+    position: relative
+}
+
+.yearmonday div div {
+    width: 33%;
+    float: left;
+    text-align: center;
+    line-height: 60px;
+    height: 100%;
+    overflow-y: auto
+}
+
+.yearmonday div div::-webkit-scrollbar {
+    display: none
+}
+
+.yearmonday div div p {
+    width: 100%;
+    height: auto;
+    line-height: 40px
+}
+
+.yearmonday div div p a {
+    width: 100%;
+    display: inline-block;
+    height: 40px;
+    text-align: center;
+    line-height: 40px
+}
+
+.yearmonday div div p .on {
+    color: #00BED4;
+    border-bottom: 1px solid #00BED4
+}
+
+.yearmonday>div {
+    width: 100%;
+    height: 100%;
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%)
+}
+
+.timeobxcont input {
+    display: none
+}
+
+.workLearning .workLearning-item {
+    display: -webkit-box;
+    display: -moz-box;
+    display: -ms-flexbox;
+    display: -webkit-flex;
+    display: flex;
+    margin-top: 11px;
+}
+
+.workLearning .workLearning-pic {
+    width: 42%;
+    border-radius: 3px;
+    overflow: hidden;
+    position: relative;
+    background: #777777;
+}
+
+.workLearning .workLearning-mide {
+    width: 58%;
+    padding-left: 10px;
+}
+
+.workLearning .workLearning-name {
+    color: #333333;
+    font-size: 13px;
+    display: block;
+    -ms-text-overflow: ellipsis;
+    text-overflow: ellipsis;
+    overflow: hidden;
+    white-space: nowrap;
+    padding-right: 15px;
+}
+
+.workLearning .workLearning-info {
+    display: -webkit-box;
+    display: -moz-box;
+    display: -ms-flexbox;
+    display: -webkit-flex;
+    display: flex;
+    margin-top: 5px;
+}
+
+.workLearning .workLearning-info a {
+    color: #808080;
+    font-size: 12px;
+    margin-right: 13px;
+    line-height: 1;
+}
+
+.workLearning .workLearning-info a:last-child {
+    margin-right: 0;
+}
+
+.workLearning .workLearning-info a::after {
+    content: "";
+    display: inline-block;
+    width: 1px;
+    height: 13px;
+    background: #A5A5A5;
+    margin-left: 13px;
+}
+
+.workLearning .workLearning-info a:last-child::after {
+    display: none;
+}
+
+.workLearning .workLearning-time {
+    color: #808080;
+    font-size: 12px;
+    display: -webkit-box;
+    display: -moz-box;
+    display: -ms-flexbox;
+    display: -webkit-flex;
+    display: flex;
+    align-items: center;
+    margin-top: 12px;
+    line-height: 1;
+}
+
+.workLearning .workLearning-top {
+    color: #1D1D1D;
+    font-size: 14px;
+    font-weight: 600;
+    position: relative;
+    line-height: 1;
+    padding-left: 8px;
+    margin-top: 15px;
+}
+
+.workLearning .workLearning-top::before {
+    content: '';
+    width: 2px;
+    height: 13px;
+    background: #2069CF;
+    border-radius: 1px;
+    position: absolute;
+    top: 50%;
+    margin-top: -6.5px;
+    left: 0px;
+}
+
+.workLearning .workLearning-del {
+    position: absolute;
+    right: 0;
+    top: 0;
+    color: #808080;
+    font-size: 12px;
+}

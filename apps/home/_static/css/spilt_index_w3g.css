@@ -1,0 +1,62 @@
+.centerbox {padding: 0;background-color: transparent;}
+.centerbox .teacher_bd{background-color: transparent;}
+.pay_dl{padding: 0 5%;   margin-top:10px;color:#888;font-size:12px;;}
+.modal_box{position: fixed;left: 0;top: 0;background: rgba(0,0,0,.4);height: 100%;width: 100%;z-index:9999;}
+.modal_box ul{background: #fff;width: 70%;border-radius: 10px;margin: 0 auto;margin-top: 100px;}
+.modal_box ul .weixuan{display: block;width: 20px;height: 20px;float: right;background-image: url(__THEME__./../_static_w3g/icon/icon.png);background-position: -644px -259px;margin-top: 22px;margin-right: 20px;}
+.modal_box ul li{height: 60px;line-height: 60px;}
+.choice_card{text-align: center;color: #333;font-size: 18px;border-bottom: 1px solid #e5e5e5;}
+.card_list{font-size: 12px;color: #888;text-indent: 20px;border-bottom: 1px solid #e5e5e5;}
+.creat_card{color: #888;font-size: 17px;text-align: center;height: 60px;}
+.creat_card span{font-size: 21px;margin-right: 7px;color: #6a6a6a;}
+.creat_card p{float: left;}
+.new_p{margin-top: -2px;}
+.box_p{width: 97px;height: 60px;margin: 0 auto;padding-top: 9px;}
+.choice_card .icon-weibiaoti101{float: right;margin-right: 10px;font-size: 18px;}
+.pub_card{background-color: #f5f5f5;font-size: 16px;color: #888;height: 40px;line-height: 40px;text-indent: 20px;}
+.pub_card .icon-rightarrow{float: right;margin-right: 20px;color: #e5e5e5;}
+.centerbox label a{display: block;}
+.centerbox .mynoLsjfd{border-bottom:1px solid #E5E5E5;padding-bottom:12px;padding:10px 5%;font-size:16px}
+.centerbox .center-type-hd .choose{padding:0;font-size:16px;border:0;color:#1E2133;padding-bottom:29px}
+.marsty_docse{margin-top:0;border-bottom:1px solid #E5E5E5;}
+.marsty_docse label[data-value=lcnpay]{border:0!important}
+.marsty_docse label{padding:0;margin:0 5%!important}
+.center-type-hd{border-bottom:10px solid #F3F3F3;padding-bottom:20px}
+.center-type-hd a{display: inline-block;color:#2B92F9;border:0;}
+.center-type-hd p{margin-top: 10px;}
+.li_asliebd_bind .slin-okn{margin:0;width:100%}
+.li_asliebd_bind .slin-okn input{width:90%;line-height:28px;text-align:left;font-size:28px}
+.li_asliebd_bind .slin-okn span{font-size:28px;padding-bottom:18px;display:inline-block}
+.inopmysge_poin{text-align:left;padding:0 5%;font-size:12px}
+.inopmysge_poin p a{color:#2B92F9}
+.foot_menu_fix{position:fixed;left:0;bottom:0;display:flex;display:-webkit-flex;justify-content:space-between}
+.foot_menu_fix .btn_b,.foot_menu_fix .pay_dl{flex-grow:1;margin:0;padding:0;border-radius:0;width:50%;display:flex;display:-webkit-flex;justify-content:center;align-items:center}
+.foot_menu_fix .btn_b{background-color:#2B92F9;height:57px}
+.nav_list{display:none}
+.body{padding-bottom:100px}
+.marsty_docse .icon-xuanze{color: #e94048}
+.marsty_docse label img{display: inline-block;width: 30px;height: 30px;vertical-align: middle;margin-right: 10px;}
+.el-header-nav .Detailed{position: relative;    z-index: 99;}
+.el-header-nav .Detailed .Detailed-pos{
+    position: absolute;
+    top: 100%;
+    right: 5px;
+    display: none;
+    width: 120px;
+    background: rgba(0,0,0,.6);
+    text-align: center;
+    z-index: 99;
+}
+.el-header-nav .Detailed .Detailed-pos a{
+    width: auto;
+    height: auto;
+    font-size: 14px;
+    line-height: 40px;
+}
+.DetailedText{
+    line-height: 40px;
+    font-size: 14px;
+}
+.el-header-nav .Detailed:hover p{
+    display: block;
+}

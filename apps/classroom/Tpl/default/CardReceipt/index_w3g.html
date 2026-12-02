@@ -1,0 +1,235 @@
+<include file="__THEME__/public_header_w3g" />
+<link rel="stylesheet" href="__APP__/css/receipt_style_w3g.css">
+
+<!-- content start -->
+<section class="header">
+	<div class="vip_center">
+            <p class="receipt_font">领券中心</p>
+            <p class="receipt_mine"><a href="{:U('home/User/videoCoupon')}">我的</a></p>
+    </div>
+	<div class="receipt_list">
+            <ul>
+                <li <if condition="$card_type eq 1">class="on"</if> ><a href="{:U('classroom/CardReceipt/index',['tab'=>'coupon'])}">优惠券</a></li>
+                <li <if condition="$card_type eq 2">class="on"</if> ><a href="{:U('classroom/CardReceipt/index',['tab'=>'discount_card'])}">打折卡</a></li>
+                <php>if (!isset($_SERVER['HTTP_X_HOST'])) { </php>
+                <li <if condition="$card_type eq 3">class="on"</if> ><a href="{:U('classroom/CardReceipt/index',['tab'=>'vip_card'])}">会员卡</a></li>
+                <li <if condition="$card_type eq 4">class="on"</if> ><a href="{:U('classroom/CardReceipt/index',['tab'=>'recharge_card'])}">充值卡</a></li>
+                <php>}</php>
+                <li <if condition="$card_type eq 5">class="on"</if> ><a href="{:U('classroom/CardReceipt/index',['tab'=>'course_card'])}">课程卡</a></li>
+            </ul>
+        </div>
+</section>
+<section>
+    <div class="main">
+		<div class="content_list">
+            <if condition="$card_list['data']">
+                <ul id="content_ul_list">
+                    <volist name="card_list.data" id="clt" >
+                        <if condition="$card_type eq 1">
+
+							<li <if condition="$clt['is_receive']">style="background-size:100% 160px;-webkit-background-size:100% 160px;-moz-background-size:100% 160px;-o-background-size:100% 160px;-ms-background-size:100% 160px;"</if>>
+								<div class="divBox">
+									<img src="__APP__/images/bg_coupon.png" alt="" />
+
+                                    <if condition="$clt['is_use']">
+                                        <p class="Use">已使用</p>
+                                        <else/>
+                                        <if condition="$clt['is_receive']">
+                                           <p class="Use">已领取</p>
+                                           <else/>
+                                           <p class="Use" ><a class="btn_use" data-coupon-code="{$clt['coupon_id']}">立即领取</a></p>
+                                        </if>
+                                    </if>
+									
+									<p class="divBoxTltle"><span>￥</span><span class="num">{$clt['price']}</span><span>优惠券</span></p>
+									<p class="divBoxDay">满<span>{$clt['maxprice']}</span>元可用 <span>{$clt['exp_date']}</span>天内有效</p>
+									<p class="divBoxlimit">仅限<span>{$clt['school_title']}</span>机构内的课程使用</P>
+									<p class="divBoxBot">{$clt['ctime']} - {$clt['end_time']}</p>
+								</div>
+                            </li>
+
+                            <elseif condition="$card_type eq 2"/>
+
+                            <li <if condition="$clt['is_receive']">style="background-size:100% 160px;-webkit-background-size:100% 160px;-moz-background-size:100% 160px;-o-background-size:100% 160px;-ms-background-size:100% 160px;"</if>>
+
+								<div class="divBox">
+									<img src="__APP__/images/bg_coupon.png" alt="" />
+
+                                    <if condition="$clt['is_use']">
+                                        <p class="Use">已使用</p>
+                                        <else/>
+                                        <if condition="$clt['is_receive']">
+                                           <p class="Use">已领取</p>
+                                           <else/>
+                                           <p class="Use"><a class="btn_use" data-coupon-code="{$clt['coupon_id']}">立即领取</a></p>
+                                        </if>
+                                    </if>
+									
+									<p class="divBoxTltle"><span class="num">{$clt['discount']}<span>折</span></span></span><span class="coupon">打折券</span></p>
+									<p class="divBoxDay"><span>{$clt['exp_date']}</span>天内有效</p>
+									<if condition="OPNE_SCHOOL">
+										<p class="divBoxlimit">限<span>{$clt['school_title']}</span>机构内所有课程可用</P>
+									</if>
+									<p class="divBoxBot">{$clt['ctime']} - {$clt['end_time']}</p>
+								</div>
+
+                            </li>
+
+                            <elseif condition="$card_type eq 3"/>
+
+                            <li <if condition="$clt['is_receive']">style="background-size:100% 160px;-webkit-background-size:100% 160px;-moz-background-size:100% 160px;-o-background-size:100% 160px;-ms-background-size:100% 160px;"</if>>
+
+								<div class="divBox">
+									<img src="__APP__/images/bg_coupon.png" alt="" />
+
+                                    <if condition="$clt['is_use']">
+                                        <p class="Use">已使用</p>
+                                        <else/>
+                                        <if condition="$clt['is_receive']">
+                                            <p class="Use">已领取</p>
+                                            <else/>
+                                            <p class="Use"><a class="btn_use" data-coupon-code="{$clt['coupon_id']}">立即领取</a></p>
+                                        </if>
+                                    </if>
+
+									<p class="divBoxTltle"><span class="num">{$clt['vip_date']}</span><span class="fracture">天</span><span class="coupon">会员券</span></p>
+									<p class="divBoxDay">{$clt['vip_grade_list']['title']} <span>{$clt['exp_date']}</span>天内有效</p>
+									<p class="divBoxBot">{$clt['ctime']} - {$clt['end_time']}</p>
+								</div>
+                            </li>
+
+                            <elseif condition="$card_type eq 4"/>
+
+							<li <if condition="$clt['is_receive']">style="background-size:100% 160px;-webkit-background-size:100% 160px;-moz-background-size:100% 160px;-o-background-size:100% 160px;-ms-background-size:100% 160px;"</if>>
+                                <div class="divBox">
+									<img src="__APP__/images/bg_coupon.png" alt="" />
+
+                                    <if condition="$clt['is_use']">
+                                        <p class="Use">已使用</p>
+                                        <else/>
+                                        <if condition="$clt['is_receive']">
+                                           <p class="Use">已领取</p>
+                                           <else/>
+                                           <p class="Use"><a class="btn_use" data-coupon-code="{$clt['coupon_id']}">立即领取</a></p>
+                                        </if>
+                                    </if>
+									<p class="divBoxTltle"><span>￥</span><span class="num">{$clt['recharge_price']}</span><span>余额券</span></p>
+									<p class="yueyouxiao"><span>{$clt['exp_date']}</span>天内有效</p>
+
+									<p class="divBoxBot">{$clt['ctime']} - {$clt['end_time']}</p>
+								</div>
+                            </li>
+
+                            <elseif condition="$card_type eq 5"/>
+
+                            <li <if condition="$clt['is_receive']">style="background-size:100% 160px;-webkit-background-size:100% 160px;-moz-background-size:100% 160px;-o-background-size:100% 160px;-ms-background-size:100% 160px;"</if>>
+
+								<div class="divBox">
+									<img src="__APP__/images/bg_coupon.png" alt="" />
+									<if condition="$clt['is_use']">
+										<p class="Use">已使用</p>
+										<else/>
+										<if condition="$clt['is_receive']">
+											<p class="Use">已领取</p>
+										<else/>
+											<p class="Use"><a class="btn_use" data-coupon-code="{$clt['coupon_id']}">立即领取</a></p>
+										</if>
+									</if>
+
+									<p class="kecheng"><span class="num">{$clt['video_title']}</span><span class="coupon">课程券</span></p>
+									<p class="divBoxDay">仅限指定<span><if condition="$clt.video_type eq 1">课程<elseif condition="$clt.video_type eq 2"/>直播<elseif condition="$clt.video_type eq 3"/>班级</if></span>使用</p>
+									<p class="divBoxBot">{$clt['ctime']} - {$clt['end_time']}</p>
+								</div>
+
+                            </li>
+                        </if>
+                    </volist>
+                </ul>
+                <else/>
+				<div class="no-data">
+					<img style="margin: auto;" src="__THEME__/images/no-data.png"/>
+				</div>
+            </if>
+        </div>
+        <php>if($card_list['data']){</php>
+        <div class="loadding">
+            <if condition="$card_list['nowPage'] eq $card_list['totalPages']">
+                <div>再拉也没有了。。</div><else/>正在加载更多。。
+            </if></div>
+        <a class="backtop"></a>
+        <php>}</php>
+    </div>
+</section>
+<!-- content end -->
+
+<script type="text/javascript">
+    $(function(){
+        var p = 1;
+        $(window).scroll(function(){
+            var scrollTop = $(this).scrollTop();
+            var scrollHeight = $(document).height();
+            var windowHeight = $(this).height();
+            if(scrollHeight-(scrollTop+windowHeight)<60){
+                if(!p || p >= "{$card_list['totalPages']}"){
+					$('.loadding').html('<div>再拉也没有了。。</div>');
+                    return false;
+                }else{
+                    p = p+1;
+                    ajaxBang();
+                }
+            }
+        });
+        //请求事件
+        function ajaxBang(){
+            $.ajax({
+                type: "GET",
+                url:"{:U('classroom/CardReceipt/index',['tab'=>$_GET['tab']])}",
+                data:"p="+p+"&is_wap=1",
+                dataType:"json",
+                success:function(data){
+                    appendHtml(data);
+                }
+            });
+        }
+        //追加html
+        function appendHtml(data){
+            $("#content_ul_list").append(data.data);
+            if(!p || p >= data.totalPages){
+                $('.loadding').html('<div>再拉也没有了。。</div>')
+                return false;
+            }else{
+                p = data.nowPage;//下一页
+            }
+        }
+    });
+
+    $("section").on('click','.btn_use',function(){
+        if(MID == 0){
+            ui.confirm('请先登录', {
+                yes: function () {
+                    var mhm_id='{$this_mhm_id}';
+                    if(mhm_id){
+                        window.location.href  = "{:U('basic/Passport/login')}"+'?'+'this_mhm_id'+'='+mhm_id;
+                    }else{
+                        window.location.href = "{:U('basic/Passport/login')}";
+                    }
+                }
+            });
+            return false;
+        }
+        var coupon_id = $(this).data('coupon-code');
+        $.post(U('classroom/CardReceipt/saveUSerCoupon'),{coupon_id:coupon_id},function(data){
+            if(data.status){
+                ui.success(data.info);
+                $(this).parent("li").css({"background":"url(__APP__/images/bg_none.png) 0 0 no-repeat","background-size":" 100% 160px","-webkit-background-size":"100% 160px","-moz-background-size":"100% 160px","-o-background-size":"100% 160px","-ms-background-size":"100% 160px"});
+                $(this).html("已<br>领<br>取");
+                $(this).css({"padding-top":"49px","height":"111px"})
+
+                setTimeout('window.location.reload();', 1500);
+            }else{
+                ui.error(data.info);
+            }
+        },'json');
+    })
+</script>
+<include file="__THEME__/public_footer_w3g" />

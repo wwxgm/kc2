@@ -1,0 +1,223 @@
+<include file="__THEME__/admin_header" />
+
+<style type="text/css">
+  .ico_btm,.ico_top{width:12px;height:14px;background:url(__THEME__/images/admin/ico_top_btm.gif) no-repeat scroll 0 0 transparent}
+  .ico_btm,.ico_top{display:inline-block;vertical-align:middle}
+  .ico_top{background-position:-12px 0}
+  .ico_btm{background-position:-24px 0}
+  .ico_top:hover{background-position:0 0}
+  .ico_btm:hover{background-position:-35px 0}
+  .layui-layer-btn0{background: #FFF;}
+  #selectType{padding:6px 20px 8px 20px;}
+</style>
+
+<div id="container" class="so_main">
+  <!-- START TAB框 -->
+  <php>if(!empty($pageTab)):</php>
+  <div class="tit_tab">
+    <ul>
+      <php> !$_REQUEST['tabHash'] && $_REQUEST['tabHash'] = $pageTab[0]['tabHash'];</php>
+      <volist name='pageTab' id='t'>
+      <li><a href="{$t.url}&tabHash={$t.tabHash}" <php>if($t['tabHash'] == $_REQUEST['tabHash']){ echo 'class="on"';}</php>>{$t.title}</a></li>
+      </volist>
+    </ul>
+  </div>
+  <php>endif;</php>
+  <!-- END TAB框 -->
+
+  <!-- START TOOLBAR -->
+  <div class="Toolbar_inbox">
+    <a href="javascript:void(0);" class="btn_a" onclick="admin.addTreeCategory({$Think.get.section_id}, '{$stable}', '{$vid}' ,0, 1);"><span>添加章</span></a>
+  </div>
+  <!-- END TOOLBAR -->
+
+  <!-- START LIST -->
+  <div class="list">
+    <ul class="sort">
+      <li class="title">
+        <div class="line-l c1">章节名称</div>
+        <div class="line-l c1" style="padding-left:45%;">课程文件</div>
+        <div class="line-l c2">操作</div>
+      </li>
+    </ul>
+
+    <php>if(empty($tree)):</php>
+    <span class="textC" style="line-height:26px;display:block">没有相关数据!</span>
+    <php>else:</php>
+    {:showTreeVideoSection($tree, $stable, 0, $delParam, $level, 1)}
+    <php>endif;</php>
+  </div>
+  <!-- END LIST -->
+</div>
+
+<script type="text/javascript">
+/**
+ * 收起与展开效果
+ * @param integer cid 章节ID
+ * @return boolean false
+ */
+admin.foldCategory = function(cid)
+{
+  var offImg = THEME_URL + '/images/admin/on.png';
+  var onImg = THEME_URL + '/images/admin/off.png';
+  $('#sub_'+cid).toggle();
+  $img = $('#img_'+cid);
+  if($img.attr('src').indexOf(offImg) != -1) {
+    $img.attr('src', onImg);
+  } else {
+    $img.attr('src', offImg);
+  }
+  return false;
+};
+/**
+ * 移动章节位置
+ * @param integer cid 章节ID
+ * @param string type 移动类型
+ * @param string stable 所操作的数据表
+ * @return boolean false
+ */
+admin.moveTreeCategory = function(cid, type, stable)
+{
+  // 验证数据正确性
+  if(typeof cid === "undefined" || typeof type === "undefined" || typeof stable === "undefined") {
+    return false;
+  }
+  // 提交数据，修改排序位置
+  $.post(U('admin/Public/moveTreeCategory'), {cid:cid, type:type, stable:stable}, function(msg) {
+    if(msg.status == 1) {
+      ui.success(msg.data, {
+          end: function() {
+          }
+      });
+      var $category = $('#' + stable + '_' + cid);
+      if (type === 'up') {
+        var size = $category.prev().size();
+        if (size > 0) {
+          var otherId = $($category.prevAll('li[id^="' + stable + '_"]')[0]).attr('id');
+          otherId = otherId.split('_').pop();
+          $target = $('#' + stable + '_' + otherId);
+          $target.before($category);
+          $('#sub_' + cid).length > 0 && $target.before($('#sub_' + cid));
+        }
+      } else if (type === 'down') {
+        var size = $category.next().size();
+        if (size > 0) {
+          var otherId = $($category.nextAll('li[id^="' + stable + '_"]')[0]).attr('id');
+          otherId = otherId.split('_').pop();
+          $target = $('#' + stable + '_' + otherId);
+          if ($('#sub_' + otherId).length > 0) {
+            $target = $('#sub_' + otherId);
+          }
+          $('#sub_' + cid).length > 0 && $target.after($('#sub_' + cid));
+          $target.after($category);
+        }
+      }
+    } else {
+        ui.error(msg.data);
+    }
+  }, 'json');
+  return false;
+};
+/**
+ * 添加子章节
+ * @parma integer id     章节ID
+ * @param string  stable 所操作的数据表
+ * @parma integer vid    课程ID
+ * @param integer lev    
+ * @return boolean false
+ */
+admin.addTreeCategory = function(id, stable, vid , lev,top)
+{
+  if(typeof id === "undefined" || typeof stable === "undefined") {
+    return false;
+  }
+
+  // if(!top){
+  //   ui.confirm(false,{
+  //     icon:-1,
+  //     id:'selectType',
+  //     title:'请选择课时类型',
+  //     btn:['点播','直播'],
+  //     btnAlign:'c',
+  //     yes:function(){
+  //       if(parseInt(lev) > 0){
+  //         var title = "-课时";
+  //       } else {
+  //         var title = "";
+  //       }
+  //       ui.box.load(U('course/AdminClasses/addLesson')+'&id='+id+'&stable='+stable+'&vid='+vid+'&lev='+lev+'&isTop='+top, "添加章节"+title);
+  //     },
+  //     btn2:function(){
+  //       alert('直播');
+  //     }
+  //   });
+  // }else{
+    ui.box.load(U('course/AdminClasses/addLesson')+'&id='+id+'&stable='+stable+'&vid='+vid+'&lev='+lev+'&isTop='+top, "添加章节");
+  // }
+  return false;
+};
+/**
+ * 编辑章节
+ * @param integer cid 章节ID
+ * @param integer type 章节所属 云课堂特有
+ * @return boolean false
+ */
+admin.upTreeCategory = function(id, stable)
+{
+  if(typeof id === "undefined" || typeof stable === "undefined") {
+    return false;
+  }
+  ui.box.load(U('course/AdminClasses/upLesson')+'&id='+id+'&stable='+stable, "编辑章节");
+  return false;
+};
+
+/**
+ * 视频弹题弹窗
+ * @param integer cid 章节ID
+ * @param integer type 章节所属 云课堂特有
+ * @return boolean false
+ */
+admin.popupProblem = function(id, stable)
+{
+  if(typeof id === "undefined" || typeof stable === "undefined") {
+    return false;
+  }
+  ui.box.load(U('course/AdminVideo/setPopupProblem')+'&id='+id+'&stable='+stable, "设置视频弹题");
+  return false;
+};
+
+/**
+ * 删除章节
+ * @param integer cid 章节ID
+ * @return boolean false
+ */
+admin.rmTreeCategory = function(cid, stable, app, module, method)
+{
+  if(typeof cid === "undefined") {
+    return false;
+  }
+    // 删除操作
+    ui.confirm('是否删除该章节？', {
+        yes: function () {
+            $.post(U('admin/Public/rmTreeCategory'), {cid:cid, stable:stable, _app:app, _module:module, _method:method}, function(msg) {
+                if(msg.status == 1) {
+                    ui.success(msg.data, {
+                        end: function() {
+                            location.href = location.href;
+                        }
+                    });
+                    return false;
+                } else {
+                    ui.error(msg.data);
+                    return false;
+                }
+            }, 'json');
+        }
+    });
+};
+$(".c2").on("click","a",function(){
+	$(".pop-area").parent().height(500)
+})
+</script>
+
+<include file="__THEME__/admin_footer" />

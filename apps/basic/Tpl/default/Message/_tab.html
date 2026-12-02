@@ -1,0 +1,4 @@
+<ul>
+	<li <if condition="in_array(ACTION_NAME, array('index', 'detail'))">class="current"</if>><span><a href="{:U('basic/Message/index')}">私信</a></span></li>
+	<li <if condition="in_array(ACTION_NAME, array('notify','notifyDetail'))">class="current"</if>><span><a href="{:U('basic/Message/notify')}">系统消息</a></span></li>
+</ul>

@@ -1,0 +1,48 @@
+/*---teacher---*/
+body{font-family:"微软雅黑";}
+ul{margin:0;}
+.li-1{float:left;margin:0;margin-right:5px;margin-left:5px;padding-right:15px;padding-left:15px;color:#000;cursor:pointer;}
+.li-2{float:left;margin:0;margin-right:5px;margin-left:5px;padding-right:15px;padding-left:15px;background-color:#1f78aa;color:#fff;cursor:pointer;}
+.banner{padding:15px;height:100%;border:1px solid #d7d7d7;background-color:#fff;}
+.banner-2{margin-top:20px;margin-bottom:20px;padding-right:15px;padding-left:15px;height:38px;border:1px solid #d7d7d7;background-image:url(../image/srot.png);background-repeat:repeat-x;line-height:38px;}
+.img{width:100%;height:100%;}
+.t-banner{overflow:hidden;margin:0 auto;width:100%;height:100%;}
+.t-category{float:left;display:inline-block;display:inline;overflow:hidden;margin-bottom:-9999px;padding-bottom:9999px;width:85px;height:100%;color:#000;}
+.t-list{float:right;width:1080px;height:auto;}
+.t-subject{margin-right:5px;margin-left:5px;padding-right:15px;padding-left:15px;color:#000;cursor:pointer;}
+.t-subject1{margin-right:5px;margin-left:5px;padding-right:15px;padding-left:15px;background-color:#1f78aa;color:#fff;cursor:pointer;}
+.t-subject2{margin-right:5px;margin-left:5px;padding-right:15px;padding-left:15px;background-color:#ff9000;color:#fff;cursor:pointer;}
+.t_top{float:left;margin-right:25px;padding-right:10px;width:auto;background:url(../image/4.png) no-repeat right center;color:#3a3f43;cursor:pointer;}
+.t_top-1{float:left;margin-right:25px;padding-right:10px;width:auto;background:url(../image/3.png) no-repeat right center;color:#3a3f43;cursor:pointer;}
+.line{margin-top:15px;margin-bottom:15px;width:100%;height:1px;border-bottom:1px #ccc dashed;}
+.banner-img{float:left;width:150px;height:143px;}
+.th-list-fl-right{float:right;width:1000px;height:143px;}
+a{color:#232323;}
+.banner-3{margin-bottom:20px;padding-top:15px;padding-right:15px;padding-bottom:15px;padding-left:15px;width:97%;height:145px;border:1px solid #d7d7d7;background-color:#fff;text-align:left;}
+.banner-3:hover{border:1px solid #258ac0;background-color:#f6f3ee;}
+
+/* 边缘的宽度，如果要分别设置可以这样：border-width: 15px 5px 15px 5px;依次为上、右、下、左   */
+.label-1{width: auto;border-width: 1px;border-style: solid;border-radius: 5px;border-color: #c4c4c4;margin:5px 10px 0px 0px;padding: 0px 5px 0px 5px;float:left;height:25px;}
+
+.t-btn{margin-top:70px;padding-top:5px;width:110px;height:35px;border-color:#c4c4c4;border-style:solid;border-width:1px;border-radius:5px;background-color:#2388c0;color:#fff;text-align:center;}
+.t-btn-1{float:right;padding-top:5px;padding-bottom:5px;width:110px;height:35px;border-color:#c4c4c4;border-style:solid;border-width:1px;border-radius:5px;background-color:#2388c0;color:#fff;text-align:center;}
+.t_price{float:left;padding-top:110px;padding-left:10%;padding-left:10%;width:40%;}
+.v-top{width:100%;height:auto;background-color:#fbfbfb;background-image:url(../image/v-top.png);background-repeat:repeat-x;text-align:center;}
+.v-select{margin-bottom:10px;width:270px;height:35px;border:1px solid #a7937b;color:#373737;}
+.v-btn-1{width:120px;height:35px;background-color:#ff824f;color:#fff;text-align:center;line-height:35px;cursor:pointer;}
+.v-introduce{width:1198px;height:100%;border:1px solid #cbcbcb;background-color:#fff;}
+.v-introduce-title{width:1198px;height:49px;background-color:#fdffef;color:#000100;border-bottom-width:1px;border-bottom-style:solid;border-bottom-color:#cbcbcb;}
+.v-introduce-title-1{float:left;width:160px;height:100%;color:#268ecb;text-align:center;font-size:18px;line-height:49px;border-right-width:1px;border-right-style:solid;border-right-color:#cbcbcb;}
+.v-introduce-title-2{float:left;width:160px;height:100%;color:#000100;text-align:center;font-size:18px;line-height:49px;border-right-width:1px;border-right-style:solid;border-right-color:#cbcbcb;}
+.v-introduce-content{padding-right:37px;padding-left:37px;width:1114px;height:auto;}
+.v-introduce-content-1{margin-top:25px;}
+.td{height:65px;background-color:#e2e2e2;vertical-align:middle;text-align:center;font-size:14px;cursor:pointer;border-right-width:2px;border-bottom-width:2px;border-right-style:solid;border-bottom-style:solid;border-right-color:#fff;border-bottom-color:#fff;}
+.td-1{height:65px;background-color:grey;vertical-align:middle;text-align:center;font-size:14px;cursor:pointer;border-right-width:2px;border-bottom-width:2px;border-right-style:solid;border-bottom-style:solid;border-right-color:#fff;border-bottom-color:#fff;}
+.v-review-list{width:100%;height:100%;}
+.lable-2{margin-top:20px;margin-bottom:20px;padding:5px;width:155px;-webkit-border-radius:5px;-moz-border-radius:5px;border-radius:5px;background-color:#ffaa4f;color:#fd9206;color:#fff;font-size:24px;}
+.v-content{margin-top:35px;width:100%;height:auto;}
+.v-content-left{float:left;margin-right:45px;width:80px;height:100%;text-align:center;}
+.v-content-right{float:left;width:900px;height:100%;color:#1c1c1c;}
+.v-content-div{float:left;margin-right:15px;width:auto;}
+.v-content-label{float:left;margin-right:35px;margin-left:35px;}
+.v-textarea{padding:5px;width:90%;height:150px;border:2px solid #d6d6d6;}

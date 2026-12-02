@@ -1,0 +1,146 @@
+
+<!DOCTYPE html>
+<html>
+
+<head>
+	<meta charset="utf-8">
+	<title>
+		{$info.uname}-学时证明
+	</title>
+	<style>
+		canvas{
+			display: none;
+		}
+	</style>
+</head>
+<style type="text/css">
+.query_box{width:600px;margin:0 auto;}
+table{ line-height: 30px;  text-align: center;}
+table tr td{padding:0 2px;border-top: 1px solid #e3e3e3;border-left: 1px solid #e3e3e3;}
+.down_box{width: 100%;height: 100px;margin-top: 20px;text-align: center;}
+#download{margin: 20px auto;}
+#download,#print{display: inline-block;;width: 60px;height: 30px;line-height: 30px;color: #888;text-align: center;margin-left: 10px;border: 1px solid #dcdcdc;text-decoration: none;}
+.printImg , canvas{display: none;}
+img .img{max-width: 500px;}
+.query_box h3{text-align: center;}
+</style>
+<body>
+
+	<div class="query_box">
+		<h3>{$site.site_name}网络课程学时证明</h3>
+		<table cellpadding="0" cellspacing="0" border="0" width="100%" style="border-right:1px solid #e3e3e3;border-bottom:1px solid #e3e3e3;">
+			<tbody>
+				<tr>
+					<td width="50">姓名</td><td width="150">{$info.uname}</td>
+					<td width="50">电话</td><td width="150">{$info.phone}</td>
+				</tr>
+				<tr>
+					<td width="50" >课程名</td><td width="150" >{$info['course']['video_title']}</td>
+					<td width="50" >学时</td><td width="150" >{$info['course']['count']}</td>
+				</tr>
+				<tr>
+					<td width="50" >证书编号</td><td width="150" >{$info.cert_code}</td>
+					<td width="50" >取证时间</td><td width="150" >{$info.ctime}</td>
+				</tr>
+				<tr>
+					<td width="50" >课程详情</td><td align="center" rowspan="1" colspan="3">
+						<volist  name="info['course']['learn_info']" id="vo">
+							《{$vo.title}》<br/>
+						</volist >
+					</td>
+				</tr>
+
+			</tbody>
+		</table>
+	</div>
+	<div class="printImg">
+		<img src="" />
+	</div>
+	<div class="down_box">
+		<!-- <a id="download" href="javascript:">下载</a> -->
+		<a id="print" href="javascript:">打印</a>
+	</div>
+</body>
+
+</html>
+
+<script type="text/javascript" src="__THEME__/js/jquery-1.8.3.min.js"></script>
+<script type="text/javascript" src="__THEME__/js/bluebird.js"></script>
+<script type="text/javascript" src="__THEME__/js/html2canvas.js"></script>
+<script type="text/javascript" src="__THEME__/js/jquery.jqprint-0.3.js"></script>
+
+<script type="text/javascript">
+	$(function () {
+		html2canvas(document.querySelector(".query_box"), {
+			width: 600
+		}).then(function (canvas) {
+			$(".printImg img").attr("src", canvas.toDataURL());
+			console.log(canvas.toDataURL())
+		});
+		// 打印证书
+		$("#print").click(function () {
+			$(".printImg").jqprint({
+				importCSS: false,
+				printContainer: false,
+			});
+		});
+
+		// 下载证书
+
+		function isIE() {
+			if (!!window.ActiveXObject || "ActiveXObject" in window)
+				return true;
+			else
+				return false;
+		}
+
+		function convertCanvasToImage(canvas) {
+
+			//新Image对象,可以理解为DOM;
+			var image = new Image();
+
+			//canvas.toDataURL返回的是一串Base64编码的URL,当然,浏览器自己肯定支持
+			//指定格式PNG
+			image.src = canvas.toDataURL("image/png");
+			return image;
+		}
+		if (isIE()) { /*IE*/
+			var type = 'png';
+			var filename = '{$info.name}-档案下载.' + type;
+			html2canvas(document.getElementsByClassName("query_box")[0]).then(function (canvas) {
+				document.body.appendChild(canvas);
+			});
+
+			$("#download").click(function () {
+				var canvas = document.getElementsByTagName("canvas")[0]
+				console.log(canvas.toDataURL("image/png"))
+				var blob = canvas.msToBlob();
+				navigator.msSaveBlob(blob, filename);
+			});
+		} else { /*not IE*/
+			$("#download").click(function () {
+				var type = 'png';
+				var imgdata = $(".printImg img").attr("src");
+				var fixtype = function (type) {
+					type = type.toLocaleLowerCase().replace(/jpg/i, 'jpeg');
+					var r = type.match(/png|jpeg|bmp|gif/)[0];
+					return 'image/' + r;
+				};
+				imgdata = imgdata.replace(fixtype(type), 'image/octet-stream');
+				var savaFile = function (data, filename) {
+					var save_link = document.createElementNS('http://www.w3.org/1999/xhtml', 'a');
+					save_link.href = data;
+					save_link.download = filename;
+					var event = document.createEvent('MouseEvents');
+					event.initMouseEvent('click', true, false, window, 0, 0, 0, 0, 0, false, false, false, false, 0, null);
+					save_link.dispatchEvent(event);
+				};
+				var filename = '{$info.uname}-学时证明下载.' + type;
+				savaFile(imgdata, filename);
+			});
+		}
+
+
+
+	});
+</script>

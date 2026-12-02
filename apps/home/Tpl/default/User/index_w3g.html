@@ -1,0 +1,309 @@
+<include file="__THEME__/public_header_w3g" />
+<link href="__APP__/css/index_3g.css" rel="stylesheet" type="text/css">
+<style>
+	.myIndexBanner .min-myIndexBanner .myIndex-top .myIndexInfo i.autograph{position: absolute; top: 0;left: 0;height: 100%;width: 20px;background-image:url(__APP__/icon/autograph.png);background-size: 0 100%;background-size: 10px;background-position: center;}
+</style>
+<body>
+	<div class="myIndexBanner">
+		<div class="min-myIndexBanner">
+			<div class="myIndex-top">
+				<a href="{:U('home/User/setInfo',['tab'=>'info'])}">
+					<div class="myIndex-top-left">
+						<img class="myIndex-img" src="{:getUserFace($user['uid'],'b')}" alt="">
+						<div>
+							<p class="myIndexName">{:strip_tags(getUserSpace($user['uid']))}</p>
+							<p class="myIndexInfo"><i class="autograph"></i>{:mStr(t($user['intro']),5)}</p>
+						</div>
+					</div>
+				</a>
+				<div class="myIndex-top-right">
+					<script>
+						var a = "<img src='{:qrcode_src($invite_url)}' alt='二维码'>"
+					</script>
+					<a href="{:U('home/User/showQrCode',['uid'=>jiami($user['uid'])])}"><img src="__APP__/icon/two.png" alt="1"></a>
+					<a href="{:U('basic/Message/index')}" class="message on"><img src="__APP__/icon/message.png" alt="2"></a>
+				</div>
+			</div>
+			<div class="myIndex-bottom">
+				<div>
+					<a href="{:U('home/home/follow')}">
+						<p>{$tmp[$uid]['following']|default=0}</p>
+						<p>关注</p>
+					</a>
+				</div>
+				<div>
+					<a href="javascript:;">
+						<p>{$tmp[$uid]['follower']|default=0}</p>
+						<p>粉丝</p>
+					</a>
+				</div>
+				<div>
+					<a href="{:U('home/Home/course')}">
+						<p>{$videocount|default=0}</p>
+						<p>课程</p>
+					</a>
+				</div>
+				<div>
+					<a href="{:U('home/Home/order')}">
+						<p>{$videocount|default=0}</p>
+						<p>订单</p>
+					</a>
+				</div>
+			</div>
+		</div>
+	</div>
+	<div class="itemListBox">
+		<div class="itembox four_meun">
+			<if condition="$h5_nav['index']">
+				<div class="four_meun_item">
+					<a href="{:U('home/Home/course')}">
+						<img src="__APP__/icon/person_3g.png" alt="">
+						<p>点播课</p>
+					</a>
+				</div>
+			</if>
+			<if condition="$h5_nav['course']">
+				<div class="four_meun_item">
+					<a href="{:U('home/Home/live')}">
+						<img src="__APP__/icon/live_3g.png" alt="">
+						<p>直播课</p>
+					</a>
+				</div>
+			</if>
+			<if condition="$h5_nav['live']">
+				<div class="four_meun_item">
+					<a href="{:U('home/Home/classes')}">
+						<img src="__APP__/icon/banji_3g.png" alt="">
+						<p>班级课</p>
+					</a>
+				</div>
+			</if>
+			<if condition="$h5_nav['order']">
+				<div class="four_meun_item">
+					<a href="{:U('home/Home/album')}">
+						<img src="__APP__/icon/tancan_3g.png" alt="">
+						<p>套餐</p>
+					</a>
+				</div>
+			</if>
+			<if condition="$h5_nav['order']">
+				<div class="four_meun_item">
+					<a href="{:U('home/Home/courseLine')}">
+						<img src="__APP__/icon/xianxia_3.png" alt="">
+						<p>线下课</p>
+					</a>
+				</div>
+			</if>
+		</div>
+		<div class="itembox itembox-top">
+			<h3>教学</h3>
+
+			<if condition="$h5_nav['wenda']">
+				<div>
+					<a href="{:U('home/Home/wenda')}">
+						<img src="__APP__/icon/wenda.png" alt="">
+						<p>我的问答</p>
+					</a>
+				</div>
+			</if>
+
+			<if condition="$h5_nav['review']">
+				<div>
+					<a href="{:U('home/Home/review')}">
+						<img src="__APP__/icon/edit@2x.png" alt="">
+						<p>我的点评</p>
+					</a>
+				</div>
+			</if>
+
+			<if condition="$h5_nav['note']">
+				<div>
+					<a href="{:U('home/Home/note')}">
+						<img src="__APP__/icon/edit_light@2x.png" alt="">
+						<p>我的笔记</p>
+					</a>
+				</div>
+			</if>
+
+			<if condition="$h5_nav['exams']">
+				<div>
+					<a href="{:U('home/Home/exams')}">
+						<img src="__APP__/icon/punch@2x.png" alt="">
+						<p>我的考试</p>
+					</a>
+				</div>
+			</if>
+
+			<if condition="$h5_nav['share']">
+				<div>
+					<a href="{:U('home/Home/share')}">
+						<img src="__APP__/icon/upload@2x.png" alt="">
+						<p>我的分享</p>
+					</a>
+				</div>
+			</if>
+
+			<if condition="$h5_nav['member']">
+				<div>
+					<a href="{:U('home/User/member')}">
+						<img src="__APP__/icon/circle@2x.png" alt="">
+						<p>我的推荐</p>
+					</a>
+				</div>
+			</if>
+
+			<if condition="$h5_nav['goods']">
+				<div>
+					<a href="{:U('home/Home/goods')}">
+						<img src="__APP__/icon/form_favor_light@2x.png" alt="">
+						<p>兑换记录</p>
+					</a>
+				</div>
+			</if>
+
+			<if condition="$h5_nav['address']">
+				<div>
+					<a href="{:U('home/User/address')}">
+						<img src="__APP__/icon/location@2x.png" alt="">
+						<p>收货地址</p>
+					</a>
+				</div>
+			</if>
+			<php>if($GLOBALS['ts']['teacher'] == 1 && $is_teacher == 1){</php>
+
+			<if condition="$h5_nav['teacherVideo']">
+				<div>
+					<a href="{:U('home/User/teacherVideo',['tab'=>'course'])}">
+						<img src="__APP__/icon/teacher.png" alt="">
+						<p>我的授课</p>
+					</a>
+				</div>
+			</if>
+
+			<php>}</php>
+
+		</div>
+		<div class="itembox itembox-top">
+			<h3>财务</h3>
+			<if condition="$h5_nav['account']">
+				<div>
+					<a href="{:U('home/User/account')}">
+						<img src="__APP__/icon/pay@2x.png" alt="">
+						<p>我的余额</p>
+					</a>
+				</div>
+			</if>
+			<if condition="$h5_nav['spilt']">
+				<div>
+					<a href="{:U('home/User/spilt')}">
+						<img src="__APP__/icon/send@2x.png" alt="">
+						<p>我的收入</p>
+					</a>
+				</div>
+			</if>
+			<if condition="$h5_nav['credit']">
+				<div>
+					<a href="{:U('home/User/credit')}">
+						<img src="__APP__/icon/choiceness@2x.png" alt="">
+						<p>我的积分</p>
+					</a>
+				</div>
+			</if>
+			<if condition="$h5_nav['recharge']">
+				<div>
+					<a href="{:U('home/User/recharge')}">
+						<img src="__APP__/icon/crown@2x.png" alt="">
+						<p>会员充值</p>
+					</a>
+				</div>
+			</if>
+			<if condition="$h5_nav['videoCoupon']">
+				<div>
+					<a href="{:U('home/User/videoCoupon')}">
+						<img src="__APP__/icon/tag@2x.png" alt="">
+						<p>我的卡券</p>
+					</a>
+				</div>
+			</if>
+			<if condition="$h5_nav['alipay']">
+				<div>
+					<a href="{:U('home/User/alipay')}">
+						<img src="__APP__/icon/zhifubao.png" alt="">
+						<p>我的支付宝</p>
+					</a>
+				</div>
+			</if>
+			<if condition="$h5_nav['card']">
+				<div>
+					<a href="{:U('home/User/card')}">
+						<img src="__APP__/icon/news@2x.png" alt="">
+						<p>银行卡</p>
+					</a>
+				</div>
+			</if>
+			<if condition="$h5_nav['changepsw']">
+				<div>
+					<a href="{:U('home/User/changepsw')}">
+						<img src="__APP__/icon/sponsor@2x.png" alt="">
+						<p>修改密码</p>
+					</a>
+				</div>
+			</if>
+		</div>
+
+		<!-- 运营 -->
+		<div class="itembox itembox-top">
+			<h3>运营</h3>
+			<div>
+				<a href="{:U('home/UserShow/index',['uid'=>$uid])}">
+					<img src="__APP__/icon/zhuye.png" alt="">
+					<p>个人主页</p>
+				</a>
+
+			</div>
+			<div>
+				<a href="{:U('home/Home/collect')}">
+					<img src="__APP__/icon/shoucang.png" alt="">
+					<p>我的收藏</p>
+				</a>
+			</div>
+			<div>
+				<a href="{:U('home/User/authTeacher')}">
+					<img src="__APP__/icon/jiangshi.png" alt="">
+					<p>认证讲师</p>
+				</a>
+			</div>
+			<php>if(OPEN_SCHOOL){</php>
+			<div>
+				<a href="{:U('school/User/setInfo')}">
+					<img src="__APP__/icon/jigou.png" alt="">
+					<p>机构入住</p>
+				</a>
+			</div>
+			<php>}</php>
+			<div>
+				<a href="{:U('home/User/setInfo',['tab'=>'account_bind'])}">
+					<img src="__APP__/icon/zhanghao.png" alt="">
+					<p>账号信息</p>
+				</a>
+			</div>
+			<div>
+				<a href="{:U('home/Home/learn')}">
+					<img src="__APP__/icon/jilu.png" alt="">
+					<p>学习记录</p>
+				</a>
+			</div>
+		</div>
+
+	</div>
+
+
+
+
+</body>
+<script type="text/javascript">
+	$(document).ready(function() {
+		$(".nav_list ul li:eq(3)").addClass("on");
+	});
+</script>
+<include file="__THEME__/public_footer_w3g" />

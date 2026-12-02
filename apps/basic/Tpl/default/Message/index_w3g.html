@@ -1,0 +1,68 @@
+<include file="__THEME__/public_header_w3g" />
+<script src="__THEMEW3G__/js/flexible.js"></script>
+<link rel="stylesheet" href="__APP__/css/index_w3g.css">
+<div class="bar-nav">
+    <a href="{:U('home/User/index')}" class="bar-btn eduline-v4 v4-iconfont-houtui"></a>
+    <div class="bar-title">我的消息</div>
+</div>
+<div class="page">
+    <!--tab-->
+    <include file="left_w3g" />
+    <if condition="$data">
+        <div class="direct">
+            <foreach name="data" item="vo">
+                <div class="direct-item" onclick="window.location.href='{$vo['and_user_info']['space_url']}'">
+                    <div class="pic">
+                        <img class="lazyload" src="{$vo['and_user_info']['avatar_middle']}" alt="">
+                    </div>
+                    <div class="info">
+                        <div class="name">{$vo['and_user_info']['uname']}</div>
+                        <div class="number">{$vo['last_message']['user_from_info']['uname']}:{$vo.last_message.content|parse_html}</div>
+                    </div>
+                    <div class="cancel">{$vo.list_ctime|friendlyDate}</div>
+                </div>
+            </foreach>
+        </div>
+        <else />
+        <include file="__THEME__/no_data" />
+    </if>
+</div>
+<include file="__THEME__/public_footer_w3g" />
+<script type="text/javascript">
+$(function(){
+    var is_loading = false,p = 1;
+    $(window).scroll(function(){
+        if(is_loading === true){
+            return false;
+        }
+        var scrollTop = $(this).scrollTop();
+        var scrollHeight = $(document).height();
+        var windowHeight = $(this).height();
+        
+        if(scrollHeight - (scrollTop + windowHeight) < 60){
+            is_loading = true;
+            if(!p || p >= parseInt("{$totalPages}")){
+                return false;
+            }else{
+                p = p+1;
+                $.ajax({
+                    type: "GET",
+                    url:"{:U('basic/Message/index')}",
+                    data:{
+                        p:p
+                    },
+                    dataType:"json",
+                    success:function(res){
+                        is_loading = false;
+                        if(res.status == 1){
+                            $(".direct").append(res.data.html);
+                            return true;
+                        }
+
+                    }
+                });
+            }
+        }
+    });
+});
+</script>

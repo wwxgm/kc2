@@ -1,0 +1,190 @@
+<include file="__THEME__/public_header_w3g"/>
+<link rel="stylesheet" href="__APP__/css/userShowIndex.css">
+<style media="screen">
+    .bot_box #con_num, .bot_box img,.bot_box div{
+        display: none;
+    }
+</style>
+
+<!-- 新的 -->
+
+<div class="my-info-imgTop">
+    <div class="my-info-min">
+        <div>
+            <img class="my-info-headImg" src="{:getUserFace($user['uid'],'b')}" alt="{:getUserName($user['uid'])}">
+        </div>
+        <div class="my-info-column">
+            <h3 class="my-info-name">{:getUserName($user['uid'])}</h3>
+            <p class="my-info-brief"> 
+                <if condition="$user['intro']">
+                    {:mStr(t($user['intro']),15)}
+                    <else/>
+                    这个人不懒，什么都没留下。。
+                </if></p>
+                <?php $credits = getUserCredit($userid);?>
+                <?php $tmp = getFollowCount(array($userid));?>
+           
+            <div class="my-info-right" style="height: 36px;">
+                <php>if($_GET['uid'] == $_SESSION['mid']){</php>
+                    <div class="signIn">
+                        <img src="__APP__/icon/homePage/signIn.png" alt="">
+                            {:W('CheckIn', array('tpl'=>'zy'))}
+                    </div>
+                    <!-- <div class="collar">
+                        <img src="__APP__/icon/homePage/integral.png" alt="">
+                        <p>领积分</p>
+                    </div> -->
+                <php>}</php>
+            </div>
+        </div>
+    </div>
+    <div class="my-info-three">
+        <div class="my-info-threeMin">
+            <div>
+                <h3 class="my-info-num">{$user['credit_user']}</h3>
+                <p class="my-info-text">
+
+                        <php>if($_GET['uid'] == $_SESSION['mid']){</php>
+                            我的积分
+                        <php>} else {</php>
+                            ta的积分
+                        <php>}</php>
+                </p>
+            </div>
+            <div>
+                <h3 class="my-info-num">{$tmp[$uid]['follower']}</h3>
+                <p class="my-info-text">
+
+                    
+                        <php>if($_GET['uid'] == $_SESSION['mid']){</php>
+                            我的粉丝
+                        <php>} else {</php>
+                            ta的粉丝
+                        <php>}</php>
+                </p>
+            </div>
+            <div>
+                <h3 class="my-info-num">{$video_count}</h3>
+                <p class="my-info-text">
+                    <php>if($_GET['uid'] == $_SESSION['mid']){</php>
+                        我的课程
+                    <php>} else {</php>
+                        ta的课程
+                    <php>}</php>
+                </p>
+            </div>
+        </div>
+    </div>
+    <dl class="my-data-list">
+        <dd>
+            <div class="leftColor">
+                <div class="textColor">
+                    <img src="__APP__/icon/homePage/address.png" alt="">
+                    <span>所在地：</span>
+                </div>
+                <p>{$user['location']|default='暂未完善信息'} </p>
+            </div>
+            <div>
+                <i class="icon icon-youjiantou"></i>
+            </div>
+        </dd>
+        <dd>
+            <div class="leftColor">
+                <div class="textColor">
+                    <img src="__APP__/icon/homePage/gender.png" alt="">
+                    <span>性别：</span>
+                </div>
+                <p>{$user['sex'] ==1 ? 男 : 女}</p>
+            </div>
+            <div>
+                <i class="icon icon-youjiantou"></i>
+            </div>
+        </dd>
+        <dd>
+            <div class="leftColor">
+                <div class="textColor">
+                    <img src="__APP__/icon/homePage/info.png" alt="">
+                    <span>简介：</span>
+                </div>
+                <p style="width: 70%;"><if condition="$user['intro']">
+                        {:mStr(t($user['intro']),30)}
+                        <else/>
+                        这个人很懒，什么都没留下。。
+                    </if></p>
+            </div>
+            <div>
+                <i class="icon icon-youjiantou"></i>
+            </div>
+        </dd>
+        <?php $tmp = getFollowCount(array($userid));?>
+    </dl>
+    <div class="my-course">
+        <h3 class="my-course-title">我的点播 <a href="{:U('home/UserShow/course',array('uid'=>$userid))}">更多</a></h3>
+        <div class="my-course-content">
+                <if condition="$video_data['data']">
+                    <volist name="video_data.data" id="dtt">
+                        <div class="my-course-item">
+                            <a href="{:U('course/Video/view',array('id'=>$dtt['id']))}">
+                                <div class="my-course-pos">
+                                    <img class="my-icon" src="__APP__/icon/homePage/course.png" alt=""> 
+                                    <img class="my-img"  src="{:getCover($dtt['cover'],580,320)}"  alt="{$dtt.video_title}">
+                                </div>
+                                <div class="my-course-text">
+                                    <h3 class="my-course-name">{:mStr(t($dtt['video_title']),12)}</h3>
+                                    <div class="my-spw">
+                                        <p><span>￥{$dtt['t_price']}</span><!--  <em>￥{$dtt['v_price']}</em> --></p>
+                                        <p><php>if($marketConf['order_switch']){</php>{$dtt['video_order_count_mark']}<php>}else{</php>{$dtt['video_order_count']}<php>}</php>人已购买</p>
+                                    </div>
+                                </div>
+                            </a>
+                        </div>
+                    </volist>
+                <else/>
+                    <include file="__THEME__/no_data_w3g" />
+                </if>
+        </div>
+    </div>
+    <div class="my-course">
+        <h3 class="my-course-title">我的直播 <a href="{:U('home/UserShow/live',array('uid'=>$userid))}">更多</a></h3>
+        <div class="my-course-content">
+            <if condition="$live_data['data']">
+                    <volist name="live_data.data" id="dtt">
+                        <div class="my-course-item">
+                            <a href="{:U('live/Index/view',array('id'=>$dtt['id']))}">
+                                <div class="my-course-pos">
+                                    <img class="my-icon" src="__APP__/icon/homePage/live.png" alt=""> 
+                                    <img class="my-img" src="{:getCover($dtt['cover'],580,320)}" alt="{$dtt.video_title}">
+                                </div>
+                                <div class="my-course-text">
+                                    <h3 class="my-course-name">{:mStr(t($dtt['video_title']),12)}</h3>
+                                    <div class="my-spw">
+                                        <p><span>￥{$dtt['t_price']}</span> <!-- <em>￥96</em> --></p>
+                                        <p><php>if($marketConf['order_switch']){</php>{$dtt['video_order_count_mark']}<php>}else{</php>{$dtt['video_order_count']}<php>}</php>已购买</p>
+                                    </div>
+                                </div>
+                            </a>
+                        </div>
+                    </volist>
+                <else/>
+                    <include file="__THEME__/no_data_w3g" />
+                </if>
+        </div>
+    </div>
+</div>
+
+
+
+<script>
+    var _ifpcorh5=true;
+    function setCreditScore(num){
+        if(!num) return ;
+
+        setTimeout(function(){
+            var val = parseInt($('#setCreditScore').text());
+            $('#setCreditScore').text(val+num);
+        }, 2000);
+
+    }
+</script>
+
+<include file="__THEME__/public_footer_w3g"/>

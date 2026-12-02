@@ -1,0 +1,363 @@
+<include file="__THEME__/public_header" />
+<link rel="stylesheet" href="__APP__/css/order.css">
+<script src="__THEME__/js/jquery-migrate-1.2.1.js"></script>
+
+
+<style>
+	.user-wenda a{text-align:left; padding-left: 10px;}
+</style>
+<div class="content cbg">
+    <div class="wrap">
+    <!--左-->
+    <include file="../User/public/_left" />
+    <!--中 -->
+
+        <div class="center_right">
+        <div class="center_right_tit">
+            <input type ="hidden"   id= "ordertype"  value ="course" />
+            <input type ="hidden"   id= "orderby"  value ="0" />
+            <ul>
+                <li <php>if(!$_GET['type'] || $_GET['type'] == 'course'){echo 'class="on"';}</php>> <a href="javascript:;" onclick="navClick(this,'course')">点播订单</a></li>
+                <li <eq name="Think.get.type" value="live"> class="on"</eq>> <a href="javascript:;" onclick="navClick(this,'live')">直播订单</a></li>
+                <li <eq name="Think.get.type" value="classes"> class="on"</eq>>  <a href="javascript:;" onclick="navClick(this,'classes')">班级订单</a></li>
+                <li <eq name="Think.get.type" value="album"> class="on"</eq>>  <a href="javascript:;" onclick="navClick(this,'album')">套餐订单</a></li>
+                <li <eq name="Think.get.type" value="teacher"> class="on"</eq>>  <a href="javascript:;" onclick="navClick(this,'teacher')">线下课订单</a></li>
+                <li <eq name="Think.get.type" value="exams"> class="on"</eq>>  <a href="javascript:;" onclick="navClick(this,'exams')">考试订单</a></li>
+                <!--<li>  <a href="javascript:;" onclick="navClick(this,'connum')">并发量订单</a></li>-->
+            </ul>
+        </div>
+
+        <div class="center_right_con">
+
+            <table class="adrtable" width="100%" border="0">
+                <colgroup width="17%;"></colgroup>
+                <colgroup width="20%;"></colgroup>
+                <colgroup width="13%;"></colgroup>
+                <colgroup width="12%;"></colgroup>
+                <colgroup width="12%;"></colgroup>
+                <colgroup width="12%;"></colgroup>
+                <colgroup width="14%;"></colgroup>
+                <thead>
+                <tr>
+                    <td></td>
+                    <td>商品信息</td>
+                    <td>单价（元）</td>
+                    <td>数量</td>
+                    <td>实付金额</td>
+                    <td><div class="or_btn"   name="slt-list" >
+                        <a class="or_lin" href="javascript:;"  class="btn-default" >订单状态<i class="icon-sj"></i></a>
+                        <ul class="or_box" style="display: none;">
+                            <li data-value="全部" class="on"   onclick="order(0)"><a href="#">全部</a></li>
+                            <li data-value="已支付"  onclick="order(3)"><a href="#">已支付</a></li>
+                            <li data-value="未支付"   onclick="order(1)"><a href="#">未支付</a></li>
+                            <li data-value="已取消"  onclick="order(2)"><a href="#">已取消</a></li>
+                            <li data-value="申请退款"  onclick="order(4)"><a href="#">申请退款</a></li>
+                            <li data-value="退款成功"  onclick="order(5)"><a href="#">退款成功</a></li>
+                            <li data-value="会员特权"  onclick="order(8)"><a href="#">会员特权</a></li>
+                        </ul>
+                    </div></td>
+                    <td>操作</td>
+                </tr>
+                </thead>
+                <tbody>
+                <!--<tr>-->
+                    <!--<td colspan="7"><a href="#" class="fr nextPage">下一页</a><a href="#" class="fr prevPage ">上一页</a>-->
+                <!--</tr>-->
+                </tbody>
+            </table>
+            <div>
+                <ul class="user-wenda"></ul>
+                <div class="page">
+                    <div class="pagebox">
+                    </div>
+                </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+
+<script>
+    var type;
+    var p = 1;
+    var url="{:U('home/Home/getOrderlist')}";
+    $(function(){
+        type="{$Think.get.type|default='course'}"
+        //异步加载我的订单
+        $.ajax({
+            type:"GET",
+            url:url,
+            data:"p=1&type="+type,
+            dataType:"json",
+            success:function(data){
+                appendHtml(data,type);
+            }
+        });
+    });
+    //请求事件
+    function ajaxBang(url,type,orderby){
+        orderby = $('#orderby').val();
+        type    = $('#ordertype').val();
+
+        $.ajax({
+            type    : "GET",
+            url     : "{:U('home/Home/getOrderlist')}",
+            data    : "p="+p+"&type="+type+"&orderby="+orderby,
+            dataType: "json",
+            success : function(data){
+                $(".user-wenda").html("");
+                appendHtml(data,type);
+                // callback && callback();
+            }
+        });
+    }
+
+    //综合排序
+    function order($orderby){
+        $('#orderby').val($orderby);
+        $(".classlist").html("");
+        orderby = $orderby;
+        p=1;
+        ajaxBang('','',orderby);
+    }
+
+    //头部点击事件
+    function navClick(cate,type){
+        $("#orderlist").addClass("on");
+        $('#ordertype').val(type);
+        $(".user-wenda").html("");
+        type = type;
+        $("li").removeClass("on");
+        $(cate).parent("li").addClass("on");
+        $('#orderlist').addClass("on");
+        p=1;
+        ajaxBang(url,type);
+    }
+
+    //点击查看更多事件
+    function fallBang(cate){
+        var rtype=$(cate).attr("id");
+        ajaxBang(url,rtype);
+    }
+
+    //追加html
+    function appendHtml(data){
+        $(".user-wenda").html("");
+        $("#orderlist").addClass("on");
+        // $(".more1").remove();
+        if(data.data!=""){
+            $(".user-wenda").append(data.data);
+            /*if(data.nowPage+1>data.totalPages){
+             return;
+             }else{
+             var html="<div class=\"more1\" ><a href=\"javascript:void(0)\" id=\"getList\">查看更多</a></div>"
+             $(".classlist").append(html);
+             p=data.nowPage+1;//下一页
+             }*/
+            // data.html+='<div class="pagediv">';
+            // data.html+='  <span>共<p id="pageTotal" style="display: inline-block;">'+data.totalPages+'</p>页,去第</span>';
+            // data.html+='<input type="text" name="pageNum"  id ="pageNum">';
+            // data.html+=' <span>页</span>';
+            // data.html+=' <a class="goto" href="javascript:;"onclick="gotoPage();">确定</a>';
+            // data.html+='  </div>';
+            $(".pagebox").html(data.html);
+            $("#nowPage").html(data.nowPage+'/'+data.totalPages);
+            setPageBoxClick(data.totalPages);
+        }else{
+            $(".user-wenda").append("<script>暂无评价<\/script>");
+        }
+    }
+
+    $(".prevPage").click(function(){
+        p = p - 1;
+        if(p <= 0){
+            p = 1;
+        }
+        ajaxBang();
+    });
+    $(".nextPage").click(function(){
+         total = parseInt($("#pageTotal").text());
+        p = p + 1;
+        if(p >= total)
+        {
+            p = total;
+        }
+        ajaxBang();
+    });
+
+    function  delOrder(ids) {
+        orderby = $('#orderby').val();
+        type = $('#ordertype').val();
+        ui.confirm('你确定要删除这个订单？', {
+            yes: function () {
+                $.ajax({
+                    type: "POST",
+                    url: "{:U('home/Home/delOrder')}",
+                    data: "ids=" + ids + "&type=" + type + "&orderby=" + orderby,
+                    dataType: "json",
+                    success: function (data) {
+                        if(data.status == 1){
+                            ui.success(data.info, {
+                                end: function() {
+                                    var jumpurl = location.pathname+'?type='+type;
+                                    location.href = jumpurl;
+                                }
+                            });
+                            return false;
+                        }else{
+                            ui.error(data.info);
+                            return false;
+                        }
+                    }
+                });
+            }
+        });
+    }
+
+    function  delCancel(ids) {
+        orderby = $('#orderby').val();
+        type = $('#ordertype').val();
+
+        ui.confirm('你确定要取消这个订单？', {
+            yes: function () {
+                $.ajax({
+                    type: "POST",
+                    url: "{:U('home/Home/delCancel')}",
+                    data: "ids=" + ids + "&type=" + type + "&orderby=" + orderby,
+                    dataType: "json",
+                    success: function (data) {
+                        if(data.status == 1){
+                            ui.success(data.info, {
+                                end: function() {
+                                    location.reload();
+                                }
+                            });
+                            return false;
+                        }else{
+                            ui.error(data.info);
+                            return false;
+                        }
+                    }
+                });
+            }
+        });
+    }
+
+    function  withdraw(ids) {
+        orderby = $('#orderby').val();
+        type = $('#ordertype').val();
+
+        ui.confirm('你确定要取消申请退款？', {
+            yes: function () {
+                $.ajax({
+                    type: "POST",
+                    url: "{:U('home/Home/withdraw')}",
+                    data: "ids=" + ids + "&type=" + type + "&orderby=" + orderby,
+                    dataType: "json",
+                    success: function (data) {
+                        if(data.status == 1){
+                            ui.success(data.info, {
+                                end: function() {
+                                    location.reload();
+                                }
+                            });
+                            return false;
+                        }else{
+                            ui.error(data.info);
+                            return false;
+                        }
+                    }
+                });
+            }
+        });
+    }
+
+    "<php>if($refund_switch == 1){</php>"
+        function applyForRefund(ids) {
+            type = $('#ordertype').val();
+            $.post(U('home/Home/doApplyFR'),
+                {id:ids,order_type:type,status:1}, function (res) {
+                       res = JSON.parse(res);
+                if (res.status == 1) {
+                    ui.box.load(U('home/Home/refundBox') + '&id=' + ids + '&type=' + type, '申请退款理由');
+
+                    return false;
+                } else {
+                    ui.error(res.info);
+                    return false;
+                }
+            });
+
+        }
+    "<php>}</php>"
+
+    //追加html
+    function getNowPage(url,name){
+        var reg = new RegExp("(^|&)"+ name +"=([^&]*)(&|$)");
+        var r = url.substr(1).match(reg);
+        if(r!=null)return  unescape(r[2]); return null;
+    }
+    //加载分页
+    function setPageBoxClick(totalPages){
+        $(".pagebox a").on('click',function(e){
+            p = getNowPage($(this).attr('href'),'p');
+            if(p > totalPages){
+                return false;
+            }
+            $(".ind-teacher").html("");
+            var e = event || window.event
+            if (e.stopPropagation) {
+                e.stopPropagation()
+            } else{
+                e.cancelBubble = true;
+            };
+            if (e && e.preventDefault) {
+                e.preventDefault();
+            }else{
+                e.returnValue = false;
+            }
+            ajaxBang();
+        });
+    }
+
+    function gotoPage() {
+        $(".pagediv a").on('click',function(e){
+            p = $("input[name='pageNum']").val();
+            var total = parseInt($("#pageTotal").text());
+            if(p > total){
+                ui.error('超过最大页数！');
+                return;
+            }
+            var e = event || window.event
+            if (e.stopPropagation) {
+                e.stopPropagation()
+            } else{
+                e.cancelBubble = true;
+            };
+            if (e && e.preventDefault) {
+                e.preventDefault();
+            }else{
+                e.returnValue = false;
+            }
+            ajaxBang();
+        });
+    };
+
+    $(document).on('click','[name="slt-list"] .or_lin',function(){
+        $(this).parent().addClass('focus');
+        $(this).parent().find('.or_box').css('display','block');
+        return false;
+    });
+
+    $(document).on('click','[name="slt-list"] .or_box li',function(){
+        var val = $(this).attr('data-value');
+        $(this).addClass('on').siblings().removeClass('on');
+        $(this).parent().siblings('.or_lin').find('.txt').text(val);
+        $(this).parent().css('display','none');
+        $(this).parent().parent().removeClass('focus');
+        return false;
+    });
+</script>
+<!--footer-->
+<include file="__THEME__/public_footer" />

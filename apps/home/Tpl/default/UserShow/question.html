@@ -1,0 +1,55 @@
+<style media="screen">
+  .qa-comment-support .qa-icon{background-position: -27 -318px!important;}
+</style>
+<link rel="stylesheet" href="__APP__/css/usershow.css">
+<include file="__THEME__/public_header" />
+<include file="public/_top" />
+<!--main-->
+<!--畅销榜单-->
+<div class="worap position-rt">
+    <div class="left-all-content-per fl user-pbottom">
+        <div class="center_right_tit">
+            <div class="user-con-title">
+                <h5>问答</h5>
+            </div>
+        </div>
+        <!--问答内容-->
+        <ul class="user-wenda">
+            <php>if(!empty($wtlist['data'])){</php>
+            <!--提问循环-->
+            <volist name="wtlist.data" id="tw">
+                <li class="li">
+                    <div class="discusslist"> <a  class="otherHead" href="javascript:;"><img width="40" height="40" src="{:getUserFace($tw['uid'],'m')}"></a>
+                        <div class="detailmeg">
+                            <div class="mynote"><a href="javascript:;">{:getUserName($tw['uid'])}</a> <em> 提问</em></div>
+                            <php>if($tw['type']==1){</php>
+                                <p class="mynote"><a target="_blank" href="{:U('course/Video/view',array('id'=>$tw['oid']))}">{:mStr(t($tw['qst_description']),50)}</a> </p>
+                            <php>}elseif($tw['type'] == 6){</php>
+                                <p class="mynote"><a target="_blank" href="{:U('course/Classes/view',array('id'=>$tw['oid']))}">{:mStr(t($tw['qst_description']),50)}</a> </p>
+                            <php>}else{</php>
+                                <p class="mynote"><a target="_blank" href="{:U('course/Album/view',array('id'=>$tw['oid']))}">{:mStr(t($tw['qst_description']),50)}</a> </p>
+                            <php>}</php>
+                            <div class="fbtime fl"><span class="fl">时间：{:date('Y-m-d H:m',$tw['ctime'])}</span>
+                                <!--问答评论可见项--><span class="qa-comment-support fr"><i class="icon icon-dianzan2"></i><span>{$tw['qst_help_count']}</span></span>
+                                <span class="qa-total-reply fr"><i class="icon icon-pinglun3"></i><span><a target="_blank" href="javascript:;">{$tw['qst_comment_count']}</a></span></span><!---->
+                            </div>
+                        </div>
+                    </div>
+                </li>
+            </volist>
+            <php>}else{</php>
+            <include file="__THEME__/no_data" />
+            <php>}</php>
+        </ul>
+        <div class="page">
+            <div class="pagebox">
+                {$wtlist['html']}
+            </div>
+        </div>
+    </div>
+</div>
+
+<!--左-->
+<include file="public/_right" />
+<!--footer-->
+<include file="__THEME__/public_footer" />

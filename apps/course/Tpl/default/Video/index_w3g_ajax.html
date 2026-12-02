@@ -1,0 +1,44 @@
+<php>if($list_data['data']){</php>
+<volist name="list_data['data']" id="vo">
+	<li>
+		<php>if($vo['type'] == 1){</php>
+			<a href="{:U('course/Video/view',array('id'=>$vo['id']))}">
+		<php>}else if($vo['type'] == 2){</php>
+			<a href="{:U('live/Index/view',array('id'=>$vo['id']))}">
+        <php>}else if($vo['type'] == 6){</php>
+            <a href="{:U('course/Classes/view',array('id'=>$vo['id']))}">
+		<php>}</php>
+			<strong>
+                <if condition="$vo['event_type_info']">
+                    <span class="huodong">{$vo['event_type_info']['text']}</span>
+                </if>
+                <img src="{:getCover($vo['cover'],580 , 320)}" alt="">
+                <php>if($vo['type'] == 1 && $vo['is_buy_video']){</php>
+				   <span class="hasbuy">已购买</span>
+                <php>}</php>
+
+                <php>if($vo['type'] == 2 && $vo['is_buy_live']){</php>
+                   <span class="hasbuy">已购买</span>
+                <php>}</php>
+            </strong>
+			<span>
+				<h4>
+                    {$vo['video_title']}
+                    <!--<img src="__APP__/images/hot.png" alt="">-->
+                </h4>
+                <div class="clearfix">
+                    <em><php>if($vo['mz_price']['price'] == 0) {</php>
+                            <i style="color: #39b75d;">免费</i>
+                        <php>} else {</php>
+                            <i style="color: #ff4000;">￥{$vo['mz_price']['price']}</i>
+                        <php>}</php></em> 
+                    <em><php>if($marketConf['order_switch'] == 1) {</php>{$vo['video_order_count_mark']}<php>}else{</php>{$vo['video_order_count']}<php>}</php>人在学</em>
+                </div>
+			</span>
+		</a>
+	</li>
+</volist>
+<php>}</php>
+
+
+

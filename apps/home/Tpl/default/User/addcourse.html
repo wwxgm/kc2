@@ -1,0 +1,531 @@
+<link rel="stylesheet" href="__APP__/css/index.css">
+<link rel="stylesheet" href="__APP__/css/addcourse.css">
+<include file="__THEME__/public_header" />
+<!--分类筛选使用的jquery1.7.1不兼容，故使用jquery  主要用于课程直播分类筛选-->
+<!--<script type="text/javascript" src="__THEME__/js/jquery.js"></script>-->
+<include file="../User/public/_top" />
+
+<div id="content cbg">
+    <div class="wrap position-rt">
+        <div class="user-con fl user-pbottom">
+            <div class="center_right_tit">
+                <ul>
+                    <li><a href="{:U('home/User/teacherVideo',['tab'=>'course'])}">我上传的课程</a></li>
+                    <li class="on"><a onclick="navClick(this,'uploadvideo')" href="javascript:;">章节管理</a></li>
+                </ul>
+            </div>
+            <div class="uploadvideo center_right_con">
+                <form method="POST" action="{:U('home/User/addcourse')}" class="infobox" id="detail_form" name="detail_form" onsubmit="return j_validateCallback(this,checkForm,post_callback)">
+                    <input type="hidden" name="id" value="{$id}" />
+                    <input type="hidden"  id="idtypestate"/>
+                    <input type ="hidden" id="coursepid" name ="courepid" />
+                    <input type ="hidden" id="idcontent"  />
+                    <input type ="hidden" id="couretitle" name ="couretitle" />
+                    <input id="videokey" name="videokey" type="hidden" value="">
+                    <input name="video_address" type="hidden" value="">
+
+                    <div class="form2">
+                        <volist name ="data"  id ="vo" >
+                            <dl class="new_title">
+                                <dt><span></span>章节名称：</dt>
+                                <dd>
+                                    <input class="inp01 chapter_name" name="video_title"  id="{$vo.zy_video_section_id}"    value="{$vo.title}"  readonly="readonly"  style="border:1px;border-bottom-style:none;border-top-style:none;border-left-style:none;border-right-style:none;"/>
+                                    <i type="button" value="修改章节" class ="addcc edit_chapter icon icon-compile" title=""    id="editchapterstate"   name = "{$vo.zy_video_section_id}" data-type="edit_chapter"  onclick = editchapter(this,"{$vo.zy_video_section_id}") ></i>
+                                    <span style="font-style: normal;font-size:18px;margin-left:24px" id="creat" class ="addcc  icon icon-tianjia1"   onclick = addcourse("{$vo.zy_video_section_id}")></span>
+                                    <i type="button" style="margin-left: 24px" value="删除章节" class ="addcc icon icon-shanchu"     name = "{$vo.zy_video_section_id}"   onclick = delchapter("{$vo.zy_video_section_id}") ></i>
+
+                                </dd>
+                            </dl>
+                            <volist name ="vo.video_section"  id ="section"   key ="j"  >
+                                <dl class="class_name">
+                                    <dt><span></span>课时名称：</dt>
+
+                                    <dd>
+                                        <input type="text" class="inp01" name="video_title" id="{$section.zy_video_section_id}"  value="{$section.title}"    readonly="readonly"  style="border:1px;color:#656565;border-bottom-style:none;border-top-style:none;border-left-style:none;border-right-style:none;" />
+                                        <if condition="($section['is_activity'] eq 2) or ($section['is_activity'] eq 3)"><input type="button" class="shenhe" value="待审核"  disabled/>
+                                        <elseif condition="$section['is_activity'] eq 0"/><input type="button" class="shenhe" value="未通过审核"  disabled/></if>
+                                        <i type="button" style="margin-left: 24px;color:#cbd2d9;" value="修改课时" class="icon icon-compile" title="" name = "{$section.zy_video_section_id}" data-type="edit_class_hour" onclick = editchapter(this,"{$section.zy_video_section_id}") ></i>
+                                        <i type="button" style="margin-left: 24px;color:#cbd2d9;" class="icon icon-shanchu" name = "{$section.zy_video_section_id}"   onclick = delchapter("{$section.zy_video_section_id}") ></i>
+                                    </dd>
+                                </dl>
+                                <p class="boder_bottom"></p>
+                            </volist>
+                        </volist>
+                     </div>
+                     <div class="motai">
+                         <div class="form_class">
+                            <dl class="addsection" style="display: none;">
+                            </dl>
+                            <php>if($issection == 1){</php>
+                                <dl class="video_name" style="height: 62px;display: none;">
+                                    <dt><span></span>视频名称：</dt>
+                                    <dd>
+                                        <input type="text" class="inp01" name="myvideo_title" >
+                                    </dd>
+                                </dl>
+
+                                <dl class="video_type" style="display: none;" >
+                                <dt>类型：</dt>
+                                <dd>
+                                    <label><input type="radio" name="type" value="1" checked="checked">视频 </label>
+                                    <label><input type="radio" name="type" value="2"  >音频 </label>
+                                    <label><input type="radio" name="type" value="4"  >文档 </label>
+                                    <label><input type="radio" name="type" value="5"  >视频链接 </label>
+                                </dd>
+                                </dl>
+
+                                <!-- <if condition="$upload_room eq 0">
+                                <dl class="duration" style="display: none;">
+                                    <dt>时长：</dt>
+                                    <dd>
+                                        <input name="duration" type="text" class="inp01">
+                                        <br/>
+                                        <p>格式为00:00:00</p>
+                                    </dd>
+                                </dl>
+                                </if> -->
+
+                                <php>if($_GET['id']){</php>
+                                    <dl id="video_upload" style="margin-bottom:20px;">
+                                        <dt><span></span>上传视频：</dt>
+                                        <dd>
+                                            <php>if($upload_room == 4){</php>
+                                                <div id="cc_2" class="cc_type clearfix">
+                                                    <include file="__THEME__/ccuploader" />
+                                                </div>
+                                                <div id="cc_4" class="cc_type clearfix" style="display: none;">
+                                                    <div class="swfupload-box">
+                                                        <form id="form1" action="index.php" method="post" enctype="multipart/form-data">
+                                                            <div class="fieldset flash" id="fsUploadProgress"></div>
+                                                            <div id="spanButtonPlaceHolderBox">
+                                                                <div style="width:auto;float:left;position: relative;">
+                                                                    <span id="spanButtonPlaceHolder"></span>
+                                                                </div>
+                                                            </div>
+                                                        </form>
+                                                    </div>
+                                                    <include file="__THEME__/webuploader" />
+                                                </div>
+                                            <php>}else{</php>
+                                                <div class="swfupload-box">
+                                                    <form id="form1" action="index.php" method="post" enctype="multipart/form-data">
+                                                        <span style="border: white" class="fieldset flash" id="fsUploadProgress"></span>
+                                                        <div style="margin-top:15px;">
+                                                            <div style="width:auto;position: relative;">
+                                                                <span id="spanButtonPlaceHolder"></span>
+                                                            </div>
+                                                            <input id="btnCancel" class="cancel_upload"  type="button" value="取消上传" disabled="disabled" />
+                                                            <p>（支持的文件格式mp4;mp3;doc;docx;xls;xlsx;ppt;pptx;pdf;txt）</p>
+                                                        </div>
+                                                    </form>
+                                                </div>
+                                                <include file="__THEME__/webuploader" />
+                                            <php>}</php>
+                                            <input  class="btn" id="save"  type="submit"  style="float: left;" value="保存">
+                                        </dd>
+                                    </dl>
+
+                                <php>}</php>
+
+                                <dl class="lineD" id="video_url" <neq name='type' value='5'>style="display: none;" </neq> >
+                                    <dt>链接地址：</dt>
+                                    <dd>
+                                        <input name="video_url" type="text" <eq name='type' value='5'>value="{$video_address}" </eq> class="inp01">
+                                        <p>仅限MP4,m3u8格式的视频链接</p>
+                                    </dd>
+                                </dl>
+
+                                <dl class="lineD" id="duration" <neq name='type' value='5'>style="display: none;" </neq> >
+                                    <dt>视频时长：</dt>
+                                    <dd>
+                                        <input name="duration" type="text" value="{$duration}" class="inp01" placeholder="00:00:00">
+                                    </dd>
+                                    <input  class="btn" id="save"  type="submit"  style="float: left;" value="保存">
+                                </dl>
+
+                            <php>} </php>
+                         </div>
+                     </div>
+                     <dl>
+                         <dt class="relative"><span class="font">+</span><input class="creat_node" type="button"  onclick ="addchaptertitle()"  value = "新增章节"></dt>
+                         <dd>
+                             <input type="text"  readonly="readonly"  style="border:1px;border-bottom-style:none;border-top-style:none;border-left-style:none;border-right-style:none;"/>
+                         </dd>
+                     </dl>
+                     <dl>
+                        <dd>
+                            <if condition="($is_activity == 4 || $is_activity == 7) and $section_count gt 0">
+                                <a href="javascript:;"  onclick="SubmitAudit(this,{$id})" class="a1">提交审核</a>
+                            </if>
+                        </dd>
+                    </dl>
+                </form>
+            </div>
+        </div>
+
+        <!--右-->
+        <include class="right_list" file="../User/public/_right" />
+    </div>
+</div>
+
+<script src="__THEME__/js/jquery-migrate-1.2.1.js"></script>
+<script src="__THEME__/js/fulljquery-ui.custom.min.js"></script>
+<script src="__THEME__/js/fullcalendar.min.js"></script>
+
+<script type="text/javascript">
+    $(function () {
+        $(".motai").hide();
+
+        //视频类型判断
+        $(":radio").click(function(){
+            var v = $(this).val();
+            if(v == 5){
+                $('#video_upload').css('display','none');
+                $('#duration').css('display','block');
+                $("#video_url").css('display','block');
+            } else {
+                $('#video_upload').css('display','block');
+                $('#duration').css('display','none');
+                $("#video_url").css('display','none');
+            }
+
+            <php>if($upload_room == 4){</php>
+            // cc储存处理
+            if(v==4){
+                $("#cc_2").hide();
+                $("#cc_4").show();
+                uploader.refresh();
+            }else if(v==1||v==2){
+                $("#cc_2").show();
+                $("#cc_4").hide();
+            }else{
+                $(".cc_type").hide();
+            }
+            <php>}</php>
+
+        });
+    });
+
+    function j_validateCallback(form,call,callback) {
+
+    var   lastidnb = ($('#idtypestate').val());
+       /*var idcontent =$("#"+lastidnb+"000").val();
+        $("input[name='couretitle']").val(idcontent);*/
+
+
+
+        var $form = $(form);
+        if(typeof call != 'undefined' && call instanceof Function){
+            $i = call($form);
+            if(!$i){
+                return false;
+            }
+        }
+
+        data = $form.serializeArray();
+        var _submitFn = function(){
+            $.ajax({
+                type: form.method || 'POST',
+                url:$form.attr("action"),
+                data:$form.serializeArray(),
+                dataType:"json",
+                cache: false,
+                success: function(xMLHttpRequest, textStatus, errorThrown){
+                    if(typeof callback != 'undefined' && callback instanceof Function){
+                        callback($form,xMLHttpRequest);
+                    }
+                },
+                error: function(xhr, ajaxOptions, thrownError){
+                    ui.error("未知错误!");
+                }
+            });
+        }
+        _submitFn();
+        return false;
+
+
+    }
+
+    function checkForm(form){
+        var type = form.find('input:radio[name="type"]:checked').val();
+        var config = parseInt('{$upload_room}');
+        if( (type == 3 ) && config != 0){
+            ui.error("请将上传空间配置为“本地”");
+            return false;
+        }
+        var couretitle = form.find('.sameinp01').val();
+        if(!couretitle){
+            ui.error("课时名称不能为空");
+            return false;
+        }
+        var title = form.find('input[name="myvideo_title"]').val();
+        if(!title){
+            ui.error("视频名称不能为空");
+            return false;
+        }
+        return true;
+
+    }
+    function post_callback(_form,data){
+        if(data.status != undefined){
+            if(data.status == '0'){
+                ui.error(data.info);
+            } else {
+                ui.success(data.info,{
+                    end:function(){
+                        location.reload();
+                    }
+                });
+            }
+        }
+    }
+
+    /*$(".webuploader-pick button").click(function(){
+        alert('111111111111');
+        return false;
+    });*/
+    //删除视频
+    function deletevideo(key){
+        if(''==key){
+            ui.error("视频不存在！");
+            return ;
+        }
+
+
+        $.ajax({
+            type: 'POST',
+            url:"{:U('course/AdminVideo/deletevideo')}",
+            data:{videokey:key},
+            dataType:"json",
+            cache: false,
+            success: function(data){
+                if(data.status == '0'){
+                    ui.error(data.info);
+                } else {
+                    $("#videokey").val("");//设置videokey为空
+                    //$("#video_upload_d").css("display","block");//显示上传框
+                    $("#form_submit").attr('disabled',"true");//设置上传按钮为禁用
+                    ui.success(data.info);
+                }
+
+            },
+            error: function(xhr, ajaxOptions, thrownError){
+                ui.error("未知错误!");
+
+            }
+        });
+
+    }
+
+    function callback(data){
+        $("#"+data.input_id+"_cover").remove();
+        $("#image_"+data.input_id).append(
+                '<div id='+data.input_id+'_cover>'
+                +'<img style="max-width:100px;padding:2px; border:1px solid #ccc" src='+UPLOAD_URL+'/'+data.src+' />'
+                +'</div>'
+        ).find('input:file').val('');
+        $("#"+data.input_id+"_ids").val(data.attach_id);
+    }
+    function filecallback(data){
+        $("#old_coursefile_ids").remove();
+        $("#coursefile_ids").val(data.attach_id);
+    }
+    $('#is_tlimit').change(function(){
+        var che = $("#is_tlimit").attr("checked");
+        if(che){
+            $("#is_tlimit").val(1);
+            $("#form_limit_discount,#form_starttime,#form_endtime").show();
+            $("#limit_discount,#starttime,#endtime").removeAttr("readonly");
+        } else {
+            $("#form_limit_discount,#form_starttime,#form_endtime").hide();
+            $("#form_limit_discount,#form_starttime,#endtime").attr("readonly","readonly");
+            $("#limit_discount,#starttime,#endtime").val('');
+            $("#is_tlimit").val(0);
+        }
+    });
+
+
+    function addchaptertitle()
+    {
+        ui.box.load(U('home/User/addchapter')+'&id= {$id}','添加课时');
+        
+		
+		setTimeout(function(){
+			$(".layui-layer-title").css("display","none")
+			$(".layui-layer-setwin").css("display","none")
+		},250)
+		return false;
+    }
+
+
+
+    function addcouresection(id) {
+
+        var addcour = document.getElementById("course");
+        var chapters = document.getElementById("chapters");
+        var video_upload = document.getElementById("video_upload");
+        var coursepid = document.getElementById("coursepid");
+        if (addcour.type == "text") {
+            addcour.setAttribute('type', "hidden");//输入框的id
+
+        }
+        else {
+            addcour.setAttribute('type', "text");//输入框的id
+            coursepid.value = id;
+        }
+        var     idd = document.getElementById(id+"000");
+    }
+
+// 增加课时
+    function addcourse(id) {
+
+        everid = $('#idtypestate').val();
+
+        if(id != everid)
+        {
+            $('#'+everid+'000').hide();
+            $('#'+everid+'111').hide();
+        }
+
+        $('.addsection').append(
+                '<div class="add_class">增加课时</div>'
+                +'<i class="guanbi icon icon-guanbi" onclick="guanbi()" style="font-size: 19px"></i>'
+                +'<dt  id='+id+'111>'
+                +'<span></span>课时名称：</dt>'
+                +'<dd>'
+                +'<input type="text" class="inp01 sameinp01"  name="couretitle"   id='+id+'000 />'
+                +'</dd>'
+        );
+        $('#idtypestate').val(id);
+
+       var chapterid = $('#'+id+'000');
+        var chapteraddtitle = $('#'+id+'111');
+        var coursepid = document.getElementById("coursepid");
+        coursepid.value = id;
+        /* chapteridstate =chapterid.css("display");*/
+        chapteridstate =$('.addsection').css("display");
+        if(chapteridstate == "block") {
+            chapterid.hide();
+            chapteraddtitle.hide();
+            $(".video_name").hide();
+            //$("#video_upload").hide();
+            $('.addsection').hide();
+            $('.addsection').html('');
+            $('.video_type').hide();
+            $('.duration').hide();
+        }else {
+            chapterid.value ="";
+            $(".motai").show();
+            chapteraddtitle.show();
+            $(".video_name").show();
+            //$("#video_upload").show();
+            $('.addsection').show();
+            $('.video_type').show();
+            $('.duration').show();
+            $(".motai").css('top','0');
+        }
+
+
+
+    }
+    // 关闭新增课程
+    function guanbi () {
+        $(".motai").hide();
+        $(".video_name").hide();
+        //$("#video_upload").hide();
+        $('.addsection').hide();
+        $('.addsection').html('');
+        $('.video_type').hide();
+        $('.duration').hide();
+        // window.location.reload();
+    }
+
+    function delchapter(name) {
+
+        ui.confirm('确定要删除此课时或章节?', {
+            yes: function () {
+                $.ajax({
+                    type: "POST",
+                    url:"{:U('home/User/delchapter')}",
+                    data:"id="+name,
+                    dataType:"json",
+                    success:function(data){
+                        if(data.status == 1){
+                            ui.success("删除成功");
+                        }else{
+                            ui.error("删除失败");
+                            return false;
+                        }
+                        callback = "location.href = location.href";
+                        setTimeout(callback,1000);
+                    },
+                    error: function(){
+                        ui.error("未知错误!");
+                    }
+                });
+            }
+        });
+    }
+
+    function editchapter(state,idnumber) {
+      var type = $(state).data('type');
+      if(type == "edit_chapter" || type == "edit_class_hour"){
+          document.getElementById(idnumber).removeAttribute("readonly");
+          $('#'+idnumber).css({"height":"36px","border":"1px solid #dcdcdc"});
+          $(state).removeClass("icon icon-compile");
+          $(state).addClass("icon icon-baocun");
+          $(state).attr("title","保存");
+          if(type == "edit_chapter"){
+            $(state).data('type','save_chapter');
+          }else if(type == "edit_class_hour"){
+            $(state).data('type','save_class_hour');
+            $("img").attr({title:val});
+          }
+          return false;
+      }else{
+        content = $("#"+idnumber).val();
+        if( '' == content ){
+            ui.error('章节名称不能为空');return false;
+        }
+        $.ajax({
+            type: "POST",
+            url:"{:U('home/User/editchapter')}",
+            data:"id="+idnumber+'&content='+content,
+            dataType:"json",
+            success:function(data){
+                ui.success('修改成功',{
+                    end:function(){
+                        location.href = location.href
+                    }
+                });
+            }
+        });
+      }
+    }
+    //课程提交审核
+    function SubmitAudit(cate,id){
+        var id=id;
+        url="{:U('home/User/SubmitAudit')}";
+        fdata="id="+id;
+        $.ajax({
+            type: "POST",
+            url:url,
+            data:fdata,
+            dataType:"json",
+            success:function(data){
+                if(data.status==1){
+                    ui.success(data.info,{
+                        end:function(){
+                            window.location.href = "{:U('home/User/teacherVideo',['tab'=>'course'])}";
+                        }
+                    });
+                }else{
+                    ui.error(data.info);
+                    return;
+                }
+            }
+        });
+    }
+
+</script>
+<include file="__THEME__/public_footer" />

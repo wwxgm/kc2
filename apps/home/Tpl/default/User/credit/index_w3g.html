@@ -1,0 +1,280 @@
+<include file="__THEME__/public_header_w3g"/>
+<style>
+.body{padding-bottom:60px}
+.centerbox{padding:0;background-color:transparent}
+.centerbox .teacher_bd{background-color:transparent}
+.pay_dl{padding:0 5%;margin-top:10px;color:#888;font-size:12px}
+.pay_dl .pay_dt #user_recharge{display: inline-block;margin: 0 4px 0 0;}
+.pay_dl .pay_dt a{display: inline-block;}
+.center_right_con{background:0 0}
+.find_pr_head{display:flex;display:-webkit-flex;justify-content:space-between;align-items:center}
+.find_pr_head .icon-back{width:12%}
+.find_pr_head div{font-size:18px}
+.cenbox_find_pr{width:100%;height:144px;background:linear-gradient(90deg,rgba(51,212,230,1),rgba(35,223,194,1));position:relative}
+.center_mydetail{width:84.28571428571429%;height:100px;background-color:#fff;box-shadow:0 7px 33px 5px rgba(121,129,143,.25);border-radius:9px;text-align:center;display:flex;display:-webkit-flex;align-items:center;flex-direction:column;justify-content:center;position:absolute;bottom:-40px;z-index:10;left:50%;transform:translateX(-50%)}
+.myCredit{font-size:21px;font-family:PingFang-SC-Bold;color:rgba(30,33,51,1)}
+.myCredit span{font-size:16px;font-family:PingFang-SC-Bold;font-weight:400;color:rgba(30,33,51,1)}
+.myCredit em{vertical-align:middle}
+.center_mydetail .ml20{font-size:12px;color:#C20000;font-weight:700;padding-top:8px}
+.center-type-hd{padding-top:76px}
+.center-type-hd a{border-left:0;font-size:16px;color:rgba(30,33,51,1);padding:0}
+.li_asliebd_bind .slin-okn{width:100%;margin:0;margin-top:29px;font-size:28px;border-bottom:1px solid #E5E5E5}
+.li_asliebd_bind .slin-okn input{text-align:left}
+.center-type-hd .tpis{color:#8B8888;padding-top:10px}
+.payTitle{font-size:16px;color:#1E2133;padding:5% 0 12px 23px}
+.inpounfryt{border-color:#E5E5E5;border-style:solid;border-width:1px 0 1px 0}
+.inpounfryt img{width:30px;display:inline-block;height:30px;vertical-align:middle;padding-right:10px}
+.marsty_docse label:first-child{padding:0;margin:0 auto!important;display:block;border-top:0!important}
+.marsty_docse label{padding: 0;margin: 0 5%!important;}
+.marsty_docse .icon-xuanze{color:#E94048}
+.playPay{width:100%;height:57px;background-color:#F4F4F4;display:flex;display:-webkit-flex;justify-content:space-between;margin-top:50px;position:fixed;left:0;bottom: 0;z-index:99}
+.playPay a,.playPay div{width:100%;height:57px;display:flex;display:-webkit-flex;justify-content:center;align-items:center;color:#fff}
+.playPay .amount{font-size:15px;color:#1E2133}
+.playPay .amount em{color:#E94048}
+.playPay .confirm{background-color:#2B92F9}
+.playPay .confirm a{display:block}
+.nav_list{display:none}
+</style>
+
+<div class="body">
+    <ul class="fqalistnav" style="margin-bottom: 0;"></ul>
+    <div class="center_right_con Manage_all">
+        <div class="cenbox_find_pr">
+            <div class="find_pr_head">
+                <a href="{:U('home/User/index')}" class="icon-back"></a>
+                <div>我的积分</div>
+                <a  href="{:U('home/User/credit', array('tab'=>6))}" class="payment_record_box">明细</a>
+            </div>
+            <p class="center_mydetail">
+                <em class="green_txt ft30 mlr22 myCredit"><span>我的积分：</span> <em>{:unLast0($userLearnc['score'])}</em></em>
+                <!--<a class="green_txt ft14 ml20" href="{:U('home/User/recharge')}" style="margin-right: 20px;">去充值</a>或者-->
+                <a class="green_txt ft14 ml20" href="{:U('mall/Index/index')}">去兑换</a>
+            </p>
+        </div>
+        <div class="center-type-hd li_asliebd_bind">
+            <a class="choose" href="javascript:;">充积分</a>
+            <div class="slin-okn">
+                <em>￥</em>
+                <input value="0" type="text" name="exchange_score" id="exchange_score" onkeyup="formatMoneyWith6digts(this);"/>
+            </div>
+            <p class="tpis">注：余额和收入与积分兑换比例{$split_score_pro}</p>
+        </div>
+        <hr style="width: 100%;height: 10px;border: 0;outline: 0;background-color: #F3F3F3;margin-top: 10px;">
+        <!-- <div class="inopmysge_poin">
+            <p id="lan_txt_ols">需花费¥0</p>
+        </div> -->
+        <h3 class="payTitle">支付方式</h3>
+        <div class="marsty_docse inpounfryt">
+            <if condition="in_array('wxpay',$payConfig['pay'])">
+                <label data-value="wxpay"><img src="__APP__/images/weixin.png">微信<i class="yuan"></i></label>
+            </if>
+            <if condition="in_array('alipay',$payConfig['pay']) and ($is_wx eq false)">
+                <label data-value="alipay"><img src="__APP__/images/zfb.png">支付宝<i class="yuan"></i></label>
+            </if>
+            <if condition="in_array('lcnpay',$payConfig['pay'])">
+                <label data-value="lcnpay"><img src="__APP__/images/yue.png">余额（¥{$account['learn']}）<i class="yuan"></i></label>
+            </if>
+            <label data-value="spipay"><img src="__APP__/images/shouru.png">收入（¥{$account['split']}）<i class="yuan"></i></label>
+        </div>
+
+        <div class="pay_dl">
+            <div class="pay_dt"><label><input id="user_recharge" type="checkbox" checked>同意<a target="_blank" href="{:U('basic/Single/info',array('id'=>'buy'))}">《{$site['site_keyword']}虚拟货币服务协议》</a></label></div>
+        </div>
+
+        <div class="playPay">
+            <div class="amount"><span>实付：</span> <em id="lan_txt_cost">¥0</em></div>
+            <a class="btn_b confirm" type="button" value="" onclick="conRecharge();">确认支付</a>
+        </div>
+    </div>
+
+</div>
+<input name="re_type" type="hidden" />
+
+<script>
+
+    //手动输入
+    $('#exchange_score').keyup(function(){
+        var exchange_score = $(this).val(),
+                sple_score = parseFloat("{$sple_score}"),
+                learn = parseFloat("{$account['learn']}"),
+                split = parseFloat("{$account['split']}");
+
+        $('#lan_txt_cost').html("¥"+exchange_score / sple_score);
+        $('#lan_txt_ols').html("需花费¥"+exchange_score / sple_score);
+    });
+
+    function formatMoneyWith6digts( obj ){
+        obj.value       = obj.value.replace(/\D|^0/g,'')
+        var re_type     = $('input:hidden[name="re_type"]').val();
+            sple_score  = parseFloat("{$sple_score}");
+
+        if(re_type == 'lcnpay'){
+            var stock = parseFloat("{$account['learn']}") * sple_score;
+        }else if(re_type == 'spipay'){
+            var stock = parseFloat("{$account['split']}") * sple_score;
+        }
+
+        if(stock <= 0){
+            stock = 0;
+        }
+        if(obj.value <= 0 || obj.value == ''){
+            obj.value = 0;
+        }
+        // if(obj.value > stock){
+        //     obj.value = stock;
+        // }
+    }
+
+    var conRecharge = function () {
+        var exchange_score = parseInt($.trim($('#exchange_score').val()));
+        if (exchange_score == '') {
+            ui.error('请输入需要充值的数量');
+            return false;
+        }
+
+        if (exchange_score < 1) {
+            ui.error('充值的数量最少为1');
+            return false;
+        }
+
+        if(!(/^(\+|-)?\d+$/.test( exchange_score ))){
+            ui.error('充值的数量必须是正整数');
+            return false;
+        }
+
+        if (!$("#user_recharge").is(':checked')) {
+            ui.error("请同意《{$site['site_keyword']}虚拟货币服务协议》");
+            return false;
+        }
+
+        var re_type     = $('input:hidden[name="re_type"]').val(),
+            sple_score  = parseFloat("{$sple_score}"),
+            balance      = exchange_score / sple_score;
+
+        if(re_type == 'lcnpay' || re_type == 'spipay'){
+            var type_cn = re_type == 'lcnpay' ? '余额':'收入';
+            var contion_text = "您确认花费¥"+balance+type_cn+"，充值"+exchange_score+"积分吗？";
+            ui.confirm(contion_text, {
+                yes: function () {
+                    _callback(re_type,exchange_score);
+                }
+            });
+        }else if(re_type == 'alipay' || re_type == 'wxpay'){
+            _ali_wxpay(balance, re_type, exchange_score);
+        }
+    };
+
+    function _callback(re_type,exchange_score){
+        $.ajax({
+            type: "POST",
+            url:"{:U('home/User/rechargeScore')}",
+            data:"re_type="+re_type+"&exchange_score="+exchange_score,
+            dataType:"json",
+            success:function(e){
+                if(typeof (e) != 'object'){
+                    try {
+                        e = JSON.parse(e);
+                    }catch (e){
+                        ui.error('处理异常，请稍后再试');
+                        return false;
+                    }
+                }
+                if(e.status == 1){
+                    ui.success(e.info, {
+                        end: function() {
+                            location.reload();
+                        }
+                    });
+                }else{
+                    ui.error(e.info);
+                    return false;
+                }
+            }
+        })
+    }
+
+    function _ali_wxpay(balance, re_type, exchange_score){
+        var url = "{:U('classroom/Pay/rechargeScore')}";
+        $('body').append("<form action='"+url+"'' method='post' name='form_pay' style='display:none'><input type='hidden' name='money' value='"+balance+"'><input type='hidden' name='credit' value='"+exchange_score+"'><input type='hidden' name='pay' value='"+re_type+"'></form>");
+        if(re_type == 'alipay'){
+            document.form_pay.submit();
+        }else if(re_type == 'wxpay'){
+            var form = $("form[name='form_pay']");
+            $.ajax({
+              url   : "{:U('classroom/Pay/rechargeScore')}",
+              data  : form.serialize(),
+              async : false,
+              type  : 'post',
+              success: function (data) {
+                if (typeof data != 'object') {
+                    var data = eval('(' + data + ')');
+                }
+
+                if (data.status == 1) {
+                  var pay_pass_num = data.data.pay_pass_num;
+                  '<if condition="$is_wx">'
+                  WeixinJSBridge.invoke(
+                    'getBrandWCPayRequest', JSON.parse(data.data.html),
+                    function (res) {
+                      if (res.err_msg == "get_brand_wcpay_request:ok") {
+                        s = setInterval(function () {
+                          $.ajax({
+                            url: "{:U('classroom/Pay/getPayStatus')}",
+                            data: {
+                                pay_pass_num: pay_pass_num
+                            },
+                            type: 'post',
+                            success: function (res) {
+                              try {
+                                res = JSON.parse(res);
+                                if (res.status == 1) {
+                                  clearInterval(s);
+                                  ui.success('充值成功');
+                                  setTimeout(function () {
+                                    window.location.href = res.data;
+                                  }, 1500);
+                                }
+                              } catch (e) {
+                                return;
+                              }
+                            }
+                          });
+                        }, 1800);
+                      }
+                    }
+                  );
+                  '<else/>'
+                  var a = document.createElement('a');
+                  a.href = data.data.html;
+                  a.click();
+                  return false;
+                  '</if>'
+                } else {
+                  ui.error(e.data);
+                  setTimeout(function () {
+                    window.location.href = '{:U("home/User/credit")}';
+                  }, 2000);
+                }
+            },
+              error: function () {
+                return false
+              }
+
+            });
+        }
+    }
+
+    $(".marsty_docse label").on("click",function(){
+        $('input:hidden[name="re_type"]').val($(this).data("value"));
+        $(this).addClass("selected").siblings().removeClass("selected");
+        $(".selected i").addClass("icon icon-xuanze").removeClass('yuan').parents('.marsty_docse label').siblings('label').find("i").addClass("yuan").removeClass('icon icon-xuanze')
+        // $('#lan_txt_cost').html("¥0");
+        // $('#exchange_score').val(0);
+        // $('#lan_txt_ols').html("需花费¥0");
+    });
+
+    $(".marsty_docse label:first-child").click();
+
+</script>
+
+<include file="__THEME__/public_footer_w3g"/>

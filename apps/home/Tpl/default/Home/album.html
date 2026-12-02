@@ -1,0 +1,170 @@
+<include file="__THEME__/public_header" />
+<link rel="stylesheet" href="__APP__/css/index.css">
+<include file="../User/public/_top" />
+<!--centerbox end-->
+
+<style>
+    .deletetk{width:1910px;background-color:rgba(0,0,0,.5);position:fixed;top:0;left:0;z-index:10;display:none}
+    .deletetk_box{position:absolute;top:45%;left:50%;-webkit-transform:translate(-50%,-50%);transform:translate(-50%,-50%);width:260px;height:111px;background-color:#fff}
+    .deletetk p:nth-child(2){font-size:14px;position:absolute;top:25px;left:55px}
+    .deletetk p:nth-child(3){position:absolute;bottom:10px;right:10px}
+    .deletetk p a{height:28px;display:inline-block;padding:0 15px;border:1px sloid #1E9FFF;background-color:#1E9FFF;color:#fff;line-height:28px;text-align:center}
+    .deletetk p a:hover{cursor:pointer}
+    .deletetk p a:nth-child(2){background-color:#fff;border:1px solid #dedede;color:#000}
+    .deletetk_box p:nth-child(1){width:30px;height:30px;background-position:-90px 0;position:absolute;top:20px;left:20px}
+</style>
+<div class="deletetk">
+	<div class="deletetk_box">
+		<p class="layui-layer-ico layui-layer-ico3"></p>
+		<p>确定要删除该套餐吗？</p>
+		<p>
+			<a class="yangshi1 yangshi" uid="1">确定</a>
+			<a class="yangshi2 yangshi" uid="2">取消</a>
+		</p>
+	</div>
+</div>
+
+<script>
+	/* 弹框 是否删除*/
+	function delbox(a,b,c){
+		$(".deletetk").css("display","block");
+		$(".deletetk").css("height",$(window).height());
+		$(".yangshi").on("click",function(){
+		if($(this).attr("uid")==1){
+			$(".deletetk").css("display","none");
+			delAlbum(a,b,c)
+		}else{
+			$(".deletetk").css("display","none")
+		}
+	})
+	}
+		
+</script>
+
+
+<div class="content cbg">
+    <div class="wrap">
+        <div class="center_right">
+            <div class="center_right_tit">
+                <ul>
+                    <ul>
+                        <li <if condition="$_GET['tab'] eq null">class="on"</if> > <a href="{:U('home/Home/album')}">购买的套餐</a></li>
+                        <li <if condition="$_GET['tab'] eq 1">class="on"</if> ><a href="{:U('home/Home/album',['tab'=>1])}">收藏的套餐</a></li>
+						<li class="floatright administrator">管理</li>
+						<li class="floatright adminimages"></li>
+					</ul>
+                </ul>
+                <input type ="hidden"   id ="type"   value="getbuyalbumslist" >
+            </div>
+
+            <div class="content-card">
+                    <if condition="$album_data['data']">
+                        <ul class="user-imglist">
+                            <foreach name="album_data['data']" item="l">
+                                <li>
+                                    <a href="{:U('course/Album/view',array('id'=>$l['id']))}" class="img">
+                                        <img src="{:getCover($l['cover'] , 266,138)}" class="lazyloading" >
+                                    </a>
+                                    <div class="user-title">
+                                        <h3>
+                                            <a href="{:U('course/Album/view',array('id'=>$l['id']))}">{$l.album_title}{$l.cid}</a>
+                                        </h3>
+                                        <span>
+                                            <if condition="$l['mz_price']['price'] eq 0">
+                                                <strong style="color: #56b02a;">免费</strong>
+                                                <else/>
+                                                <strong>¥{$l['mz_price']['price']}</strong>
+                                            </if>
+                                            <small><php>if($marketConf['order_switch'] == 1) {</php>{$l['order_count_mark']}<php>}else{</php>{$l['order_count']}<php>}</php>人在学</small></span>
+
+                                            <div class="fx fl">
+                                            </div>
+                                            <if condition="$album_data.buy eq 1">
+                                            <div  class="deleteItem"><p onclick="delbox(this,'{$l.oid}','buy')">删除</p></div>
+                                            <else/>
+                                            <div  class="deleteItem"><p onclick="delbox(this,'{$l.cid}','col')">删除</p></div>
+                                            </if>
+
+                                    </div>
+                                </li>
+                            </foreach>
+                        </ul>
+                        <else/>
+                        <include file="__THEME__/no_data" />
+                    </if>
+                <div class="page">
+                    <div class="pagebox">
+                        {$album_data['html']}
+                    </div>
+                </div>
+            </div>
+
+        </div>
+
+        <include file="../User/public/_right" />
+    </div>
+</div>
+
+<script>
+    //分页
+    $(".pagebox a").click(function(e){
+        e = e || window.event;
+        if(e.preventDefault) {
+            e.preventDefault();
+            e.stopPropagation();
+        }else{
+            e.returnValue = false;
+            e.cancelBubble = true;
+        }
+        $(this).removeAttr('href');
+        var type = 'p',
+                value = $(this).attr('p'),
+                replace = {p:value},
+                baseUrl = "{:U('home/Home/album')}";
+        window.location.href = getRequestUrl(type,value,baseUrl,replace);
+    });
+
+
+    /**
+     * 删除套餐法
+     * @param id
+     */
+    function delAlbum(cate,id,btnclick){
+        var id=id;
+        url="{:U('course/Album/delAlbum')}";
+        //删除我购买的套餐
+        if(btnclick=="buy"){
+            fdata="type=2&rtype=1&id="+id;
+        }else if(btnclick=="col"){
+            fdata="type=2&rtype=2&id="+id;
+        }
+        $.ajax({
+            type: "POST",
+            url:url,
+            data:fdata,
+            dataType:"json",
+            success:function(data){
+                if(data.status==1){
+                    $(cate).parent().parent().parent().fadeOut();
+					// setTimeout(function(){
+                        // window.location.href = window.location.href;
+                    // },1500);
+                }
+            }
+        });
+    }
+	
+	/*管理完成*/ 
+	$(".floatright").on("click",function(){
+		if($(".administrator").html()=="管理"){
+			$(".administrator").html("完成")
+			$(".deleteItem").css("display","block")
+		}else{
+			$(".administrator").html("管理")
+			$(".deleteItem").css("display","none")
+		}
+		
+	})
+</script>
+
+<include file="__THEME__/public_footer" />

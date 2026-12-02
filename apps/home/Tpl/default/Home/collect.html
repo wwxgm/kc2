@@ -1,0 +1,119 @@
+<include file="__THEME__/public_header" />
+<link rel="stylesheet" href="__APP__/css/index.css">
+<include file="../User/public/_top" />
+<style>
+    .info:hover .Operation-wd {display: block;}
+    .comment_list span{padding: 0 15px;}
+    ul li .name{margin-top: 0;}
+</style>
+<div class="content cbg">
+    <div class="wrap">
+        <!--中 -->
+        <div class="center_right">
+            <div class="center_right_tit">
+                <ul>
+                    <li <if condition="$_GET['tab'] eq null">class="on"</if> > <a href="{:U('home/Home/collect')}">收藏资讯</a></li>
+                    <php>if(OPEN_SCHOOL){</php>
+                    <li <if condition="$_GET['tab'] eq 1">class="on"</if> ><a href="{:U('home/Home/collect',['tab'=>1])}">收藏机构</a></li>
+                    <php>}</php>
+                </ul>
+            </div>
+            <div class="center_right_con">
+
+                <!--问答内容-->
+                <ul class="comment_list">
+                    <if condition="$data['data'] eq null">
+                        <include file="__THEME__/no_data" />
+                    <else/>
+                        <if condition="$_GET['tab'] eq null">
+                            <foreach name="data['data']" item="l" key='k'>
+                                <li>
+                                    <div class="name">
+                                        <a   href="{:U('news/Topic/view',array('id'=>$l['source_id']))}">{$l.topictitle|mStr=28}</a>
+                                    </div>
+                                    <div class="text"> <a href="{:U('news/Topic/view',array('id'=>$l['source_id']))}">{$l.topicdesc|mStr=60} </a></div>
+                                    <div class="info"><a href="{:U('news/Topic/view',array('id'=>$l['source_id']))}"><span class="icon-pl" style="padding:0"></span>{$l.commentcount}</a>时间：{$l.ctime|friendlyDate}</div>
+                                </li>
+                            </foreach>
+                        <else/>
+                            <foreach name="data['data']" item="l" key='k'>
+                                <li>
+                                    <div class="pic">
+                                        <a href="{$l.domain}">
+                                            <img class="lazyloading" src="{:getCover($l['cover'],60,60)}">
+                                        </a>
+                                    </div>
+                                    <div class="name">
+                                        <a href="{$l.domain}">{$l.title}</a>
+                                    </div>
+                                    <div class="text"> <a href="{$l.domain}">{$l.info} </a></div>
+                                    <div class="info">
+                                        <a href="javascript:;" onclick="delCollect('{$l[\'collection_id\']}','school')" >取消收藏</a>
+                                        时间：{$l.ctime|friendlyDate}
+                                    </div>
+                                </li>
+                            </foreach>
+                        </if>
+                        <if condition="$data['data']">
+                            <div class="page">
+                                <div class="pagebox">
+                                    {$data['html']}
+                                </div>
+                            </div>
+                        </if>
+                    </if>
+                </ul>
+            </div>
+        </div>
+
+        <!--左-->
+        <include file="../User/public/_right" />
+    </div>
+</div>
+<script>
+    //分页
+    // $(".pagebox a").click(function(e){
+    //     e = e || window.event;
+    //     if(e.preventDefault) {
+    //         e.preventDefault();
+    //         e.stopPropagation();
+    //     }else{
+    //         e.returnValue = false;
+    //         e.cancelBubble = true;
+    //     }
+    //     $(this).removeAttr('href');
+    //     var type = 'p',
+    //             value = $(this).attr('p'),
+    //             replace = {p:value},
+    //             baseUrl = "{:U('home/Home/collect')}";
+    //     window.location.href = getRequestUrl(type,value,baseUrl,replace);
+    // });
+
+    //取消收藏
+    function delCollect(collection_id,tableName){
+        if(tableName == 'school'){
+            var t_info = "机构";
+        } else if(tableName == 'zy_teacher') {
+            var t_info = "讲师";
+        }
+        ui.confirm('确定要取消收藏'+t_info+'吗？', {
+            yes: function () {
+                $.post("{:U('home/Home/delCollect')}", {id:collection_id,tableName:tableName}, function(res){
+                    if(res==200){
+                        ui.success("取消收藏成功", {
+                            end: function() {
+                                location.reload();
+                            }
+                        });
+                        return false;
+                    }else{
+                        ui.error("取消收藏失败请重试!");
+                        return false;
+                    }
+                });
+            }
+        });
+    }
+</script>
+<!--footer-->
+<include file="__THEME__/public_footer" />

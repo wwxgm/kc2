@@ -1,0 +1,87 @@
+<div class="livetopitem btn" style="{$asb_style}">
+  <php>if( $buy_status ){</php>
+    <if condition="$course_event.user_asb neq '' and $course_event['user_asb']['complete'] eq 0">
+      <div class="share_asb">
+        <a class="buy">去分享</a>
+        <div class="asb_share_all_channel">
+          <i class="side-ills-fell"></i>
+          <p class="bdsharebuttonbox" style="padding-top: 4px; text-indent: 10px;font-size: 14px;">分享到：</p>
+          <div class="bdsharebuttonbox" data-tag="share_1" style="">
+            <!-- <a data-cmd="more" class="bds_more " href="#"></a> -->
+            <a class="bds_tsina" data-cmd="tsina" title="分享到新浪微博" style="width:0;margin: 6px 6px 6px 7px;height:24px;"></a>
+            <a class="bds_weixin" data-cmd="weixin" title="分享到微信" style="width:0;margin: 6px 6px 6px 7px;height:24px;"></a>
+            <a class="bds_qzone" data-cmd="qzone" title="分享到QQ空间" style="width:0;margin: 6px 6px 6px 7px;height:24px;"></a>
+            <a class="bds_sqq" data-cmd="sqq" title="分享到QQ好友" style="width:0;margin: 6px 6px 6px 7px;height:24px;"></a>
+          </div>
+        </div>
+      </div>
+    <else />
+      <a href="{:U('live/Index/watch',array('id'=>$lid))}" class="join">进入直播</a>
+      <if condition="$data['live_type'] eq 7">
+        <a href="{:U('live/Index/watch',array('id'=>$lid,'wtype'=>1))}" class="join">围观直播</a>
+      </if>
+      <if condition="$data['videofile_ids']">
+        <a class="sign" href="{:U('course/Video/down',array('id'=>$data['id']))}">课件下载</a>
+      </if>
+    </if>
+  <php>}else if($enough == 1){</php>
+    <a href="javascript:;" class="join" >报名<php>if($marketConf['order_switch'] == 1) {</php>{$data['video_order_count_mark']}<php>}else{</php>{$data['video_order_count']}<php>}</php>人已满</a>
+  <php> } else {</php>
+    <form action="{:U('course/PayVideo/index')}" method="POST" target="_blank" id="pay_form">
+      <input type="hidden" value="{$data['id']}" name="vid" />
+      <input type="hidden" value="zy_live" name="check_type" />
+      <input type="hidden" value="直播：{$data['video_title']}" name="title" />
+      <input type="hidden" id="money" value="{$data['mz_price']['price']}" name="money" />
+    </form>
+    <php>if($course_event['user_asb']['is_refund']){</php><!-- 拼团成功后，用户退款将不能在参加拼团 -->
+      <a class="buy" href="javascript:void(0);" id="charge_video" data-asb="0">立即报名</a>
+    <php>}else{</php>
+      <if condition="$user_asb['faild'] and !$user_asb['is_refund']">
+        <a class="buy gray-buy" href="javascript:void(0);">立即报名</a>
+      <elseif condition="$course_event.event_type eq 3 and $course_event.is_start eq 1" />
+        <!-- 拼团失败后，未退款不能再次购买，退款后会删除拼团订单信息 -->
+        <php>if($course_event['user_asb']['faild']){</php>
+          <a class="buy gray-buy" href="javascript:void(0);">单独购买</a>
+          <div class="assemble clearfix">
+            <a class="buy gray-buy" href="javascript:void(0);">拼团</a>
+          </div>
+        <php>}else{</php>
+          <a class="buy" href="javascript:void(0);" id="charge_video" data-asb="0">单独购买</a>
+          <div class="assemble clearfix">
+            <a class="buy" href="javascript:void(0);">拼团</a>
+            <ul class="assemble-wrap">
+              <li class="charge_video3" data-asb="1">
+                <span style="color: #fff;margin-left: 0">￥{$course_event['event_price']}</span>
+                <span style="color: #fff;margin-left: 0">我要开团</span>
+              </li>
+              <li onclick="assemble()" style="top: -22px;">
+                <span style="color: #fff;margin-left: 0">￥{$course_event['event_price_other']}</span>
+                <span style="color: #fff;margin-left: 0">加入拼团</span>
+              </li>
+            </ul>
+          </div>
+        <php>}</php>
+        
+        <script type="text/javascript">
+          $(".assemble").hover(function(){
+              $(".assemble-wrap").css("display", "block");
+          },function(){
+              $(".assemble-wrap").css("display", "none");
+          });
+        </script>
+      <elseif condition="$course_event.event_type eq 4 and $course_event.is_start eq 1 and !$free_btn" />
+        <a class="buy" href="javascript:void(0);" id="charge_video"><if condition="$finished">立即<else/>单独</if>购买</a>
+        <a class="buy" href="javascript:void(0);" onclick="showBargainList()"><if condition="$finished">砍价详情<else/>我要砍价</if></a>
+      <else />
+        <a href="javascript:;" class="join" id="charge_video"><!-- 报名{$data['video_order_count']}人<em>|</em> -->立即报名</a>
+      </if>
+    <php>}</php>
+    <div class="live-date-count-down-box"></div>
+  <php>}</php>
+
+  <!--<a href="#" class="join">加入我的直播课</a>-->
+  <!-- <div class="zx">
+      <p>免费咨询</p>
+      <p>400-820-8829</p>
+  </div> -->
+</div>

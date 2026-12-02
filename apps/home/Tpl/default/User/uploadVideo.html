@@ -1,0 +1,300 @@
+<include file="__THEME__/public_header" />
+<link rel="stylesheet" href="__APP__/css/index.css">
+<include file="../User/public/_top" />
+<div id="content cbg">
+<div class="wrap position-rt">
+    <div class="user-con fl user-pbottom">
+        <div class="center_right_tit">
+          <ul>
+            <li><a href="<if condition='$reurl'>{$reurl}<else/>{:U('home/User/teacherVideo',['tab'=>'course'])}</if>">我上传的课程</a></li>
+            <li class="on"><a onclick="navClick(this,'uploadvideo')" href="javascript:;">上传课程</a></li>
+          </ul>
+        </div>
+        <div class="uploadvideo">
+            <form method="POST" action="{:U('home/User/doAddVideo')}" class="infobox" id="detail_form" name="detail_form" onsubmit="return j_validateCallback(this,checkForm,post_callback)">
+                <div class="form2">
+                    <dl>
+                        <dt><span>*</span>课程名称：</dt>
+                        <dd>
+                            <input type="text" class="inp01" name="video_title" id="form_video_title" class="head_search upload_input_a" >
+                        </dd>
+                    </dl>
+                    <dl>
+                        <dt><span>*</span>课程类型：</dt>
+                        <dd style="width: 450px;">
+                            <style>
+                                select {
+                                    margin-right: 15px !important;
+                                    height: 40px;
+                                    width: 121px !important;
+                                    border-radius: 4px;
+                                    border: solid 1px #b6c7d6;
+                                    line-height: 34px;
+                                    padding: 0;
+                                }
+                            </style>
+                            <select name="video_type" id="video_type">
+                                <option value="0">请选择</option>
+                                <option value="1">点播课</option>
+                                <option value="3">直播课</option>
+                                <option value="2">线下课</option>
+                            </select>
+                        </dd>
+                    </dl>
+                    <dl>
+                        <dt><span>*</span>课程分类：</dt>
+                        <dd style="width: 450px;">
+                            <style>
+                                select {
+                                    margin-right: 15px !important;
+                                    height: 40px;
+                                    width: 121px !important;
+                                    border-radius: 4px;
+                                    border: solid 1px #b6c7d6;
+                                    line-height: 34px;
+                                    padding: 0;
+                                }
+                            </style>
+                            <php>$fullcategorypaths = trim($fullcategorypath , ',');</php>
+                            {:W('CategoryLevel',array('table'=>'zy_currency_category','id'=>'video_level','default'=>$fullcategorypaths ))}
+                        </dd>
+                    </dl>
+
+                    <dl class="lineD" id="dl_video">
+                        <dt><font color="red"> * </font>课程简介：</dt>
+                        <dd>
+                            {:W('Editor',array('contentName'=>'video_intro','value'=>$video_intro,'width'=>'98%','height'=>'350'))}
+                        </dd>
+                    </dl>
+
+                    <dl class="v_price">
+                        <dt><span>*</span>市场价格：</dt>
+                        <dd>
+                            <input type="text"  class="inp01" name="v_price" id="form_v_price">
+                        </dd>
+                    </dl>
+
+                    <dl class="t_price">
+                        <dt><span>*</span>销售价：</dt>
+                        <dd>
+                            <input type="text"  class="inp01" name="t_price" value="{$data.t_price}" id="form_t_price">
+                        </dd>
+                    </dl>
+
+                    <dl>
+                        <dt class="listingtime"><span>*</span>上架时间：</dt>
+                        <dd>
+                          <input type="text"  class="inp01" name="listingtime" id="listingtime" onfocus="core.rcalendar(this,'full');" readonly="readonly">
+                        </dd>
+                    </dl>
+                    <dl>
+                        <dt class="uctime"><span>*</span>下架时间：</dt>
+                        <dd>
+                          <input type="text"  class="inp01" name="uctime" id="uctime" onfocus="core.rcalendar(this,'full');" readonly="readonly" >
+                        </dd>
+                    </dl>
+
+                    <dl class="lineD">
+                        <dt><font color="red"> * </font>封面上传：</dt>
+                        <dd id="image_cover">
+                            {:W('Upload',array('callback'=>'callback','uploadType'=>'image','limit'=>1,'inputname'=>'cover','urlquery'=>'input_id=cover'))}建议尺寸：580*320
+                            <php>if($cover_path){</php>
+                            <div id="small_cover">
+                                <img style="max-width:100px;padding:2px; border:1px solid #ccc" src="{$cover_path}" />
+                                <input type="hidden" name="cover_ids" data="cover_ids" value="{$cover}" />
+                            </div>
+                            <php>}</php>
+                        </dd>
+                    </dl>
+
+                    <dl class="lineD videofile">
+                        <dt>课件上传：</dt>
+                        <dd>
+                            {:W('Upload',array('callback'=>'filecallback','uploadType'=>'file','limit'=>1,'inputname'=>'videofile'))}多个文件请打包上传
+                            <php>if($videofile_ids){</php>
+                            <div uploadcontent="file" class="input-content attach-file">
+                                <ul class="weibo-file-list">
+                                    <li><i class="ico-docx-small"></i>
+                                        <a class="ico-close right" href="javascript:void(0)" onclick="core.uploadFile.removeAttachId(this,'file',3260)"></a>
+                                        <a class="xxx" href="javascript:void(0)" title="1.23 3G.docx">{videofile}</a><span>(1.93 MB)</span>
+                                    </li>
+                                </ul>
+                                <input type="hidden" name="videofile_ids" id="old_coursefile_ids" value="{$videofile_ids}" />
+                            </div>
+                            <php>}</php>
+                        </dd>
+                    </dl>
+
+
+                    <dl class="lineD maxmannums" style="display:none; ">
+                        <dt><span>*</span>最大并发量：</dt>
+                        <dd>
+                            <input type="text"  class="inp01" name="maxmannums" value="{$data.maxmannums}" id="form_maxmannums">
+                        </dd>
+                    </dl>
+
+                    <dl class="lineD address" style="display:none; ">
+                        <dt>授课地点：</dt>
+                        <dd>
+                            <input type="text"  class="inp01" name="address" value="{$data.address}" id="form_address">
+                        </dd>
+                    </dl>
+
+                      <dl>
+                        <dd>
+                        <input id="videokey" name="videokey" type="hidden" value="{$qiniu_key}">
+                        <input  class="btn"  type="submit"  style="line-height: 0;" value="保 存">
+                      	</dd>
+                    </dl>
+                </div>
+            </form>
+        </div>
+    </div>
+    <!--右-->
+    <include file="../User/public/_right" />
+</div>
+</div>
+<script type="text/javascript">
+
+    $(function()  {
+        $("#letuploadvideo").addClass('on');
+
+        $("#video_type").change(function(){
+            var url = "{:U('home/User/doAddTeacherCourse')}";
+            var type = $(this).val();
+            if(type == 1){
+                $("#detail_form").attr("action","{:U('home/User/doAddVideo')}");
+                $(".video_tag").show();
+                $(".videofile").show();
+                $(".t_price").show();
+                $(".listingtime").html("<span>*</span>上架时间：");
+                $(".uctime").html("<span>*</span>下架时间：");
+                $(".v_price").find('dt').html("<span>*</span>市场价格：");
+                $(".maxmannums").hide();
+                $(".address").hide();
+            }else if(type == 2){
+                $("#detail_form").attr("action",url);
+                $(".video_tag").hide();
+                $(".videofile").hide();
+                $(".t_price").hide();
+                $(".listingtime").html("<span>*</span>开课时间：");
+                $(".uctime").html("<span>*</span>结束时间：");
+                $(".v_price").find('dt').html("<span>*</span>原价：");
+                $(".maxmannums").hide();
+                $(".address").show();
+            }else if(type == 3){
+                $("#detail_form").attr("action","{:U('home/User/doAddLive')}");
+                $(".video_tag").hide();
+                $(".videofile").hide();
+                $(".maxmannums").show();
+                $(".t_price").show();
+                $(".v_price").find('dt').html("<span>*</span>市场价格：");
+                $(".address").hide();
+            }
+        });
+    });
+
+  function j_validateCallback(form,call,callback) {
+    var $form = $(form);
+    if(typeof call != 'undefined' && call instanceof Function){
+      $i = call($form);
+      if(!$i){
+        return false;
+      }
+    }
+    var _submitFn = function(){
+      $.ajax({
+        type: form.method || 'POST',
+        url:$form.attr("action"),
+        data:$form.serializeArray(),
+        dataType:"json",
+        cache: false,
+        success: function(xMLHttpRequest, textStatus, errorThrown){
+          if(typeof callback != 'undefined' && callback instanceof Function){
+            callback($form,xMLHttpRequest);
+          }
+        },
+        error: function(xhr, ajaxOptions, thrownError){
+          ui.error("未知错误!");
+        }
+      });
+    }
+    _submitFn();
+    return false;
+  }
+  function checkForm(form){
+    //$("textarea[name='video_intro']").html(Editor_video_intro.html());
+    return true;
+  }
+  function post_callback(_form,data){
+    var type = $("#video_type").val();
+    if(data.status != undefined){
+        var vid = data.data;
+        if(data.status == '0'){
+        ui.error(data.info);
+      } else {
+        ui.success(data.info);
+        if(type == 2) {
+            window.location.href = "{:U('home/User/teacherVideo',['tab'=>'under_course'])}";
+        }else if(type == 3){
+            window.location.href = "{:U('home/User/teacherVideo',['tab'=>'live'])}";
+        }else{
+            window.location.href = U('home/User/addcourse')+"&id="+vid;
+        }
+      }
+    }
+  }
+  //删除视频
+  function deletevideo(key){
+    if(''==key){
+      ui.error("视频不存在！");
+      return ;
+    }
+    $.ajax({
+      type: 'POST',
+      url:"{:U('course/AdminVideo/deletevideo')}",
+      data:{videokey:key},
+      dataType:"json",
+      cache: false,
+      success: function(data){
+        if(data.status == '0'){
+          ui.error(data.info);
+        } else {
+          $("#videokey").val("");//设置videokey为空
+          $("#video_upload_d").css("display","block");//显示上传框
+          $("#form_submit").attr('disabled',"true");//设置上传按钮为禁用
+          ui.success(data.info);
+        }
+      },
+      error: function(xhr, ajaxOptions, thrownError){
+        ui.error("未知错误!");
+      }
+    });
+  }
+  function callback(data){
+    $("#"+data.input_id+"_cover").remove();
+    $("#image_"+data.input_id).append(
+      '<div id='+data.input_id+'_cover>'
+      +'<img style="max-width:100px;padding:2px; border:1px solid #ccc" src='+UPLOAD_URL+'/'+data.src+' />'
+      +'</div>'
+    ).find('input:file').val('');
+    $("#"+data.input_id+"_ids").val(data.attach_id);
+  }
+  function filecallback(data){
+    $("#old_coursefile_ids").remove();
+    $("#videofile_ids").val(data.attach_id);
+  }
+  $('#is_tlimit').change(function(){
+      var che = $("#is_tlimit").attr("checked");
+      if(che){
+        $("#form_limit_discount,#form_starttime,#form_endtime").show();
+        $("#limit_discount,#starttime,#endtime").removeAttr("readonly");
+      } else {
+        $("#form_limit_discount,#form_starttime,#form_endtime").hide();
+        $("#form_limit_discount,#form_starttime,#endtime").attr("readonly","readonly");
+        $("#limit_discount,#starttime,#endtime").val('');
+      }
+  });
+  </script>
+
+<include file="__THEME__/public_footer" />

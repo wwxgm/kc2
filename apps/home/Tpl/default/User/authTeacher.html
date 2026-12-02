@@ -1,0 +1,222 @@
+
+<include file="__THEME__/public_header" />
+
+<script type="text/javascript" src="__THEME__/js/jquery.form.js?v={$site.sys_version}"></script>
+
+<link rel="stylesheet" href="__APP__/css/setinfo.css">
+<!---选择地址弹出框-->
+<script>
+    $(document).ready(function(){
+        $('div.user-con-title a:eq({:intval($_GET["tab"])})').click();
+        $("#user-shcool_select").click(function(){
+            $(".user-fixdworap").css("display","block");
+        });
+    });
+</script>
+<style>
+.center_right_tit h5 {float: left;color: #656565; padding: 0 25px;font-size: 16px;}
+.center_right_tit div .on{color:#00BED4}
+.box-ver{float:right;margin-right:70px}
+.user-con-title a{float:left;width:auto}
+.center_left{float:left;overflow:hidden;border-radius:4px}
+.center_right{float:right}
+.showSchoolList{position:absolute;display:none;width:390px;border:1px solid #b6c7d6;background:#FFF}
+.showSchoolList li{padding-left:10px;height:30px;border-bottom:1px solid #b6c7d6;line-height:30px;cursor:pointer}
+.showSchoolList div{padding-left:10px}
+</style>
+<div class="content">
+    <div class="wrap">
+        <include file="../User/public/_left_setting" />
+        <div class="center_right">
+            <div class="center_right_tit">
+                <h5>讲师认证</h5>
+            </div>
+            <!-- 申请认证 -->
+            <div class="center_right_con Manage_all">
+                <form class="infobox" id="renzhengform" method="post" action="" onsubmit="return false;">
+                    <dl>
+                        <dt><span>*</span>当前状态：</dt>
+                        <dd>
+                            {$status}
+                        </dd>
+                    </dl>
+                    <php>if($verifyInfo['verified_status'] == 2 || !$verifyInfo){</php>
+                        <php>if(OPEN_SCHOOL){</php>
+                        <dl>
+                            <dt>机构名称：</dt>
+                            <dd>
+                                <select name="school" class="mzTopLevel mzLevel" id="school">
+                                    <volist name="school" id="vo">
+                                        <option value="{$vo.id}" <php>if($vo['id'] == $verifyInfo['mhm_id'] || (!$verifyInfo && $vo['is_default']) ) {echo "selected";}</php> >{$vo.title}</option>
+                                    </volist>
+                                </select>
+                                <!-- <p>不选择则为平台讲师</p> -->
+                            </dd>
+                        </dl>
+                        <php>}</php>
+
+                        <dl>
+                            <dt><span>*</span>分类：</dt>
+                            <dd id="categoryLevel">
+                                {:W('CategoryLevel',array('table'=>'zy_teacher_category','id'=>'teacher_category','default'=>$verifyInfo['fullcategorypath'],'mhm_id'=>$default_sid))}
+                            </dd>
+                        </dl>
+
+                        <dl>
+                            <dt><span>*</span>真实姓名：</dt>
+                            <dd>
+                                <input type="text" class="inp01" name="realname" id="realname" <php>if($verifyInfo['verified_status'] !== ""){</php>value="{$verifyInfo['name']}"<php>}</php> class="head_search upload_input_a" rel="真实姓名">
+                            </dd>
+                        </dl>
+
+                        <dl>
+                            <dt><span>*</span>认证理由：</dt>
+                            <dd>
+                                <textarea id="reason" class="tex01" name="reason"><php>if($verifyInfo['verified'] !== ""){</php>{$verifyInfo['reason']|format}<php>}</php></textarea>
+                                <p>提示：请填写认证理由</p>
+                            </dd>
+                        </dl>
+
+                        <dl>
+                            <dt><span>*</span>资格认证附件：</dt>
+                            <dd>
+                                {:W('Upload',array('inputname'=>'attach', 'attachIds'=>$verifyInfo['attachIds'], 'uploadType'=>'file', 'urlquery'=>'attach_type=feed_file&upload_type=file&thumb=1'))}
+                                <p>教师认证必须上传教师资格证等其相关证明 </p>
+                            </dd>
+                        </dl>
+                        <dl>
+                            <dd>
+                                <php>if($verifyInfo['verified'] === null || $verifyInfo['verified'] == -1){</php>
+                                <p></p><label class="check"><input type="checkbox" id="check_xy" checked>我已阅读并同意<a target="_blank" href="{:U('basic/Single/info',array('id'=>'serivce'))}" style="color: #188eee;">《{$site['site_keyword']}服务条款》</a> 及 <a target="_blank" href="{:U('basic/Single/info',array('id'=>'verify'))}" style="color: #188eee;">《{$site['site_keyword']}认证条款》</a></label>
+                                <a href="javascript:;" class="btn" type="button" onclick="saveVerify();" style="height: 40px;line-height: 40px;">提交申请</a>
+                                <php>}else if($verifyInfo['verified'] == 0){</php>
+                                <a href="javascript:;" class="btn" type="button" style="height: 40px;line-height: 40px;background-color: #999">已申请，请等待审核</a>
+                                <php>}</php>
+                            </dd>
+                        </dl>
+                    <php>}else{</php>
+                        <if condition="OPEN_SCHOOL">
+                        <dl>
+                            <dt>机构：</dt>
+                            <dd>{$verifyInfo['school']}</dd>
+                        </dl>
+                        </if>
+
+                        <dl>
+                            <dt><span>*</span>分类：</dt>
+                            <dd>{$verifyInfo.category|default='暂无分类'}</dd>
+                        </dl>
+                        <dl>
+                            <dt><span>*</span>真实姓名：</dt>
+                            <dd>{$verifyInfo['name']}</dd>
+                        </dl>
+
+                        <dl>
+                            <dt><span>*</span>认证理由：</dt>
+                            <dd>{$verifyInfo['reason']|default='暂无'}</dd>
+                        </dl>
+
+                        <dl>
+                            <dt><span>*</span>资格认证附件：</dt>
+                            <dd>
+                                <php>if($verifyInfo['attachment']){</php>{$verifyInfo['attachment']}<php>}else{</php>暂无<php>}</php>
+                            </dd>
+                        </dl>
+                    <php>}</php>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+<script src="__THEME__/js/gjwjs/jquery.mzcategory.js" type="text/javascript"></script>
+
+<script>
+    // 切换机构获取对应讲师分类 20190731 亓官雨树
+    $("select[name='school']").change(function(){
+        var mhm_id = $(this).val();
+        $.ajax({
+            type: "POST",
+            url:"{:U('home/User/authTeacher')}",
+            data:{
+                mhm_id:mhm_id
+            },
+            dataType:"json",
+            success:function(data){
+                if(data.status=='1'){
+                    $("#categoryLevel").html(data.html);
+                }
+            }
+        });
+    });
+    $('#renzhengform input:file').click(function(){
+        $('#renzhengform input:file').val('');
+    });
+    var setInfo3 = '{:U(APP_NAME."/".MODULE_NAME."/".ACTION_NAME)}';
+    var delverify = function(){
+        ui.confirm('确定要注销认证吗？', {
+            yes: function () {
+                $.post(U('basic/Account/delverify'),{},function(txt){
+                    if(txt == 1){
+                        ui.success('注销成功')
+                        setTimeout(function(){
+                            window.location = setInfo3;
+                        },'2000');
+                    }else{
+                        ui.error('注销失败');
+                    }
+                });
+            }
+        });
+    };
+    var saveVerify = function(){
+        var school = $('#school').val();
+        var verifiedCategory = $('input[name="teacher_categoryhidden"]').val();
+        var realname = $('#realname').val();
+        var reason   = $('#reason').val();
+        var attach_ids = $('#attach_ids').val();
+
+        // if(!verifiedCategory || verifiedCategory == 0 || verifiedCategory == '' || verifiedCategory == undefined){
+        //     ui.error('请选择认证的讲师分类');
+        //     return false;
+        // }
+
+        if(!realname){
+            ui.error('请输入真实姓名');
+            return false;
+        }
+
+        if(!reason){
+            ui.error('请输入认证理由');
+            return false;
+        }
+
+        if(!attach_ids){
+            ui.error('请上传资格认证附件');
+            return false;
+        }
+
+        var checkbox = document.getElementById('check_xy');//
+        if(!checkbox.checked){
+            ui.error("必须同意《{$site['site_keyword']}服务和认证条款》");
+            return false;
+        }
+
+        var data = $('#renzhengform').serialize();
+        $.post(U('basic/Account/doAuthenticate'),data,function(msg){
+            var msg = getResponseData(msg);
+            if(msg.status == 1){
+                ui.success('申请成功，请等待审核')
+                setTimeout(function(){
+                    location.reload();
+                },'2000');
+            }else{
+                ui.error(msg.info);
+                return false;
+            }
+        });
+    }
+</script>
+
+<script src="__THEME__/js/module.form.js"></script>
+
+<include file="__THEME__/public_footer" />

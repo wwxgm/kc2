@@ -1,0 +1,416 @@
+.banner .banner-item {
+	display: block;
+	height: 0;
+	padding-top: 3.73333rem;
+}
+
+.banner .banner-item img {
+	width: 100%;
+	height: 100%;
+	display: block;
+	position: absolute;
+	left: 0;
+	top: 0;
+}
+
+.banner .swiper-pagination-bullet {
+	width: 6px;
+	height: 6px;
+	background: #fff;
+	border-radius: 5px;
+	opacity: 1;
+}
+
+.banner .swiper-pagination-bullet-active {
+	width: 14px;
+	background: #fff;
+}
+
+.container-box {
+	padding: .8rem .4rem;
+	box-sizing: border-box;
+}
+
+.bottom-line {
+	position: relative;
+}
+
+.bottom-line:after {
+	content: "";
+	width: 100%;
+	height: .16rem;
+	background: rgba(246, 246, 246, 1);
+	position: absolute;
+	left: 0;
+	bottom: 0;
+}
+
+.head-title {
+	display: -webkit-box;
+	display: -webkit-flex;
+	display: flex;
+	-webkit-box-pack: justify;
+	-webkit-justify-content: space-between;
+	justify-content: space-between;
+	-webkit-box-align: center;
+	-webkit-align-items: center;
+	align-items: center;
+}
+
+.head-title h2 {
+	font-size: .453333rem;
+	font-weight: 500;
+	color: rgba(51, 51, 51, 1);
+}
+
+.head-title a {
+	font-size: .32rem;
+	font-weight: 400;
+	color: rgba(102, 102, 102, 1);
+}
+
+.head-title a:after {
+	content: "\e61e";
+}
+
+/* 精选课程 */
+.training {
+	margin-top: .6rem;
+}
+
+.training-item {
+	margin-top: .4rem;
+	display: -webkit-box;
+	display: -webkit-flex;
+	display: flex;
+}
+
+.training-picture {
+	width: 3.453333rem;
+	height: 0;
+	padding-top: 1.90666rem;
+	position: relative;
+	border-radius: .05333rem;
+	overflow: hidden;
+}
+
+.training-picture img {
+	width: 100%;
+	height: 100%;
+	position: absolute;
+	left: 0;
+	top: 0;
+}
+
+.training-content {
+	flex: 1;
+	margin-left: .4rem;
+}
+
+.training-content .browse {
+	height: 1.07rem;
+	margin-bottom: .32rem;
+}
+
+.training-content .name {
+	display: block;
+	font-size: .37333rem;
+	font-weight: 500;
+	color: rgba(51, 51, 51, 1);
+	display: -webkit-box;
+	-webkit-box-orient: vertical;
+	-webkit-line-clamp: 2;
+	overflow: hidden;
+}
+
+.training-content .past {
+	font-size: .32rem;
+	font-weight: 400;
+	color: rgba(136, 136, 136, 1);
+}
+
+/* 考试 */
+.ability {
+	padding-top: .1rem;
+}
+
+.ability-item {
+	margin-top: .5rem;
+	display: -webkit-box;
+	display: -webkit-flex;
+	display: flex;
+	-webkit-box-align: center;
+	-webkit-align-items: center;
+	align-items: center;
+}
+
+.ability-item .state {
+	padding: 0 .15rem;
+	border-radius: .08rem;
+	border-width: 1px;
+	border-style: solid;
+	font-size: .29333rem;
+	font-weight: 400;
+	line-height: .42666rem;
+}
+
+.ability-item .state.pass {
+	color: #55BC61;
+	border-color: #55BC61;
+}
+
+.ability-item .state.not {
+	color: #EC3636;
+	border-color: #EC3636;
+}
+
+.ability-item .title {
+	flex: 1;
+	font-size: .373333rem;
+	font-weight: 400;
+	color: rgba(51, 51, 51, 1);
+	margin-left: .2rem;
+	margin-right: .2rem;
+	white-space: nowrap;
+	overflow: hidden;
+	text-overflow: ellipsis;
+}
+
+.ability-item .score {
+	font-size: .333333rem;
+	font-weight: 400;
+}
+
+.ability-item .score.pass {
+	color: #55BC61;
+}
+
+.ability-item .score.not {
+	color: #EC3636;
+}
+
+
+/* 公开课 */
+.overt {
+	margin-top: .2rem;
+	display: -webkit-box;
+	display: -webkit-flex;
+	display: flex;
+	-webkit-flex-wrap: wrap;
+	flex-wrap: wrap;
+}
+
+.overt-item {
+	margin-top: .42rem;
+	margin-right: .36rem;
+	width: calc(50% - .18rem);
+}
+
+
+.overt-item:nth-child(2n) {
+	margin-right: 0;
+}
+
+.overt-picture {
+	display: block;
+	width: 100%;
+	height: 0;
+	padding-top: 2.44rem;
+	position: relative;
+	border-radius: .05333rem;
+	overflow: hidden;
+}
+
+.overt-picture img {
+	width: 100%;
+	height: 100%;
+	position: absolute;
+	left: 0;
+	top: 0;
+}
+
+.overt-content {
+	margin-top: .13333rem;
+}
+
+.overt-content .hold {
+	height: .86rem;
+	margin-bottom: .13333rem;
+}
+
+.overt-content .name {
+	font-size: .37333rem;
+	line-height: .43rem;
+	font-weight: 500;
+	color: rgba(51, 51, 51, 1);
+	display: -webkit-box;
+	-webkit-box-orient: vertical;
+	-webkit-line-clamp: 2;
+	overflow: hidden;
+}
+
+.overt-content .browse {
+	display: -webkit-box;
+	display: -webkit-flex;
+	display: flex;
+	-webkit-box-pack: justify;
+	-webkit-justify-content: space-between;
+	justify-content: space-between;
+	-webkit-box-align: center;
+	-webkit-align-items: center;
+	align-items: center;
+}
+
+.overt-content .browse .already {
+	font-size: .29333rem;
+	font-weight: 400;
+	color: rgba(102, 102, 102, 1);
+}
+
+/* 商城 */
+.shopping {
+	margin: .53333rem -.4rem 0 -.1333rem;
+}
+
+.shopping .swiper-slide {
+	padding: .1333rem;
+	width: 3.8rem;
+}
+
+.shopping-picture {
+	display: block;
+	height: 0;
+	padding-top: 3.8rem;
+	position: relative;
+	background: rgba(255, 255, 255, 1);
+	box-shadow: 0px .026666rem .17333rem 0px rgba(198, 198, 198, 0.5);
+	border-radius: .05333rem;
+	overflow: hidden;
+}
+
+.shopping-picture img {
+	max-width: 100%;
+	position: absolute;
+	left: 50%;
+	top: 50%;
+	transform: translate(-50%, -50%);
+}
+
+.shopping-content {
+	margin-top: .27rem;
+}
+
+.shopping-content .hold {
+	height: .86rem;
+	margin-bottom: .24rem;
+}
+
+.shopping-content .name {
+	font-size: .37333rem;
+	font-weight: 400;
+	color: rgba(51, 51, 51, 1);
+	line-height: .43rem;
+	display: -webkit-box;
+	-webkit-box-orient: vertical;
+	-webkit-line-clamp: 2;
+	overflow: hidden;
+}
+
+.shopping-content .price {
+	font-size: .32rem;
+	font-weight: 400;
+}
+
+.shopping-content .red {
+	color: rgba(236, 54, 54, 1);
+}
+
+.shopping-content .green {
+	color: rgba(85, 188, 97, 1);
+}
+
+
+/* 资讯 */
+.discuss-item {
+	padding: .2666rem 0 .2666rem .4rem;
+	position: relative;
+}
+
+.discuss-item:after {
+	content: "";
+	width: .1866rem;
+	height: .1866rem;
+	background: rgba(35, 125, 232, 1);
+	position: absolute;
+	left: 0;
+	top: .43rem;
+}
+
+.discuss-item:before {
+	content: "";
+	width: calc(100% - .4rem);
+	height: 1px;
+	background: #F2F2F2;
+	position: absolute;
+	right: 0;
+	bottom: 0;
+}
+
+.discuss-item:last-child:before {
+	display: none;
+}
+
+.discuss-item .name {
+	display: block;
+	font-size: .346666rem;
+	font-weight: 500;
+	color: rgba(51, 51, 51, 1);
+	overflow: hidden;
+	text-overflow: ellipsis;
+	white-space: nowrap;
+}
+
+.discuss-item .desc {
+	margin-top: .2rem;
+	font-size: .32rem;
+	font-weight: 400;
+	color: rgba(102, 102, 102, 1);
+	line-height: .4rem;
+	display: -webkit-box;
+	-webkit-box-orient: vertical;
+	-webkit-line-clamp: 2;
+	overflow: hidden;
+}
+
+.discuss-item .browse {
+	margin: .2rem -.3rem 0;
+	display: -webkit-box;
+	display: -webkit-flex;
+	display: flex;
+	-webkit-box-align: center;
+	-webkit-align-items: center;
+	align-items: center;
+}
+
+.discuss-item .browse .past {
+	margin: 0 .3rem;
+	font-size: .29333rem;
+	font-weight: 400;
+	color: rgba(102, 102, 102, 1);
+	position: relative;
+}
+
+.discuss-item .browse .past:after {
+	content: "";
+	width: 1px;
+	height: .22rem;
+	background: #666666;
+	position: absolute;
+	right: -.3rem;
+	top: 50%;
+	margin-top: -.11rem;
+}
+
+.discuss-item .browse .past:last-child:after {
+	display: none;
+}

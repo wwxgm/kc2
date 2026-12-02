@@ -1,0 +1,278 @@
+<script type="text/javascript" src="__THEME__/js/webuploader/webuploader.js"></script>
+<input type="hidden" name="attach_ids" value="" >
+<php>
+set_time_limit(0);
+$attach_config = model('Xdata')->get('admin_Config:attach');
+$baidudocConfig = model('Xdata')->get('classroom_AdminConfig:baidudoc');
+if($attach_config){
+    $extension = $attach_config['attach_allow_extension'];
+}else{
+    $extension = 'mp4,mp3,doc,docx,xls,xlsx,ppt,pptx,pdf,txt,flv,avi';
+}
+
+$extension_arr = explode(',',$extension);
+// 文档扩展名限制
+if($baidudocConfig['open'] == 1){
+    // 开启转码,准许上传所有文档格式
+    $doc_allow = ['doc', 'docx', 'ppt', 'pptx', 'xls', 'xlsx', 'vsd', 'pot', 'pps', 'rtf', 'wps', 'et', 'dps', 'pdf', 'txt', 'epub'];
+    $extension_arr =  array_merge($doc_allow,$extension_arr);
+    
+}else{
+    // 未开启转码,只允许上传pdf格式的文档
+    $doc_allow = ['doc', 'docx', 'ppt', 'pptx', 'xls', 'xlsx', 'vsd', 'pot', 'pps', 'rtf', 'wps', 'et', 'dps', 'txt', 'epub'];
+    $extension_arr = array_flip($extension_arr);
+    array_walk($doc_allow, function($v) use (&$extension_arr){
+        if(isset($extension_arr[$v])){
+            unset($extension_arr[$v]);
+        }
+    });
+    $extension_arr = array_flip($extension_arr);
+}
+$extension = implode(',',$extension_arr);
+</php>
+	<link rel="stylesheet" href="__THEME__/js/webuploader/webuploader.css">
+	
+	<script type="text/javascript">
+	var upload_url = U("widget/Upload/uploadToLocal");
+	var GUID = WebUploader.Base.guid();
+	var now_uploadFile;
+	var chunkSize = 4*1024*1024;
+	WebUploader.Uploader.register({
+	    'before-send-file': 'beforeSendFile',
+	    "before-send": "beforeSend",
+	    "after-send-file": "afterSendFile"
+	}, {
+	    beforeSendFile: function(file) {
+	        var owner = this.owner,
+	            server = this.options.server,
+	            deferred = WebUploader.Deferred();
+	        owner.md5File(file.source).fail(function() {
+	            deferred.reject();
+	        }).progress(function(percentage) {
+	            $('#progress_'+file.id+' .progressBarStatus').text('读取文件进度' + parseInt(percentage * 100) + "%");
+	        }).then(function(md5Value) {
+	            // 此处用于文件秒传,暂未实现
+	            $('#progress_'+file.id+' .progressBarStatus').text('文件验证完毕...');
+	            file.wholeMd5 = md5Value;
+	            // $.ajax(server, {
+	            //     dataType: 'json',
+	            //     type: 'post',
+	            //     data: {
+	            //         status: "md5Check",
+	            //         unique: md5Value
+	            //     },
+	            //     cache: false,
+	            //     timeout: 1000
+	            // }).then(function(response, textStatus, jqXHR) {
+	            //     if (response.exist) {
+	            //         deferred.reject();
+	            //         owner.skipFile(file);
+	            //         $('#progress_'+file.id+' .progressBarStatus').text('上传成功');
+	            //         UploadComlate(file, response);
+	            //         file.uniqueFileName = md5Value;
+	            //     } else {
+	                    deferred.resolve();
+	                    file.uniqueFileName = md5Value;
+	                // }
+	            // }, function(jqXHR, textStatus, errorThrown) {
+	            //     deferred.resolve();
+	            // });
+	        });
+	        return deferred.promise();
+	    },
+	    beforeSend: function(block) {
+	        //分片验证是否已传过，用于断点续传
+	        var deferred = WebUploader.Deferred();
+	        var server = this.options.server;
+	        $.ajax({
+	            type: "POST",
+	            url: server,
+	            data: {
+	                status: "chunkCheck",
+	                name: block.file.uniqueFileName,
+	                chunkIndex: block.chunk,
+	                ext: block.file.ext,
+	                size: block.end - block.start
+	            },
+	            cache: false,
+	            timeout: 1000,
+	            dataType: "json"
+	        }).then(function(response) {
+	            if (response.data.exist) {
+	                deferred.reject();
+	            } else {
+	                deferred.resolve();
+	            }
+	        }, function(jqXHR, textStatus, errorThrown) { //任何形式的验证失败，都触发重新上传
+	            deferred.resolve();
+	        });
+	        return deferred.promise();
+	    },
+	    afterSendFile: function(file,response) {
+	        //合并文件
+	        var chunksTotal = Math.ceil(file.size / chunkSize);
+	 		if(chunksTotal > 1) {
+	            //合并请求
+	            var deferred = WebUploader.Deferred();
+	            var server = this.options.server;
+	            $.ajax({
+	                type: "POST",
+	                url: server,
+	                data: {
+	                    status: "chunksMerge",
+	                    name: file.uniqueFileName,
+	                    chunks: chunksTotal,
+	                    original_name: file.source.name,
+	                    ext: file.ext,
+	                    md5: file.md5value,
+	                    type:file.type,
+	                    size:file.size
+	                },
+	                cache: false,
+	                dataType: "json"
+	            }).then(function(response, textStatus, jqXHR) {
+	                deferred.resolve();
+	                UploadComlate(file, response);
+	            }, function(jqXHR, textStatus, errorThrown) {
+	                deferred.reject();
+	            });
+	            return deferred.promise();
+	        } else {
+	            UploadComlate(file,response);
+	        }
+	    }
+	});
+	var uploader = WebUploader.create({
+		//自动上传
+		auto:true,
+
+		// swf文件路径
+		swf:'__THEME__/js/webuploader/Uploader.swf',
+
+		// 文件接收服务端。
+		server: upload_url,
+
+		// 选择文件的按钮。可选。
+		// 内部根据当前运行是创建，可能是input元素，也可能是flash.
+		pick: {
+		    id:'#spanButtonPlaceHolder',
+		    innerHTML:'<span class="selectFile">选择文件</span>',
+		    multiple:false,
+		    name:''
+		},
+		threads:1,
+        compress: false,
+        duplicate: true,
+        chunked: true,
+        chunkSize: chunkSize,
+        formData: {guid: GUID},
+		// 不压缩image, 默认如果是jpeg，文件上传前会压缩一把再上传！
+		resize: false,
+		fileNumLimit:1,
+		accept:{
+			extensions:'{$extension}'
+		}
+	});
+
+    // 当有文件添加进来的时候
+    uploader.on( 'fileQueued', function( file ) {
+        $("#form_submit").attr('style','background: #9e9e9e').attr('data-disabled','0');
+        var progressBox = $('#fsUploadProgress');
+        var str_sl = '';
+        if(file.name.length >= 20){
+			var str_sl = '...';
+		}
+        var item = '<div class="progressWrapper" id="progress_'+file.id+'"><div class="progressContainer green">';
+        	item +='<div class="progressName">'+file.name.substring(0,20)+str_sl+'</div>';
+        	item +='<div class="progressBarStatus">等待上传</div>';
+        	item +='<div class="progressBarInProgress" style="width: 0%;"></div></div></div>';
+       	progressBox.html(item);
+       	$("input[name='attach_ids'],input[name='videokey']").val('');
+        if(uploader.options.fileNumLimit == 1){
+            $('#spanButtonPlaceHolder').hide();
+        }
+        
+    });
+    //发送前填充数据
+    uploader.on('uploadBeforeSend', function (block, data) {
+        // block为分块数据。
+        // file为分块对应的file对象。
+        // var file = block.file;
+        // var fileMd5 = file.wholeMd5;
+        // 修改data可以控制发送哪些携带数据。
+        // console.info("fileName= " + file.name + " fileMd5= " + fileMd5 + " fileId= " + file.id);
+        // 将存在file对象中的md5数据携带发送过去。
+        data.md5value = block.file.wholeMd5;//md5
+        //唯一标识符，用作断点续传
+        data.uniqueFileName = block.file.uniqueFileName;
+ 
+        if (block.chunks > 1) {
+            data.isChunked = true;
+        } else {
+            data.isChunked = false;
+        }
+ 
+    });
+    // 进度条
+	uploader.on( 'uploadProgress', function( file, percentage ) {
+		var percentageInt = Math.floor(percentage * 100);
+		$('#progress_'+file.id+' .progressBarStatus').text('正在上传...'+percentageInt+'%');
+		$('#progress_'+file.id+' .progressBarInProgress').css('width',percentage * 100 + '%');
+		$("#btnCancel").show();
+		// 设置取消按钮可以点击
+		$("#btnCancel").prop('disabled',false);
+		now_uploadFile = file;
+	});
+	// uploader.on( 'uploadSuccess', function( file ,res) {
+	//     // UploadComlate(file,res);
+	// });
+
+	uploader.on( 'uploadError', function( file ) {
+	    $('#progress_'+file.id+' .progressBarStatus').text('上传出错,请重新上传');
+	    $('#progress_'+file.id+' .progressBarInProgress').addClass('progressBarError');
+	    $("#btnCancel").hide();
+	    uploader.removeFile(file.id);
+	    $('#spanButtonPlaceHolder').show();
+	    $("#btnCancel").prop('disabled',true);
+	    now_uploadFile = null;
+	});
+
+	$("#btnCancel").click(function(){
+		if(now_uploadFile){
+			uploader.cancelFile(now_uploadFile);
+			// 重新显示上传按钮
+			$('#progress_'+now_uploadFile.id+' .progressBarStatus').text('取消上传');
+			$('#progress_'+now_uploadFile.id+' .progressBarInProgress').addClass('progressBarError');
+			$('#progress_'+now_uploadFile.id+' .progressBarInProgress').css('width', '100%');
+			$('#spanButtonPlaceHolder').show();
+			$("#btnCancel").hide();
+			$("#btnCancel").prop('disabled',true);
+		}
+	});
+	function UploadComlate(file ,res){
+		if(typeof(res) == 'undefined'){
+			return false;
+		}else{
+			var res = getResponseData(res);
+		}
+		
+		if(res.status == 1){
+			$('#progress_'+file.id+' .progressBarStatus').text('上传成功');
+			$('#progress_'+file.id+' .progressBarInProgress').addClass('progressBarComplete');
+			//var attach_ids = $("input[name='attach_ids']").val().replace(/\b(0+)|^,/gi,"");
+	        //   	attach_ids = attach_ids+','+res.data.attach_id
+	        //$("input[name='attach_ids']").val(attach_ids.replace(/\b(0+)|^,/gi,""));
+	        $("input[name='attach_ids'],input[name='videokey']").val(res.data.attach_id);
+		}else{
+			$('#progress_'+file.id+' .progressBarStatus').text(res.message);
+			$('#progress_'+file.id+' .progressBarInProgress').addClass('progressBarError');
+		    uploader.removeFile(file.id);
+		    $('#spanButtonPlaceHolder').show();
+		}
+
+        $("#form_submit").removeAttr('style').attr('data-disabled','1');
+		$("#btnCancel").hide();
+		$("#btnCancel").prop('disabled',true);
+		now_uploadFile = null;
+	}
+	</script>

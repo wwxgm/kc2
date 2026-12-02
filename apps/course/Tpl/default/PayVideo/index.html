@@ -1,0 +1,697 @@
+<include file="__THEME__/public_header" />
+<link rel="stylesheet" href="__APP__/css/pay_video.css">
+<div class="content" style="background-color:#f0f0f2">
+  <div class="wrap">
+    <div class="class-order">
+      <div class="class_order_tit">确认订单</div>
+      <div class="class_order_box" style="background:#fff">
+        <div class="info-assd-lirxd">
+          <div class="info" style="width:50%;">
+            <div class="tit"><if condition="$course_hour_info">课时<else/>课程</if>详情</div>
+            <if condition="$pay_video_type eq 'zy_video'">
+                <a href="{:U('course/Video/view',['id'=>$id])}">
+            <elseif condition="$pay_video_type eq 'zy_live'" />
+                <a href="{:U('live/Index/view',['id'=>$id])}">
+            <elseif condition="$pay_video_type eq 'zy_album'" />
+                <a href="{:U('course/Album/view',['id'=>$id])}">
+            </if>
+            <img src="{:getCover($cover,220,130)}" width="220" height="130" alt="{$video_title|mStr=20}">
+            <h3>{$video_title|mStr=20}</h3>
+            </a>
+            <!--<div class="price"><span class="fr">¥{$moner_data['price']}</span>原价：¥{$moner_data['oriPrice']}</div>-->
+            <div class="item"><if condition="$course_hour_info"><h4>{$course_hour_info['title']|mStr=20}</h4><else /><span>课时：{$video_section_num|default="0"} 节</span></if></div>
+          </div>
+          <div class="info" style="width:25%;">
+            <div class="tit">讲师</div>
+            <div class="item">
+              <if condition="$pay_video_type eq 'zy_album'">
+                <volist name="tea_name" id="tea">
+                  <span>{:mStr(t($tea['name']),10)}</span>
+                </volist>
+              <else/>
+                <span>{$tea_name|default='暂无讲师'|mStr=10}</span>
+              </if>
+            </div>
+          </div>
+          <div class="info ddiel-us" style="width:25%;">
+            <div class="tit">价格</div>
+            <h3 style="color:#fc6238">
+              ¥<if condition="$course_hour_info">{$course_hour_info['course_hour_price']}
+              <else/>
+                <if condition="$is_event"> {$moner_data['selPrice']}<else/>{$moner_data['oriPrice']}</if>
+              </if>
+            </h3>
+          </div>
+        </div>
+
+        <if condition="$show_coupon eq 1 and $course_hour_info eq null and $is_event eq 0">
+          <dl class="class_order_card">
+            <dt class="open"><span>使用优惠券/打折卡/课程卡/实体卡<i class="icon-jt"></i></span></dt>
+            <dd>
+              <php>if(!$coupon){</php>
+                <ul class="class_order_hd">
+                  <li class="on" val="1">优惠券</li>
+                  <li val="2">打折卡</li>
+                  <li val="3">课程卡</li>
+                  <li val="4">实体卡</li>
+                </ul>
+                <div class="class_order_bd">
+                  <div class="con">
+                    <div class="center_right_con">
+                      <ul class="carlist green">
+                        <if condition="$videoCoupon">
+                          <p>选择优惠券</p>
+                          <volist name="videoCoupon" id="vcn">
+                            <li>
+                              <div class="txt">
+                                <h3><em>¥</em>{$vcn['price']}<span>满{$vcn['maxprice']}元可用</span></h3>
+                                <if condition="OPEN_SCHOOL">
+                                  <p style="font-size: 12px;">仅限&nbsp;<span style="color: red;">{:mStr($vcn['school_title'],7)}</span>&nbsp;下的课程使用</p>
+                                </if>
+                                <p style="font-size: 12px;">券编号&nbsp;:&nbsp;{$vcn['code']}</p>
+                                <p style="font-size: 12px;">有效期&nbsp;:&nbsp;{$vcn['stime']} - {$vcn['etime']}</p>
+                              </div>
+                              <a href="javascript:;" onclick="buyvCoupon({$vcn['cid']},{$vcn['coupon_id']},1,{$moner_data['price']})">确<br>定<br>使<br>用</a>
+                            </li>
+                          </volist>
+                          <else/>
+                          <li>您暂无相关优惠券。。</li>
+                        </if>
+                      </ul>
+                    </div>
+                  </div>
+                  <div class="con">
+                    <div class="center_right_con">
+                      <ul class="couponlist red">
+                        <if condition="$disCpn">
+                          <p>选择打折卡</p>
+                          <volist name="disCpn" id="dct">
+                            <li <switch name="dct.status"><case value= "1" >class="used"</case><case value= "2" >class="over"</case><default /></switch>>
+                            <div class="quan">
+                              <php>if($dct['status'] != 0 || $dct['etime'] - time() <= 86400*2){</php>
+                              <i class="icon-date"></i>
+                              <php>}</php>
+                              <div class="prcie">{$dct.discount}折</div>
+                              <p>打折卡<br>有效期&nbsp;:&nbsp;{:date("Y.m.d",$dct['stime'])} - {:date("Y.m.d",$dct['etime'])}</p>
+                            </div>
+                            <div class="txt">
+                              <if condition="OPEN_SCHOOL">
+                                <div class="item">发卡单位&nbsp;:&nbsp;{$dct.school_title}</div>
+                              </if>
+                              <div class="item">券编号&nbsp;:&nbsp;{$dct.code}</div>
+                              <a href="javascript:;" onclick="buyvCoupon({$dct['cid']},{$dct['coupon_id']},2,{$moner_data['price']})">确认使用</a>
+                            </div>
+                            </li>
+                          </volist>
+                          <else/>
+                          <li>您暂未获得相关打折卡。。</li>
+                        </if>
+                      </ul>
+                    </div>
+                  </div>
+                  <div class="con">
+                    <div class="center_right_con">
+                      <ul class="couponlist green">
+                        <if condition="$courseCard">
+                          <p>选择课程卡</p>
+                          <volist name="courseCard" id="cou">
+                            <li <switch name="cou.status"><case value= "1" >class="used"</case><case value= "2" >class="over"</case><default /></switch>>
+                            <div class="quan">
+                              <php>if($cou['status'] != 0 || $cou['etime'] - time() <= 86400*2){</php>
+                              <i class="icon-date"></i>
+                              <php>}</php>
+                              <div class="prcie">课程卡</div>
+                              <p><br>有效期&nbsp;:&nbsp;{:date("Y.m.d",$cou['stime'])} - {:date("Y.m.d",$cou['etime'])}</p>
+                            </div>
+                            <div class="txt">
+                              <if condition="OPEN_SCHOOL">
+                                <div class="item">发卡单位&nbsp;:&nbsp;{$cou.school_title}</div>
+                              </if>
+                              <div class="item">券编号&nbsp;:&nbsp;{$cou.code}</div>
+                              <a href="javascript:;" onclick="doExchange({$cou['video_id']},{$cou['video_type']},{$cou['cid']},{$agent_mhm_id})">确认使用</a>
+                            </div>
+                            </li>
+                          </volist>
+                          <else/>
+                          <li>您暂未获得相关课程卡。。</li>
+                        </if>
+                      </ul>
+                    </div>
+                  </div>
+                  <div class="con">
+                    <ul class="relCard">
+                      <p>卡券编号：</p>
+                      <li style="height: 66px">
+                        <input name="card" type="text" class="pay_number" placeholder="请输入卡券编号" value="">
+                        <a onclick="draw({$mhm_id},{$moner_data['price']})" class="pay_use_draw" href="javascript:;">使用</a>
+                        <a onclick="removeUse({$mhm_id})" class="pay_use_draw removeUse" style="display: none;" href="javascript:;">取消使用</a>
+                      </li>
+                    </ul>
+                  </div>
+                </div>
+              <php>}else{</php>
+                <ul class="class_order_hd">
+                  <li <eq name="coupon.type" value="1">class="on" style="display: block;"</eq>style="display: none;">优惠券</li>
+                  <li <eq name="coupon.type" value="2">class="on" style="display: block;"</eq>style="display: none;">打折卡</li>
+                </ul>
+                <div class="class_order_bd">
+                  <div class="con">
+                    <div class="center_right_con">
+                      <ul class="<eq name='coupon.type' value='1'>carlist green<else/>couponlist red</eq> ">
+                        <if condition="$coupon['type'] eq 1">
+                          <li>
+                            <div class="txt">
+                              <h3><em>¥</em>{:intval($coupon['price'])}<span>满{:intval($coupon['maxprice'])}元可用</span></h3>
+                              <if condition="OPEN_SCHOOL">
+                                <p style="font-size: 12px;">仅限&nbsp;<span style="color: red;">{$coupon['school_title']}</span>&nbsp;下的课程使用</p>
+                              </if>
+                              <p style="font-size: 12px;">券编号&nbsp;:&nbsp;{$coupon['code']}</p>
+                              <p style="font-size: 12px;">有效期&nbsp;:&nbsp;{:date("Y.m.d",$coupon['stime'])} - {:date("Y.m.d",$coupon['etime'])}</p>
+                            </div>
+                            <a href="javascript:;" class="useCoupon" >已<br>使<br>用</a>
+                          </li>
+                        <else/>
+                          <li>
+                            <div class="quan">
+                              <i class="icon-date"></i>
+                              <div class="prcie">{$coupon.discount}折</div>
+                              <p>打折卡<br>有效期&nbsp;:&nbsp;{:date("Y.m.d",$coupon['stime'])} - {:date("Y.m.d",$coupon['etime'])}</p>
+                            </div>
+                            <div class="txt">
+                              <if condition="OPEN_SCHOOL">
+                                <div class="item">发卡单位&nbsp;:&nbsp;{$coupon.school_title}</div>
+                              </if>
+                              <div class="item">券编号&nbsp;:&nbsp;{$coupon.code}</div>
+                              <a href="javascript:;" class="useCoupon" >已使用</a>
+                            </div>
+                          </li>
+                        </if>
+                      </ul>
+                    </div>
+                  </div>
+                </div>
+              <php>}</php>
+              <div class="class_order_pr">优惠金额：<span id="cod_money1">-¥<if condition="$is_event"> {$moner_data['selPrice']- $moner_data['price']}<else/>{$moner_data['oriPrice']- $moner_data['price']}</if></span></div>
+            </dd>
+          </dl>
+        <elseif condition="$is_asb or $bgned" />
+            <!-- 拼团、砍价成功无优惠券 -->
+        <elseif condition="$is_event and $course_hour_info eq null" />
+          <dl class="class_order_card">
+            <dt class="open"><span>使用课程卡/实体卡<i class="icon-jt"></i></span></dt>
+            <dd>
+              <ul class="class_order_hd">
+                <li class="on" val="3">课程卡</li>
+                <li val="4">实体卡</li>
+              </ul>
+              <div class="class_order_bd">
+                <div class="con">
+                  <div class="center_right_con">
+                    <ul class="couponlist green">
+                      <if condition="$courseCard">
+                        <p>选择课程卡</p>
+                        <volist name="courseCard" id="cou">
+                          <li <switch name="cou.status"><case value= "1" >class="used"</case><case value= "2" >class="over"</case><default /></switch>>
+                          <div class="quan">
+                            <php>if($cou['status'] != 0 || $cou['etime'] - time() <= 86400*2){</php>
+                            <i class="icon-date"></i>
+                            <php>}</php>
+                            <div class="prcie">课程卡</div>
+                            <p><br>有效期&nbsp;:&nbsp;{:date("Y.m.d",$cou['stime'])} - {:date("Y.m.d",$cou['etime'])}</p>
+                          </div>
+                          <div class="txt">
+                            <if condition="OPEN_SCHOOL">
+                              <div class="item">发卡单位&nbsp;:&nbsp;{$cou.school_title}</div>
+                            </if>
+                            <div class="item">券编号&nbsp;:&nbsp;{$cou.code}</div>
+                            <a href="javascript:;" onclick="doExchange({$cou['video_id']},{$cou['video_type']},{$cou['cid']},{$agent_mhm_id})">确认使用</a>
+                          </div>
+                          </li>
+                        </volist>
+                        <else/>
+                        <li>您暂未获得相关课程卡。。</li>
+                      </if>
+                    </ul>
+                  </div>
+                </div>
+                <div class="con">
+                  <ul class="relCard">
+                    <p>卡券编号：</p>
+                    <li style="height: 66px">
+                      <input name="card" type="text" class="pay_number" placeholder="请输入卡券编号" value="">
+                      <a onclick="draw({$mhm_id},{$moner_data['price']})" class="pay_use_draw" href="javascript:;">使用</a>
+                      <a onclick="removeUse({$mhm_id})" class="pay_use_draw removeUse" style="display: none;" href="javascript:;">取消使用</a>
+                    </li>
+                  </ul>
+                </div>
+              </div>
+              <div class="class_order_pr">优惠金额：<span id="cod_money1">-¥<if condition="$is_event"> {$moner_data['selPrice']- $moner_data['price']}<else/>{$moner_data['oriPrice']- $moner_data['price']}</if></span></div>
+            </dd>
+          </dl>
+        </if>
+
+        <dl class="class_order_pay">
+          <dt>支付方式</dt>
+          <dd>
+            <volist name="payWay" id="vo" offset="0" length="1">
+              <span class="selected" val="{$vo}">{$key}<if condition="$vo eq lcnpay">(￥{$account_balance})</if></span>
+            </volist>
+            <volist name="payWay" id="vo" offset="1" length="5">
+              <span val="{$vo}">{$key}<if condition="$vo eq lcnpay">(￥{$account_balance})</if></span>
+            </volist>
+              <!-- <if condition="in_array('alipay',$payConfig['pay'])">
+                  <span class="selected" val="alipay">支付宝支付</span>
+              </if>
+              <if condition="in_array('wxpay',$payConfig['pay'])">
+                  <span val="wxpay">微信支付</span>
+              </if>
+              <if condition="in_array('unionpay',$payConfig['pay'])"> -->
+                  <!--<span val="unionpay">银联支付</span>-->
+              <!-- </if>
+              <if condition="in_array('lcnpay',$payConfig['pay'])">
+                  <span val="lcnpay" title="当前可用余额￥{$account_balance}">余额支付(￥{$account_balance})</span>
+              </if> -->
+          </dd>
+        </dl>
+
+        <div class="class_order_bot">
+         <!-- <div class="info">
+              <span>1</span> 门课程
+              <div class="item">商品总金额：<div class="fr">￥{$moner_data['price']}</div></div>
+              <if condition="($pay_video_type eq 'zy_video') or ($pay_video_type eq 'zy_live')">
+                  <div class="item">优惠抵扣：<div class="fr" id="cod_money2">￥0.00</div></div>
+              </if>
+          </div>-->
+          <div class="custom-box">
+            <label class="check"><input type="checkbox" id="check_xy" checked >我已阅读并同意<a target="_blank" href="{:U('basic/Single/info',array('id'=>'buy'))}" style="color: #188eee;">《{$site['site_keyword']}购买协议》</a></label>
+            <form action="{:U('course/PayVideo/payLibrary')}" method="POST" id="pay_video_form">
+              <input type="hidden" value="{$id}" name="vid" />
+              <input type="hidden" value="1" name="discount_type" />
+              <input type="hidden" value="0" name="coupon_id" id="coupon_id" />
+              <input type="hidden" value="{$_SESSION['mid']}" name="mid" />
+              <input type="hidden" value="{$mount_mhm_id}" name="mount_mhm_id" />
+              <input type="hidden" value="{$agent_mhm_id}" name="agent_mhm_id" />
+              <input type="hidden" value="{$pay_video_type}" name="check_type" />
+              <input type="hidden" value="{$video_title}" name="title" />
+              <input type="hidden" id="pay_money_val" value="{$moner_data['price']}" name="money" />
+              <input type="hidden" name="asb" value="{$asb}">
+              <input type="hidden" name="event" value="{$event_id}">
+              <input type="hidden" name="bgned" value="{$bgned}">
+              <if condition=" in_array($pay_video_type, ['zy_video', 'zy_live', 'zy_classes']) ">
+                <input type="hidden" value="{$course_hour_info['id']}" name="course_hour_id" />
+              </if>
+              <php>if($_GET['order']){</php><input type="hidden" value="1" name="order" /><php>}</php>
+
+              <volist name="payWay" id="vo" offset="0" length="1">
+                <input type="hidden" value="{$vo}" name="pay" />
+              </volist>
+              <div class="btn"><a href="javascript:;" onclick="buyOperat(this,{$id},'video');" type="submit">立即支付</a></div>
+            </form>
+            <div class="price">
+              <div class="item">实付金额：<div class="dne-omns-elis" id="pay_money" style="display: inline">¥{$moner_data['price']}</div></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+<div class="g-modle-add">
+ <div class=" center_right">
+  <div class="center_right_tit">
+    <h5>新增收货地址</h5><i class="icon icon-weibiaoti101"></i>
+  </div>
+  <div class="center_right_con">
+    <form class="addressbox" id="addressbox" method="POST" action="" onsubmit="return false;">
+      <dl>
+        <dt><span>*</span>所在地区：</dt>
+        <dd style="width: 450px;">
+            <style>
+                select{width: 118px;}
+            </style>
+            {:W('Area',array('curPro'=>$address['province'],'curCity'=>$address['city'],'area'=>$address['area'],'city_names'=>$address['location'],'tpl'=>'zyCardArea'))}
+        </dd>
+      </dl>
+      <dl>
+        <dt><span>*</span>详细地址：</dt>
+        <dd>
+          <input class="inp01" name="address" id="address" type="text" value="" >
+        </dd>
+      </dl>
+      <dl>
+        <dt><span>*</span>收货人姓名：</dt>
+        <dd>
+          <input class="inp01" name="name" id="name" type="text" value="" >
+        </dd>
+      </dl>
+      <dl>
+        <dt><span>*</span>手机号码：</dt>
+        <dd>
+          <input class="inp01" name="phone" id="phone" type="text" value="" >
+        </dd>
+      </dl>
+      <dl>
+        <dd>
+          <label><input type="checkbox" class="default" >默认收货地址</label>
+        </dd>
+      </dl>
+      <dl class="btn-box">
+        <dd><a href="javascript:;" onclick="saveAddress()" class="btn">保存</a><a href="javascript:;" class="close">取消</a></dd>
+      </dl>
+    </form>
+  </div>
+</div>
+</div>
+<!--itembox end-->
+<script>
+    $(function(){
+        var id = '{$coupon.id}';
+        var price = '{$moner_data.price}';
+        $.ajax({
+            type:"POST",
+            url:"{:U('course/PayVideo/getCouponInfo')}",
+            data:{id:id},
+            dataType:"json",
+            success:function(data){
+                if(data){
+                    buyvCoupon(data.coupon_id,data.cuid,data.type,price);
+                }else{
+                    return false;
+                }
+            }
+        });
+    });
+    $(document).ready(function () {
+    $(".phone").text($(".phone").text().substring(0, 3) + "****" + $(".phone").text().substring(7, 11));
+    });
+    $(".more_add").click(function(){
+        if ($(".consignee .more_box").css("display")=="none") {
+            $(this).parent("dd").nextAll("dd").show();
+        } else {
+            $(this).parent("dd").nextAll("dd").hide();
+        }
+
+    })
+    //使用课程卡
+    function doExchange(vid,vtype,coupon_id,agent_id){
+        var url = '';
+        if(vtype == 1){
+            vtype = 'zy_video';
+            url = "{:U('course/Video/view',array('id'=>$id))}";
+        }else if(vtype == 2){
+            vtype = 'zy_live';
+            url = "{:U('live/Index/view',array('id'=>$id))}";
+        }else if(vtype == 3){
+            vtype = 'zy_album';
+            url = "{:U('course/Album/view',array('id'=>$id))}";
+        }else if(vtype == 6){
+            vtype = 'zy_classes';
+            url = "{:U('course/Classes/view',array('id'=>$id))}";
+        }
+        $.post(U("course/PayVideo/add_order"),{vid:vid,vtype:vtype,coupon_id:coupon_id,agent_id:agent_id},function(text){
+            if(text.status == 1){
+                ui.success('使用成功', {
+                    end: function() {
+                        window.location.href = url;
+                    }
+                });
+            } else {
+                ui.error("使用失败");
+                return false;
+            }
+        },'json');
+    }
+    //获取实体卡数据
+    function draw(sid,price) {
+        var code = $("input[name='card']").val();
+        var vid = '{$id}';
+        var type = '{$type}',
+            vtype = '',
+            url = '',
+            coupon_id = '',
+            event = '{$is_event}';
+        $.ajax({
+            type:"POST",
+            url:"{:U('course/PayVideo/getExchangeCard')}",
+            data:{code:code,mhm_id:sid,vid:vid,price:price,event:event},
+            dataType:"json",
+            success:function(data){
+                if(data.status != 0){
+                    coupon_id = data.id;
+                    if(data.type == 1 || data.type == 2){
+                        // 同步实体卡的类型
+                        $("input[name='discount_type']").val(data.type);
+                        buyvCoupon(coupon_id,data.coupon_id,data.type,price);
+                    }else if(data.type == 5){
+                        if(data.video_type == 1){
+                            vtype = 'zy_video';
+                            url = "{:U('course/Video/view',array('id'=>$id))}";
+                        }else if(data.video_type == 2){
+                            vtype = 'zy_live';
+                            url = "{:U('live/Index/view',array('id'=>$id))}";
+                        }else if(data.video_type == 3){
+                            vtype = 'zy_album';
+                            url = "{:U('course/Album/view',array('id'=>$id))}";
+                        }else if(data.video_type == 6){
+                            vtype = 'zy_classes';
+                            url = "{:U('course/Classes/view',array('id'=>$id))}";
+                        }
+                        $.post(U("course/PayVideo/add_order"),{vid:vid,vtype:vtype,coupon_id:coupon_id},function(data){
+                            if(data.status == 1){
+                                ui.success('购买成功', {
+                                    end: function() {
+                                        window.location.href = url;
+                                    }
+                                });
+                            } else {
+                                removeUse(sid);
+                                ui.error(data.info);
+                                return false;
+                            }
+                        },'json');
+                    // $('.draw').hide();
+                    // $('.removeUse').show();
+                    }
+                }else{
+                    ui.error(data.info);
+                    return false;
+                }
+            }
+        });
+    }
+
+    //取消使用
+    function removeUse(sid){
+        var code = $("input[name='card']").val();
+        $.ajax({
+            type:"POST",
+            url:"{:U('course/PayVideo/cancelExchangeCard')}",
+            data:{code:code,mhm_id:sid},
+            dataType:"json",
+            success:function(data){
+                if(data.status == 1){
+                    ui.success(data.info);
+                    window.location.reload();
+                }else{
+                    ui.error(data.info);
+                    return false;
+                }
+            }
+        });
+    }
+
+    function buyvCoupon(cid,coupon_id,discount_type,price) {
+        if(MID<=0){
+            $(".buyOperating").hide();
+            $(".mask").hide();
+            ui.error("请先登录");
+            return false;
+        }
+        if(!cid || !coupon_id || !discount_type){
+            ui.error('参数错误');
+            return false;
+        }
+        // var price = $('#pay_money_val').val();
+        if(price<=0){
+            ui.error('该课程不需要您购买');
+            return false;
+        }
+        $('#coupon_id').val(coupon_id);
+        '<php>if(($pay_order AND !$used_coupon) || !$pay_order){</php>'
+        <if condition="$is_event"> 
+        var amount_price = {$moner_data['selPrice']- $moner_data['price']};
+        <else/>
+        var amount_price = {$moner_data['oriPrice']- $moner_data['price']};
+        </if>
+        $.post(U("course/PayVideo/checkCoupon"),{cid:cid,coupon_id:coupon_id,discount_type:discount_type,price:price,amount_price:amount_price},function(e){
+            if(e.status == 1){
+                $('#cod_money1').text("-￥"+e.data.minus_price);
+                $('#cod_money2').text("-￥"+e.data.minus_price);
+                $('#pay_money').text("￥"+e.data.after_price);
+                $('#pay_money_val').val(e.data.after_price);
+                // ui.success(e.info);
+                $('.draw').hide();
+                $('.removeUse').show();
+            }else{
+                ui.error(e.info);
+            }
+        },'json');
+        '<php>}</php>'
+    }
+
+    var s = 0;
+    //购买操作
+    var buyOperat = function(sbt,vid,type){
+        if(MID<=0){
+            $(".buyOperating").hide();
+            $(".mask").hide();
+            ui.error("请先登录");
+            return false;
+        }
+        if(!vid || !type){
+            ui.error('参数错误');
+            return false;
+        }
+        var checkbox = document.getElementById('check_xy');//
+        if(!checkbox.checked){
+            ui.error("购买必须同意《{$site['site_keyword']}购买协议》");
+            return false;
+        }
+
+        var form  = $(sbt).parents('form');
+        var pay   = form.find('input:hidden[name="pay"]').val();
+        var money = form.find('input:hidden[name="money"]').val();
+        if(pay!='alipay'&&pay!='unionpay'&&pay!='wxpay'&&pay!='lcnpay'){
+            ui.error('支付方式错误');
+            return false;
+        }
+        if(money <= 0){
+            ui.error('该课程不需要您购买');
+            return false;
+        }
+
+        $(sbt).attr('style','background:rgba(102, 102, 102, 0.65)').removeAttr('onclick');
+
+        setTimeout(function() {
+            $.post(U("course/PayVideo/checkPayOperat"), $('#pay_video_form').serialize(), function (data) {
+                if (data.status == 1) {
+                    $(sbt).attr("onclick", "buyOperat(this,'{$id}','video')").removeAttr('style');
+
+                    if (pay == 'wxpay') {
+                        $.ajax({
+                            url: "{:U('course/PayVideo/payLibrary')}",
+                            data: form.serialize(),
+                            async: false,
+                            type: 'post',
+                            success: function (data) {
+                                var data = getResponseData(data);
+
+                                clearInterval(s);
+
+                                if (data.status == 1) {
+                                    $("body").append(data.data.html);
+
+                                    $(".hide_box,.shang_box").show();
+
+                                    s = setInterval(function () {
+                                        $.ajax({
+                                            url: "{:U('course/PayVideo/getPayStatus')}",
+                                            data: {pay_pass_num: data.data.pay_pass_num},
+                                            type: 'post',
+                                            success: function (res) {
+                                                try {
+                                                    res = JSON.parse(res);
+                                                    if (res.status == 1) {
+                                                        clearInterval(s);
+
+                                                        $(".hide_box,.shang_box").remove();
+
+                                                        ui.success('购买成功');
+                                                        setTimeout(function () {
+                                                            window.location.href = res.data;
+                                                        }, 2000);
+                                                    }
+                                                } catch (e) {
+                                                    return;
+                                                }
+                                            }
+                                        });
+                                    }, 1800);
+                                    return true;
+                                } else {
+                                    ui.error(data.data);
+                                    setTimeout(function () {
+                                        window.location.href = res.data;
+                                    }, 2000);
+                                }
+                            },
+                            error: function () {
+                                return false
+                            }
+
+                        });
+                    } else if (pay == 'lcnpay') {
+                        $.post(U("course/PayVideo/payLibrary"), $('#pay_video_form').serialize(), function (res) {
+                            res = JSON.parse(res);
+                            if (res.status == 1) {
+                                ui.success(res.info);
+                                setTimeout(function () {
+                                    window.location.href = res.data;
+                                }, 2000);
+                            } else {
+                                ui.error(res.info);
+                                return false
+                            }
+                        });
+                    } else {
+                        $(".buyOperating").hide();
+                        $(".mask").hide();
+                        $("#charge").attr('id', '');
+                        setTimeout("", 3000);
+                        form.submit();
+                    }
+                } else if (data.status == 9) {
+                    ui.error(data.info);
+                    window.location.reload();
+                } else {
+                    var time = 15;
+                    var _codesetInterval = setInterval(function () {
+                        if (time <= 0) {
+                            $(sbt).attr("onclick", "buyOperat(this,'{$id}','video')").removeAttr('style');
+                            clearInterval(_codesetInterval);
+                        } else {
+                            $(sbt).attr('style', 'background:rgba(102, 102, 102, 0.65)').removeAttr('onclick');
+                            time--;
+                        }
+                    }, 1000);
+                    ui.error(data.info);
+                    return false;
+                }
+            }, 'json');
+        },1000);
+    }
+
+    function dashangToggle(){
+        $(".hide_box,.shang_box").remove();
+
+        try{
+            clearInterval(s);
+        }catch(e){}
+    }
+
+    $("#new_add").click(function(){
+    $(".g-modle-add").show();
+    })
+    $(".center_right .icon-weibiaoti101").click(function(){
+        $(".g-modle-add").hide();
+    })
+    $(".g-modle-add .close").click(function(){
+        $(".g-modle-add").hide();
+    })
+    $(".consignee dd .name").click(function(){
+        $(this).addClass("selected").parent("dd").siblings("dd").find(".name").removeClass("selected");
+        var id_num=$(this).attr("data-address_id");
+        $("#input_val").val(id_num);
+    })
+</script>
+<include file="__THEME__/public_footer" />

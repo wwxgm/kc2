@@ -1,0 +1,80 @@
+<include file="__THEME__/public_header"/>
+<link rel="stylesheet" href="__APP__/css/index.css">
+<style>
+    .comment_list li {padding-top: 10px;}
+    .star span{display:inline-block;margin:-10px 2px 0;width:16px;height:16px;background-position:-107px -218px;vertical-align:middle;}
+    .star .no{background-position: -126px -218px;}
+    .center_right_tit .on a{color: #00BED4;}
+    .center_right_tit a{padding: 0;}
+</style>
+<include file="../User/public/_top"/>
+<div class="content cbg">
+    <div class="wrap">
+        <!--中 -->
+        <div class="center_right">
+            <div class="center_right_tit">
+                <h5 <if condition="$_GET['tab'] eq null">class="on"</if> ><a href="{:U('home/Home/review')}">课程评论</a></h5>
+                <h5 <if condition="$_GET['tab'] eq 1">class="on"</if> ><a href="{:U('home/Home/review',['tab'=>1])}">套餐评论</a></h5>
+            </div>
+            <div class="center_right_con">
+                <!--点评-->
+                <ul class="comment_list">
+                    <if condition="$review_data['data']">
+                        <foreach name="review_data.data" item="l" key='k'>
+                            <li>
+                                <!--<div class="pic"><a href="{:U('home/UserShow/index',array('uid'=>$l['uid']))}"><img-->
+                                        <!--class="lazyloading" src="{:getUserFace($l['uid'],'m')}"></a></div>-->
+                                <div class="name">
+                                    <if condition="$_GET['tab'] eq null">
+                                        <div class="star">
+                                            评分：
+                                            <php>for($i=0;$i<$l['star'];$i++){</php>
+                                            <span></span>
+                                            <php>}</php>
+                                            <php>for($i=5;$i>$l['star'];$i--){</php>
+                                            <span class="no"></span>
+                                            <php>}</php>
+                                        </div>
+                                    </if>
+                                    <php>if($l['type']==1){</php>
+                                    <if condition="$l['video_type'] eq 1">
+                                        <a href="{:U('course/Video/view',array('id'=>$l['oid']))}">源自：{$l.title}</a>
+                                        <else/>
+                                        <a href="{:U('live/Index/view',array('id'=>$l['oid']))}">源自：{$l.title}</a>
+                                    </if>
+                                    <php>}else if($l['type']==2){</php>
+                                        <a href="{:U('course/Album/view',array('id'=>$l['oid']))}">源自：{$l.title}</a>
+                                    <php>}else if($l['type']==3){</php>
+                                        <a href="{:U('course/LineClass/view',array('id'=>$l['oid']))}">源自：{$l.title}</a>
+                                    <php>}else if($l['type']==4){</php>
+                                        <a href="{:U('classroom/Teacher/view',array('id'=>$l['oid']))}">源自：{$l.title}</a>
+                                    <php>}else if($l['type']==6){</php>
+                                        <a href="{:U('course/Classes/view',array('id'=>$l['oid']))}">源自：{$l.title}</a>
+                                    <php>}</php>
+                                </div>
+                                <div class="text">{$l.review_description}</div>
+                                <div class="info"><a href="javascript:;"><span class="icon-pl"></span>{$l.review_comment_count}</a>时间：{$l.ctime|friendlyDate}
+                                </div>
+                            </li>
+                        </foreach>
+                        </ul>
+                        <else/>
+                        <include file="__THEME__/no_data" />
+                    </if>
+                <if condition="$review_data['data']">
+                <div class="page">
+                    <div class="pagebox">
+                        {$review_data['html']}
+                    </div>
+                </div>
+                </if>
+            </div>
+        </div>
+
+        <!--左-->
+        <include file="../User/public/_right"/>
+    </div>
+</div>
+
+<!--footer-->
+<include file="__THEME__/public_footer"/>

@@ -1,0 +1,362 @@
+<include file="__THEME__/public_header_w3g"/>
+<style>
+    .selectul li{width:50%}
+    .maskbox{position:fixed;left:0;top:100px;width:100%;height:100%;z-index:99;display:none}
+    .one-nav-layer{width:100%;overflow:hidden;background-color:white;padding-bottom:20px;overflow-y:auto;height:246px;position:relative}
+    .one-nav-layer ul{float:left;width:33%;line-height:40px}
+    .one-nav-layer ul li{float:none;margin:0;width:100%;height:auto}
+    .one-nav-layer ul li a{padding-left:10px}
+    .one-nav-layer ul li [type=chick]{color:#00bed4;border-bottom:1px solid #00bed4}
+    .one-nav-layer [type=button]{border-radius:4px;padding:5px 15px;color:#fff;position:absolute;right:20px;bottom:10px;background-color:#00BED4;border:1px solid transparent}
+    /* .layer-dialog{} */
+    .layer-title{border:none;}
+    .icon-iconfont{color:#EFB336;font-size:18px;margin-left:5px;}
+    .layer-btn span{display:inline-block;width:30px;}
+</style>
+<div class="cover"></div>
+<div class="min-height-wrap">
+  <div class="maskbox"></div>
+  <div class="body">
+    <ul class="selectul">
+      <li class="r02" name="list_dl">
+        <div class="hd">
+          <php>if($cateId){</php>
+          {$title}
+          <php>}else{</php>
+          全部
+          <php>}</php>
+          <i></i></div>
+        <div class="bd">
+          <div class="one-nav-layer"  >
+            <php>
+              function createHtml($createFromData = [],$cid = null){
+                foreach ($createFromData as $key => $value) {
+                  if (is_array($value) && $value) {
+                    $attr  = [];
+                    $isone = false;
+                    foreach ($value as $k => $v) {
+                      if ($isone === false) {
+                        echo '<ul class="three-selectul selectul-' . $v['pid'] . '">';
+                        echo '<li data-pid="' . $v['pid'] . '" data-cid="0"><a href="javascript:void(0)">不限</a></li>';
+                        $isone = true;
+                      }
+                      echo '<li data-pid="' . $v['pid'] . '" data-cid="' . $v['id'] . '"><a href="javascript:void(0)">' . $v['title'] . '</a></li>';
+                      if ($v['child']) {
+                          $attr[] = $v['child'];
+                      }
+                    }
+                    echo '</ul>';
+                    if ($attr) {
+                        createHtml($attr);
+                    }
+                  }
+                }
+              }
+              createHtml([$cateData],0);
+            </php>
+            <div type="button" id="search_by_cid">确定</div>
+          </div>
+        </div>
+      </li>
+      <li class="r01" name="list_dl">
+        <div class="hd">
+          <switch name="sort_type">
+              <case value="1">精华</case>
+              <case value="hot">最热</case>
+              <default/>
+              综合排序
+          </switch>
+          <i></i></div>
+        <div class="bd">
+          <dl>
+            <dd <eq name='sort_type' value=''> class="active"</eq> >
+              <a href="javascript:;" class="screen" data-type="sort_type" data-value="">综合排序</a>
+            </dd>
+            <dd <eq name="sort_type" value="1">class="active"</eq> >
+              <a href="javascript:;" class="screen" data-type="sort_type" data-value="1">精华</a>
+            </dd>
+            <dd <eq name="sort_type" value="hot">class="active"</eq> >
+              <a href="javascript:;" class="screen" data-type="sort_type" data-value="hot">最热</a>
+            </dd>
+          </dl>
+        </div>
+      </li>
+    </ul>
+    <ul class="librarylist clearfix">
+      <php>if($listData){</php>
+      <volist name="listData" id="l">
+        <li>
+          <i class="<switch name='l.attach_info.extension'><case value='ppt|pptx|pptm|ppsx|potm|ppam|ppsm'>icon-01</case><case value='word|doc|docx|docm|dotx'>icon-02</case>
+                  <case value='pdf'>icon-03</case><case value='xls|xlsx|xltx|xltm|xlsb|xlam'>icon-04</case><case value='txt'>icon-05</case><case value='zip'>icon-06</case><default/>icon-none</switch>"></i>
+          <h3>{:mStr(t($l['title']),13)}</h3>
+          <p>更新时间：{:date("Y-m-d H:i",$l['ctime'])}</p>
+          <p>文件大小：{$l['attach_info']['size']}</p>
+          <p>文件类型：{$l['attach_info']['extension']}</p>
+          <p>下载次数：{$l.down_nums}</p>
+          <p>所需积分：
+            <span class="free">
+              <eq name="l.price" value="0">免费 <else/> {$l.price} </eq>
+            </span>
+          </p>
+          <a class="down" href="javascript:;" data-id="{$l.doc_id}">下载</a>
+        </li>
+      </volist>
+      <php>}else{</php>
+        <include file="__THEME__/no_data_w3g" />
+      <php>}</php>
+    </ul>
+  </div>
+  <div class="layer-shade"></div>
+  <div class="layer-dialog downbox"></div>
+
+  <php>if($listData){</php>
+  <div class="loadding">
+      <if condition="$data['nowPage'] eq $data['totalPages']">
+          <div>再拉也没有了。。</div>
+          <else/>
+          正在加载更多。。
+      </if>
+  </div>
+  <a class="backtop"></a>
+  <php>}</php>
+</div>
+<style>
+    .layer-shade {
+        display: none;
+        background: #666;
+        z-index: 101;
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        filter: alpha(opacity=50);
+        -moz-opacity: .5;
+        opacity: .5;
+        min-width: 1200px;
+    }
+</style>
+<script>
+  /*确定点击处理*/
+  (function () {
+    $(".bd").on("click",".one-nav-layer ul li a",function () {
+      $(this).parent().parent().children().children().attr("type","");
+      $(this).attr("type","chick");
+    });
+
+    $(".bd").on("click",".one-nav-layer [type=button]",function(){
+      var typedata=[];
+      for (var i=0;i<$("[type=chick]").length;i++){
+        typedata[i]=$($("[type=chick]")[i]).attr("uid")
+      }
+      /*typedata 为uid 分类识别凭证*/
+      /* 请求处理程序..*/
+    });
+  })();
+
+  $(function () {
+    $(".hd").click(function(){
+      if($(".maskbox").css("display")=="none") {
+        $(".maskbox").css({"display": "block"});
+      }else{
+        $(".maskbox").css({"display": "none"});
+      }
+      $(".one-nav-layer .three-selectul").first().show().siblings('ul').hide();
+    });
+
+    //获取下载文档信息
+    $(".down").click(function () {
+      if(MID == 0){
+        ui.confirm('请先登录', {
+          yes: function () {
+            window.location.href = "{:U('basic/Passport/login')}";
+          }
+        });
+        return false;
+      }
+      var sid = $(this).data("id");
+
+      if(!sid){
+        ui.error('参数错误');
+        return false;
+      }
+      $.ajax({
+        type: "GET",
+        url: "{:U('classroom/Library/getLibraryInfo')}",
+        data: "source_id=" + sid,
+        dataType: "json",
+        success: function (data) {
+          $(".layer-content").html("");
+          if (data.data != "") {
+            var html =  
+            '<div class="layer-title">文档下载</div>'+
+            '<div class="layer-content"><div class="txt">'+data.title+
+              '<p><i class="icon icon-iconfont"></i><em class="free">' + data.price + '</em>积分</p>'+
+               '<p>'+
+              '<span>文件类型：'+data.attach_info.extension+ '</span> <span>文件大小：' + data.attach_info.size + '</span></p>'+
+              '</div>'+
+            '</div>'+
+            '<div class="layer-btn">' +
+              '<a href="javascript:;" onclick="downLibrary(' + data.doc_id + ')" >确认</a>'+'<span></span>'+
+              '<a class="cancel" href="javascript:;">取消</a>'+
+            '</div>'
+            $(".downbox").html(html);
+          }
+        }
+      });
+    });
+
+    // 条件选择
+    $(".three-selectul li").click(function(){
+      // 当前选中
+      $(this).addClass("on").siblings("li").removeClass("on");
+      var id = $(this).data('cid');
+      // 锁定当前点击的列表
+      $(this).parents(".three-selectul").addClass("locked");
+      $(this).parents(".three-selectul").nextAll(".three-selectul").removeClass("locked");
+      $(this).siblings().each(function(){
+        var cid = $(this).data('cid');
+        if(cid == 0){
+            return false;
+        }
+        $(".selectul-"+cid).removeClass("locked");
+        $(".selectul-"+cid).find("li").first().addClass("on").siblings().removeClass("on");
+      });
+      $(this).parents(".three-selectul").siblings(".three-selectul").not($(".locked")).hide();
+      $(".selectul-"+id).show();
+    });
+
+    //分类筛选
+    var cateId = "",
+        sort_type = "{$sort_type}";
+    $("#search_by_cid").click(function(){
+      //获取选中分类
+      cateId = $(".three-selectul.locked").last().find(".on").data("cid");
+      if(cateId == 0){
+        cateId = $(".three-selectul.locked").last().prev().find(".on").data("cid");
+      }
+      //获取排序规则
+      var sort = $(".active a.screen").data("value");
+      if( sort ){
+        sort_type = sort;
+      }
+      var url = U("classroom/Library/index",['cateId='+cateId,'sort_type='+sort_type]);
+      window.location.href = url;
+    });
+    //同步请求
+    $(".screen").click(function () {
+      var _this   = this;
+      var type    = $(_this).data("type"),
+          value   = $(_this).data("value"),
+          baseUrl = "{:U('classroom/Library/index')}";
+      var url     = getRequestUrl(type, value, baseUrl);
+      window.location.href = url;
+    });
+    function getRequestUrl(field, value, baseUrl) {
+      if (field) {
+        //匹配是否有该参数
+        var reg = new RegExp("(^|&)" + field + "=([^&]*)(&|$)", "i");
+        var r = window.location.search.substr(1).match(reg);
+        //已经存在参数
+        var in_params = false;
+        if (r != null) {
+            in_params = true;
+        }
+        //获取参数部分
+        var url = window.location.search;
+        var replaceReg = new RegExp(field + '=[^&]+', 'g');
+        if (value) {
+          //合法参数传递方式
+          if (in_params) {
+            url = url.replace(replaceReg, field + '=' + value);
+          } else {
+            if (url.indexOf("?") != -1) {
+              url += '&' + field + '=' + value;
+            } else {
+              url += '?' + field + '=' + value;
+            }
+          }
+        } else {
+          //如果value不存在,移除该参数
+          url = url.replace(replaceReg, '');
+        }
+      }
+      url = url.replace(/&{2,}/, '&').replace(/&$/, '');
+      setsearchUrl = url;
+      return baseUrl ? baseUrl + url : document.domain + url;
+    }
+
+    var p = 1;
+    $(window).scroll(function () {
+      //已经滚动到上面的页面高度
+      var scrollTop = $(this).scrollTop();
+      //页面高度
+      var scrollHeight = $(document).height();
+      //浏览器窗口高度
+      var windowHeight = $(this).height();
+      //此处是滚动条到底部时候触发的事件，在这里写要加载的数据，或者是拉动滚动条的操作
+      if (scrollHeight-(scrollTop+windowHeight)<60) {
+        if (!p || p >= "{$data['totalPages']}") {
+          // $('.loadding').html('<div>再拉也没有了。。</div>');
+          return false;
+        } else {
+          p = p + 1;
+          ajaxBang();
+        }
+      }
+    });
+    //请求事件
+    function ajaxBang() {
+      $.ajax({
+        type: "GET",
+        url: "{:U('classroom/Library/getLibraryList')}",
+        data: "p=" + p + "&sort_type={$_GET['sort_type']}&cateId={$_GET['cateId']}",
+        dataType: "json",
+        success: function (data) {
+          appendHtml(data);
+        }
+      });
+    }
+    //追加html
+    function appendHtml(data) {
+      $(".librarylist").append(data.data);
+      if(!p || p >= data.totalPages){
+        $('.loadding').html('<div>再拉也没有了。。</div>')
+        return false;
+      }else{
+        p = data.nowPage;//下一页
+      }
+    }
+  });
+  function downLibrary(down_id){
+    if(MID == 0){
+      ui.confirm('请先登录', {
+        yes: function () {
+          window.location.href = "{:U('basic/Passport/login')}";
+        }
+      });
+      return false;
+    }
+    if(!down_id){
+      ui.error('参数错误');
+      return false;
+    }
+    $.ajax({
+      type: "POST",
+      url: "{:U('classroom/Library/downW3g')}",
+      data: "source_id=" + down_id,
+      dataType: "json",
+      success: function (data) {
+        if(data.status == 1){
+          $(".layer-shade").hide();
+          $(".downbox").hide();
+          var url = '{:U("classroom/Library/downLink")}'+'&source_id='+down_id;
+          window.location.href = url;
+        }else{
+          ui.error(data.info);
+        }
+      }
+    });
+  }
+</script>
+<include file="__THEME__/public_footer_w3g"/>

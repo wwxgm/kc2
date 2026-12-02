@@ -1,0 +1,297 @@
+<include file="__THEME__/admin_header" />
+<style>
+    .plov_upload_btn{font-size: 15px;height: 29px;width: 100px;background: #3695ff;border: 0px solid;color: #fff;display: inline-block;line-height: 10px;}
+    .plov_upload_filename{margin-left: 10px;font-size: 15px;}
+</style>
+<div id="container" class="so_main">
+    <php>if(!empty($pageTab)):</php>
+        <div class="tit_tab">
+            <ul>
+            <php> !$_REQUEST['tabHash'] && $_REQUEST['tabHash'] =  $pageTab[0]['tabHash'];</php>
+                <volist name='pageTab' id='t'>
+                    <li><a href="{$t.url}&tabHash={$t.tabHash}" <php> if($t['tabHash'] == $_REQUEST['tabHash']){ echo 'class="on"';}</php>>{$t.title}</a></li>
+                </volist>
+            </ul>
+        </div>
+    <php>endif;</php>
+
+    <form method="POST" action="{:U('course/AdminVideo/addVideoLib')}" id="detail_form" name="detail_form" onsubmit="return j_validateCallback(this,checkForm,post_callback)">
+        <input type="hidden" name="systemdata_list" value="video_Admin" class="s-txt">
+        <input type="hidden" name="systemdata_key" value="addVideo" class="s-txt">
+        <input type="hidden" name="pageTitle" value="添加视频" class="s-txt">
+        <input type="hidden" name="id" value="{$id}" />
+        <input type="hidden" name="file_size" value="" class="upload_file_size">
+        <div class="form2">
+
+            <dl class="lineD">
+                <dt><font color="red"> * </font>课件分类：</dt>
+                <dd>
+                    <php>$fullcategorypaths = trim($fullcategorypath , ',');</php>
+                    {:W('CategoryLevel',array('table'=>'zy_currency_category','id'=>'video_level','default'=>$fullcategorypaths ))}
+                </dd>
+            </dl>
+
+            <dl class="lineD">
+                <dt><font color="red"> * </font>课件名称：</dt>
+                <dd>
+                    <input name="title" type="text" value="{$title}" class="s-txt">
+                </dd>
+            </dl>
+
+            <dl class="lineD">
+                <dt>类型：</dt>
+                <dd>
+                    <label><input type="radio" name="type" value="1" <php>if(!$type || $type == 1 ){</php>checked="checked" <php>}</php> >视频 </label>
+                    <label><input type="radio" name="type" value="2" <eq name='type' value='2'>checked="checked" </eq> >音频 </label>
+                    <label><input type="radio" name="type" value="4" <eq name='type' value='4'>checked="checked" </eq> >文档 </label>
+                    <label><input type="radio" name="type" value="3" <eq name='type' value='3'>checked="checked" </eq> >文本 </label>
+                    <label><input type="radio" name="type" value="5" <eq name='type' value='5'>checked="checked" </eq> >视频链接 </label>
+                </dd>
+            </dl>
+
+            <dl class="lineD"  id="video" <if condition="$type eq 3 || $type eq 5">style="display: none;" </if> >
+                <dt><font color="red"> * </font>课件：</dt>
+                <dd>
+                    <div>
+                        <php>if($upload_room == 4){</php>
+                            <!--音视频-->
+                            <div id="cc_2" class="cc_type">
+                                <include file="__THEME__/ccuploader" />
+                            </div>
+                            <!--文档-->
+                            <div id="cc_4" class="cc_type" style="display: none;">
+                                <div class="swfupload-box">
+                                    <form id="form1" action="index.php" method="post" enctype="multipart/form-data">
+                                        <div class="fieldset flash" id="fsUploadProgress"></div>
+                                        <div id="spanButtonPlaceHolderBox">
+                                            <div style="width:auto;float:left;position: relative;">
+                                                <span id="spanButtonPlaceHolder"></span>
+                                            </div>
+                                        </div>
+                                    </form>
+                                </div>
+                                <include file="__THEME__/webuploader" />
+                            </div>
+
+                        <php>}else{</php>
+                            <div class="swfupload-box">
+                                <form id="form1" action="index.php" method="post" enctype="multipart/form-data">
+                                    <div class="fieldset flash" id="fsUploadProgress"></div>
+                                    <div id="spanButtonPlaceHolderBox">
+                                        <div style="width:auto;float:left;position: relative;">
+                                            <span id="spanButtonPlaceHolder"></span>
+                                        </div>
+                                    </div>
+                                </form>
+                            </div>
+                            <include file="__THEME__/webuploader" />
+                        <php>}</php>
+                    </div>
+                </dd>
+            </dl>
+
+            <dl id="doc" <neq name='type' value='3'>style="display: none;" </neq> >
+                <dt><font color="red"> * </font>上传文件：</dt>
+                <dd>
+                    {:W('Editor',array('width'=>'90%','contentName'=>'content','value'=>$video_address))}
+                </dd>
+            </dl>
+
+            <dl class="lineD" id="video_url" <neq name='type' value='5'>style="display: none;" </neq> >
+                <dt><font color="red"> * </font>链接地址：</dt>
+                <dd>
+                    <input name="video_url" type="text" <neq name='video_address' value=''>value="{$video_address}" </neq> class="s-txt" style="width: 300px;">
+                    <p>仅限MP4,m3u8格式的视频链接</p>
+                </dd>
+            </dl>
+            <dl class="lineD" id="video_url_type" <neq name='type' value='5'>style="display: none;" </neq> >
+                <dt><font color="red"> * </font>链接地址类型：</dt>
+                <dd>
+                    <label><input type="radio" name="video_url_type" value="2" <eq name="video_type" value="2">checked="checked"</eq>>阿里云OSS</label>
+                    <label><input type="radio" name="video_url_type" value="0" <eq name="video_type" value="0">checked="checked"</eq>>其他</label>
+                    <p>如果链接地址类型为以上储存空间，请选择对应的类型</p>
+                </dd>
+            </dl>
+
+            <dl class="lineD" id="duration" <neq name='type' value='5'>style="display: none;" </neq> >
+                <dt>音视频时长：</dt>
+                <dd>
+                    <input name="duration" type="text" value="{$duration}" class="s-txt" placeholder="00:00:00">
+                </dd>
+            </dl>
+            <!--
+            <dl class="lineD" id="sort" >
+                <dt>排序：</dt>
+                <dd>
+                    <input name="sort" type="text" value="{$sort}" class="s-txt" >
+                    <p>值越大越靠前</p>
+                </dd>
+            </dl>
+            -->
+
+            <input id="videokey" name="videokey" type="hidden" value="{$videokey}">
+            <input name="video_address" type="hidden" value="{$video_path}">
+
+            <div class="page_btm">
+                <if condition="$_GET['id']">
+                    <input type="button" class="btn_b" value="保存" data-disabled="1" id="form_submit">
+                    <else/>
+                    <input type="button" class="btn_b" value="保存" data-disabled="0" style="background: #9e9e9e;" id="form_submit">
+                </if>
+            </div>
+        </div>
+    </form>
+</div>
+<script type="text/javascript">
+
+    $(function(){
+        var segment_open  = !!{$segment_open};
+        var upload_room   = parseInt('{$upload_room}');
+        var hide_duration = upload_room == 4;
+        $('#duration').css('display',(segment_open || hide_duration ) ? 'none' : 'block');
+
+        $('#form_submit').click(function () {
+            var form = $('#detail_form');
+            var type = form.find('input:radio[name="type"]:checked').val();
+            // var config = parseInt('{$upload_room}');
+            var title = form.find('input[name="title"]').val();
+            var video_url = form.find('input[name="video_url"]').val();
+            var video_levelhidden = form.find('input[name="video_levelhidden"]').val();
+            if ('0' == video_levelhidden) {
+                ui.error("请选择课程分类");
+                return false;
+            }
+
+            if('' == title){
+                ui.error("视频名称不能为空");
+                return false;
+            }
+
+            if(type == 5 && video_url == ''){
+                ui.error("请填写链接地址");
+                return false;
+            }
+
+            var disabled = $(this).attr('data-disabled');
+            if(disabled == 1){
+                $('#detail_form').submit();
+            } else {
+                ui.error("请先上传文件或等待文件上传完成");
+            }
+
+        });
+
+
+
+        $(":radio[name='type']").click(function(){
+            var v = $(this).val();
+            if(v == 3) {
+                $("#form_submit").removeAttr('style').attr('data-disabled','1');
+                $('#video').css('display','none');
+                $('#duration').css('display','none');
+                $('#doc').css('display','block');
+                $("#video_url,#video_url_type").css('display','none');
+            } else if(v == 4){
+                $("#form_submit").removeAttr('style').attr('data-disabled','1');
+                $('#doc').css('display','none');
+                $('#video').css('display','block');
+                $('#duration').css('display','none');
+                $("#video_url,#video_url_type").css('display','none');
+            } else if(v == 5){
+                $("#form_submit").removeAttr('style').attr('data-disabled','1');
+                $('#doc').css('display','none');
+                $('#video').css('display','none');
+                $('#duration').css('display','block');
+                $("#video_url,#video_url_type").css('display','block');
+            } else {
+                $("#form_submit").attr('style','background: #9e9e9e;').attr('data-disabled','0');
+                $('#doc').css('display','none');
+                $('#video').css('display','block');
+                $('#duration').css('display',( (segment_open || hide_duration) && v == 1 ) ? 'none' : 'block');
+                $("#video_url,#video_url_type").css('display','none');
+            }
+
+            <php>if($upload_room == 4){</php>
+            // cc储存处理
+            if(v==4){
+                $("#cc_2").hide();
+                $("#cc_4").show();
+                uploader.refresh();
+            }else if(v==1||v==2){
+                $("#cc_2").show();
+                $("#cc_4").hide();
+            }else{
+                $(".cc_type").hide();
+            }
+            <php>}</php>
+
+        });
+
+
+    });
+
+    function j_validateCallback(form,call,callback) {
+        var $form = $(form);
+        if(typeof call != 'undefined' && call instanceof Function){
+            $i = call($form);
+            if(!$i){
+                return false;
+            }
+        }
+        var _submitFn = function(){
+            $.ajax({
+                type: form.method || 'POST',
+                url:$form.attr("action"),
+                data:$form.serializeArray(),
+                dataType:"json",
+                cache: false,
+                success: function(xMLHttpRequest, textStatus, errorThrown){
+                    if(typeof callback != 'undefined' && callback instanceof Function){
+                        callback($form,xMLHttpRequest);
+                    }
+                },
+                error: function(xhr, ajaxOptions, thrownError){
+                    ui.error("未知错误!");
+                }
+            });
+        }
+        _submitFn();
+        return false;
+    }
+
+    function checkForm(){
+        var disabled = $('#form_submit').attr('data-disabled');
+        if(disabled == 1){
+            return true;
+        }
+    }
+
+    function post_callback(_form,data){
+        if(data.status != undefined){
+            if(data.status == '0'){
+                ui.error(data.info);
+            } else {
+                ui.success(data.info);
+                window.location.href = U('course/AdminVideo/videoLib')+"&tabHash=videoLib";
+            }
+        }
+    }
+
+    function callback(data){
+
+        $("#"+data.input_id+"").remove();
+        $("#image_"+data.input_id).append(
+            '<div id='+data.input_id+'>'
+            +'<img style="max-width:100px;padding:2px; border:1px solid #ccc" src='+UPLOAD_URL+'/'+data.src+' />'
+            +'</div>'
+        ).find('input:file').val('');
+        $("#"+data.input_id+"_ids").val(data.attach_id);
+    }
+    function filecallback(data){
+        $("#old_coursefile_ids").remove();
+        $("#coursefile_ids").val(data.attach_id);
+    }
+
+
+</script>
+<include file="__THEME__/admin_footer" />

@@ -1,0 +1,156 @@
+<include file="__THEME__/_header_w3g"/>
+<style media="screen">
+    .fl {
+        float: left;
+        margin: 5px 0px 0 10px;
+        width: 30px;
+        height: 30px;
+    }
+
+    .fr {
+        display: block;
+        margin-top: 5px;
+    }
+
+    .icon-weixin:before {
+        content: "" !important;
+    }
+
+    .loginbox .logo-title {
+        font-size: 14px;
+        color: #FFFFFF;
+        font-weight: bold;
+        margin-bottom: 30px;
+    }
+
+    .login-bd input:-webkit-autofill {
+        box-shadow: 0 0 0px 1000px white inset;
+    }
+</style>
+<!--container-->
+
+<div class="loginbox">
+    <a class="icon-colse" href="/"></a>
+    <if condition="$site.logo_head_h5 neq ''"><img src="{$site.logo_head_h5}" class="login-logo">
+        <else/>
+        <img src="{$site.logo_head_w3g|default=$site['logo_head']}" class="login-logo"></if>
+
+    <div class="login-hd">
+        <li class="on"><a href="javascript:;">登录</a></li>
+        <li>|</li>
+        <li>
+            <php>if($this_mhm_id) {</php>
+            <a href="{:U('basic/Passport/reg',array('this_mhm_id'=> $this_mhm_id))}">注册</a>
+            <php>}else{</php>
+            <a href="{:U('basic/Passport/reg')}">注册</a>
+            <php>}</php>
+        </li>
+    </div>
+    <div class="login-bd">
+        <form id="ajax_login_form" method="POST" id="account_input" name="login_email"
+              action="{:U('basic/Passport/doLogin')}">
+            <div class="item">
+                <span class="item-title">账号</span>
+                <input type="text" name="login_email" placeholder="请输入用户名/手机号/邮箱/身份证">
+            </div>
+            <div class="item">
+                <span class="item-title">密码</span>
+                <php>if(strpos($_SERVER['HTTP_USER_AGENT'], 'MSIE') !== false):</php>
+                <input id="pwd_input" name="login_password" type="text" class="inp" autocomplete="off"
+                       placeholder="请输入登录密码"/>
+                <php>else:</php>
+                <input id="pwd_input" name="login_password" type="password" class="inp" autocomplete="off"
+                       placeholder="请输入登录密码"/>
+                <php>endif;</php>
+            </div>
+        </form>
+    </div>
+    <a class="login_btn" href="javascript:;">登录</a>
+
+    <eq name="face_login" value="1">
+        <a href="{:U('basic/Passport/faceLogin')}"
+           style="background: url('__THEME__/images/face_scanning.png') no-repeat;" class="face_icon"></a>
+    </eq>
+    <php>if(Eduline\Addons::requireHooks('login_input_footer') && Eduline\Addons::hook('login_input_footer')):</php>
+    {:Eduline\\Addons::hook('login_input_footer')}
+    <php>endif;</php>
+    <a class="fr" href="{:U('home/Repwd/index')}">忘记密码</a>
+</div>
+<script type="text/javascript">
+    var appNow = '';//判断是否为app
+    apiready = function () {
+        appNow = 'appNow';
+        //设置qq
+        document.getElementById("btn-qzone").href = 'javascript:void(0);';
+        document.getElementById("btn-weixin").href = 'javascript:void(0);';
+        //这里自己处理qq登录以后的操作
+        api.addEventListener({
+            name: 'qqLogin'
+        }, function (ret, err) {
+            if (ret) {
+                var info = JSON.parse(ret.value.info)
+                window.location.href = 'https://www.kehaiyang.com/login_callback/qzone/Login/no_register_display.html?type=qzoneApp&channel=app&id='
+                    + ret.value.unionid + '&uname=' + info.nickname + '&userface=' + info.figureurl_2 + '&token=' + ret.value.accessToken + '&x=' + JSON.stringify(ret.value);
+            }
+        });
+        api.addEventListener({
+            name: 'wxPlusLogin'
+        }, function (ret, err) {
+            if (ret) {
+                window.location.href = 'https://www.kehaiyang.com/login_callback/wxplus/Login/no_register_display.html?type=wxplus&code=' + ret.value.code;
+            }
+        });
+    }
+</script>
+<script>
+    $(function () {
+        $('.loginbox').height($('.loginbox')[0].clientHeight);
+        $('.login_btn').click(function () {
+            if ($('#account_input').val() == '') {
+                ui.error('登录名或登录账号不能为空');
+                return;
+            }
+            if ($('#pwd_input').val() == '') {
+                ui.error('登录密码不能为空');
+                return;
+            }
+            $.post(U('basic/Passport/doLogin'), $('#ajax_login_form').serialize(), function (data) {
+                if (data.status == 1) {
+                    ui.success('登录成功');
+                    var reurl = "{$reurl}";
+                    if (reurl) {
+                        window.location.href = reurl;
+                    } else {
+                        window.location.href = data.data;
+                        ;
+                    }
+                } else {
+                    ui.error(data.info);
+                    return false;
+                }
+            }, 'json');
+        });
+
+        $('#btn-qzone').click(function () {
+            if (appNow) {
+                api.execScript({
+                    name: 'root',
+                    script: 'qqLogin();'
+                });
+                return false;
+            }
+        });
+
+        $('#btn-weixin').click(function () {
+            if (appNow) {
+                api.execScript({
+                    name: 'root',
+                    script: 'wxPlusLogin();'
+                });
+                return false;
+            }
+        });
+
+        $("#preloader").hide();
+    });
+</script>

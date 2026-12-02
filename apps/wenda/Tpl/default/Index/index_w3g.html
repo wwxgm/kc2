@@ -1,0 +1,166 @@
+<include file="__THEME__/public_header_w3g"/>
+<link rel="stylesheet" href="__APP__/css/index_w3g.css">
+<style>
+    a.title {
+        font-size: 18px;
+        color: #5A5A5A;
+        padding-top: 5px;
+    }
+    a.title h2 {
+        font-weight: bold;
+    }
+</style>
+<div id="fenleibox">
+    <div class="shaixuantj">
+        <ul>
+            <li>
+                <a href="{:U('wenda/Index/index')}" <if condition="$_GET['wdtype'] eq ''">style="color: #00BED4;"</if> >全部问答</a>
+            </li>
+            <volist name="wenda_cate" id="vo">
+            <li><a href="{:U('wenda/Index/index',array('wdtype'=>$vo['zy_wenda_category_id']))}" <if condition="$_GET['wdtype'] eq $vo['zy_wenda_category_id']">style="color: #00BED4;"</if> >{:mStr($vo['title'],6)}</a></li>
+            </volist>
+        </ul>
+    </div>
+    <div class="zhpaixu" style="display: none">
+        <ul>
+            <li class="r01" name="list_dl">
+                <div class="hd"><a href="{:U('wenda/Index/index',array('type'=>0,'wdtype'=>$wdtype))}">最新发布</a></div>
+            </li>
+            <li class="r02" name="list_dl">
+                <div class="hd"><a href="{:U('wenda/Index/index',array('type'=>1,'tpid'=>$wdtype,'wdtype'=>$wdtype))}">人气最高</a></div>
+            </li>
+            <li class="r03" name="list_dl">
+                <div class="hd"><a href="{:U('wenda/Index/index',array('type'=>2,'tpid'=>$wdtype,'wdtype'=>$wdtype))}">等待回复</a></div>
+            </li>
+        </ul>
+    </div>
+</div>
+<div class="min-height-wrap">
+    <!--content start-->
+    <div class="body">
+        <!--提问按钮-->
+        <div class="header2">
+            <ul>
+                <li class="choose">
+                    <a href="javascript:;" style="background-color: white;font-size: 17px;color: #00bed4;">问答</a>
+                    <a href="{:U('wenda/Index/addWenda')}"><i class="iconfontNEW">&#xe68b;</i></a>
+                </li>
+            </ul>
+        </div>
+        <div class="section">
+            <div type="1" class="classxuanze" onclick="fenleishow(this,1)">筛选条件 <i class="iconfontNEW">&#xe64a;</i></div>
+            <div type="1" class="classxuanze" onclick="fenleishow(this,2)">综合排序 <i class="iconfontNEW">&#xe64a;</i></div>
+        </div>
+       <!-- <ul class="newsnav">
+            <li><a href="{:U('wenda/Index/index')}" <if condition="$_GET['wdtype'] eq ''">style="color: #00BED4;border-bottom: 2px solid #00BED4;"</if> >全部问答</a></li>
+            <volist name="wenda_cate" id="vo">
+                <li><a href="{:U('wenda/Index/index',array('wdtype'=>$vo['zy_wenda_category_id']))}" <if condition="$_GET['wdtype'] eq $vo['zy_wenda_category_id']">style="color: #00BED4;border-bottom: 2px solid #00BED4;"</if> >{:mStr($vo['title'],6)}</a></li>
+            </volist>
+        </ul>-->
+        <!--<ul class="selectul">
+            <li class="r01" name="list_dl">
+                <div class="hd"><a href="{:U('wenda/Index/index',array('type'=>0,'wdtype'=>$wdtype))}">最新发布</a></div>
+            </li>
+            <li class="r02" name="list_dl">
+                <div class="hd"><a href="{:U('wenda/Index/index',array('type'=>1,'tpid'=>$wdtype,'wdtype'=>$wdtype))}">人气最高</a></div>
+            </li>
+            <li class="r03" name="list_dl">
+                <div class="hd"><a href="{:U('wenda/Index/index',array('type'=>2,'tpid'=>$wdtype,'wdtype'=>$wdtype))}">等待回复</a></div>
+            </li>
+        </ul>-->
+        <!--<div class="searchdiv"><if condition="$wenda_cate_neme">在“<span>{:msubstr(t($wenda_cate_neme),0,10,'utf-8',true)}</span>”分类下，</if>找到{$wendaList.count}个相关问答</div>-->
+        <ul class="fqalist">
+            <volist name="wendaList.data" id="vo">
+                <li>
+                    <div class="imgtop">
+                        <a href="{:U('home/UserShow/index',array('uid'=>$vo['uid']))}">
+                            <img src="{:getUserFace($vo['uid'],'b')}" alt="">
+                        </a>
+                        <div>
+                            <div>
+                                <p><a href="{:U('home/UserShow/index',array('uid'=>$vo['uid']))}">{:getUserName($vo['uid'])}</a></p>
+                                <p>{$vo.ctime}</p>
+                            </div>
+                            <div>
+                                <a class="title" href="{:U('wenda/Index/detail',array('id'=>$vo['id']))}">
+                                    <h2>{$vo.wd_title}</h2>
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="textcontent">
+                        <p>
+                            <a href="{:U('wenda/Index/detail',array('id'=>$vo['id']))}">
+                                {:mStr($vo['wd_description'],30)}
+                            </a>
+                        </p>
+
+                        <ul>
+                            <volist name="vo.wd_attr" id="var" offset="0">
+                                <li class="pub_box">
+                                    <div class="img_box">
+                                        <img class="" src="{:getCover($var,277,180);}" alt="">
+                                    </div>
+                                </li>
+                            </volist>
+                        </ul>
+                    </div>
+                    <div class="textfooter">
+                        <p><i class="iconfontNEW">&#xe6e6;</i>{$vo.wd_browse_count} <span><i class="iconfontNEW">&#xe842;</i> {$vo.wd_comment_count}</span></p>
+                    </div>
+                </li>
+                <hr>
+            </volist>
+        </ul>
+    </div>
+    <div class="loadding">
+        <if condition="$wendaList['nowPage'] eq $wendaList['totalPages']">
+            <div>再拉也没有了。。</div><else/>正在加载更多。。
+        </if></div>
+    <a class="backtop"></a>
+</div>
+<!--footer-->
+
+<script src="__APP__/js/index_w3g.js"></script>
+<script>
+    $(function () {
+        var p = 1;
+
+        $(window).scroll(function() {
+            var scrollTop = $(this).scrollTop();
+            var scrollHeight = $(document).height();
+            var windowHeight = $(this).height();
+            if (scrollHeight-(scrollTop+windowHeight)<60) {
+                if(!p || p >= parseInt("{$wendaList['totalPages']}")){
+                    $('.loadding').html('<div>再拉也没有了</div>');
+                    return false;
+                }else{
+                    p = p+1;
+                    ajaxBang();
+                }
+            }
+        });
+
+        //请求事件
+        function ajaxBang(){
+            $.ajax({
+                type: "GET",
+                url:"{:U('wenda/Index/index')}",
+                data:"p="+p+"&wdtype={$_GET['wdtype']}&tpid={$_GET['tpid']}&type={$_GET['type']}",
+                dataType:"json",
+                success:function(data){
+                    $(".fqalist").append(data.data);
+                    if(!p || p >= data.totalPages){
+                        $('.loadding').html('<div>再拉也没有了。。</div>')
+                        return false;
+                    }else{
+                        p = data.nowPage+1;//下一页
+                    }
+                }
+            });
+        }
+
+    });
+
+</script>
+<include file="__THEME__/public_footer_w3g"/>

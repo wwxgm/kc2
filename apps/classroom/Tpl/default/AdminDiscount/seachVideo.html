@@ -1,0 +1,13 @@
+<style type="text/css">
+    .event_box{
+        width:170px;float:left;overflow:hidden; white-space: nowrap;text-overflow:ellipsis; 
+    }
+</style>
+<if condition="$list">
+	<foreach name="list" item="l">
+		<div class="event_box"><input type="checkbox" name="vids[]" value="{$l.id}" class="vid_check">{$l.video_title}</div>
+	</foreach>
+	<if condition="$data['totalPages'] gt $p"><p id="show_more" data-count="{$p+1}" style="cursor: pointer;float: left;">查看更多</p></if>
+<else/>
+	<span>暂时没有课程数据</span>
+</if>

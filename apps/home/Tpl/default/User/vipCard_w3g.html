@@ -1,0 +1,91 @@
+<include file="__THEME__/public_header_w3g"/>
+    <div class="header2">
+    	<a href="{:U('home/User/index')}" class="icon-back"></a>
+    	<div>我的卡券</div>
+    </div>
+    <div class="body">
+        <ul class="cardlistnav">
+            <li><a href="{:U('home/User/videoCoupon')}">优惠券</a></li>
+            <li><a href="{:U('home/User/discount')}">打折</a></li>
+            <li class="on"><a href="{:U('home/User/vipCard')}">会员</a></li>
+            <li><a href="{:U('home/User/rechargeCard')}">充值卡</a></li>
+            <li><a href="{:U('home/User/courseCard')}">课程卡</a></li>
+        </ul>
+        <ul class="card3list">
+            <if condition="$data">
+                <volist name="data" id="vo">
+                    <!--<li <switch name="vo.status"><case value= "1|2|-1" >class="stamp03"</case><default />class="stamp01"</switch>>
+                        <div class="left">
+                            <div class="top">
+                                <h3 <php>if($vo['status'] != 0){</php>style="color: #dddddd;"<php>}</php>>{$vo.vip_date}天<span class="vip">{$vo.vip_grade}</span></h3>
+                            </div>
+                            <p>卡券编号&nbsp;:&nbsp;{$vo.code}</p>
+                            &lt;!&ndash;<p>发卡单位&nbsp;:&nbsp;{$vo.school_title}</p>&ndash;&gt;
+                            <p>有效期&nbsp;:&nbsp;{$vo.stime} - {$vo.etime}</p>
+                        </div>
+                        <div class="right">
+                            <switch name="vo.status">
+                                <case value="1|2"><a href="javascript:;">已<br>使<br>用</a></case>
+                                <case value="-1"><a href="javascript:;">已<br>过<br>期</a></case>
+                                <default/>
+                                <a href="javascript:;" onclick="doExchange({$vo.coupon_id})">立<br>即<br>使<br>用</a>
+                            </switch>
+                        </div>
+                    </li>-->
+                    <li <switch name="vo.status"><case value= "1|2|-1" >class="stamp03"</case><default />class="stamp01"</switch>>
+                        <div class="divBox">
+                            <img class="imgsrcguoqui" src="__THEME__/images/bg_coupon.png" alt="" />
+                            <switch name="vo.status">
+                                <case value="1|2"><p class="Use Usegthere"><a href="javascript:;">已使用</a></p>   </case>
+                                <case value="-1"><p class="Use Usegthere guoqile"><a href="javascript:;">已过期 </a></p></case>
+                                <default/>
+                                <p class="Use"><a href="javascript:;" onclick="doExchange({$vo.coupon_id})">立即使用</a></p>
+                            </switch>
+                            <p class="divBoxTltle"><span class="num">{$vo.vip_date}</span><span>天</span><span>{$vo.vip_grade}</span></p>
+                            <p class="divBoxDay">卡券编号：{$vo.code}</p>
+                            <p class="divBoxlimit"></P>
+                            <p class="divBoxBot">{$vo.stime} - {$vo.etime}</p>
+                        </div>
+                    </li>
+                </volist>
+                <else/>
+                <include file="__THEME__/no_data_w3g" />
+            </if>
+        </ul>
+    </div>
+
+<script>
+    $(function() {
+        $(".header").hide();
+    });
+    //使用卡券
+    function doExchange(id){
+        $.ajax({
+            type:"GET",
+            url:"{:U('home/User/doExchange')}",
+            data:{id:id},
+            dataType:"json",
+            success:function(data){
+                if(data.status == 1){
+                    ui.success(data.info,{
+                        end:function(){
+                            location.href = data.referer;
+                        }
+                    });
+                }else{
+                    ui.error(data.info);
+                    return false;
+                }
+            }
+        });
+    }
+    for (var s=1;s<$(".guoqile").length;s++){
+        if($($(".guoqile")[s]).html()=="已过期"){
+            $(".guoqile").prev().attr("src","__THEME__/images/guoqui.png")
+            $(".divBox .divBoxTltle>span:nth-child(3),.divBox .divBoxDay, .divBox .divBoxlimit,.divBox .divBoxDay, .divBox .divBoxlimit").css("color","white")
+        }
+
+    }
+</script>
+
+<include file="__THEME__/public_footer_w3g"/>

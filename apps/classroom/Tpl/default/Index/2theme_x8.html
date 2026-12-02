@@ -1,0 +1,1002 @@
+<include file="__THEME__/public_header" />
+<link rel="stylesheet" type="text/css" href="__APP__/css/index_x8.css">
+<link rel="stylesheet" type="text/css" href="__APP__/css/base.css">
+<link rel="stylesheet" type="text/css" href="__THEME__/css/slick_banner.css">
+<link rel="stylesheet" type="text/css" href="__THEME__/css/swiper_banner.css">
+<link rel="stylesheet" type="text/css" href="__THEME__/css/slider_banner.css">
+
+<style>
+    .search_index_val {z-index: 10;}
+    .body01 .body01-content .huodong {
+        width: 70px;
+        height: 20px;
+        background: #FF541F;
+        display: inline-block;
+        position: absolute;
+        right: 4px;
+        bottom: 0;
+        text-align: center;
+        color: #fff;
+        line-height: 20px;
+        border-radius: 4px;
+    }
+
+    .body01 .body01-content .huodong i {
+        font-size: 14px;
+        margin-right: 2px;
+    }
+
+    .search_index_val>div {
+        height: 30px;
+    }
+
+    .search_index {
+        width: 262px;
+        height: 34px
+    }
+
+    .school_banner1 {
+        display: block;
+        width: 560px !important;
+        height: 320px;
+    }
+
+    .reco_sc {
+        display: block;
+        width: 560px;
+        height: 320px;
+        overflow: hidden;
+    }
+
+    .teacher_box .item img {
+        position: absolute;
+        right: 5px;
+        border-radius: 50%;
+        width: 130px;
+        bottom: 25px;
+    }
+
+    .teacher_box .tea_list p {
+        width: 150px;
+        display: -webkit-box;
+        -webkit-box-orient: vertical;
+        -webkit-line-clamp: 3;
+        overflow: hidden;
+    }
+
+    .teacher_box .tea_list .item .a_detail {
+        bottom: 38px;
+        position: absolute;
+    }
+
+    .teacher_box .tea_list .arrow {
+        background-image: url('__APP__/images/arrow.png');
+        width: 30px;
+        height: 30px;
+        top: 3px;
+        position: relative;
+    }
+
+    .qq_and_phone_info_div {
+        position: absolute;
+    }
+
+    .qq_and_phone_info_div .siderbox {
+        width: 142px;
+        height: 148px
+    }
+
+    .qq_and_phone_info_div .siderbox dl {
+        width: 130px;
+    }
+
+    .xiala {
+        width: 142px;
+        height: 160px;
+    }
+
+    .course_feilei {
+        background-image: url('__APP__/images/feilei.png');
+        width: 30px;
+        height: 32px;
+    }
+
+    .daoxiang {
+        background-image: url('__APP__/images/arrow_right.png');
+        width: 25px;
+    }
+
+    .part_right .hot_list {
+        display: none
+    }
+
+    .school_list {
+        display: none
+    }
+
+    .course_box .course_list2 {
+        display: none
+    }
+    .news_list{display: none}
+    .living_list{display: none}
+    .teacher_show_box{display: none}
+
+    .unline_info {
+        display: none
+    }
+
+    #loging-worap-regsiter #loging-worap .loging .her-login {
+        box-sizing: content-box;
+    }
+
+    #loging-worap-regsiter #loging-worap .loging .her-login .input-box {
+        box-sizing: content-box;
+    }
+</style>
+<!--首页轮播图-->
+
+<section style="position: relative;">
+    <!--nav-->
+    <div class="nav" id="nav">
+        <div class="nav_box clearfix">
+            <div class="show_classify ind_body fl" id="show_classify">
+                <a class="classify_all" href="javascript:;"><i class="iconfont course_feilei"></i>全部课程分类</a>
+                <ul class="mod_nav_list" id="pro_classify">
+                    <php>
+                        $cate_params = '';
+                    </php>
+                    <volist name="category_info" id="info" offset="0" length='6'>
+                        <php>
+                            if(!$info){continue;}
+                            $cate_params = ','.$info['id'];
+                        </php>
+                        <li>
+                            <div class="mod_nav" style="cursor:pointer;">
+                                <i class="iconfont daoxiang"></i>
+                                <h3 class="nav_link">{$info.title}</h3>
+                            </div>
+
+                            <div class="nav_side">
+                                <ul class="third_nav_list clearfix">
+                                    <volist name="info.child" id="f_cate">
+                                        <li>
+                                            <a href="{:U('course/Video/index',array_merge($default_params,['cateId'=>$cate_params.','.$f_cate['id']]))}">{$f_cate.title}</a>
+                                        </li>
+                                    </volist>
+                                </ul>
+                            </div>
+                            <?php
+                                if(!empty($info['child'])){
+                            ?>
+                            <div class="s_classify">
+                                <volist name="info.child" id="inf">
+
+                                    <dl class="clearfix">
+                                        <dt class="clearfix">
+                                            <a>{$inf.title}</a>
+                                        </dt>
+                                        <?php
+                                           if(!empty($inf['child'])){
+                                        ?>
+                                        <dd class="clearfix">
+                                            <volist name="inf.child" id="in">
+                                                <php>
+                                                    if(!$in){continue;}
+                                                    $cate_params2 = ','.$info['id'].','.$inf['id'];
+                                                </php>
+                                                <a href="{:U('course/Video/index',array_merge($default_params,['cateId'=>$cate_params2.','.$in['id']]))}" target="_blank">{$in.title}</a>
+                                            </volist>
+                                        </dd>
+                                        <?php } ?>
+                                    </dl>
+                                </volist>
+                            </div>
+                            <?php } ?>
+                        </li>
+                    </volist>
+                </ul>
+            </div>
+        </div>
+    </div>
+    <!--end-->
+    <div class="swiper-container1 section-banner">
+        <div class="swiper-wrapper">
+            <volist name="ad_list" id="adlt">
+                <div class="swiper-slide">
+                    <a style="background-image:url({:getCover($adlt['banner'],1920,420)});"
+                    href="{$adlt['bannerurl']}" title="{$adlt['banner_title']}" alt="{$adlt['banner_title']}">
+                    </a>
+                </div>
+            </volist>
+        </div>
+        <!-- Add Pagination -->
+        <div class="swiper-pagination swiper-pagination-white"></div>
+        <!-- Add Arrows -->
+        <div class="swiper-button-next icon icon-rightarrow"></div>
+        <div class="swiper-button-prev icon icon-leftarrow"></div>
+    </div>
+
+</section>
+<!--end-->
+<!--content-->
+<div class="content" style="background-color: #fff;">
+    <volist name="config_index.item" id="item_name">
+        <eq name="item_name" value="ad_palce">
+            <!--part1-->
+            <!--广告位-->
+            <div class="ind_part1">
+                <div class="feature_list justify-list">
+                    <volist name="banner_sub" id="adlt" key='k'>
+                        <div class="item feature_bg{$k}"
+                            style="background-image:url({$adlt.banner|getAttachUrlByAttachId});cursor:pointer;<?php echo $k>1?'margin-left:20px;':'';?>"
+                            onclick="<?php echo ($adlt['bannerurl'])=='_blank'?"window.open('".$adlt['bannerurl']."');":'';?>"
+                            title="{$adlt.banner_title}"></div>
+
+                        <!-- <div class="item feature_bg{$k}" style="background-image:url({$adlt.banner|getAttachUrlByAttachId});cursor:pointer;<?php echo $k>1?'margin-left:20px;':'';?>" onclick="{$adlt.onclick}" title="{$adlt.banner_title}"></div> -->
+                    </volist>
+                    <div class="justify-fix">
+                        &nbsp;
+                    </div>
+                </div>
+            </div>
+            <!--end-->
+        </eq>
+
+        <eq name="item_name" value="brand_school">
+            <!--品牌学校-->
+            <div class="ind_part2 gray_bg ">
+                <div class="pub_tit">
+                    <h3 class="title">
+                        品牌学校<p class="desc">覆盖全行业
+                            <strong>3000+</strong>家品牌学校，你想学什么，我们都有</p>
+                    </h3>
+                </div>
+                <div class="tab_box clearfix">
+                    <ul class="tab_list fl clearfix">
+                        <volist name="school" id="vo" key="kk" offset="0" length='8'>
+                            <li class="<if condition='$kk eq 1'>on</if> qiehuan" data="{$vo.school_category_id}">
+                                <!--<a href="/school.html?cateId={$vo.school_category_id}" data="{$vo.school_category_id}">{$vo.title}</a>-->
+                                <a class="qiehuan" data="{$vo.school_category_id}" style="cursor: pointer">{$vo.title}</a>
+                            </li>
+                        </volist>
+                    </ul>
+                    <div class="more_box fr">
+                        <a href="{:U('school/Index/index')}" class="a_more">更多>></a>
+                    </div>
+                </div>
+                <div class="school_box">
+                    <div class="hot_school clearfix">
+                        <div class="part_left fl reco_sc">
+                            <div class="swiper-container star-school">
+                                <div class="swiper-wrapper">
+                                    <volist name='school_group_imgs' id='vo'>
+                                        <div class="swiper-slide">
+                                            <a href="{$vo.bannerurl}" target="{$vo.bannerurl}" class="school_banner1">
+                                                <img class="img-wh" src="{$vo.banner|getAttachUrlByAttachId}">
+                                            </a>
+                                        </div>
+                                    </volist>
+                                </div>
+                                <!-- Add Pagination -->
+                                <div class="swiper-pagination"></div>
+                            </div>
+                        </div>
+                        <div class="part_right fl">
+                            <volist name="school" id="sch" key="ck" offset="0" length="8">
+                                <div class="hot_list clearfix show_{$sch.school_category_id}" <eq name="key" value="0">
+                                    style="display:block"
+        </eq>>
+        <volist name="sch.school_info" id="mhm" offset="0" length="3">
+            <div class="hot_item fl">
+                <a href="{$mhm.domain}">
+                    <div class="school_logo">
+                        <img class="lazyload" data-original="{:getCover($mhm['cover'],200,200)}">
+                    </div>
+                    <h4 class="sch_name ellipsis">{:t($mhm['title'])}</h4>
+                    <if condition="mb_strlen($mhm['info'],'utf-8') gt 125">
+                        <p class="desc">{$mhm.info|mb_substr=0,125,"utf-8"}...</p>
+                        <else />
+                        <p class="desc ">{$mhm.info}</p>
+                    </if>
+                    <div class="mask transi">
+                        <div class="code_img">
+                            <img class="lazyload" data-original="{:getCover($mhm['cover'],200,200)}">
+                        </div>
+                        <h3 class="name">{:t($mhm['title'])}</h3>
+                    </div>
+                </a>
+            </div>
+        </volist>
+</div>
+</volist>
+
+</div>
+</div>
+<volist name='school' id='bot' key="k_start1" offset="0" length="8">
+    <div class="school_list clearfix showSch_{$bot.school_category_id}" <eq name="key" value="0">style="display:block"
+        </eq>>
+        <!--<volist name='school_group_imgs2' id='vo'>
+            <div class="item fl">
+                <div class="item_img">
+                    <a href="{$vo.bannerurl}" target="{$vo.bannerurl}" title="{$vo.banner_title}">
+                        <img src="{$vo.banner|getAttachUrlByAttachId}" />
+                    </a>
+                </div>
+                <h5 class="sch_name">
+                    <a href="{$vo.bannerurl}" target="{$vo.bannerurl}" rel="nofollow" class="ellipsis">{$vo.banner_title}</a>
+                </h5>
+            </div>
+        </volist>-->
+        <volist name='bot.school_info' id='val' key="k_start2">
+            <if condition="$k_start2 gt 3 and $k_start2 lt 8">
+                <div class="item fl" data="{$k_start2}">
+                    <div class="item_img">
+                        <a href="{$val.domain}" target="{$val.domain}" title="{$val.title}">
+                            <img src="{$val.cover|getAttachUrlByAttachId}" />
+                        </a>
+                    </div>
+                    <h5 class="sch_name">
+                        <a href="{$val.domain}" target="{$val.domain}" rel="nofollow" class="ellipsis">{$val.title}</a>
+                    </h5>
+                </div>
+            </if>
+        </volist>
+    </div>
+</volist>
+</div>
+</div>
+<!--end-->
+</eq>
+
+<eq name="item_name" value="famous_course">
+    <!--名师课堂-->
+    <div class="ind_part3">
+        <div class="pub_tit">
+            <h3 class="title">
+                名师课堂<p class="desc">汇聚安全管理培训定制行业多位
+                    <strong>专业</strong></strong>安全生产教育培训讲师，助力企业安全生产培训</p>
+            </h3>
+        </div>
+        <div class="tab_box clearfix">
+            <ul class="tab_list fl clearfix">
+                <volist name="lecturers" id="tc" key="tk" offset="0" length='8'>
+                    <li class="<if condition='$tk eq 1'>on</if> course_{$tc.zy_teacher_category_id}" data="{$tc.zy_teacher_category_id}">
+                        <!--<a href="{:U('course/Video/index',array('cateId'=>$cate['id']))}">{$cate.title}</a>-->
+                        <a class="teacher_change" style="cursor: pointer" data="{$tc.zy_teacher_category_id|default=0}">{$tc.title}</a>
+                    </li>
+                </volist>
+            </ul>
+            <div class="more_box fr">
+                <a href="{:U('classroom/Teacher/index')}" class="a_more">更多安全管理培训定制讲师>></a>
+            </div>
+        </div>
+        <div class="teacher_box clearfix">
+            <!--名师左边-->
+            <div class="part_left fl">
+                <volist name="lecturers" id="t_one" offset="0" length='8'>
+                <div class="tea_list teacher_show_box clearfix teacher_{$t_one.zy_teacher_category_id}" <eq name="key" value="0"> style="display:block"</eq>>
+                    <volist name="t_one.teac_list" id="vv" offset="0" length='4'>
+                        <div class="item fl mb10" style="position: relative;border: 1px solid #F0F1EC;"
+                            title="{$vv.name}">
+                            <img src="{$vv.head_id|getAttachUrlByAttachId}">
+                            <h5 class="tea_name">
+                                <a href="{:U('classroom/Teacher/view',array('id'=>$vv['id']))}" target="_blank">{:t($vv['name'])}
+                                    <span class="sign">{$vv.teacher_title|default='普通讲师'}</span></a>
+                            </h5>
+                            <if condition="mb_strlen($vv['info'],'utf-8') gt 35">
+                                <p class="desc ">{$vv.info|mb_substr=0,35,"utf-8"}...</p>
+                                <else />
+                                <p class="desc ">{$vv.info}</p>
+                            </if>
+                            <a href="{:U('classroom/Teacher/view',array('id'=>$vv['id']))}" target="_blank" class="a_detail">
+                                <div class="ico">
+                                    <i class="arrow"></i>
+                                </div>
+                            </a>
+                        </div>
+                    </volist>
+                </div>
+                </volist>
+            </div>
+            <div class="part_right fl" style="width: 524px;height:486px;float: right;">
+                <div class="swiper-container star-teacher">
+                    <div class="swiper-wrapper">
+                        <volist name='teacher_banners' id='vo'>
+                            <div class="swiper-slide">
+                                <div class="teacher_info"
+                                    style="background-image:url({$vo.banner|getAttachUrlByAttachId});cursor:pointer;"
+                                    onclick="<?php echo ($vo['bannerurl'])=='_blank'?"window.open('".$vo['bannerurl']."');":'';?>">
+                                    <a href="javascript:;" class="a_more"
+                                        style="margin-top:257px;">了解更多<strong>+</strong></a>
+                                </div>
+                            </div>
+                            <a href="{$vo.bannerurl}" title="{$vo.banner_title}"></a>
+                        </volist>
+                    </div>
+                    <!-- Add Pagination -->
+                    <div class="swiper-pagination"></div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <!--end-->
+</eq>
+
+<eq name="item_name" value="course_recommend">
+    <!--课程推荐-->
+    <div class="ind_part4 gray_bg">
+        <div class="pub_tit">
+            <h3 class="title">
+                安全管理培训定制课程推荐<p class="desc">更多
+                    <strong>安全生产管理人员培训</strong>海量安全生产培训定制课程，持续更新中</p>
+            </h3>
+        </div>
+        <div class="tab_box clearfix">
+            <ul class="tab_list fl clearfix">
+                <volist name="bestVideo" id="cate" key="kk" offset="0" length='8'>
+                    <li class="<if condition='$kk eq 1'>on</if> course_{$cate.course_id}" data="{$cate.course_id}">
+                        <!--<a href="{:U('course/Video/index',array('cateId'=>$cate['id']))}">{$cate.title}</a>-->
+                        <a class="course_change" style="cursor: pointer"
+                            data="{$cate.course_id|default=0}">{$cate.title}</a>
+                    </li>
+                </volist>
+            </ul>
+            <div class="more_box fr">
+                <a href="{:U('course/Video/index',array('best'=>1))}" class="a_more">更多安全管理培训定制课程>></a>
+            </div>
+        </div>
+        <div class="course_box">
+            <volist name="bestVideo" id="vo2" offset="0" length='8' key='k1'>
+                <div class="course_list course_list2 clearfix course_{$vo2.course_id}" <eq name="key" value="0"> style="display:block"</eq>>
+                <volist name="vo2.course_list" id="vo" offset="0" length='8' key='k2'>
+                    <div data="{$k2}" class="course_item fl" <if condition="$k2%4 eq 0">style="margin-right:0"</if>>
+                        <div class="course_img">
+                            <a href="{$vo['view_url']}">
+                                <img class="lazyload" data-original="{$vo.cover|getAttachUrlByAttachId}" alt="{$vo.video_title|msubstr=0,12,'utf-8',true}" />
+                            </a>
+                        </div>
+                        <div class="course_text">
+                            <h5 class="course_name">
+                                <a href="{$vo['view_url']}" class="ellipsis">{$vo.video_title|msubstr=0,12,'utf-8',true}</a>
+                            </h5>
+                            <div class="course_mes clearfix">
+                                <div class="text fl">
+                                    <span class="time">{$vo.keshi}课时</span>
+                                    <span class="num"><php>if($marketConf['order_switch'] == 1) {</php>{$vo['video_order_count_mark']}<php>}else{</php>{$vo['video_order_count']}<php>}</php>人已报名</span>
+                                </div>
+                                <div class="price fr">
+                                    <if condition="$vo['dis_price']['price'] eq 0">
+                                        <span style="color:#55bc61;font-size: 16px;">免费</span>
+                                        <else />
+                                        <i>￥</i>{$vo['dis_price']['price']}
+                                    </if>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </volist>
+            </div>
+        </volist>
+    </div>
+</div>
+<!--end-->
+</eq>
+
+<eq name="item_name" value="living_course">
+    <!--直播课程-->
+    <div class="ind_part5">
+        <div class="pub_tit">
+            <h3 class="title">
+                直播课程<p class="desc">覆盖全行业
+                    <strong>3000+</strong>家品牌学校，你想学什么，我们都有</p>
+            </h3>
+        </div>
+        <div class="tab_box clearfix">
+            <ul class="tab_list fl clearfix">
+                <volist name="bestLive" id="live" key="koo" offset="0" length='8'>
+                    <li class="<if condition='$koo eq 1'>on</if> course_{$live.course_id}" data="{$live.course_id}">
+                        <!--<a href="{:U('course/Video/index',array('cateId'=>$cate['id']))}">{$cate.title}</a>-->
+                        <a class="live_course_change" style="cursor: pointer" data="{$live.course_id|default=0}">{$live.title}</a>
+                    </li>
+                </volist>
+            </ul>
+            <div class="more_box fr">
+                <a href="{:U('course/Video/index', array('vtype'=>2))}" class="a_more">更多>></a>
+            </div>
+        </div>
+        <div class="course_box">
+            <volist name="bestLive" id="list" offset="0" length='8'>
+            <div class="course_list living_list clearfix living_{$list.course_id}" <eq name="key" value="0">style="display:block"</eq>>
+                <volist name="list.live_list" id="vo" key="kkv" offset="0" length='8'>
+                    <div class="course_item fl" <if condition="$kkv%4 eq 0">style="margin-right:0px"</if>>
+                        <div class="course_img">
+                            <a href="{:U('live/Index/view',array('id'=>$vo['id']))}">
+                                <img class="lazyload" data-original="{$vo.cover|getAttachUrlByAttachId}" alt="{$vo.video_title|msubstr=0,12,'utf-8',true}" />
+                            </a>
+                        </div>
+                        <div class="course_text">
+                            <h5 class="course_name">
+                                <a href="{:U('live/Index/view',array('id'=>$vo['id']))}" class="ellipsis">{$vo.video_title|msubstr=0,12,'utf-8',true}</a>
+                            </h5>
+                            <div class="course_mes clearfix">
+                                <div class="text fl">
+                                    <span class="time">{$vo.keshi}课时</span>
+                                    <span class="num"><php>if($marketConf['order_switch'] == 1) {</php>{$vo['video_order_count_mark']}<php>}else{</php>{$vo['video_order_count']}<php>}</php>人已报名</span>
+                                </div>
+                                <div class="price fr">
+                                    <if condition="$vo['dis_price']['price'] eq 0">
+                                        <span style="color:#55bc61;font-size: 16px;">免费</span>
+                                        <else />
+                                        <i>￥</i>{$vo['dis_price']['price']}
+                                    </if>
+                                    <!--<i>￥</i>{$vo.raw_t_price|intval}-->
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </volist>
+            </div>
+        </volist>
+        </div>
+    </div>
+    <!--end-->
+</eq>
+
+<eq name="item_name" value="underLine_course">
+    <!--线下课程-->
+    <div class="ind_part6 gray_bg">
+        <div class="pub_tit">
+            <h3 class="title">
+                贵州线下安全管理培训班<p class="desc">助力
+                    <strong>企业安全生产培训</strong>，提升员工能力！</p>
+            </h3>
+        </div>
+        <div class="tab_box clearfix">
+            <ul class="tab_list fl clearfix">
+                <volist name="meetcourse" id="cat" key="kk" offset="0" length='8'>
+                    <li class="<if condition='$kk eq 1'>on</if>">
+                        <a class="underList" style="cursor: pointer" data="{$cat.course_id|default=0}">{$cat.title}</a>
+                    </li>
+                </volist>
+            </ul>
+            <div class="more_box fr">
+                <a href="{:U('course/LineClass/index')}" class="a_more">更多安全管理培训定制培训班>></a>
+            </div>
+        </div>
+        <div class="unline_box">
+            <volist name='meetcourse' id='voo' offset="0" length='8'>
+                <div class="unline_info underList_{$voo.course_id}" <eq name="key" value="0">style="display:block"</eq>>
+                    <ul class="tab_head clearfix">
+                        <li class="name fl">授课课程</li>
+                        <li class="date fl">报名时间</li>
+                        <li class="area fl">授课地区</li>
+                        <li class="num fl">报名人数</li>
+                        <li class="price fl">价格</li>
+                        <li class="caozuo fl">操作</li>
+                    </ul>
+<div class="tab_body">
+    <volist name='voo.underline_list' id='vo'>
+        <ul class="info_list clearfix">
+            <li class="name fl" style="cursor:pointer;" title="{$vo.course_name}">
+                <h5 class="course_name ellipsis"><i
+                        class="dot"></i><?php echo !empty($vo['course_category']['title'])?'【'.$vo['course_category']['title'].'】':'';?>{$vo.course_name}
+                </h5>
+            </li>
+            <li class="date fl">{:date('Y-m-d',$vo['listingtime'])}至{:date('Y-m-d H:i',$vo['uctime'])}</li>
+            <li class="area fl">
+                <if condition="mb_strlen($vo['address']) gt 25">
+                    <a href="javascript:void(0);" title="{$vo.address}">{$vo.address|mb_substr=0,25,'utf8'}...</a>
+                    <else />
+                    <a href="javascript:void(0);" title="{$vo.address}">{$vo.address|default='暂无地址信息'}</a>
+                </if>
+            </li>
+            <li class="num fl">
+                <i class="iconfont icon-bianji"></i>
+                <php>if($marketConf['order_switch'] == 1) {</php>{$vo['course_order_count_mark']}<php>}else{</php>{$vo['course_order_count']}<php>}</php>人参与
+            </li>
+            <li class="price fl">￥{$vo.course_price}</li>
+            <li class="caozuo fl">
+                <?php
+                    if($vo['type']==1){
+			            echo '<a href="/lineclass/'.$vo['course_id'].'.html" target="_blank" class="a_btn" title="'.$vo['course_name'].'">立即报名</a>';
+                    }
+                    else if($vo['type']==0){
+                        echo '<a class="a_btn">未开始</a>';
+                    }else if($vo['type']==2){
+                        echo '<a class="a_btn">已截止</a>';
+                    }
+                ?>
+            </li>
+        </ul>
+    </volist>
+</div>
+</div>
+</volist>
+</div>
+</div>
+<!--end-->
+</eq>
+
+<eq name="item_name" value="underLine_course">
+    <!--课海洋的客户-->
+    <div class="ind_part6 gray_bg">
+        <div class="pub_tit">
+            <h3 class="title">
+                课海洋服务的客户<p class="desc">在贵州，有
+                    <strong>260+</strong>企业选择课海洋的安全管理培训定制服务</p>
+            </h3>
+        </div>
+        <div class="unline_box">
+
+<div class="tab_body">
+        <ul class="info_list clearfix">
+            <li class="name fl" style="padding-left:10px;">
+                <h5 class="course_name ellipsis">国电安顺发电有限公司</h5>
+            </li>
+            <li class="name fl" style="padding-left:10px;">
+                <h5 class="course_name ellipsis">六盘水北盘江水电开发有限公司</h5>
+            </li>
+            <li class="name fl" style="padding-left:10px;">
+                <h5 class="course_name ellipsis">贵州西电电力股份有限公司黔北发电厂</h5>
+            </li>
+            <li class="name fl" style="padding-left:10px;">
+                <h5 class="course_name ellipsis">国电贵州电力有限公司红枫水力发电厂</h5>
+            </li>
+            <li class="name fl" style="padding-left:10px;">
+                <h5 class="course_name ellipsis">贵州鸭溪发电有限公司</h5>
+            </li>
+            <li class="name fl" style="padding-left:10px;">
+                <h5 class="course_name ellipsis">大唐贵州发耳发电有限公司</h5>
+            </li>
+            <li class="name fl" style="padding-left:10px;">
+                <h5 class="course_name ellipsis">国电都匀发电有限公司</h5>
+            </li>
+            <li class="name fl" style="padding-left:10px;">
+                <h5 class="course_name ellipsis">国电织金发电有限公司</h5>
+            </li>
+            <li class="name fl" style="padding-left:10px;">
+                <h5 class="course_name ellipsis">贵州大方发电有限公司</h5>
+            </li>
+            <li class="name fl" style="padding-left:10px;">
+                <h5 class="course_name ellipsis">贵州华电桐梓发电有限公司</h5>
+            </li>
+            <li class="name fl" style="padding-left:10px;">
+                <h5 class="course_name ellipsis">贵州省安顺市黔中水电有限责任公司</h5>
+            </li>
+            <li class="name fl" style="padding-left:10px;">
+                <h5 class="course_name ellipsis">黔西南天能实业有限责任公司</h5>
+            </li>
+            <li class="name fl" style="padding-left:10px;">
+                <h5 class="course_name ellipsis">华能国际电力股份有限公司贵州分公司</h5>
+            </li>
+            <li class="name fl" style="padding-left:10px;">
+                <h5 class="course_name ellipsis">大唐黔南新能源有限公司</h5>
+            </li>
+            <li class="name fl" style="padding-left:10px;">
+                <h5 class="course_name ellipsis">贵州粤黔电力有限责任公司</h5>
+            </li>
+        </ul>
+
+</div>
+</div>
+</div>
+<!--end-->
+
+<!--资讯动态-->
+    <div class="ind_part7">
+        <div class="pub_tit">
+            <h3 class="title">安全管理动态<p class="desc">企业安全管理生产
+                    <strong>安全行业动态</strong>，只选管理行业经典新闻资讯</p>
+            </h3>
+        </div>
+
+        <div class="tab_box clearfix">
+            <div class="more_box fr">
+                <a href="https://www.kehaiyang.com/anquanxinwen/" class="a_more">更多安全管理新闻>></a>
+            </div>
+        </div>
+        <div class="news_box">
+            <div class="news_list clearfix topic_1" style="display:block">
+               <div class="item fl" >
+                        <div class="news_img" style="margin-bottom: 10px;">
+                                <div class="img_box" onclick="window.open('https://www.kehaiyang.com/anquanxinwen/news21');" style="cursor:pointer;">
+                                    <img class="lazyload" data-original="https://img.kehaiyang.com/p/2020/09-28/2d55b2f0705daca737e63f007636ed6e.jpg"
+                                        alt="2020年第四期贵州电力企业主要负责人" />
+                                </div>
+
+                            </div>                        <ul class="news_item">
+                            <li>
+                                <a class="news clearfix" href="https://www.kehaiyang.com/anquanxinwen/news21"
+                                    target="_blank" title="2020年第四期贵州电力企业主要负责人">
+                                    <span class="date fl">09-28</span>
+                                    <p class="news_name fl ellipsis">2020年第四期贵州电力企业主要负责人</p>
+                                </a>
+                            </li>
+                        </ul>
+                    </div><div class="item fl" >
+                        <div class="news_img" style="margin-bottom: 10px;">
+                                <div class="img_box" onclick="window.open('https://www.kehaiyang.com/peixunjiqiao/jiqiao23');" style="cursor:pointer;">
+                                    <img class="lazyload" data-original="https://img.kehaiyang.com/p/2021/02-02/4b91aef2bcc2dcd1bc10ad8a5e90e528.jpg"
+                                        alt="注册安全工程师培训机构哪家比较好？" />
+                                </div>
+
+                            </div>                        <ul class="news_item">
+                            <li>
+                                <a class="news clearfix" href="https://www.kehaiyang.com/peixunjiqiao/jiqiao23"
+                                    target="_blank" title="注册安全工程师培训机构哪家比较好？">
+                                    <span class="date fl">02-02</span>
+                                    <p class="news_name fl ellipsis">注册安全工程师培训机构哪家比较好？</p>
+                                </a>
+                            </li>
+                        </ul>
+                    </div><div class="item fl" style="margin-right:0px">
+                        <div class="news_img" style="margin-bottom: 10px;">
+                                 <div class="img_box" onclick="window.open('https://www.kehaiyang.com/peixunjiqiao/jiqiao24');" style="cursor:pointer;">
+                                    <img class="lazyload" data-original="https://img.kehaiyang.com/p/2021/02-03/4bfa8a79e5455cf6e7c90ec9d0418da8.gif"
+                                        alt="自学考注册安全工程师可以吗？" />
+                                </div>
+
+                            </div>                        <ul class="news_item">
+                            <li>
+                                <a class="news clearfix" href="https://www.kehaiyang.com/peixunjiqiao/jiqiao24"
+                                    target="_blank" title="自学考注册安全工程师可以吗？">
+                                    <span class="date fl">02-03</span>
+                                    <p class="news_name fl ellipsis">自学考注册安全工程师可以吗？</p>
+                                </a>
+                            </li>
+                        </ul>
+                    </div><div class="item fl" >
+                                                <ul class="news_item">
+                            <li>
+                                <a class="news clearfix" href="https://www.kehaiyang.com/anquanxinwen/news25"
+                                    target="_blank" title="贵州企业应急预案编制机构推荐">
+                                    <span class="date fl">01-11</span>
+                                    <p class="news_name fl ellipsis">贵州企业应急预案编制机构推荐</p>
+                                </a>
+                            </li>
+                        </ul>
+                    </div><div class="item fl" >
+                                                <ul class="news_item">
+                            <li>
+                                <a class="news clearfix" href="https://www.kehaiyang.com/peixunjiqiao/jiqiao10"
+                                    target="_blank" title="企业安全生产教育应该培训哪些内容？">
+                                    <span class="date fl">01-10</span>
+                                    <p class="news_name fl ellipsis">企业安全生产教育应该培训哪些内容？</p>
+                                </a>
+                            </li>
+                        </ul>
+                    </div><div class="item fl" style="margin-right:0px">
+                                                <ul class="news_item">
+                            <li>
+                                <a class="news clearfix" href="https://www.kehaiyang.com/peixunjiqiao/jiqiao9"
+                                    target="_blank" title="企业安全生产教育培训的方法有哪些？">
+                                    <span class="date fl">01-08</span>
+                                    <p class="news_name fl ellipsis">企业安全生产教育培训的方法有哪些？</p>
+                                </a>
+                            </li>
+                        </ul>
+                    </div><div class="item fl" >
+                                                <ul class="news_item">
+                            <li>
+                                <a class="news clearfix" href="https://www.kehaiyang.com/peixunjiqiao/jiqiao8"
+                                    target="_blank" title="企业多久要进行安全生产培训？">
+                                    <span class="date fl">01-07</span>
+                                    <p class="news_name fl ellipsis">企业多久要进行安全生产培训？</p>
+                                </a>
+                            </li>
+                        </ul>
+                    </div><div class="item fl" >
+                                                <ul class="news_item">
+                            <li>
+                                <a class="news clearfix" href="https://www.kehaiyang.com/peixunjiqiao/jiqiao7"
+                                    target="_blank" title="企业哪些人需要参加安全管理培训？">
+                                    <span class="date fl">01-05</span>
+                                    <p class="news_name fl ellipsis">企业哪些人需要参加安全管理培训？</p>
+                                </a>
+                            </li>
+                        </ul>
+                    </div><div class="item fl" style="margin-right:0px">
+                                                <ul class="news_item">
+                            <li>
+                                <a class="news clearfix" href="https://www.kehaiyang.com/peixunjiqiao/jiqiao6"
+                                    target="_blank" title="为什么企业要做安全管理培训？">
+                                    <span class="date fl">01-05</span>
+                                    <p class="news_name fl ellipsis">为什么企业要做安全管理培训？</p>
+                                </a>
+                            </li>
+                        </ul>
+                    </div></div> </div>
+    </div>
+<!--end-->
+</eq>
+
+<eq name="item_name" value="news_trend">
+    <!--资讯动态-->
+    <div class="ind_part7">
+        <div class="pub_tit">
+            <h3 class="title">
+                资讯动态<p class="desc">覆盖全行业
+                    <strong>3000+</strong>家品牌学校，你想学什么，我们都有</p>
+            </h3>
+        </div>
+        <div class="m_pub_tit clearfix">
+            <h5 class="tit fl">资讯动态</h5>
+            <a href="#" class="more fr">更多</a>
+        </div>
+        <div class="tab_box clearfix">
+            <ul class="tab_list fl clearfix">
+                <volist name="topic" id="vl" key="t_key" offset="0" length='8'>
+                    <li class="<if condition='$t_key eq 1'>on</if>">
+                        <a class="topic_change" style="cursor: pointer" data="{$vl.zy_topic_category_id|default=0}">{$vl.title}</a>
+                    </li>
+                </volist>
+            </ul>
+            <div class="more_box fr">
+                <a href="{:U('news/Topic/index')}" class="a_more">更多>></a>
+            </div>
+        </div>
+        <div class="news_box">
+            <volist name="topic" id="vt" offset="0" length='8' key='k1'>
+            <div class="news_list clearfix topic_{$vt.zy_topic_category_id}" <eq name="key" value="0"> style="display:block"</eq>>
+                <volist name="vt.list" id='vo' key="ko" offset="0">
+                    <div class="item fl" <if condition="$ko%3 eq 0">style="margin-right:0px"</if>>
+                        <if condition="$ko lt 4">
+                            <div class="news_img" style="margin-bottom: 10px;">
+                                <div class="img_box" onclick="window.open('/news/{$vo["id"]}.html');" style="cursor:pointer;">
+                                    <img class="lazyload" data-original="{$vo.image|getAttachUrlByAttachId}"
+                                        alt="{$vo.title|msubstr=0,12,'utf-8',true}" />
+                                </div>
+
+                            </div>
+                        </if>
+                        <ul class="news_item">
+                            <li>
+                                <a class="news clearfix" href="{:U('news/Topic/view',array('id'=>$vo['id']))}"
+                                    target="_blank" title="{$vo.title}">
+                                    <span class="date fl">{:date('m-d',$vo['dateline'])}</span>
+                                    <p class="news_name fl ellipsis">{$vo.title}</p>
+                                </a>
+                            </li>
+                        </ul>
+                    </div>
+                </volist>
+            </div>
+        </volist>
+        </div>
+    </div>
+    <!--end-->
+</eq>
+
+
+</volist>
+</div>
+<script src="__THEME__/js/swiper.min.js"></script>
+<script src="__THEME__/js/countUp.min.js"></script>
+<script src="__THEME__/js/index_x7.js"></script>
+<script src="__THEME__/js/slick.js"></script>
+<script type="text/javascript" src="__THEME__/js/jquery.SuperSlide.2.1.1.js"></script>
+<!--end-->
+<script type="text/javascript">
+    //品牌学校分类点击切换
+    $(".tab_box .qiehuan a").click(function () {
+        var key = $(this).attr('data');
+        $(".hot_list").hide();
+        $(".school_list").hide();
+        $(".show_" + key).show();
+        $(".showSch_" + key).show();
+    });
+    //课程推荐分类点击切换
+    $(".tab_box .course_change").click(function () {
+        var key = $(this).attr('data');
+        $(".course_list2").hide();
+        $(".course_" + key).show();
+    });
+    //线下课程推荐分类点击切换
+    $(".tab_box .underList").click(function () {
+        var key = $(this).attr('data');
+        $(".unline_info").hide();
+        $(".underList_" + key).show();
+    });
+    //资讯分类点击切换
+    $(".tab_box .topic_change").click(function () {
+        var key = $(this).attr('data');
+        $(".news_list").hide();
+        $(".topic_" + key).show();
+    });
+    //直播课程分类点击切换
+    $(".tab_box .live_course_change").click(function () {
+        var key = $(this).attr('data');
+        $(".living_list").hide();
+        $(".living_" + key).show();
+    });
+    //老师分类点击切换
+    $(".tab_box .teacher_change").click(function () {
+        var key = $(this).attr('data');
+        $(".teacher_show_box").hide();
+        $(".teacher_" + key).show();
+    });
+    /*banner*/
+    var swiper1 = new Swiper('.swiper-container1', {
+        autoplay: 4000,
+        speed: 800,
+        pagination: '.swiper-pagination',
+        paginationClickable: true,
+        nextButton: '.swiper-button-next',
+        prevButton: '.swiper-button-prev',
+        spaceBetween: 30,
+        effect: 'fade',
+        autoplayDisableOnInteraction: false,
+        simulateTouch: false,
+        preventClicks: false,
+        keyboardControl: true,
+        loop: true
+    });
+
+    var swiper2 = new Swiper('.small-banner', {
+        pagination: '.swiper-pagination',
+        paginationClickable: '.swiper-pagination',
+        nextButton: '.swiper-button-next',
+        prevButton: '.swiper-button-prev',
+        spaceBetween: 0,
+        autoplay: 3500,
+        loop: false,
+    });
+
+    //tab-header
+    $(".tab_box .tab_list li a").click(function () {
+        $(this).parent().addClass("on").siblings().removeClass("on");
+    })
+    //品牌学校
+    var swiper5 = new Swiper('.star-school', {
+        pagination: '.swiper-pagination',
+        paginationClickable: '.swiper-pagination',
+        spaceBetween: 0,
+        autoplay: 3500,
+        speed: 400,
+        loop: false,
+    });
+    //名师课堂
+    var swiper6 = new Swiper('.star-teacher', {
+        pagination: '.swiper-pagination',
+        paginationClickable: '.swiper-pagination',
+        spaceBetween: 0,
+        autoplay: 3500,
+        loop: false,
+    });
+
+    //m_news
+    jQuery(".tabNews").slide({
+        mainCell: ".conWrap",
+        trigger: "click",
+        pnLoop: false
+    });
+</script>
+<script>
+    $(".swiper-container1 .swiper-wrapper").height($(".swiper-container1 img").height())
+    window.onresize = function () {
+        $(".swiper-container1 .swiper-wrapper").height($(".swiper-container1 img").height())
+
+    }
+    /*首页轮播兼容ie9*/
+    var newimg = 0; //0==1 1==2 2==3
+    var length = $(".swiper-container1 .swiper-slide").length;
+    $(".swiper-container1 .swiper-button-next").click(function () {
+        newimg++;
+        if (newimg > length - 1) {
+            newimg = 0;
+        }
+        $(".swiper-container1  .swiper-slide").css("opacity", "0");
+        $($(".swiper-container1  .swiper-slide")[newimg]).css("opacity", "1");
+        return false;
+    });
+    $(".swiper-container1 .swiper-button-prev").click(function () {
+        newimg--;
+        if (newimg < 0) {
+            newimg = length - 1;
+        }
+        $(".swiper-container1 .swiper-slide").css("opacity", "0");
+        $($(".swiper-container1  .swiper-slide")[newimg]).css("opacity", "1");
+        return false;
+    });
+</script>
+<include file="__THEME__/public_footer" />

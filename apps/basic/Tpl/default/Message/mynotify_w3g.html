@@ -1,0 +1,78 @@
+<include file="__THEME__/public_header_w3g" />
+<script src="__THEMEW3G__/js/flexible.js"></script>
+<link rel="stylesheet" href="__APP__/css/index_w3g.css">
+<div class="bar-nav">
+    <a href="{:U('home/User/index')}" class="bar-btn eduline-v4 v4-iconfont-houtui"></a>
+    <div class="bar-title">我的消息</div>
+</div>
+<div class="page">
+    <!--tab-->
+    <include file="left_w3g" />
+
+    <div class="notice">
+        <if condition="!$list['data']">
+            <include file="__THEME__/no_data" />
+        <else />
+            <volist name="list.data" id="item">
+            <div class="notice-item">
+                <div class="name">系统消息</div>
+                <div class="txt">{:t($item['body'])}</div>
+                <div class="info">
+                    <div class="time">{$item['ctime']|friendlyDate}</div>
+                    <div class="del eduline-v4 v4-iconfont-shanchu" onclick="delNotify('{$item.id}')"></div>
+                </div>
+            </div>
+            </volist>
+        </if>
+    </div>
+</div>
+
+
+<include file="__THEME__/public_footer_w3g" />
+<script type="text/javascript">
+function delNotify(id) {
+    ui.confirm('确定要删除该消息？', {
+        yes: function () {
+            $.post(U('basic/Message/delnotify'), { id: id }, function () {
+                location.reload();
+            });
+        }
+    });
+}
+$(function(){
+    var is_loading = false,p = 1;
+    $(window).scroll(function(){
+        if(is_loading === true){
+            return false;
+        }
+        var scrollTop = $(this).scrollTop();
+        var scrollHeight = $(document).height();
+        var windowHeight = $(this).height();
+        
+        if(scrollHeight - (scrollTop + windowHeight) < 60){
+            is_loading = true;
+            if(!p || p >= parseInt("{$list['totalPages']}")){
+                return false;
+            }else{
+                p = p+1;
+                $.ajax({
+                    type: "GET",
+                    url:"{:U('basic/Message/notify')}",
+                    data:{
+                        p:p
+                    },
+                    dataType:"json",
+                    success:function(res){
+                        is_loading = false;
+                        if(res.status == 1){
+                            $(".notice").append(res.data.html);
+                            return true;
+                        }
+
+                    }
+                });
+            }
+        }
+    });
+});
+</script>

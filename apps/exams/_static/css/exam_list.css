@@ -1,0 +1,22 @@
+@charset "utf-8";
+/***************************/
+.search-box .card-body dd,.search-box .card-body dt{min-height:20px;}
+.search-box .card-body dd.clearfix{line-height: 25px;background-color: #fff;float: right;width: 100%;}
+.search-box .card-body span{float:left;text-align:center;line-height: 46px;color:#656565;padding: 0 20px;}
+.search-box .card-body ul{position:relative;width:1116px;float: left;}
+.search-box .card-body.taoke ul{overflow:hidden;padding-right:100px;width:1000px;}
+.search-box .card-body ul li{float:left;margin: 10px 5px 10px;border-radius:4px;}
+.search-box .card-body ul li a{line-height:26px;}
+.search-box .card-body ul li.selected a{color:#fff;}
+.search-box .card-body ul .select-more{position:absolute;top:-5px;right:0;width:68px;height:28px;border:solid 1px #ddd;text-align:center;line-height:28px;}
+.search-box .card-body ul .select_hide,.search-box .card-body ul .select_show{position:absolute;top:-5px;right:0;width:68px;color:#00BED4;line-height:55px;}
+.search-box .card-body dd,.search-box .card-body dt{min-height:20px;}
+.search-box .card-body dd.clearfix{line-height: 25px;background-color: #fff;float: right;width: 100%;}
+.card-body.taoke dd{border-bottom:dashed 1px #eee;}
+.card-body.taoke dd:last-child{border:0;}
+.card-body input{margin:-2px 3px 0 0;}
+.card-body .selected{background-color:#00BED4; }
+.card-body .selected a{color:#fff;padding: 3px 15px; }
+.search-box .card-body ul li a{padding:3px 15px;color:#888;}
+.search-box .card-body ul li a:hover{color:#00BED4;}
+.search-box .card-body ul li.selected a:hover{color:#fff;}
