@@ -23,15 +23,24 @@ $ts['_router'] = array(); //路由配置
 
 tsdefine('IS_CGI', substr(PHP_SAPI, 0, 3) == 'cgi' ? 1 : 0);
 tsdefine('IS_WIN', strstr(PHP_OS, 'WIN') ? 1 : 0);
-// 检测是否为https
-if (isset($_SERVER['REQUEST_SCHEME']) && 'https' == $_SERVER['REQUEST_SCHEME']) {
-    tsdefine('IS_HTTPS', 1);
-} elseif (isset($_SERVER['SERVER_PORT']) && ('443' == $_SERVER['SERVER_PORT'])) {
-    tsdefine('IS_HTTPS', 1);
-} elseif (isset($_SERVER['HTTP_X_FORWARDED_PROTO']) && 'https' == $_SERVER['HTTP_X_FORWARDED_PROTO']) {
-    tsdefine('IS_HTTPS', 1);
-} else {
-    tsdefine('IS_HTTPS', 0);
+// 检测是否为https。站点在星盾/CDN 后面时，浏览器是 HTTPS，源站收到的是转发头。
+$isHttps = false;
+if (!empty($_SERVER['HTTPS']) && strtolower($_SERVER['HTTPS']) !== 'off') {
+    $isHttps = true;
+} elseif (isset($_SERVER['REQUEST_SCHEME']) && $_SERVER['REQUEST_SCHEME'] === 'https') {
+    $isHttps = true;
+} elseif (isset($_SERVER['SERVER_PORT']) && $_SERVER['SERVER_PORT'] == '443') {
+    $isHttps = true;
+} elseif (isset($_SERVER['HTTP_X_FORWARDED_PROTO']) && strtolower($_SERVER['HTTP_X_FORWARDED_PROTO']) === 'https') {
+    $isHttps = true;
+} elseif (isset($_SERVER['HTTP_X_FORWARDED_SSL']) && strtolower($_SERVER['HTTP_X_FORWARDED_SSL']) === 'on') {
+    $isHttps = true;
+} elseif (!empty($_SERVER['HTTP_CF_VISITOR']) && strpos($_SERVER['HTTP_CF_VISITOR'], 'https') !== false) {
+    $isHttps = true;
+}
+tsdefine('IS_HTTPS', $isHttps ? 1 : 0);
+if ($isHttps && !headers_sent()) {
+    header('Strict-Transport-Security: max-age=31536000');
 }
 
 // 检测是否子域名访问

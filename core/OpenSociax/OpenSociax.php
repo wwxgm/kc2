@@ -32,6 +32,11 @@ if (strtolower(ini_get("session.save_handler")) == "file") {
 
     session_save_path($session_dir);
 }
+// HTTPS 下禁止会话标识走明文；HttpOnly 避免脚本读到会话标识
+ini_set('session.cookie_httponly', '1');
+if (defined('IS_HTTPS') && IS_HTTPS) {
+    ini_set('session.cookie_secure', '1');
+}
 session_start();
 
 //参数处理 If already slashed, strip.
