@@ -408,7 +408,7 @@
                                                             <else />
                                                                 <if
                                                                     condition="$vc['is_free'] eq 1 or $data['is_buy'] or $mybuy eq 1 or $data['mz_price']['price'] eq 0">
-                                                                    <a href="{:U('exams/Index/examsroom',array('paper_id'=>$vc['eid'],'joinType'=>2))}" class="course-grandson-btn">{$a_title}</a>
+                                                                    <a href="{:U('exams/Index/examsroom',array('paper_id'=>$vc['eid'],'joinType'=>2,'s_id'=>$vc['id'], 'view'=>urlencode(jiami($url))))}" class="course-grandson-btn">{$a_title}</a>
                                                                     <else />
                                                                     <a href="{:U('exams/Index/examsroom',array('paper_id'=>$vc['eid'],'joinType'=>2,'s_id'=>$vc['id'], 'view'=>urlencode(jiami($url))))}" class="course-grandson-btn">{$a_title}</a>
                                                                 </if>

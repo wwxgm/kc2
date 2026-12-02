@@ -1384,7 +1384,7 @@
                                     <a class="fl ksname" href="{:U('course/Classes/watch',array('id'=>$vo1['vid'],'s_id'=>$vo1['id'],'is_look'=>$_GET['is_look']))}" >{:mStr($vo1['title'], 25)}</a>
                                 <else/>
                                     <if condition="$vo1['is_free'] eq 1 or $data['is_buy'] or $mybuy eq 1 or $data['mz_price']['price'] eq 0">
-                                        <a class="fl ksname" href="{:U('exams/Index/examsroom',array('paper_id'=>$vo1['eid'],'joinType'=>2))}">
+                                        <a class="fl ksname" href="{:U('exams/Index/examsroom',array('paper_id'=>$vo1['eid'],'joinType'=>2,'s_id'=>$vo1['id'], 'view'=>urlencode(jiami($view_url))))}">
                                     <else/>
                                         <a class="fl ksname" href="{:U('exams/Index/examsroom',array('paper_id'=>$vo1['eid'],'joinType'=>2,'s_id'=>$vo1['id'], 'view'=>urlencode(jiami($view_url))))}">
                                     </if>

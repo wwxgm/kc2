@@ -358,6 +358,10 @@ class ClassesAction extends CommonAction
             $this->error('课程与课时不对应');
         }
 
+        if ($data['is_order'] == 1 && !D('VideoSection', 'course')->setTable('zy_video_section')->isOrderUnlocked($this->mid, $sid)) {
+            $this->error('请先按顺序学完上一课');
+        }
+
         $data['mz_price'] = getClassesPrice($vid, $this->mid);
 
         $data['isBuyVideo']  = D('ZyOrderCourse', 'course')->isBuyClasses($this->mid, $data['id']) ? 1 : 0;
@@ -958,7 +962,7 @@ class ClassesAction extends CommonAction
         
         if($next_section){
             if ($next_section['eid']) {
-                $url = U('exams/Index/examsroom', ['paper_id' => $next_section['eid'], 'joinType' => 2]);
+                $url = U('exams/Index/examsroom', ['paper_id' => $next_section['eid'], 'joinType' => 2, 's_id' => $next_section['zy_video_section_id']]);
             } else {
                 $url = U('course/Classes/watch', ['id' => $vid, 's_id' => $next_section['zy_video_section_id']]);
             }

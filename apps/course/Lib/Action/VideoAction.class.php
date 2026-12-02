@@ -927,6 +927,10 @@ class VideoAction extends CommonAction
 
         $course_hour_info = D('VideoSection', 'course')->findVideoSectionInfo(t($_GET['s_id']), 'cid,zy_video_section_id,title,qid,pid,is_free,course_hour_price,popup_problem_time');
 
+        if ($data['is_order'] == 1 && !D('VideoSection', 'course')->setTable('zy_video_section')->isOrderUnlocked($this->mid, $sid)) {
+            $this->error('请先按顺序学完上一课');
+        }
+
         if ($course_hour_info && !is_admin($this->mid)) {
             if ($course_hour_info['pid'] >= 1 && $course_hour_info['course_hour_price'] != 0 && $course_hour_info['is_free'] != 1) {
                 $is_buy_hour = D('ZyOrderCourse', 'course')->isBuyVideoHour($this->mid, $aid, t($_GET['s_id']));
@@ -1443,11 +1447,11 @@ class VideoAction extends CommonAction
                 if ($map['type'] == 1 || $map['type'] == 2 || $map['type'] == 5) {
                     $percentum = M('zy_video_section')->where(['zy_video_section_id' => $map['sid']])->getField('percentum');
                     if ($percentum == 0) {
-                        if ($data['time'] > $data['totaltime'] - 4) {
+                        if ($data['totaltime'] > 0 && ($data['time'] >= $data['totaltime'] - 15 || ($data['time'] / $data['totaltime']) >= 0.9)) {
                             $data['finish'] = 1;
                         }
                     } else {
-                        if (round($data['time'] / $data['totaltime'], 2) >= $percentum / 100) {
+                        if ($data['totaltime'] > 0 && round($data['time'] / $data['totaltime'], 2) >= $percentum / 100) {
                             $data['finish'] = 1;
                         }
                     }

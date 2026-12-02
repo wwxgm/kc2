@@ -208,7 +208,26 @@ class IndexAction extends Action
         // 获取试卷ID
         $paper_id = intval($_GET['paper_id']);
 
-        $course_hour_info = D('VideoSection','course')->findVideoSectionInfo(intval($_GET['s_id']),'vid,cid,zy_video_section_id,title,qid,course_hour_price,pid,is_free,course_hour_price,popup_problem_time');
+        $sid = intval($_GET['s_id']);
+        $course_hour_info = D('VideoSection','course')->findVideoSectionInfo($sid,'vid,cid,zy_video_section_id,title,qid,course_hour_price,pid,is_free,course_hour_price,popup_problem_time');
+
+        if (!$sid && $paper_id) {
+            $bound = M('zy_video_section')->where(array('eid' => $paper_id))->field('zy_video_section_id')->select();
+            $hasLocked = false;
+            $hasOpen = false;
+            foreach ((array) $bound as $row) {
+                if (D('VideoSection', 'course')->setTable('zy_video_section')->isOrderUnlocked($this->mid, $row['zy_video_section_id'])) {
+                    $hasOpen = true;
+                } else {
+                    $hasLocked = true;
+                }
+            }
+            if ($hasLocked && !$hasOpen) {
+                $this->error('请先按顺序学完上一课');
+            }
+        } elseif ($sid && !D('VideoSection', 'course')->setTable('zy_video_section')->isOrderUnlocked($this->mid, $sid)) {
+            $this->error('请先按顺序学完上一课');
+        }
 
         if( $course_hour_info && $course_hour_info['is_free'] != 1 ){   //课时存在且不免费
             if( $course_hour_info['course_hour_price'] == 0 ){          // 需要购买课程

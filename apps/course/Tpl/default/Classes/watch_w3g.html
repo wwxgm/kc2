@@ -1332,7 +1332,7 @@
                                         <a href="{:U('course/Classes/watch',array('id'=>$vo1['vid'],'s_id'=>$vo1['id']))}">
                                     <else />
                                         <if condition="$vo1['is_free'] eq 1 or $data['is_buy'] or $mybuy eq 1 or $data['mz_price']['price'] eq 0">
-                                            <a href="{:U('exams/Index/examsroom',array('paper_id'=>$vo1['eid'],'joinType'=>2))}">
+                                            <a href="{:U('exams/Index/examsroom',array('paper_id'=>$vo1['eid'],'joinType'=>2,'s_id'=>$vo1['id'], 'view'=>urlencode(jiami($view_url))))}">
                                         <else />
                                             <a href="{:U('exams/Index/examsroom',array('paper_id'=>$vo1['eid'],'joinType'=>2,'s_id'=>$vo1['id'], 'view'=>urlencode(jiami($view_url))))}">
                                         </if>

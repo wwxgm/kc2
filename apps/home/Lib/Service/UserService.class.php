@@ -1201,21 +1201,8 @@ class UserService extends Service
     //修改用户资料
     public function saveUserInfo()
     {
-        $uname = filter_keyword(t($this->data['uname']));
         $sex   = intval($this->data['sex']) ? intval($this->data['sex']) : 1;
         $intro = filter_keyword(t($this->data['intro']));
-        if ($uname == "") {
-            return $this->parseToData(['error_code' => 400], 0, '请输入用户名', 200);
-        }
-
-        if (strlen($uname) < 4) {
-            return $this->parseToData(['error_code' => 400], 0, '用户名不合法', 200);
-        }
-
-        $res = M('user')->where(array('uname' => $uname, array('uid' => array('neq', $this->mid))))->find();
-        if ($res) {
-            return $this->parseToData(['error_code' => 409], 0, '此用户名已被使用', 200);
-        }
         // 小程序 地区修改
         if ($this->region) {
             $region                                = explode(' ', $this->region);
@@ -1228,7 +1215,6 @@ class UserService extends Service
             $map['city']                           = $city;
             $map['area']                           = $area;
         }
-        $map['uname'] = $uname;
         $map['sex']   = $sex;
         $map['intro'] = $intro;
         $id           = M('user')->where(array('uid' => $this->mid))->save($map);
@@ -1336,11 +1322,11 @@ class UserService extends Service
             if ($map['type'] == 1 || $map['type'] == 2 || $map['type'] == 5) {
                 $percentum = M('zy_video_section')->where(['zy_video_section_id' => $map['sid']])->getField('percentum');
                 if ($percentum == 0) {
-                    if ($data['time'] > $totaltime - 4) {
+                    if ($totaltime > 0 && ($data['time'] >= $totaltime - 15 || ($data['time'] / $totaltime) >= 0.9)) {
                         $data['finish'] = 1;
                     }
                 } else {
-                    if (round($data['time'] / $totaltime, 2) >= $percentum / 100) {
+                    if ($totaltime > 0 && round($data['time'] / $totaltime, 2) >= $percentum / 100) {
                         $data['finish'] = 1;
                     }
                 }

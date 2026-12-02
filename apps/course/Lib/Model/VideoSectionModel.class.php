@@ -544,7 +544,7 @@ class VideoSectionModel extends Model
                     }
 
                     //判断下一课时是否解锁
-                    $section_id = $this->_model->where(['pid' => $val['pid'], 'sort' => ['lt', $val['sort']]])->order('sort DESC')->getField('zy_video_section_id');
+                    $section_id = $this->_model->where(['pid' => $val['pid'], 'vid' => $val['vid'], 'sort' => ['lt', $val['sort']]])->order('sort DESC')->getField('zy_video_section_id');
 
                     if (!$section_id && $val['pid'] == $pid) {
                         $val['lock'] = 1;
@@ -562,7 +562,7 @@ class VideoSectionModel extends Model
                 unset($val);
                 //跨章节解锁
                 unset($pid);
-                $pid = $this->_model->where(['vid' => $value['vid'], 'pid' => 0, 'sort' => $value['sort'] - 1])->getField('zy_video_section_id');
+                $pid = $this->_model->where(['vid' => $value['vid'], 'pid' => 0, 'sort' => ['lt', $value['sort']]])->order('sort DESC')->getField('zy_video_section_id');
 
                 if ($pid) {
                     unset($section);
@@ -575,7 +575,7 @@ class VideoSectionModel extends Model
                     if ($lock == 1) {
                         foreach ($data[$key]['child'] as $k => &$v) {
                             //处理跨章节学习--默认第一节课时可以学习
-                            $section_id = M('zy_video_section')->where(['pid' => $v['pid'], 'sort' => $v['sort'] - 1])->getField('zy_video_section_id');
+                            $section_id = M('zy_video_section')->where(['pid' => $v['pid'], 'vid' => $v['vid'], 'sort' => ['lt', $v['sort']]])->order('sort DESC')->getField('zy_video_section_id');
                             if ($v['sort'] == 1 || !$section_id) {
                                 $data[$key]['child'][$k]['lock'] = 1;
                                 break;
@@ -689,7 +689,7 @@ class VideoSectionModel extends Model
                         $pids = array_values($pids);
                         $pid  = $pids[count($pids) - 1]['zy_video_section_id'];
                     } else {
-                        $pid = $this->_model->where(['vid' => $val['vid'], 'pid' => 0, 'sort' => $val['sort'] - 1])->getField('zy_video_section_id');
+                        $pid = $this->_model->where(['vid' => $val['vid'], 'pid' => 0, 'sort' => ['lt', $val['sort']]])->order('sort DESC')->getField('zy_video_section_id');
                     }
 
                 }
@@ -720,6 +720,53 @@ class VideoSectionModel extends Model
     }
 
     /**
+     * 顺序模式下，当前课时是否允许学习。免费标记不能绕过上一课完成检查。
+     */
+    public function isOrderUnlocked($uid, $sectionId)
+    {
+        $sectionId = intval($sectionId);
+        $uid       = intval($uid);
+        if (!$sectionId) {
+            return true;
+        }
+        $section = $this->_model->where(['zy_video_section_id' => $sectionId])->field('zy_video_section_id,vid,pid,sort,content_type,eid,pass_line')->find();
+        if (!$section) {
+            return true;
+        }
+        $course = M('zy_video')->where(['id' => $section['vid']])->field('uid,teacher_id,is_order,mhm_id')->find();
+        if (!$course || $course['is_order'] != 1 || is_admin($uid) || $course['uid'] == $uid) {
+            return true;
+        }
+        $teacherUid = M('zy_teacher')->where(['id' => $course['teacher_id']])->getField('uid');
+        if ($teacherUid && ($teacherUid == $uid || is_teacher($uid) == $teacherUid)) {
+            return true;
+        }
+        $prev = $this->_model->where([
+            'pid'  => $section['pid'],
+            'vid'  => $section['vid'],
+            'sort' => ['lt', $section['sort']],
+        ])->order('sort DESC')->field('zy_video_section_id,vid,content_type,eid,pass_line')->find();
+        if (!$prev && $section['pid']) {
+            $chapter = $this->_model->where(['zy_video_section_id' => $section['pid']])->field('vid,pid,sort')->find();
+            if ($chapter) {
+                $prevChapter = $this->_model->where([
+                    'pid'  => $chapter['pid'],
+                    'vid'  => $section['vid'],
+                    'sort' => ['lt', $chapter['sort']],
+                ])->order('sort DESC')->getField('zy_video_section_id');
+                if ($prevChapter) {
+                    $prev = $this->_model->where(['pid' => $prevChapter])->order('sort DESC')->field('zy_video_section_id,vid,content_type,eid,pass_line')->find();
+                }
+            }
+        }
+        if (!$prev) {
+            return true;
+        }
+        $prev['id'] = $prev['zy_video_section_id'];
+        return $this->doSectionType($uid, $prev) == 0;
+    }
+
+    /**
      * 判断课时类型
      * @return integer $uid 用户ID
      * @return integer $data 数据
@@ -728,14 +775,14 @@ class VideoSectionModel extends Model
     private function doSectionType($uid, $data)
     {
         $is_lock = 1;
-        if ($data['content_type'] == 1) {
+        if ($data['content_type'] == 1 || empty($data['eid'])) {
             $map = [
                 'uid' => $uid,
                 'vid' => $data['vid'],
-                'sid' => $data['id'],
+                'sid' => $data['id'] ? $data['id'] : $data['zy_video_section_id'],
             ];
-            $record = D('LearnRecord', 'classroom')->where($map)->getField('finish');
-            if ($record && $record == 1) {
+            $record = D('LearnRecord', 'classroom')->where($map)->field('finish,learnfinish')->find();
+            if ($record && ($record['finish'] == 1 || $record['learnfinish'] == 1)) {
                 $is_lock = 0;
             }
         } else {
@@ -746,7 +793,7 @@ class VideoSectionModel extends Model
                 'is_del'         => 0,
             ];
             $score = D('ExamsUser', 'exams')->where($map)->order('create_time DESC')->getField('score');
-            if ($score && $score >= $data['pass_line']) {
+            if ($score !== null && $score !== false && floatval($score) >= floatval($data['pass_line'])) {
                 $is_lock = 0;
             }
         }

@@ -1717,24 +1717,7 @@ class UserAction extends CommonAction
         $save['city']     = $city;
         $save['area']     = $area;
 
-        //昵称
-        $user          = $this->get('user');
-        $uname         = t($_POST['uname']);
-        $oldName       = t($user['uname']);
-        $save['uname'] = filter_keyword($uname);
-        $reg           = model('Register');
-        $res           = $reg->isValidName($uname, $oldName);
-        if (!$res) {
-            $error = $reg->getLastError();
-            return $this->ajaxReturn(null, $error, $res);
-        }
-        //如果包含中文将中文翻译成拼音
-        if (preg_match('/[\x7f-\xff]+/', $save['uname'])) {
-            //昵称和呢称拼音保存到搜索字段
-            $save['search_key'] = $save['uname'] . ' ' . model('PinYin')->Pinyin($save['uname']);
-        } else {
-            $save['search_key'] = $save['uname'];
-        }
+        // 用户名是证书编号，只允许后台修改
         $res = model('User')->where("`uid`={$this->mid}")->save($save);
         $res && model('User')->cleanCache($this->mid);
 

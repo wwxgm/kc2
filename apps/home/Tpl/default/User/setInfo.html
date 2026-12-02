@@ -86,7 +86,8 @@
                         <dl>
                             <dt><span>*</span>昵称：</dt>
                             <dd>
-                                <input name="uname" class="inp01"type="text" placeholder="请输入昵称" value="{:strpos($user['uname'],'@')?'':$user['uname']}">
+                                <input name="uname" class="inp01" type="text" value="{:strpos($user['uname'],'@')?'':$user['uname']}" readonly="readonly" style="background:#f5f5f5;cursor:not-allowed;">
+                                <p><em class="user-stop"></em>用户名由管理员分配，前台不能修改</p>
                             </dd>
                         </dl>
                         <dl>
